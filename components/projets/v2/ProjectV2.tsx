@@ -1769,6 +1769,7 @@ export function ProjectV2({
                 busy={busy}
                 sections={sectionRegistry}
                 tempsEtapes={tempsEtapes}
+                tempsVerrouilles={!!resolving}
               />
               {days.length > 1 && (
                 <PlanningTimeline

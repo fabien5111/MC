@@ -405,6 +405,7 @@ export function OrganisationEditor({
   mutate,
   sections,
   tempsEtapes = [],
+  tempsVerrouilles = false,
 }: {
   recipe: RecipeFull;
   difficultyId: number | null;
@@ -416,6 +417,9 @@ export function OrganisationEditor({
   // Temps de chaque étape, par préparation (JEP-427) : rappelés sous la somme
   // pour voir d'où vient un total à ajuster. Un clic mène à l'étape.
   tempsEtapes?: TempsPreparation[];
+  // « Modifier cette préparation » ouverte : les temps d'étape s'y modifient,
+  // le tableau se fige pour qu'aucun des deux n'écrase l'autre.
+  tempsVerrouilles?: boolean;
 }) {
   const init = {
     // Affichée triée dès l'ouverture : la référence de « modifié » l'est aussi
@@ -587,7 +591,17 @@ export function OrganisationEditor({
             <span>Total : {avecHeures(sommes.total)}</span>
           </div>
         </div>
-        {tempsEtapes.some((p) => p.etapes.length > 0) && <TempsDesEtapes preparations={tempsEtapes} />}
+        {tempsEtapes.some((p) => p.etapes.length > 0) && (
+          <TempsDesEtapes
+            // Remonté quand la base change (enregistrement, préparation réécrite) :
+            // le brouillon repart des valeurs enregistrées.
+            key={tempsEtapes.flatMap((p) => p.etapes.map((e) => `${e.id}:${e.prep}:${e.cook}:${e.wait}`)).join(',')}
+            preparations={tempsEtapes}
+            mutate={mutate}
+            sections={sections}
+            verrouille={tempsVerrouilles}
+          />
+        )}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {(
             [
@@ -653,24 +667,97 @@ export type TempsPreparation = {
   etapes: { id: number | string; titre: string; prep: number; cook: number; wait: number; onAller?: () => void }[];
 };
 
-// Tableau en lecture seule : une ligne par étape, groupées par préparation, avec
-// un sous-total par préparation. Les temps se corrigent dans « Modifier cette
-// préparation » ; le titre de l'étape y mène (défilement vers l'étape).
-function TempsDesEtapes({ preparations }: { preparations: TempsPreparation[] }) {
+// Tableau des temps de chaque étape, MODIFIABLE (JEP-427) : une ligne par
+// étape, groupées par préparation, sous-total par préparation, total recalculé
+// à la frappe. Brouillon local déclaré au registre (section « Temps des
+// étapes ») : enregistré automatiquement comme le reste de la page, en
+// n'écrivant que les étapes modifiées (`recipe_steps.prep_time` / `cook_time`
+// / `wait_time`). Le titre de l'étape y mène (défilement).
+type TempsSaisis = { prep: string; cook: string; wait: string };
+const enTexte = (n: number) => (n ? String(n) : '');
+const enMinutes = (v: string): number | null => {
+  const n = Math.round(Number(v.replace(',', '.')));
+  return v.trim() && Number.isFinite(n) && n > 0 ? n : null;
+};
+
+function TempsDesEtapes({
+  preparations,
+  mutate,
+  sections,
+  verrouille,
+}: {
+  preparations: TempsPreparation[];
+  mutate: Mutate;
+  sections?: SectionRegistry;
+  verrouille: boolean;
+}) {
+  const etapes = preparations.flatMap((p) => p.etapes);
+  const initial = (): Record<string, TempsSaisis> =>
+    Object.fromEntries(etapes.map((e) => [String(e.id), { prep: enTexte(e.prep), cook: enTexte(e.cook), wait: enTexte(e.wait) }]));
+  const [saisie, setSaisie] = useState(initial);
+  const [base, setBase] = useState(() => JSON.stringify(initial()));
+  const signature = JSON.stringify(saisie);
+  useRegisterSection(sections, 'temps_etapes', {
+    label: 'Temps des étapes',
+    dirty: signature !== base,
+    signature,
+    save: enregistrer,
+  });
+
+  async function enregistrer(options?: OptionsSauvegarde) {
+    const sigAppel = signature;
+    const avant = JSON.parse(base) as Record<string, TempsSaisis>;
+    const modifiees = Object.entries(saisie).filter(([id, t]) => JSON.stringify(t) !== JSON.stringify(avant[id]));
+    if (!modifiees.length) {
+      setBase(sigAppel);
+      return true;
+    }
+    const ok = await mutate(
+      async () => {
+        const supabase = createClient();
+        for (const [id, t] of modifiees) {
+          const { error } = await supabase
+            .from('recipe_steps')
+            .update({ prep_time: enMinutes(t.prep), cook_time: enMinutes(t.cook), wait_time: enMinutes(t.wait) } as never)
+            .eq('id', Number(id));
+          if (error) return { error };
+        }
+        return { error: null };
+      },
+      { errorLabel: 'Enregistrement des temps des étapes', silent: options?.silencieux },
+    );
+    if (ok) setBase(sigAppel);
+    return ok;
+  }
+
+  const maj = (id: string, k: keyof TempsSaisis, v: string) =>
+    setSaisie((prev) => ({ ...prev, [id]: { ...prev[id], [k]: v } }));
+  const minutes = (id: string) => {
+    const t = saisie[id];
+    const [p, c, w] = [enMinutes(t?.prep ?? '') ?? 0, enMinutes(t?.cook ?? '') ?? 0, enMinutes(t?.wait ?? '') ?? 0];
+    return { p, c, w };
+  };
   const cellule = (n: number) => (n ? avecHeures(n) : '—');
   const entete = 'px-2 py-1 text-right font-label-md text-[11.5px] uppercase tracking-widest text-outline';
+  const petitChamp =
+    'w-20 rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 text-right font-body-md text-[14px] tabular-nums outline-none focus:border-primary disabled:opacity-60';
   return (
     <details className="mb-3 rounded-lg border border-outline-variant/60 px-3 py-2" open>
       <summary className="cursor-pointer font-label-md text-[11.5px] uppercase tracking-widest text-outline">
         Temps de chaque étape
       </summary>
+      {verrouille && (
+        <p className="mt-2 text-[12.5px] italic text-on-surface-variant">
+          Fermez « Modifier cette préparation » pour modifier les temps ici.
+        </p>
+      )}
       <div className="mt-2 overflow-x-auto">
-        <table className="w-full min-w-[480px] text-[14px] text-on-surface">
+        <table className="w-full min-w-[560px] text-[14px] text-on-surface">
           <thead>
             <tr>
               <th className={`${entete} text-left`}>Étape</th>
-              <th className={entete}>Préparation</th>
-              <th className={entete}>Cuisson</th>
+              <th className={entete}>Préparation (min)</th>
+              <th className={entete}>Cuisson (min)</th>
               <th className={entete}>Repos</th>
               <th className={entete}>Total</th>
             </tr>
@@ -678,8 +765,12 @@ function TempsDesEtapes({ preparations }: { preparations: TempsPreparation[] }) 
           {preparations
             .filter((p) => p.etapes.length > 0)
             .map((p) => {
-              const somme = (k: 'prep' | 'cook' | 'wait') => p.etapes.reduce((n, e) => n + e[k], 0);
-              const [sp, sc, sw] = [somme('prep'), somme('cook'), somme('wait')];
+              const totaux = p.etapes.map((e) => minutes(String(e.id)));
+              const [sp, sc, sw] = [
+                totaux.reduce((n, t) => n + t.p, 0),
+                totaux.reduce((n, t) => n + t.c, 0),
+                totaux.reduce((n, t) => n + t.w, 0),
+              ];
               return (
                 <tbody key={p.nom} className="border-t border-outline-variant/60">
                   {preparations.length > 1 && (
@@ -687,23 +778,58 @@ function TempsDesEtapes({ preparations }: { preparations: TempsPreparation[] }) 
                       <td colSpan={5} className="px-2 pt-2 font-semibold text-primary">{p.nom}</td>
                     </tr>
                   )}
-                  {p.etapes.map((e) => (
-                    <tr key={e.id}>
-                      <td className="px-2 py-0.5">
-                        {e.onAller ? (
-                          <button type="button" onClick={e.onAller} className="text-left underline-offset-2 hover:underline">
-                            {e.titre}
-                          </button>
-                        ) : (
-                          e.titre
-                        )}
-                      </td>
-                      <td className="px-2 py-0.5 text-right tabular-nums">{cellule(e.prep)}</td>
-                      <td className="px-2 py-0.5 text-right tabular-nums">{cellule(e.cook)}</td>
-                      <td className="px-2 py-0.5 text-right tabular-nums">{cellule(e.wait)}</td>
-                      <td className="px-2 py-0.5 text-right tabular-nums">{cellule(e.prep + e.cook + e.wait)}</td>
-                    </tr>
-                  ))}
+                  {p.etapes.map((e) => {
+                    const id = String(e.id);
+                    const t = saisie[id] ?? { prep: '', cook: '', wait: '' };
+                    const m = minutes(id);
+                    return (
+                      <tr key={e.id}>
+                        <td className="px-2 py-1">
+                          {e.onAller ? (
+                            <button type="button" onClick={e.onAller} className="text-left underline-offset-2 hover:underline">
+                              {e.titre}
+                            </button>
+                          ) : (
+                            e.titre
+                          )}
+                        </td>
+                        <td className="px-2 py-1 text-right">
+                          <input
+                            value={t.prep}
+                            onChange={(ev) => maj(id, 'prep', ev.target.value)}
+                            inputMode="numeric"
+                            disabled={verrouille}
+                            aria-label={`Temps de préparation de « ${e.titre} », en minutes`}
+                            className={petitChamp}
+                          />
+                        </td>
+                        <td className="px-2 py-1 text-right">
+                          <input
+                            value={t.cook}
+                            onChange={(ev) => maj(id, 'cook', ev.target.value)}
+                            inputMode="numeric"
+                            disabled={verrouille}
+                            aria-label={`Temps de cuisson de « ${e.titre} », en minutes`}
+                            className={petitChamp}
+                          />
+                        </td>
+                        <td className="px-2 py-1">
+                          <div className={`ml-auto w-40 ${verrouille ? 'pointer-events-none opacity-60' : ''}`}>
+                            {/* Le repos se saisit en minutes ou en heures (JEP-20). */}
+                            <DureeInput
+                              value={t.wait}
+                              onChange={(v) => maj(id, 'wait', v)}
+                              nuit={false}
+                              ariaLabel={`Temps de repos de « ${e.titre} »`}
+                              inputClassName={`${petitChamp} min-w-0 flex-1`}
+                              pleineLargeur
+                            />
+                          </div>
+                        </td>
+                        <td className="px-2 py-1 text-right tabular-nums">{cellule(m.p + m.c + m.w)}</td>
+                      </tr>
+                    );
+                  })}
                   {p.etapes.length > 1 && (
                     <tr className="text-on-surface-variant">
                       <td className="px-2 py-0.5 italic">Sous-total</td>
