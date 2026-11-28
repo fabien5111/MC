@@ -22,7 +22,7 @@ import { useDialog } from '@/components/Dialog';
 import ChoixLignesManuelles, { type LigneManuelleChoix } from '@/components/projets/ChoixLignesManuelles';
 import { formatMasse } from '@/lib/total-etape';
 import { useTotalEtape } from '@/lib/use-total-etape';
-import { useLecons } from '@/components/batch/DerniereFois';
+import { type AjustementEcart, EcartsPreparation, useLecons } from '@/components/batch/DerniereFois';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { moldMetrics } from '@/lib/recipe-view';
 import { applyComponentScale, setLineQuantity } from '@/lib/projects-write';
@@ -199,6 +199,7 @@ export function QuantitiesStep({
   componentId,
   pied,
   etapeIds,
+  ecarts,
   quotaAjustementIA = null,
   suggestion = null,
   estimerMasse,
@@ -218,6 +219,9 @@ export function QuantitiesStep({
   // v2 : étapes de la préparation. Sert à retirer la justification « Fournée
   // d’essai : … » quand plus aucun retour épinglé avec un écart ne la porte.
   etapeIds?: number[];
+  // v2 : écarts de « Quantité obtenue » des essais, étape par étape, avec le
+  // geste d'ajustement (coefficient proposé, bouton d'application).
+  ecarts?: { id: number; titre: string; ajustement: AjustementEcart }[];
   // État du quota `ajustement_ia_mensuel` (`mc_check_quota`, affichage seulement,
   // lu par la page) : sert à montrer les crédits restants et à griser « Ajuster
   // avec l'IA » une fois le quota atteint. `null` = pas de droit, ou lecture
@@ -809,6 +813,24 @@ export function QuantitiesStep({
                     className={`${champ} w-full`}
                   />
                 </div>
+
+                {componentId != null && ecarts && ecarts.length > 0 && (
+                  <EcartsPreparation
+                    etapes={ecarts.map((e) => ({
+                      ...e,
+                      // Ici le coefficient n'est jamais appliqué : il est seulement
+                      // reporté dans le champ COEFFICIENT (cumulé avec celui déjà en
+                      // vigueur), le membre garde la main sur « Appliquer ».
+                      ajustement: {
+                        ...e.ajustement,
+                        libelle: 'Reprendre ce coefficient',
+                        indisponible: null,
+                        onAjuster: (coef: number) =>
+                          saisirCoefficient(c, fr(Math.round((c.scaleFactor ?? 1) * coef * 10000) / 10000)),
+                      },
+                    }))}
+                  />
+                )}
 
                 {/* Justification consultable en une phrase (§6.4) : la
                     proposition du moment, sinon celle qui a été appliquée.

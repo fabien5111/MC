@@ -607,6 +607,36 @@ function PropositionEcart({ r, ajustement }: { r: Remarque; ajustement: Ajusteme
   );
 }
 
+// Mode projet, volet « Ajustement des quantités » d'une préparation : rappelle,
+// étape par étape, l'écart de « Quantité obtenue » du dernier essai et le
+// coefficient qu'il appelle, avec le même geste que sous l'étape. Ne retient
+// que l'écart le plus récent de chaque étape, et seulement s'il est épinglé ;
+// rien pour un non-auteur (ses retours sont des pense-bêtes).
+export function EcartsPreparation({ etapes }: { etapes: { id: number; titre: string; ajustement: AjustementEcart }[] }) {
+  const v = useLecons();
+  if (!v || !v.auteur) return null;
+  const lignes = etapes.flatMap((e) => {
+    const r = (v.lecons.parEtape[e.id]?.remarques ?? []).find((x) => x.nature === 'etape' && x.ecartProduit);
+    if (!r || (v.gestion && !v.epinglee(r))) return [];
+    return [{ e, r }];
+  });
+  if (!lignes.length) return null;
+  return (
+    <div className="no-print mb-3 flex flex-col gap-2 rounded-lg border-l-2 border-primary/50 bg-surface-container-low px-3 py-2 text-[12.5px] text-on-surface-variant">
+      <p className="font-label-md text-[12px] font-bold text-primary">Retours de mes fournées d’essai</p>
+      {lignes.map(({ e, r }) => (
+        <div key={e.id} className="flex flex-col gap-0.5">
+          <span>
+            <span className="font-semibold text-on-surface">{e.titre || 'Étape'}</span> : quantité obtenue {r.ecart}
+            {dateCourte(r.date) && <span className="text-[11px] text-outline"> · fournée du {dateCourte(r.date)}{coefFournee(r)}</span>}
+          </span>
+          <PropositionEcart r={r} ajustement={e.ajustement} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // Sous le titre d'une étape de l'éditeur : son commentaire de fournée, et la
 // quantité obtenue avec l'ajustement qu'elle appelle.
 export function RetoursEtape({ stepId, ajustement }: { stepId: number; ajustement?: AjustementEcart }) {
