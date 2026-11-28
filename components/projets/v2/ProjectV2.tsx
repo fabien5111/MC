@@ -270,7 +270,7 @@ export function ProjectV2({
   const states = projectV2BlockStates({ ...project, intent: project.intent });
 
   const composants = useProjectComponents(project, mutate, dialog);
-  const { ordered, resolving, resolvingInit, setResolvingInit, consultBusy, ouvrirComposant, changerRecette, retirerRecette, fermerResolution } =
+  const { ordered, resolving, resolvingInit, setResolvingInit, consultBusy, ouvrirComposant, changerRecette, retirerRecette, removeComponent, fermerResolution } =
     composants;
 
   // ── Format (relu depuis la recette, comme l'étape 2 du parcours) ──────
@@ -1582,7 +1582,22 @@ export function ProjectV2({
                   >
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                       <h3 className="font-headline-md text-headline-md text-primary">{c.name}</h3>
-                      {boutonRecette(c)}
+                      <span className="flex flex-wrap items-center gap-2">
+                        {boutonRecette(c)}
+                        {/* Supprime la préparation elle-même (comme la corbeille du bloc
+                            « Structure », même confirmation) — « Retirer la recette » ne
+                            fait que la vider. */}
+                        <button
+                          type="button"
+                          onClick={() => void removeComponent(c)}
+                          disabled={busy}
+                          title={`Supprimer la préparation « ${c.name} »`}
+                          aria-label={`Supprimer la préparation ${c.name}`}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant text-error transition-colors hover:bg-error/10 disabled:opacity-40"
+                        >
+                          <span className="material-symbols-outlined text-[20px]">delete</span>
+                        </button>
+                      </span>
                     </div>
                     {/* Ustensiles recopiés de la recette source : portés par la
                         préparation (la source ne les rattache à aucune étape). */}
