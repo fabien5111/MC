@@ -814,7 +814,23 @@ export function QuantitiesStep({
                   />
                 </div>
 
-                {componentId != null && ecarts && ecarts.length > 0 && <EcartsPreparation etapes={ecarts} />}
+                {componentId != null && ecarts && ecarts.length > 0 && (
+                  <EcartsPreparation
+                    etapes={ecarts.map((e) => ({
+                      ...e,
+                      // Ici le coefficient n'est jamais appliqué : il est seulement
+                      // reporté dans le champ COEFFICIENT (cumulé avec celui déjà en
+                      // vigueur), le membre garde la main sur « Appliquer ».
+                      ajustement: {
+                        ...e.ajustement,
+                        libelle: 'Reprendre ce coefficient',
+                        indisponible: null,
+                        onAjuster: (coef: number) =>
+                          saisirCoefficient(c, fr(Math.round((c.scaleFactor ?? 1) * coef * 10000) / 10000)),
+                      },
+                    }))}
+                  />
+                )}
 
                 {/* Justification consultable en une phrase (§6.4) : la
                     proposition du moment, sinon celle qui a été appliquée.
