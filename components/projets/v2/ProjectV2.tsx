@@ -894,7 +894,7 @@ export function ProjectV2({
   // préparation. Un seul coefficient par préparation : le geste n'a de sens
   // que si l'étape porte TOUS ses ingrédients (sinon l'écart d'une étape ne
   // dit rien des autres) ; à défaut, le coefficient est seulement indiqué.
-  function ajustementEcart(comp: ProjectComponent, s: RecipeStepView): AjustementEcart {
+  function ajustementEcart(comp: ProjectComponent, s: RecipeStepView, dansVolet = false): AjustementEcart {
     const ings = groupByOrder.get(s.order_index ?? -1)?.ingredients ?? [];
     const autres = steps.filter((x) => componentOf(x) === comp.id && x.id !== s.id && (groupByOrder.get(x.order_index ?? -1)?.ingredients ?? []).length > 0);
     return {
@@ -910,7 +910,9 @@ export function ProjectV2({
       },
       libelle: 'Modifier les quantités avec ce coefficient',
       indisponible: autres.length
-        ? 'D’autres étapes de cette préparation ont des ingrédients : ajustez-la dans « Ajustement des quantités ».'
+        ? dansVolet
+          ? 'D’autres étapes de cette préparation ont des ingrédients : saisissez le coefficient à la main ci-dessous.'
+          : 'D’autres étapes de cette préparation ont des ingrédients : ajustez-la dans « Ajustement des quantités ».'
         : null,
       onAjuster: async (coef, r) => {
         const factor = Math.round((comp.scaleFactor ?? 1) * coef * 10000) / 10000;
@@ -1629,6 +1631,7 @@ export function ProjectV2({
                           <QuantitiesStep project={project} targetForme={formeCible} formatLabel={formatLabel}
                             componentId={c.id}
                             etapeIds={own.map((st) => st.id)}
+                            ecarts={own.map((st) => ({ id: st.id, titre: st.title ?? '', ajustement: ajustementEcart(c, st, true) }))}
                             quotaAjustementIA={quotaAjustementIA}
                             estimerMasse={(ls) => {
                               const e = estimateWeightGrams(ls.map((l) => ({ ...l, ref_id: null })), conversions, unitRefs, ingredientDensities);
