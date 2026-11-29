@@ -1,4 +1,4 @@
-// Recette mise en avant sur l'accueil (« Recette de la Semaine ») — table
+// Recette mise en avant sur l'accueil (« Recette du moment ») — table
 // `featured_recipes` (plages de dates programmées par l'admin, sans
 // chevauchement possible — cf. contrainte d'exclusion en base).
 //

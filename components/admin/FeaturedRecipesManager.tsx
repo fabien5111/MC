@@ -1,7 +1,7 @@
 'use client';
 
-// Gestion de la recette mise en avant sur l'accueil (« Recette de la
-// Semaine ») : programmation de plages de dates, une recette à la fois.
+// Gestion de la recette mise en avant sur l'accueil (« Recette du
+// moment ») : programmation de plages de dates, une recette à la fois.
 // Le chevauchement est bloqué ici côté formulaire (retour immédiat) et par
 // une contrainte d'exclusion en base (cf. migration SQL) qui protège contre
 // deux sessions admin concurrentes.

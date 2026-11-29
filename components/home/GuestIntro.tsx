@@ -1,7 +1,7 @@
 // Bloc visiteur de l'accueil, à la même place que le carrousel de sessions
 // d'un membre — les deux occupent le même emplacement, jamais ensemble
 // (cf. README Écran 1). Dit ce qu'est le produit en trois points, avant que
-// la recette de la semaine et la recherche ne le montrent en pratique.
+// la recette du moment et la recherche ne le montrent en pratique.
 export function GuestIntro() {
   return (
     <section className="pt-6 mb-20">

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 // Invitation finale de l'accueil (visiteur uniquement) — dernière chose vue
-// avant le pied de page, après que la recette de la semaine et les dernières
+// avant le pied de page, après que la recette du moment et les dernières
 // créations ont montré le produit en pratique.
 export function GuestCta() {
   return (

@@ -169,7 +169,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
         {/* Reprendre là où j'en suis (membre) / présentation du produit
             (visiteur) — les deux occupent le même emplacement, jamais
             ensemble. Un membre sans session en cours n'a rien ici : la page
-            commence directement à la recette de la semaine. */}
+            commence directement à la recette du moment. */}
         {user ? (
           activeSessions.length > 0 && <SessionsCarousel sessions={activeSessions} />
         ) : (
@@ -180,7 +180,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
             programmée (repère visible des seuls administrateurs). */}
         <PartnerSlot slot="home_top" ads={ads} className="mb-16" />
 
-        {/* Recette de la semaine */}
+        {/* Recette du moment */}
         {featured && (
           <section className="mb-20">
             {/* Sur mobile, le libellé sort de la photo et se place au-dessus
@@ -188,7 +188,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
                 l'image sur une largeur d'écran étroite. */}
             <div className="rail:hidden mb-3">
               <span className="inline-block bg-primary text-on-primary px-4 py-1.5 font-label-md text-label-md rounded-full shadow-xl">
-                Recette de la Semaine
+                Recette du moment
               </span>
             </div>
             <div className="relative luxury-shadow rounded-xl overflow-hidden bg-surface-container-lowest border border-primary/5 p-3">
@@ -212,7 +212,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
                   </div>
                   <div className="absolute top-6 left-6 hidden rail:block">
                     <span className="bg-primary text-on-primary px-4 py-1.5 font-label-md text-label-md rounded-full shadow-xl">
-                      Recette de la Semaine
+                      Recette du moment
                     </span>
                   </div>
                   <FavoriteHeart
