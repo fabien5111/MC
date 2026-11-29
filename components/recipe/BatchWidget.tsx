@@ -655,7 +655,7 @@ export function BatchWidget({
           type="button"
           onClick={askAi}
           disabled={aiBusy}
-          className="flex items-center gap-2 bg-secondary text-on-secondary px-5 py-2 rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-5 py-2 font-label-md text-label-md text-on-secondary transition-all hover:shadow-lg active:scale-95 disabled:opacity-60 sm:w-auto"
         >
           <span className={`material-symbols-outlined text-[18px]${aiBusy ? ' animate-spin' : ''}`}>{aiBusy ? 'progress_activity' : 'auto_awesome'}</span>
           Calculer le coefficient avec l&apos;IA
@@ -1087,8 +1087,10 @@ export function BatchWidget({
             </div>
           ) : (
             // Deux destinations, même largeur, toujours affichées (JEP-436).
-            <div className="flex flex-col gap-2 pt-2">
-              <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+            // Téléphone : deux boutons côte à côte, « Annuler » en lien dessous.
+            // Dès `sm` : trois boutons de même hauteur sur une rangée centrée.
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
+              <div className="grid grid-cols-2 gap-3 sm:contents">
                 <button type="button" onClick={() => validate('preparer')} disabled={busy} className={`${BTN} bg-primary text-on-primary hover:shadow-xl`}>
                   Lancer et préparer
                 </button>
@@ -1101,7 +1103,11 @@ export function BatchWidget({
                   Lancer et pâtisser
                 </button>
               </div>
-              <button type="button" onClick={close} className="self-start px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline">
+              <button
+                type="button"
+                onClick={close}
+                className="self-start px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline sm:flex sm:items-center sm:justify-center sm:self-auto sm:rounded-full sm:border sm:border-outline sm:px-6 sm:py-3 sm:font-label-md sm:text-label-md sm:uppercase sm:tracking-[0.12em] sm:no-underline sm:transition-colors sm:hover:bg-surface-container sm:hover:no-underline"
+              >
                 Annuler
               </button>
             </div>
