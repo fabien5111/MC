@@ -428,7 +428,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
         <div className="recipe-print-content lg:col-span-8">
           {/* En-tête */}
           <div className="flex flex-col gap-4 mb-8">
-            <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary text-center">
+            <h1 className="font-headline-lg text-primary text-center text-titre-page">
               {recipe.title}
             </h1>
             <div className="no-print flex items-center gap-4 flex-wrap">
@@ -685,7 +685,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
               <div className="absolute -right-10 -top-10 opacity-10">
                 <span className="material-symbols-outlined text-[120px]">restaurant_menu</span>
               </div>
-              <h3 className="font-headline-md text-headline-md mb-4 flex items-center gap-3">
+              <h3 className="font-headline-md mb-4 flex items-center gap-3 text-titre-section">
                 <span className="material-symbols-outlined">auto_awesome</span>En quelques mots
               </h3>
               <p className="print-fs-11 font-body-lg text-body-lg italic opacity-90 leading-relaxed">{recipe.description}</p>
@@ -733,7 +733,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
           {/* Ustensiles */}
           {utensils.length > 0 && (
             <div id="sec-ustensiles" className="scroll-mt-28 mb-12">
-              <h3 className="font-headline-md text-headline-md text-primary mb-6">Ustensiles nécessaires</h3>
+              <h3 className="font-headline-md text-primary mb-6 text-titre-section">Ustensiles nécessaires</h3>
               <RepliableListe sectionId="sec-ustensiles">
               <ul className="grid grid-cols-1 gap-y-2 list-none">
                 {utensils.map((u) => {
@@ -763,7 +763,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
               bas, dans chaque étape (« Ingrédients de l'étape »). */}
           {merged.length > 0 && (
             <div id="sec-ingredients" className="scroll-mt-28 mb-12">
-              <h3 className="font-headline-md text-headline-md text-primary mb-8">Liste complète des ingrédients</h3>
+              <h3 className="font-headline-md text-primary mb-8 text-titre-section">Liste complète des ingrédients</h3>
               {/* La colonne du nom est en `minmax(0,1fr)`, jamais en
                   `max-content` : une colonne `max-content` ne peut pas
                   rétrécir, donc un nom long (« Levure sèche de boulanger — ou
@@ -877,7 +877,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
               <div className="absolute -right-10 -top-10 opacity-10">
                 <span className="material-symbols-outlined text-[120px]">lightbulb</span>
               </div>
-              <h3 className="font-headline-md text-headline-md mb-4 flex items-center gap-3">
+              <h3 className="font-headline-md mb-4 flex items-center gap-3 text-titre-section">
                 <span className="material-symbols-outlined">auto_awesome</span>Conseils et astuces de la recette
               </h3>
               <p className="font-body-lg text-body-lg italic opacity-90 leading-relaxed whitespace-pre-line">{recipe.tips}</p>
@@ -893,7 +893,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
               <div className="absolute -right-10 -top-10 opacity-10">
                 <span className="material-symbols-outlined text-[120px] text-primary">restaurant</span>
               </div>
-              <h3 className="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-3">
+              <h3 className="font-headline-md text-primary mb-4 flex items-center gap-3 text-titre-section">
                 <span className="material-symbols-outlined">restaurant</span>Dégustation et conservation
               </h3>
               <p className="font-body-lg text-body-lg italic text-on-surface-variant leading-relaxed whitespace-pre-line">{recipe.serving_advice}</p>

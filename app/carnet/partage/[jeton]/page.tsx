@@ -90,7 +90,7 @@ export default async function CarnetPartagePage({ params }: Props) {
             <MemberAvatar member={{ full_name: apercu.nom, avatar_url: apercu.avatarUrl }} size={72} />
             <div className="flex flex-col gap-1">
               <p className="font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline">Carnet partagé</p>
-              <h1 className="font-headline-lg text-[26px] font-bold leading-tight text-primary">Carnet de {apercu.nom}</h1>
+              <h1 className="font-headline-lg text-primary text-titre-page">Carnet de {apercu.nom}</h1>
               <p className="font-body-md text-sm text-on-surface-variant">{libelleRecettes(apercu.nbRecettes)}</p>
             </div>
             <p className="font-body-md text-[15px] italic text-on-surface">« {MESSAGE_PARTAGE_CARNET} »</p>

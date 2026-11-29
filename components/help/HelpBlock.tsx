@@ -73,7 +73,7 @@ export function HelpBlock({ block }: { block: VisibleHelpBlock }) {
               className="my-8 w-full max-w-xl rounded-xl border border-secondary-container bg-surface-container-lowest p-5 shadow-xl sm:p-6"
             >
               <div className="mb-4 flex items-start justify-between gap-3">
-                <h2 id={titreId} className="flex items-center gap-2 font-headline-md text-headline-md text-primary">
+                <h2 id={titreId} className="flex items-center gap-2 font-headline-md text-primary text-titre-section">
                   <span className="material-symbols-outlined shrink-0 text-[24px]">help_outline</span>
                   {block.title}
                 </h2>

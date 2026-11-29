@@ -645,7 +645,7 @@ export function QuantitiesStep({
   return (
     <section className="space-y-5">
       <LoadingOverlay visible={busy || travail} label={travail ? 'Calcul des quantités…' : undefined} />
-      {!hideTitle && componentId == null && <h2 className="font-headline-md text-2xl text-primary">Quelles quantités ?</h2>}
+      {!hideTitle && componentId == null && <h2 className="font-headline-md text-primary text-titre-section">Quelles quantités ?</h2>}
       {componentId == null && <DessertVise project={project} formatLabel={formatLabel} />}
       {/* Le dessert visé reste sous les yeux dans le volet d'UNE préparation
           (v2) : les coefficients proposés en dépendent, et la carte complète

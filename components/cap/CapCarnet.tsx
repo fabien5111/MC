@@ -58,7 +58,7 @@ export function CapCarnet({ fiches, titreEcran, retour, carnet = false, aide }: 
           {retour.label}
         </Link>
         <div className="flex items-center gap-3">
-          <h1 className="font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[32px]">{titreEcran}</h1>
+          <h1 className="font-headline-lg text-primary text-titre-page">{titreEcran}</h1>
           {aide}
         </div>
         {/* L'explication de la règle du CAP vit dans le bloc d'aide (picto « ? » du titre). */}

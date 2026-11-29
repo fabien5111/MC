@@ -172,7 +172,7 @@ export function StepEditorCard({
         >
           drag_indicator
         </span>
-        <span className="font-display-lg text-headline-lg text-primary">{String(index + 1).padStart(2, '0')}</span>
+        <span className="font-display-lg text-[28px] leading-[36px] md:text-headline-lg text-primary">{String(index + 1).padStart(2, '0')}</span>
         <button type="button" onClick={onInsertBefore} title="Insérer une étape avant celle-ci" className="p-1 text-secondary hover:opacity-70 shrink-0 md:order-2">
           <span className="material-symbols-outlined">add_row_above</span>
         </button>
@@ -836,7 +836,7 @@ export function StepEditorCard({
                 <div className="absolute inset-0 bg-black/30" onClick={() => setPopup(null)} />
                 <div className="relative w-full max-w-sm bg-surface-bright border border-outline-variant rounded-xl shadow-xl p-6">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-headline-md text-lg font-semibold text-primary">Allergènes</h3>
+                    <h3 className="font-headline-md text-primary text-titre-sous">Allergènes</h3>
                     <button type="button" onClick={() => setPopup(null)} className="text-on-surface-variant hover:text-primary">
                       <span className="material-symbols-outlined">close</span>
                     </button>

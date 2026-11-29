@@ -334,7 +334,7 @@ export function ShoppingItems({
       </nav>
 
       <div className="flex items-baseline justify-between flex-wrap gap-4 mb-8 border-b border-outline-variant pb-4">
-        <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary flex items-center gap-3">
+        <h1 className="font-headline-lg text-primary flex items-center gap-3 text-titre-page">
           <span className="material-symbols-outlined text-[32px]">shopping_bag</span>
           <span>{listName}</span>
           <HelpBlockSlot blockKey="courses.fusion" help={help} />

@@ -77,7 +77,7 @@ export function AdminDashboard({
           mois courant et cumul depuis l'origine. Complète le détail par
           poste ci-dessous, qui reste sur les tables historiques. */}
       <section className="mb-12">
-        <h2 className="font-headline-md text-primary flex items-center gap-3 mb-6">
+        <h2 className="font-headline-md text-primary flex items-center gap-3 mb-6 text-titre-section">
           <span className="material-symbols-outlined">query_stats</span> Coût IA — membres / gestion
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
@@ -128,7 +128,7 @@ export function AdminDashboard({
           Source unique : `ai_usage`. */}
       <section className="mb-12">
         <div className="flex items-baseline justify-between flex-wrap gap-2 mb-6">
-          <h2 className="font-headline-md text-primary flex items-center gap-3">
+          <h2 className="font-headline-md text-primary flex items-center gap-3 text-titre-section">
             <span className="material-symbols-outlined">payments</span> Coût IA
           </h2>
           <span className="text-xs text-on-surface-variant">
@@ -186,7 +186,7 @@ export function AdminDashboard({
 
       <section className="mb-12">
         <div className="flex items-baseline justify-between mb-6">
-          <h2 className="font-headline-md text-primary">Recettes en attente de validation</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Recettes en attente de validation</h2>
           <Link href="/admin/recettes" className="text-primary font-label-md hover:underline decoration-1 flex items-center gap-1">
             Voir tout <span className="material-symbols-outlined text-sm">arrow_forward</span>
           </Link>

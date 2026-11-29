@@ -9,7 +9,7 @@ export function GuestIntro() {
         <p className="font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline mb-4">
           Je pâtisse !
         </p>
-        <h2 className="font-headline-lg text-[30px] rail:text-[38px] font-bold leading-tight text-primary mb-5">
+        <h2 className="font-headline-lg text-primary mb-5 text-titre-section">
           Vos recettes s&apos;adaptent enfin à votre cuisine
         </h2>
         <p className="text-[16px] leading-relaxed text-on-surface-variant">

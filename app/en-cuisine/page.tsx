@@ -63,7 +63,7 @@ export default async function EnCuisinePage() {
           {/* Une seule ligne dès 768 px : coupé en deux, le titre perd son rythme.
               Sous 768 px il passe à la ligne — sur une ligne il débordait de
               l'écran (et élargissait la barre basse). 26 px / 38 px. */}
-          <h1 className="font-headline-lg text-[26px] md:whitespace-nowrap font-bold leading-tight text-primary md:text-[38px]">
+          <h1 className="font-headline-lg md:whitespace-nowrap text-primary text-titre-page">
             À vos maryses, prêt(e)s&nbsp;? pâtissez&nbsp;!
           </h1>
         </div>

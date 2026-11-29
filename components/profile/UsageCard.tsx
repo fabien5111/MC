@@ -151,7 +151,7 @@ export function UsageCard({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="material-symbols-outlined text-[22px] text-primary">speed</span>
-          <h2 className="font-headline-md text-headline-md text-primary">
+          <h2 className="font-headline-md text-primary text-titre-section">
             Mon forfait — {currentPlan?.label ?? 'Gratuit'}
           </h2>
         </div>

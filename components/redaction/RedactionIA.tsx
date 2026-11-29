@@ -364,7 +364,7 @@ export function FenetreCompletion({
         className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface p-5 md:p-6 shadow-xl flex flex-col gap-4"
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 className="font-headline-md text-[22px] text-primary flex items-center gap-2">
+          <h2 className="font-headline-md text-primary flex items-center gap-2 text-titre-section">
             <span className="material-symbols-outlined" aria-hidden="true">
               auto_awesome
             </span>

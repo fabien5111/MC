@@ -110,7 +110,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
                 )}
               </div>
               <div className="min-w-0 flex-1 md:pb-3">
-                <h1 className="font-headline-lg text-[30px] leading-tight text-primary md:text-[36px]">{name}</h1>
+                <h1 className="font-headline-lg text-primary text-titre-page">{name}</h1>
                 {memberSince && <p className="mt-1 text-[13px] text-on-surface-variant">Membre depuis {memberSince}</p>}
               </div>
               <div className="flex shrink-0 items-center gap-3 md:pb-3">

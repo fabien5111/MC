@@ -431,7 +431,7 @@ export function PlansPage({
           }}
         />
       )}
-      <h1 className="mb-2 text-center font-display text-3xl text-primary md:text-4xl">Nos formules</h1>
+      <h1 className="mb-2 text-center font-display text-primary text-titre-page">Nos formules</h1>
       {
         // Un visiteur non connecté ignore encore s'il a déjà consommé son
         // essai (trialConsumed vaut toujours faux dans ce cas) : la phrase

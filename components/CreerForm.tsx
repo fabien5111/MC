@@ -1493,7 +1493,7 @@ export function CreerForm({
 
       <div className="mb-12 flex items-end justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-2">
+          <h1 className="font-display-lg text-primary mb-2 text-titre-page">
             {editingId ? 'Modifier la recette' : 'Créer une nouvelle recette'}
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant">L&apos;excellence de la pâtisserie, rédigée par vos soins.</p>
@@ -1567,7 +1567,7 @@ export function CreerForm({
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="editorial-input font-headline-lg text-headline-lg text-primary w-full"
+              className="editorial-input font-headline-lg text-titre-page text-primary w-full"
               placeholder="Le Saint-Honoré Traditionnel"
               type="text"
             />
@@ -1941,7 +1941,7 @@ export function CreerForm({
         {/* Ustensiles */}
         <section id="sec-ustensiles" className="scroll-mt-28 space-y-8">
           <div className="flex items-center justify-between gap-3 border-b border-primary pb-4">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Ustensiles nécessaires</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Ustensiles nécessaires</h2>
             <HelpBlockSlot blockKey="creer.ustensiles" help={help} />
           </div>
           <ul className="space-y-4">
@@ -2058,7 +2058,7 @@ export function CreerForm({
                 >
                   drag_indicator
                 </span>
-                <span className="font-display-lg text-headline-lg text-primary">{String(si + 1).padStart(2, '0')}</span>
+                <span className="font-display-lg text-[28px] leading-[36px] md:text-headline-lg text-primary">{String(si + 1).padStart(2, '0')}</span>
                 <button type="button" onClick={() => insertStepBefore(si)} title="Insérer une étape avant celle-ci" className="p-1 text-secondary hover:opacity-70 shrink-0 md:order-2">
                   <span className="material-symbols-outlined">add_row_above</span>
                 </button>
@@ -2794,7 +2794,7 @@ export function CreerForm({
           {(boutonIA, panneauIA) => (
         <section id="sec-conseils" className="scroll-mt-28 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-primary pb-4">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Conseils et astuces de la recette</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Conseils et astuces de la recette</h2>
             {boutonIA}
           </div>
           <textarea
@@ -2818,7 +2818,7 @@ export function CreerForm({
           {(boutonIA, panneauIA) => (
         <section className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-primary pb-4">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Conseils de dégustation et de conservation</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Conseils de dégustation et de conservation</h2>
             {boutonIA}
           </div>
           <textarea
@@ -2841,7 +2841,7 @@ export function CreerForm({
         <section id="sec-planning" className="scroll-mt-28 space-y-8">
           <div className="flex items-center justify-between gap-3 border-b border-primary pb-4">
             <div className="flex flex-col gap-1 md:flex-row md:items-end md:gap-6">
-              <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Planning de préparation</h2>
+              <h2 className="font-headline-lg text-primary text-titre-section">Planning de préparation</h2>
               <span className="text-sm text-on-surface-variant italic">Organisation visuelle des étapes</span>
             </div>
             <HelpBlockSlot blockKey="creer.verification" help={help} />
@@ -2875,7 +2875,7 @@ export function CreerForm({
         {/* Difficulté & temps globaux */}
         <section id="sec-difficulte" className="scroll-mt-28 space-y-8">
           <div className="flex flex-col gap-1 border-b border-primary pb-4 md:flex-row md:items-end md:justify-between md:gap-0">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Difficulté &amp; temps</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Difficulté &amp; temps</h2>
             <span className="text-sm text-on-surface-variant italic">Le temps saisi manuellement prime ; vide, la somme des étapes est utilisée</span>
           </div>
 
@@ -2981,7 +2981,7 @@ export function CreerForm({
         <section id="sec-ingredients" className="scroll-mt-28 space-y-8">
           <div className="flex items-center justify-between gap-3 border-b border-primary pb-4">
             <div className="flex flex-col gap-1 md:flex-row md:items-end md:gap-6">
-              <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Récapitulatif des ingrédients</h2>
+              <h2 className="font-headline-lg text-primary text-titre-section">Récapitulatif des ingrédients</h2>
               <span className="text-sm text-on-surface-variant italic">Généré automatiquement depuis les étapes</span>
             </div>
             <HelpBlockSlot blockKey="creer.ingredients_recap" help={help} />
@@ -3036,7 +3036,7 @@ export function CreerForm({
               <div className="absolute inset-0 bg-black/30" onClick={() => setAllergenPopup(null)} />
               <div className="relative w-full max-w-sm bg-surface-bright border border-outline-variant rounded-xl shadow-xl p-6">
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-headline-md text-lg font-semibold text-primary">Allergènes</h3>
+                  <h3 className="font-headline-md text-primary text-titre-sous">Allergènes</h3>
                   <button type="button" onClick={() => setAllergenPopup(null)} className="text-on-surface-variant hover:text-primary">
                     <span className="material-symbols-outlined">close</span>
                   </button>

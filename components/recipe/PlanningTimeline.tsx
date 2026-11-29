@@ -24,7 +24,7 @@ export function PlanningTimeline({
   return (
     <div id={id} className={className}>
       {!sansTitre && (
-        <h3 className="font-headline-md text-headline-md text-primary mb-8">Planning de préparation</h3>
+        <h3 className="font-headline-md text-primary mb-8 text-titre-section">Planning de préparation</h3>
       )}
       <div className="relative flex flex-col md:flex-row gap-8">
         <div className="hidden md:block absolute top-10 left-0 w-full h-[2px] bg-outline-variant" />

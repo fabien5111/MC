@@ -222,7 +222,7 @@ function CalibrationStats({ buckets }: { buckets: CalibrationBucket[] }) {
   const hasData = buckets.some((b) => b.total > 0);
   return (
     <section className="border border-outline-variant rounded-xl p-5 bg-surface-container-low">
-      <h2 className="font-headline-md text-base text-primary">Calibration de l&apos;analyse IA</h2>
+      <h2 className="font-headline-md text-primary text-titre-sous">Calibration de l&apos;analyse IA</h2>
       <p className="text-[12.5px] text-on-surface-variant mt-1">
         Taux de faux positifs par tranche de similarité rédactionnelle, à partir des retours « Faux positif » / « Copie confirmée ».
       </p>
@@ -642,21 +642,21 @@ export function RecipesManager({
       <ReindexBar />
       <section>
         <div className="flex items-baseline gap-3 mb-6">
-          <h2 className="font-headline-md text-primary">Recettes à valider</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Recettes à valider</h2>
           <span className="font-label-md text-label-md text-on-surface-variant">({pending.length})</span>
         </div>
         <Table rows={pending} mode="pending" />
       </section>
       <section>
         <div className="flex items-baseline gap-3 mb-6">
-          <h2 className="font-headline-md text-primary">Recettes validées et privées</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Recettes validées et privées</h2>
           <span className="font-label-md text-label-md text-on-surface-variant">({managed.length})</span>
         </div>
         <Table rows={managed} mode="managed" />
       </section>
       <section>
         <div className="flex items-baseline gap-3 mb-6">
-          <h2 className="font-headline-md text-primary">Recettes refusées</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Recettes refusées</h2>
           <span className="font-label-md text-label-md text-on-surface-variant">({rejected.length})</span>
         </div>
         <Table rows={rejected} mode="rejected" />

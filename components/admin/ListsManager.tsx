@@ -111,7 +111,7 @@ export function ListsManager({ data, moldTypes }: { data: Record<string, Entry[]
       {/* Vue d'ensemble */}
       <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
         <div className="p-6 border-b border-outline-variant">
-          <h3 className="font-headline-md text-lg font-semibold">Vue d&apos;ensemble</h3>
+          <h3 className="font-headline-md text-titre-sous">Vue d&apos;ensemble</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
@@ -161,7 +161,7 @@ export function ListsManager({ data, moldTypes }: { data: Record<string, Entry[]
         <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
           <div className="p-6 border-b border-outline-variant flex items-center justify-between gap-4">
             <div>
-              <h3 className="font-headline-md text-lg font-semibold">{section.label}</h3>
+              <h3 className="font-headline-md text-titre-sous">{section.label}</h3>
               <p className="text-xs text-on-surface-variant mt-0.5">{section.desc}</p>
             </div>
             <button
@@ -484,7 +484,7 @@ function EntryForm({
       <div className="fixed inset-0 bg-black/30 z-40" onClick={onClose} />
       <aside className="fixed top-0 right-0 h-full w-full max-w-md bg-surface-bright border-l border-outline-variant z-50 flex flex-col">
         <div className="flex items-center justify-between px-8 py-6 border-b border-outline-variant">
-          <h3 className="font-headline-md text-xl font-semibold">
+          <h3 className="font-headline-md text-titre-sous">
             {entry ? `Modifier ${isMolds ? 'le moule' : "l'entrée"}` : `Ajouter ${isMolds ? 'un moule' : 'une entrée'}`}
           </h3>
           <button onClick={onClose} className="text-on-surface-variant hover:text-primary">

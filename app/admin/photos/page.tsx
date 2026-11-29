@@ -30,7 +30,7 @@ export default async function AdminPhotosPage() {
       </header>
       <main className="flex-1 overflow-y-auto p-gutter lg:px-margin-desktop lg:py-12 bg-surface">
         <section className="mb-12 max-w-4xl">
-          <h2 className="font-headline-md text-primary mb-2">Bannière de la page d&apos;accueil</h2>
+          <h2 className="font-headline-md text-primary mb-2 text-titre-section">Bannière de la page d&apos;accueil</h2>
           <p className="text-on-surface-variant mb-8">
             Une photo par appareil. L&apos;image est recadrée automatiquement : gardez le sujet au
             centre. Sans photo pour un appareil, la version web est utilisée.
@@ -38,7 +38,7 @@ export default async function AdminPhotosPage() {
           <BannerManager initial={settings} />
         </section>
         <section className="mb-12 max-w-4xl">
-          <h2 className="font-headline-md text-primary mb-2">Photo par défaut des cartes recette</h2>
+          <h2 className="font-headline-md text-primary mb-2 text-titre-section">Photo par défaut des cartes recette</h2>
           <p className="text-on-surface-variant mb-8">
             Affichée à la place du pictogramme sur les cartes recette (accueil, recherche, carnet,
             profils, suggestions) quand l&apos;auteur n&apos;a pas ajouté de photo.
@@ -46,7 +46,7 @@ export default async function AdminPhotosPage() {
           <RecipeDefaultPhotoManager initialUrl={settings.recipe_default_photo || null} />
         </section>
         <section className="mb-12 max-w-4xl">
-          <h2 className="font-headline-md text-primary mb-2">Carte de partage du site</h2>
+          <h2 className="font-headline-md text-primary mb-2 text-titre-section">Carte de partage du site</h2>
           <p className="text-on-surface-variant mb-8">
             Photo affichée à droite de la carte d&apos;aperçu quand on partage l&apos;adresse du
             site sur Facebook, WhatsApp, Pinterest… Format vertical 500 × 630 px, en JPEG. Sans
@@ -55,7 +55,7 @@ export default async function AdminPhotosPage() {
           <SiteCoverPhotoManager initialUrl={settings.og_site_cover || null} />
         </section>
         <section className="mb-12 max-w-4xl">
-          <h2 className="font-headline-md text-primary mb-2">Signature des e-mails</h2>
+          <h2 className="font-headline-md text-primary mb-2 text-titre-section">Signature des e-mails</h2>
           <p className="text-on-surface-variant mb-8">
             Photo affichée sous « L&apos;équipe de Je pâtisse ! » en bas de tous les e-mails envoyés
             par le site, au format 1600 × 320 px (le recadrage s&apos;ouvre au dépôt). Sans photo,
@@ -82,7 +82,7 @@ export default async function AdminPhotosPage() {
           />
         </section>
         <section className="mb-12 max-w-4xl">
-          <h2 className="font-headline-md text-primary mb-2">
+          <h2 className="font-headline-md text-primary mb-2 text-titre-section">
             Reprise vers le stockage objet (lot B3)
           </h2>
           <p className="text-on-surface-variant mb-8">

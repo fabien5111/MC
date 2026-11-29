@@ -386,7 +386,7 @@ function FenetreStockage({
     >
       <div className="my-12 flex w-full max-w-lg flex-col rounded-xl border border-outline-variant bg-surface-container-low shadow-lg">
         <div className="flex items-start justify-between gap-4 border-b border-outline-variant p-5">
-          <h3 className="flex items-center gap-2 font-headline-md text-[20px] text-primary">
+          <h3 className="flex items-center gap-2 font-headline-md text-primary text-titre-sous">
             <span className="material-symbols-outlined" aria-hidden>
               cloud_download
             </span>

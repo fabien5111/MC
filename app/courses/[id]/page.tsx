@@ -43,7 +43,7 @@ export default async function CoursesPage({ params }: Params) {
               <span className="material-symbols-outlined text-[14px]">chevron_right</span>
               <span className="text-primary">Liste de courses</span>
             </nav>
-            <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+            <h1 className="font-headline-lg text-primary text-titre-page">
               Liste introuvable
             </h1>
           </>

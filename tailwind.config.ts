@@ -117,7 +117,6 @@ const config: Config = {
         'headline-md': ['var(--font-playfair-display)', 'serif'],
         'display-lg': ['var(--font-playfair-display)', 'serif'],
         'label-md': ['var(--font-work-sans)', 'sans-serif'],
-        'headline-lg-mobile': ['var(--font-playfair-display)', 'serif'],
         logo: ['var(--font-parisienne)', 'cursive'],
       },
       fontSize: {
@@ -127,7 +126,13 @@ const config: Config = {
         'headline-md': ['28px', { lineHeight: '36px', fontWeight: '500' }],
         'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.02em', fontWeight: '700' }],
         'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.05em', fontWeight: '600' }],
-        'headline-lg-mobile': ['32px', { lineHeight: '40px', fontWeight: '600' }],
+        // Échelle des titres (JEP-428) : trois niveaux, une seule classe chacun.
+        // Un titre ne porte jamais de taille propre. Page : 32 px sur téléphone
+        // (375 px), 40 px dès 1 024 px, fluide entre les deux ; section : 28 px ;
+        // sous-section et titre de fenêtre : 20 px.
+        'titre-page': ['clamp(2rem, 1.711rem + 1.233vw, 2.5rem)', { lineHeight: '1.2', fontWeight: '600' }],
+        'titre-section': ['1.75rem', { lineHeight: '2.25rem', fontWeight: '500' }],
+        'titre-sous': ['1.25rem', { lineHeight: '1.75rem', fontWeight: '600' }],
       },
     },
   },

@@ -1399,7 +1399,7 @@ export function RelectureEditor({
       />
 
       <div className="flex items-baseline justify-between flex-wrap gap-4 mb-2">
-        <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+        <h1 className="font-headline-lg text-primary text-titre-page">
           Relecture de l&apos;import
         </h1>
         <span className={`font-label-md text-[11px] px-2.5 py-0.5 rounded-full text-white ${stCls}`}>{stLbl}</span>
@@ -1446,7 +1446,7 @@ export function RelectureEditor({
       {/* Infos générales */}
       <section id="sec-infos" className="scroll-mt-28 bg-surface-container-low border border-outline-variant rounded-xl p-6 mb-8">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Informations générales</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Informations générales</h2>
           <HelpBlockSlot blockKey="relecture.intro" help={help} />
         </div>
         <div className="grid grid-cols-1 gap-4">
@@ -1739,7 +1739,7 @@ export function RelectureEditor({
       {/* Ustensiles (liste unique de la recette, regroupée depuis les étapes importées) */}
       <section id="sec-ustensiles" className="scroll-mt-28 bg-surface-container-low border border-outline-variant rounded-xl p-6 mb-8">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Ustensiles</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Ustensiles</h2>
           <HelpBlockSlot blockKey="relecture.ustensiles" help={help} />
         </div>
         <div className="flex flex-col mb-2">
@@ -2356,7 +2356,7 @@ export function RelectureEditor({
       {(boutonIA, panneauIA) => (
       <section id="sec-conseils" className="scroll-mt-28 mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Conseils et astuces de la recette</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Conseils et astuces de la recette</h2>
           {boutonIA}
         </div>
         <textarea
@@ -2380,7 +2380,7 @@ export function RelectureEditor({
       {(boutonIA, panneauIA) => (
       <section className="mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Conseils de dégustation et de conservation</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Conseils de dégustation et de conservation</h2>
           {boutonIA}
         </div>
         <textarea
@@ -2401,7 +2401,7 @@ export function RelectureEditor({
 
       {/* Récap global */}
       <section id="sec-indications" className="scroll-mt-28 mt-12 bg-primary text-white rounded-xl p-6 md:p-8">
-        <h2 className="font-headline-md text-[22px] mb-5 flex items-center gap-3">
+        <h2 className="font-headline-md mb-5 flex items-center gap-3 text-titre-section">
           <span className="material-symbols-outlined">insights</span>Indications globales de la recette
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -2428,7 +2428,7 @@ export function RelectureEditor({
           (CreerForm). */}
       <section id="sec-planning" className="scroll-mt-28 mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Planning de préparation</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Planning de préparation</h2>
           <HelpBlockSlot blockKey="relecture.verification" help={help} />
         </div>
         <div className="bg-surface-container-high p-gutter rounded">
@@ -2462,7 +2462,7 @@ export function RelectureEditor({
           ici) — même principe que dans l'éditeur de recette (CreerForm). */}
       <section id="sec-ingredients" className="scroll-mt-28 mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Récapitulatif des ingrédients</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Récapitulatif des ingrédients</h2>
           <HelpBlockSlot blockKey="relecture.ingredients_recap" help={help} />
         </div>
         {ingredientsRecap.length === 0 ? (
@@ -2524,7 +2524,7 @@ export function RelectureEditor({
               <div className="absolute inset-0 bg-black/30" onClick={() => setAllergenPopup(null)} />
               <div className="relative w-full max-w-sm bg-surface-bright border border-outline-variant rounded-xl shadow-xl p-6">
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-headline-md text-lg font-semibold text-primary">Allergènes</h3>
+                  <h3 className="font-headline-md text-primary text-titre-sous">Allergènes</h3>
                   <button type="button" onClick={() => setAllergenPopup(null)} className="text-on-surface-variant hover:text-primary">
                     <span className="material-symbols-outlined">close</span>
                   </button>

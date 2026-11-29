@@ -301,7 +301,7 @@ function Card({ onDismiss, children }: { onDismiss: () => void; children: React.
   return (
     <div id="sec-avis" className="scroll-mt-28 mb-6 p-5 bg-secondary-container/20 border border-secondary/30 rounded-xl">
       <div className="flex items-start justify-between gap-3 mb-4">
-        <h3 className="font-headline-md text-headline-md text-primary flex items-center gap-2">
+        <h3 className="font-headline-md text-primary flex items-center gap-2 text-titre-section">
           <span className="material-symbols-outlined text-[20px]">rate_review</span>
           Votre avis sur cette recette
         </h3>

@@ -25,7 +25,7 @@ export function RecipeComments({ comments }: { comments: RecipeComment[] }) {
 
   return (
     <div id="sec-commentaires" className="no-print scroll-mt-28 mt-12 pt-10 border-t border-outline-variant">
-      <h3 className="font-headline-md text-headline-md text-primary mb-8">
+      <h3 className="font-headline-md text-primary mb-8 text-titre-section">
         Avis ({comments.length})
       </h3>
       <div className="flex flex-col gap-6">

@@ -36,7 +36,7 @@ export default async function ContactPage({
     <>
       <Header />
       <main className="mx-auto mb-24 max-w-[640px] px-margin-mobile py-12 md:px-margin-desktop">
-        <h1 className="font-headline-lg text-headline-lg-mobile text-primary md:text-headline-lg">Contact</h1>
+        <h1 className="font-headline-lg text-primary text-titre-page">Contact</h1>
         <p className="mb-8 mt-2 text-on-surface-variant">
           Une question, une suggestion, un problème rencontré sur le site ? Écrivez-nous.
         </p>

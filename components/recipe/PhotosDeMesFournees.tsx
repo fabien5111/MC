@@ -77,7 +77,7 @@ export function FenetrePhotosFournees({ source, onClose }: { source: SourceFourn
           >
             <div role="dialog" aria-modal="true" aria-label="Photos de mes fournées" className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
               <div className="flex items-center justify-between gap-3 border-b border-outline-variant px-5 py-3">
-                <h3 className="font-headline-md text-[18px] text-primary">Photos de mes fournées</h3>
+                <h3 className="font-headline-md text-primary text-titre-sous">Photos de mes fournées</h3>
                 <button type="button" onClick={onClose} aria-label="Fermer" className="rounded p-1 text-on-surface-variant hover:bg-surface-container">
                   <span className="material-symbols-outlined">close</span>
                 </button>

@@ -699,7 +699,7 @@ export function BatchView({
 
         <div className="flex items-baseline justify-between flex-wrap gap-2 mb-1">
           <div className="flex items-center gap-3">
-          <h1 className="font-headline-lg text-headline-lg-mobile text-primary">
+          <h1 className="font-headline-lg text-primary text-titre-page">
             {/* Lien vers la recette d'origine, seulement si elle existe encore et
                 reste lisible (`baseRecipe` nul sinon : supprimée, dépubliée ou
                 privée d'un autre auteur) — jamais un lien mort. */}
@@ -1401,7 +1401,7 @@ function PreparerView({
           dans ce cas, conservé à l'écran. Même bloc que la fiche recette. */}
       {sortedSteps.length > 0 && (
         <div id="sec-planning" className={`scroll-mt-28 ${planningDays.length <= 1 ? 'no-print ' : ''}py-10 border-y border-outline-variant`}>
-          <h3 className="font-headline-md text-headline-md text-primary mb-8">Planning de préparation</h3>
+          <h3 className="font-headline-md text-primary mb-8 text-titre-section">Planning de préparation</h3>
           {/* `print:flex-row` : côte à côte comme à l'écran large, plutôt
               qu'empilé — et polices réduites (`print-fs-9`), même principe
               que le reste de l'impression. */}
@@ -1427,7 +1427,7 @@ function PreparerView({
 
       {batch.recipe_description && (
         <div id="sec-description" className="scroll-mt-28 bg-primary p-8 text-white rounded-xl">
-          <h3 className="font-headline-md text-headline-md mb-3 flex items-center gap-3">
+          <h3 className="font-headline-md mb-3 flex items-center gap-3 text-titre-section">
             <span className="material-symbols-outlined">auto_awesome</span>En quelques mots
           </h3>
           <p className="print-fs-11 font-body-lg text-body-lg italic opacity-90 leading-relaxed">{batch.recipe_description}</p>
@@ -1436,7 +1436,7 @@ function PreparerView({
 
       {batch.recipe_tips && (
         <div id="sec-conseils" className="scroll-mt-28 bg-primary p-8 text-white rounded-xl">
-          <h3 className="font-headline-md text-headline-md mb-3 flex items-center gap-3">
+          <h3 className="font-headline-md mb-3 flex items-center gap-3 text-titre-section">
             <span className="material-symbols-outlined">auto_awesome</span>Conseils et astuces de la recette
           </h3>
           <p className="font-body-lg text-body-lg italic opacity-90 leading-relaxed whitespace-pre-line">{batch.recipe_tips}</p>
@@ -1445,7 +1445,7 @@ function PreparerView({
 
       {batch.recipe_serving_advice && (
         <div id="sec-degustation" className="scroll-mt-28 bg-surface-container-low border border-outline-variant p-8 rounded-xl">
-          <h3 className="font-headline-md text-headline-md text-primary mb-3 flex items-center gap-3">
+          <h3 className="font-headline-md text-primary mb-3 flex items-center gap-3 text-titre-section">
             <span className="material-symbols-outlined">restaurant</span>Dégustation et conservation
           </h3>
           <p className="font-body-lg text-body-lg italic text-on-surface-variant leading-relaxed whitespace-pre-line">{batch.recipe_serving_advice}</p>
@@ -1454,7 +1454,7 @@ function PreparerView({
 
       {batch.batch_utensils.length > 0 && (
         <div id="sec-ustensiles" className="scroll-mt-28">
-          <h3 className="font-headline-md text-headline-md text-primary mb-4">Ustensiles nécessaires</h3>
+          <h3 className="font-headline-md text-primary mb-4 text-titre-section">Ustensiles nécessaires</h3>
           <ul className="grid grid-cols-1 gap-y-2">
             {[...batch.batch_utensils]
               .sort((a, b) => a.order_index - b.order_index)
@@ -1488,7 +1488,7 @@ function PreparerView({
           {/* Même aide que le bloc « Ingrédients de l'étape » : le picto de
               remplacement est aussi sur chaque ligne de cette liste. */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <h3 className="font-headline-md text-headline-md text-primary">Liste totale des ingrédients</h3>
+            <h3 className="font-headline-md text-primary text-titre-section">Liste totale des ingrédients</h3>
             {help && <HelpBlockSlot blockKey="fournee.remplacement" help={help} />}
           </div>
           <IngredientTotalList
@@ -1649,7 +1649,7 @@ function PreparerView({
 
       {sortedSteps.length > 0 && (
         <div id="sec-etapes" className="scroll-mt-28 space-y-12">
-          <h3 className="font-headline-md text-headline-md text-primary">Étapes</h3>
+          <h3 className="font-headline-md text-primary text-titre-section">Étapes</h3>
           {sortedSteps.map((s, i) => {
             const ingredientsOfStep = batch.batch_ingredients.filter((it) => it.batch_step_id === s.id);
             const fully = stepFullyDone(s, ingredientsOfStep, s.batch_substeps);
@@ -2786,7 +2786,7 @@ function SummaryPanel({
 
   return (
     <div id="sec-resume" className="scroll-mt-28 mt-6 border border-outline-variant rounded-xl bg-surface-container-lowest p-6 flex flex-col gap-5">
-      <h2 className="font-headline-md text-headline-md text-primary">Résumé de la fournée</h2>
+      <h2 className="font-headline-md text-primary text-titre-section">Résumé de la fournée</h2>
       {validationOuverte && <ValidationFournee propres={remarquesDeFournee(versReference(batch))} onClose={() => setValidationOuverte(false)} />}
       {!refaisableAbsent && (
         <label className="flex items-start gap-2 text-sm cursor-pointer">

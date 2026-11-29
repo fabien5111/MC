@@ -63,7 +63,7 @@ export default async function ProjetPage({ params }: Params) {
         <Header />
         <main className="mx-auto mb-24 max-w-container-max px-margin-mobile py-12 md:px-margin-desktop">
           <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">Mode projet</p>
-          <h1 className="mb-8 font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[34px]">
+          <h1 className="mb-8 font-headline-lg text-primary text-titre-page">
             {project.title === 'Nouveau projet' ? 'Nouveau projet' : project.title}
           </h1>
           <ProjectReadOnly project={project} planLabel={plan?.label ?? 'gratuite'} />
@@ -161,7 +161,7 @@ async function ProjetValidePage({ id, project }: { id: string; project: NonNulla
       <Header />
       <main className="mx-auto mb-24 max-w-container-max px-margin-mobile py-12 md:px-margin-desktop">
         <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">Mode projet</p>
-        <h1 className="mb-3 font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[34px]">{project.title}</h1>
+        <h1 className="mb-3 font-headline-lg text-primary text-titre-page">{project.title}</h1>
         <ProjectReadOnly
           project={project}
           bandeau={

@@ -53,7 +53,7 @@ function HelpBlockCard({ block }: { block: BlockInput }) {
 
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 ambient-shadow flex flex-col gap-4">
-      <h3 className="font-headline-md text-lg text-primary">{block.adminLabel}</h3>
+      <h3 className="font-headline-md text-primary text-titre-sous">{block.adminLabel}</h3>
       <div>
         <label className="font-label-md text-label-md text-outline mb-1 block">Texte</label>
         <textarea

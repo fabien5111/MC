@@ -71,7 +71,7 @@ export function RailSection({
     <section className="mb-16">
       <div className="flex items-end justify-between gap-4 border-b border-outline-variant pb-4 mb-8">
         <div className="min-w-0">
-          <h2 className="font-headline-lg text-headline-lg text-primary">{title}</h2>
+          <h2 className="font-headline-lg text-primary text-titre-section">{title}</h2>
           <div className="h-1 w-12 bg-secondary mt-1.5" />
         </div>
         <div className="flex items-center gap-2 shrink-0">

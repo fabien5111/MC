@@ -72,7 +72,7 @@ export function IdeaDuplicateScanner({ onMerged }: { onMerged: (id: string, targ
     <section className="border border-outline-variant rounded-xl p-5 bg-surface-container-low">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h2 className="font-headline-md text-base text-primary flex items-center gap-2">
+          <h2 className="font-headline-md text-primary flex items-center gap-2 text-titre-sous">
             <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
             Détection de doublons par IA
           </h2>

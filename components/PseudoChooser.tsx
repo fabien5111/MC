@@ -152,7 +152,7 @@ export function PseudoChooser({ next, suggestion }: { next: string; suggestion: 
       <LoadingOverlay visible={busy} label="Enregistrement du pseudo…" />
       <div className="w-full max-w-md bg-surface-container-lowest border border-outline-variant p-8 md:p-12">
         <div className="text-center mb-10">
-          <h1 className="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-primary mb-2">
+          <h1 className="font-headline-lg text-primary mb-2 text-titre-page">
             Choisissez votre pseudo
           </h1>
           <p className="font-body-md text-body-md text-on-surface-variant">

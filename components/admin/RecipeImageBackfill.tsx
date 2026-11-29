@@ -103,7 +103,7 @@ export function RecipeImageBackfill({
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 ambient-shadow">
       <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-headline-md text-xl text-primary">{title}</h3>
+        <h3 className="font-headline-md text-primary text-titre-sous">{title}</h3>
       </div>
       <p className="text-on-surface-variant mb-6">{description}</p>
       <button

@@ -43,7 +43,7 @@ export default async function DeverrouillerCarnetPage({ params }: { params: Prom
       <Header />
       <main className="mx-auto flex max-w-md flex-col items-center gap-5 px-margin-mobile py-24 text-center">
         <span className="material-symbols-outlined text-[36px] text-error">error</span>
-        <h1 className="font-headline-lg text-[24px] font-bold text-primary">Le carnet n’a pas pu être déverrouillé</h1>
+        <h1 className="font-headline-lg text-primary text-titre-page">Le carnet n’a pas pu être déverrouillé</h1>
         <p className="font-body-md text-sm text-on-surface-variant">Une erreur est survenue. Merci de réessayer dans un instant.</p>
         <Link href={apercu} className="rounded-pill bg-primary px-7 py-3 text-[13px] font-semibold text-on-primary">
           Réessayer

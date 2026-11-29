@@ -122,7 +122,7 @@ function TextCard({ ad, cfg }: { ad: Ad; cfg: AdSlotConfig }) {
   if (cfg.format === 'bandeau_fin') {
     return (
       <div className="min-h-[120px] flex flex-col items-center justify-center gap-1 px-6 py-6 text-center">
-        {ad.title && <h3 className="font-headline-md text-headline-md text-primary">{ad.title}</h3>}
+        {ad.title && <h3 className="font-headline-md text-primary text-titre-section">{ad.title}</h3>}
         {ad.subtitle && <p className="text-secondary italic">{ad.subtitle}</p>}
       </div>
     );
@@ -141,7 +141,7 @@ function TextCard({ ad, cfg }: { ad: Ad; cfg: AdSlotConfig }) {
   return (
     <div className="min-h-[160px] flex flex-col rail:flex-row items-center justify-between gap-6 px-8 py-6">
       <div className="flex flex-col gap-1 text-center rail:text-left">
-        {ad.title && <h3 className="font-headline-md text-headline-md text-primary">{ad.title}</h3>}
+        {ad.title && <h3 className="font-headline-md text-primary text-titre-section">{ad.title}</h3>}
         {ad.subtitle && <p className="text-secondary italic">{ad.subtitle}</p>}
       </div>
       {ad.cta_label && <span className={CTA}>{ad.cta_label}</span>}

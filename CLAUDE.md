@@ -159,6 +159,18 @@ le service managé.
   masquages sont sans effet). Contenu : Admin → Blocs d'aide ; lecture par le
   cache des référentiels, aucune requête par rendu.
   **Éléments répétés (étapes de `/creer`, de la relecture, du mode Préparer)** : le picto est posé sur **chaque** étape (plus de `=== 0`), même rendu que partout ailleurs.
+- **Titres : trois classes, jamais une taille propre** (JEP-428, `tailwind.config.ts`).
+  `text-titre-page` (32 px sur téléphone, 40 px dès 1 024 px, fluide entre les
+  deux par `clamp()`), `text-titre-section` (28 px partout) et `text-titre-sous`
+  (20 px : sous-section, titre de fenêtre) portent taille, interlignage et
+  graisse. Un `<h1>`, `<h2>` ou `<h3>` ne reçoit ni `text-[Npx]`, ni
+  `text-xl`, ni `font-bold` / `leading-*` : c'est ce qui rend les titres
+  homogènes d'un écran à l'autre (ils faisaient 53 tailles différentes, et dix
+  titres d'accueil, de profil ou de pages simples restaient à 40 px sur
+  téléphone). Hors échelle, volontairement : titres de cartes de recette
+  (`text-xl`), étiquettes en capitales (`label-md`), titres de fenêtre
+  `headline-sm`, cartes d'aperçu de partage, carnet CAP imprimé.
+
 - **Polices** : Playfair Display / Work Sans / Parisienne sont servies par
   `next/font/local` (`app/fonts.ts`), fichiers `.woff2` versionnés dans
   `app/fonts/` (sous-ensemble `latin` des polices variables de Google Fonts),

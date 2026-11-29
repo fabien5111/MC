@@ -82,7 +82,7 @@ export default async function AdStatsPage({
         </div>
 
         <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8">
-          <h3 className="font-headline-md text-lg font-semibold mb-1">Taux de clic par segment</h3>
+          <h3 className="font-headline-md mb-1 text-titre-sous">Taux de clic par segment</h3>
           <p className="text-xs text-on-surface-variant mb-6">
             Part des affichages transformés en clic, pour les visiteurs connectés et non connectés séparément — plus
             juste qu&apos;une simple répartition des clics quand les deux publics n&apos;ont pas le même volume d&apos;affichages.

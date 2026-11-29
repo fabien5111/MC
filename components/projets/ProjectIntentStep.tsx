@@ -73,7 +73,7 @@ export function ProjectIntentStep({
 
   return (
     <section className="space-y-5">
-      <h2 className="font-headline-md text-2xl text-primary">Comment voulez-vous construire votre projet ?</h2>
+      <h2 className="font-headline-md text-primary text-titre-section">Comment voulez-vous construire votre projet ?</h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {iaDisponible ? (

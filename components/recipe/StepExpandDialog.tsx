@@ -417,7 +417,7 @@ export function StepExpandDialog({
       >
         <div className="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
           <div className="flex flex-col gap-1">
-            <h3 className="font-headline-md text-headline-md text-primary flex items-center gap-3">
+            <h3 className="font-headline-md text-primary flex items-center gap-3 text-titre-section">
               <span className="material-symbols-outlined">swap_horiz</span>
               Remplacer par une recette
             </h3>

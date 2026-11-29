@@ -137,7 +137,7 @@ export default async function ReglagesPage({ searchParams }: SearchParams) {
         )}
         <div className="pb-2 pt-12">
           <p className="font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline">Mon compte</p>
-          <h1 className="font-headline-lg text-[30px] leading-tight text-primary md:text-[42px]">
+          <h1 className="font-headline-lg text-primary text-titre-page">
             Réglages du compte
           </h1>
         </div>

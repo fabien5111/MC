@@ -1368,7 +1368,7 @@ export function ProjectV2({
         <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">
           Mode projet
         </p>
-        <h1 className="mb-3 font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[34px]">
+        <h1 className="mb-3 font-headline-lg text-primary text-titre-page">
           {project.title === 'Nouveau projet' ? 'Nouveau projet' : project.title}
         </h1>
         <div className="flex flex-wrap items-center gap-3">
@@ -1581,7 +1581,7 @@ export function ProjectV2({
                     className={`scroll-mt-28 ${ci > 0 ? 'mt-4 border-t-2 border-primary pt-10' : ''}`}
                   >
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-                      <h3 className="font-headline-md text-headline-md text-primary">{c.name}</h3>
+                      <h3 className="font-headline-md text-primary text-titre-section">{c.name}</h3>
                       <span className="flex flex-wrap items-center gap-2">
                         {boutonRecette(c)}
                         {/* Supprime la préparation elle-même (comme la corbeille du bloc
@@ -1691,7 +1691,7 @@ export function ProjectV2({
               })}
               {assemblage.length > 0 && (
                 <div className="mt-4 border-t-2 border-primary pt-10">
-                  <h3 className="mb-6 font-headline-md text-headline-md text-primary">Assemblage</h3>
+                  <h3 className="mb-6 font-headline-md text-primary text-titre-section">Assemblage</h3>
                   <div className="space-y-10">{assemblage.map((s, k) => etape(s, steps.indexOf(s), k === assemblage.length - 1))}</div>
                 </div>
               )}

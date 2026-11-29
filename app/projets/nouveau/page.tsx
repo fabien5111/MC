@@ -33,7 +33,7 @@ export default async function NouveauProjetPage() {
       <Header />
       <main className="mx-auto mb-24 max-w-[900px] px-margin-mobile py-12 md:px-margin-desktop">
         <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">Mode projet</p>
-        <h1 className="mb-8 font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[34px]">
+        <h1 className="mb-8 font-headline-lg text-primary text-titre-page">
           Nouveau projet
         </h1>
         {peutProjet ? (

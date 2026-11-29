@@ -167,7 +167,7 @@ export function ProfileHeader({
             )}
             <ShareProfileButton />
           </div>
-          <h1 className="font-headline-lg text-headline-lg text-primary text-center md:text-left">
+          <h1 className="font-headline-lg text-primary text-center md:text-left text-titre-page">
             {name}
           </h1>
           <Link
@@ -448,7 +448,7 @@ function ProfileEditor({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative bg-white rounded-xl shadow-xl w-full max-w-lg p-8 max-h-[90vh] overflow-y-auto">
-        <h3 className="font-headline-md text-primary mb-6">Modifier le profil</h3>
+        <h3 className="font-headline-md text-primary mb-6 text-titre-sous">Modifier le profil</h3>
         <div className="flex flex-col gap-5">
           <label className="flex flex-col gap-1">
             <span className={LBL}>Pseudo</span>

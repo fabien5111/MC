@@ -85,7 +85,7 @@ export function ProjectV2Block({
       {replie === undefined || !state.unlocked ? (
         <>
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="font-headline-md text-[22px] text-primary">{titre}</h2>
+            <h2 className="font-headline-md text-primary text-titre-section">{titre}</h2>
             {aide}
           </div>
           {corps}
@@ -97,7 +97,7 @@ export function ProjectV2Block({
           <summary className="cursor-pointer list-none">
             <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-3">
-                <h2 className="font-headline-md text-[22px] text-primary">{titre}</h2>
+                <h2 className="font-headline-md text-primary text-titre-section">{titre}</h2>
                 {aide}
               </span>
               <span className="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>

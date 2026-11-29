@@ -66,7 +66,7 @@ export function SiteCoverPhotoManager({ initialUrl }: { initialUrl: string | nul
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 ambient-shadow">
       <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-headline-md text-xl text-primary">Couverture de la carte du site</h3>
+        <h3 className="font-headline-md text-primary text-titre-sous">Couverture de la carte du site</h3>
         <span className="text-xs font-label-md text-on-surface-variant">
           {LARGEUR} × {HAUTEUR} px
         </span>

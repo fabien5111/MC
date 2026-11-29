@@ -51,7 +51,7 @@ export function TestEmailForm() {
     <>
       <header className="h-20 border-b border-outline-variant bg-surface-bright flex items-center px-margin-desktop sticky top-0 z-10">
         <div>
-          <h2 className="text-xl font-headline-md font-semibold text-on-surface">Test e-mail</h2>
+          <h2 className="font-headline-md text-on-surface text-titre-sous">Test e-mail</h2>
           <div className="flex items-center gap-2 text-xs text-on-surface-variant mt-0.5">
             <Link href="/admin" className="hover:text-primary transition-colors">
               Admin

@@ -443,7 +443,7 @@ export function CuisineContent({
         <span id="sec-vue-jours" className="block scroll-mt-28" />
         <span id="sec-vue-recettes" className="block scroll-mt-28" />
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="flex items-center gap-3 font-headline-md text-primary">
+          <h2 className="flex items-center gap-3 font-headline-md text-primary text-titre-section">
             <PlanningIcon size={24} discFill={DISC.surface} /> Mes fournées
           </h2>
           {planningList.length > 0 && (
@@ -556,7 +556,7 @@ export function CuisineContent({
       {/* ── Listes de courses ──────────────────────────────────────────── */}
       <section id="sec-courses" className={`mt-14 scroll-mt-28 ${semainePleineLargeur ? 'lg:col-span-12' : 'lg:col-span-5 lg:mt-0'}`}>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-3 font-headline-md text-primary">
+          <h2 className="flex items-center gap-3 font-headline-md text-primary text-titre-section">
             <span className="material-symbols-outlined">shopping_bag</span> Listes de courses
             <HelpSlotClient blockKey="courses.listes" blocks={helpBlocks} />
           </h2>
@@ -663,7 +663,7 @@ export function CuisineContent({
           les ouvre (`ouvrirSection`). */}
       {aDesArchives && (
         <section id="sec-archives" className="mt-14 scroll-mt-28 border-t border-outline-variant/60 pt-8">
-          <h2 className="mb-6 flex items-center gap-3 font-headline-md text-primary">
+          <h2 className="mb-6 flex items-center gap-3 font-headline-md text-primary text-titre-section">
             <span className="material-symbols-outlined">inventory_2</span> Archives
           </h2>
           <div className="space-y-8">

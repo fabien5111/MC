@@ -307,7 +307,7 @@ function FenetreConfirmation({
     >
       <div className="w-full max-w-lg my-8 bg-surface-container-low border border-outline-variant rounded-xl shadow-lg p-6 space-y-5">
         <div className="space-y-2">
-          <h3 id="moderation-titre" className="font-headline-md text-lg font-semibold">{titre}</h3>
+          <h3 id="moderation-titre" className="font-headline-md text-titre-sous">{titre}</h3>
           <p className="text-sm text-on-surface-variant">{explication}</p>
         </div>
 

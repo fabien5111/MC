@@ -333,7 +333,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
         {/* Recherche — redirige vers la page de résultats /recherche */}
         <section className="mb-16">
           <div className="bg-surface-container-high rounded-xl p-8 rail:py-16 flex flex-col items-center text-center">
-            <h2 className="font-headline-lg text-headline-lg text-primary mb-6">
+            <h2 className="font-headline-lg text-primary mb-6 text-titre-page">
               Que souhaitez-vous préparer aujourd&apos;hui ?
             </h2>
             <HomeSearch />
@@ -344,7 +344,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
         <section className="mb-20">
           <div className="flex justify-between items-end mb-10 border-b border-outline-variant/20 pb-4">
             <div>
-              <h2 className="font-headline-lg text-headline-lg text-primary">Explorer par Catégorie</h2>
+              <h2 className="font-headline-lg text-primary text-titre-section">Explorer par Catégorie</h2>
               <div className="h-1 w-12 bg-secondary mt-1" />
             </div>
             <Link href="/recherche" className="font-label-md text-label-md text-secondary hover:text-primary transition-colors">

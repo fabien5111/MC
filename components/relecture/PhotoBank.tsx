@@ -27,7 +27,7 @@ export function PhotoBank({
 
   return (
     <section className="mb-8 bg-surface-container-low border border-outline-variant rounded-xl p-6">
-      <h2 className="font-headline-md text-[22px] text-primary mb-1">Photos extraites du PDF</h2>
+      <h2 className="font-headline-md text-primary mb-1 text-titre-section">Photos extraites du PDF</h2>
       <p className="text-sm text-on-surface-variant mb-4">
         Ces photos n&apos;ont pas été rattachées à une étape. Glissez-en une sur un emplacement pour la
         placer (ou sur une autre position ici pour réordonner) ; une photo retirée d&apos;un emplacement

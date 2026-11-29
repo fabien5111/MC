@@ -158,7 +158,7 @@ export function BlogManager({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-outline mb-3">Blog</p>
-          <h1 className="font-headline-lg font-bold text-[30px] md:text-[38px] leading-tight text-primary">
+          <h1 className="font-headline-lg text-primary text-titre-page">
             Articles
           </h1>
         </div>

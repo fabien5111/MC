@@ -135,7 +135,7 @@ export default async function CarnetPage({ searchParams }: SearchParams) {
         <HelpPageProvider blocks={helpBlocks}>
         <div className="flex flex-wrap items-end justify-between gap-5 pb-9 pt-12">
           <div className="flex items-center gap-3">
-            <h1 className="font-headline-lg text-[26px] font-bold leading-tight text-primary rail:text-[38px]">
+            <h1 className="font-headline-lg text-primary text-titre-page">
               Mon carnet de recettes
             </h1>
             <HelpPageSlot blockKey="carnet.portees" />

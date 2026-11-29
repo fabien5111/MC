@@ -658,7 +658,7 @@ export function BatchWidget({
   return (
     <div ref={panelRef} className="mb-12 border border-secondary bg-surface-container-low p-8 rounded-xl">
       <LoadingOverlay visible={busy} label="Enregistrement de la fournée…" />
-      <h3 className="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-3">
+      <h3 className="font-headline-md text-primary mb-6 flex items-center gap-3 text-titre-section">
         <span className="material-symbols-outlined">calendar_month</span>
         {editMode && existingBatch ? "Modifier l'ajustement de la fournée" : 'Lancer une fournée'}
         {!(editMode && existingBatch) && <HelpBlockSlot blockKey="fournee.lancer" help={help} className="ml-auto" />}

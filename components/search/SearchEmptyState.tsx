@@ -24,7 +24,7 @@ export function SearchEmptyState({
   return (
     <div className="max-w-[480px] mx-auto py-12 flex flex-col items-center text-center">
       <span className="material-symbols-outlined text-[56px] text-outline-variant mb-5">search_off</span>
-      <h2 className="font-headline-md text-[22px] text-primary mb-2.5 leading-snug">
+      <h2 className="font-headline-md text-primary mb-2.5 text-titre-section">
         Aucune recette ne réunit tous ces critères
       </h2>
       <p className="text-[13.5px] text-on-surface-variant leading-relaxed mb-7">
