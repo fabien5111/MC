@@ -796,7 +796,7 @@ export function BatchWidget({
   );
 
   const BTN =
-    'flex items-center justify-center rounded-full px-4 py-3 text-center font-label-md text-label-md uppercase leading-snug tracking-[0.12em] transition-all active:scale-95 disabled:opacity-60';
+    'flex items-center justify-center rounded-full px-4 py-3 text-center lg:whitespace-nowrap font-label-md text-label-md uppercase leading-snug tracking-[0.12em] transition-all active:scale-95 disabled:opacity-60';
 
   return (
     <div ref={panelRef} className="mb-12 rounded-xl border border-secondary bg-surface-container-low p-5 sm:p-8">
@@ -1072,45 +1072,6 @@ export function BatchWidget({
             </button>
           )}
 
-          {editMode && existingBatch ? (
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button type="button" onClick={() => validate()} disabled={busy} className={`${BTN} bg-primary px-8 text-on-primary hover:shadow-xl`}>
-                Enregistrer les modifications
-              </button>
-              <button
-                type="button"
-                onClick={close}
-                className="rounded-full border border-outline px-6 py-3 font-label-md text-label-md text-on-surface-variant transition-colors hover:bg-surface-container"
-              >
-                Annuler
-              </button>
-            </div>
-          ) : (
-            // Deux destinations, même largeur, toujours affichées (JEP-436).
-            // Sous 1024 px : deux boutons côte à côte, « Annuler » en lien dessous.
-            // Dès `lg` : trois boutons de même hauteur sur une rangée. Toujours centrés.
-            <div className="flex flex-col items-center gap-2 pt-2 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-3">
-              <div className="grid w-full max-w-md grid-cols-2 gap-3 lg:contents">
-                <button type="button" onClick={() => validate('preparer')} disabled={busy} className={`${BTN} bg-primary text-on-primary hover:shadow-xl`}>
-                  Lancer et préparer
-                </button>
-                <button
-                  type="button"
-                  onClick={() => validate('patisser')}
-                  disabled={busy}
-                  className={`${BTN} border border-outline bg-white text-on-surface hover:bg-surface-container`}
-                >
-                  Lancer et pâtisser
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={close}
-                className="px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline lg:flex lg:items-center lg:justify-center lg:rounded-full lg:border lg:border-outline lg:px-6 lg:py-3 lg:font-label-md lg:text-label-md lg:uppercase lg:tracking-[0.12em] lg:no-underline lg:transition-colors lg:hover:bg-surface-container lg:hover:no-underline">
-                Annuler
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Colonne de droite (ordinateur) : ce qui détermine les quantités. */}
@@ -1122,6 +1083,48 @@ export function BatchWidget({
           </aside>
         )}
       </div>
+
+      {/* Boutons de lancement (JEP-436) : sous les deux colonnes, sur toute la largeur du
+          panneau, pour que les trois tiennent sur une seule ligne dès 1024 px. */}
+    {editMode && existingBatch ? (
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onClick={() => validate()} disabled={busy} className={`${BTN} bg-primary px-8 text-on-primary hover:shadow-xl`}>
+          Enregistrer les modifications
+        </button>
+        <button
+          type="button"
+          onClick={close}
+          className="rounded-full border border-outline px-6 py-3 font-label-md text-label-md text-on-surface-variant transition-colors hover:bg-surface-container"
+        >
+          Annuler
+        </button>
+      </div>
+    ) : (
+      // Deux destinations, même largeur, toujours affichées (JEP-436).
+      // Sous 1024 px : deux boutons côte à côte, « Annuler » en lien dessous.
+      // Dès `lg` : trois boutons de même hauteur sur une rangée. Toujours centrés.
+      <div className="mt-6 flex flex-col items-center gap-2 lg:flex-row lg:flex-nowrap lg:justify-center lg:gap-3">
+        <div className="grid w-full max-w-md grid-cols-2 gap-3 lg:contents">
+          <button type="button" onClick={() => validate('preparer')} disabled={busy} className={`${BTN} bg-primary text-on-primary hover:shadow-xl`}>
+            Lancer et préparer
+          </button>
+          <button
+            type="button"
+            onClick={() => validate('patisser')}
+            disabled={busy}
+            className={`${BTN} border border-outline bg-white text-on-surface hover:bg-surface-container`}
+          >
+            Lancer et pâtisser
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={close}
+          className="px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline lg:flex lg:items-center lg:justify-center lg:rounded-full lg:border lg:border-outline lg:px-6 lg:py-3 lg:font-label-md lg:text-label-md lg:uppercase lg:tracking-[0.12em] lg:no-underline lg:transition-colors lg:hover:bg-surface-container lg:hover:no-underline">
+          Annuler
+        </button>
+      </div>
+    )}
     </div>
   );
 }
