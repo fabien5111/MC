@@ -1,5 +1,5 @@
 // Badge « Lancer une fournée » des cartes recette (RecipeCardLayout,
-// SuggestionCard, carnet, Recette du moment).
+// SuggestionCard, carnet, Recette à la une).
 //
 // Ce n'est plus qu'un cadrage du picto partagé (`components/PlanningIcon.tsx`),
 // gardé comme composant nommé parce qu'il fixe deux choses propres à cet

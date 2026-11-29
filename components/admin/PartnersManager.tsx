@@ -4,7 +4,7 @@
 // de saisie ouvert SOUS le tableau, en pleine largeur (JEP-367 — c'était un
 // tiroir latéral, trop étroit pour trois visuels côte à côte).
 //
-// Différence assumée avec la recette du moment : le chevauchement de plages est
+// Différence assumée avec la recette à la une : le chevauchement de plages est
 // autorisé. L'interdire obligerait à carreler les dates au jour près et
 // empêcherait toute rotation ; l'ordre `priorité ↓, début ↓, id ↑` départage
 // (cf. lib/ads.ts).
