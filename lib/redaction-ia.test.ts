@@ -5,7 +5,6 @@ import {
   champsVides,
   cibleValide,
   complementPossible,
-  coutCompletion,
   lireCible,
   normaliserPropositions,
   normaliserRecette,
@@ -15,7 +14,7 @@ import {
   ETAPES_MAX_COMPLETION,
   type RecetteRedaction,
 } from '@/lib/redaction-ia';
-import { lignesCoutIA, DROIT_ACTION } from '@/lib/credits-ia';
+import { lignesCoutIA, DROIT_ACTION, coutChamp, coutCompletion } from '@/lib/credits-ia';
 import { buildRedaction, estChampConservation } from '@/lib/ai/redaction';
 
 const etape = (p: Partial<RecetteRedaction['etapes'][number]> = {}) => ({
@@ -39,14 +38,21 @@ const recette = (p: Partial<RecetteRedaction> = {}): RecetteRedaction => ({
   ...p,
 });
 
-describe('coutCompletion', () => {
-  it('1 crédit par tranche de 3 champs, 2 au minimum', () => {
-    expect(coutCompletion(0)).toBe(2);
-    expect(coutCompletion(1)).toBe(2);
-    expect(coutCompletion(3)).toBe(2);
-    expect(coutCompletion(6)).toBe(2);
-    expect(coutCompletion(7)).toBe(3);
-    expect(coutCompletion(15)).toBe(5);
+describe('coutChamp / coutCompletion', () => {
+  it('1 crédit pour un champ du modèle rapide, 2 pour un champ du modèle fort', () => {
+    for (const c of ['description', 'conseils', 'conseil_etape']) expect(coutChamp(c)).toBe(1);
+    for (const c of ['degustation', 'avance_etape', 'complement']) expect(coutChamp(c)).toBe(2);
+  });
+  it('« Compléter » additionne le coût de chaque champ', () => {
+    expect(coutCompletion([])).toBe(0);
+    expect(coutCompletion(['description'])).toBe(1);
+    expect(coutCompletion(['description', 'conseils', 'degustation'])).toBe(4);
+    expect(coutCompletion(['conseil_etape', 'avance_etape', 'conseil_etape', 'avance_etape'])).toBe(6);
+  });
+  it('le prix suit le modèle : un champ à 2 crédits passe par le modèle fort', () => {
+    for (const champ of ['description', 'conseils', 'degustation', 'complement', 'conseil_etape', 'avance_etape'] as const) {
+      expect(estChampConservation({ champ })).toBe(coutChamp(champ) === 2);
+    }
   });
   it('les deux actions ouvrent sur le droit redaction_ia', () => {
     expect(DROIT_ACTION.redaction_champ).toBe('redaction_ia');

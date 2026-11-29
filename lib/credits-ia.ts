@@ -73,21 +73,30 @@ export const COUT_PHOTO_PAGE = 3;
 export const COUT_PHOTO_STRUCTURATION = 2;
 
 /**
- * Rédaction des textes d'une recette (JEP-414) : un champ à la demande coûte
- * 1 crédit ; « Compléter avec l'IA » envoie la recette UNE fois pour tous les
- * champs vides, d'où 1 crédit par tranche de 3 champs, 2 au minimum (relevé
- * estimé : ~0,018 $ au p90 pour 15 champs avec Haiku — à remesurer).
+ * Rédaction des textes d'une recette (JEP-414, JEP-438) : le coût suit le
+ * MODÈLE qui rédige le champ (arbitrage du 29/11/2026) — 1 crédit pour un champ
+ * du modèle rapide (Haiku), 2 pour un champ du modèle fort (Sonnet : dégustation
+ * et conservation, préparation à l'avance, complément sur les quantités).
+ * « Compléter avec l'IA » additionne le coût de chaque champ vide.
+ *
+ * `CHAMPS_MODELE_FORT` est la liste unique : `estChampConservation`
+ * (`lib/ai/redaction.ts`) en déduit le modèle appelé, de sorte que prix et
+ * modèle ne peuvent pas diverger.
  */
 export const COUT_REDACTION_CHAMP = 1;
-export const CHAMPS_PAR_CREDIT = 3;
-export const COUT_COMPLETION_MIN = 2;
+export const COUT_REDACTION_CHAMP_FORT = 2;
+export const CHAMPS_MODELE_FORT: readonly string[] = ['degustation', 'avance_etape', 'complement'];
 /** Étapes traitées par « Compléter avec l'IA » (les suivantes sont ignorées). */
 export const ETAPES_MAX_COMPLETION = 12;
 
-/** Crédits de « Compléter avec l'IA » pour `nbChamps` champs vides. */
-export function coutCompletion(nbChamps: number): number {
-  const n = Number.isFinite(nbChamps) && nbChamps > 0 ? Math.floor(nbChamps) : 0;
-  return Math.max(COUT_COMPLETION_MIN, Math.ceil(n / CHAMPS_PAR_CREDIT));
+/** Crédits d'un champ de rédaction (`description`, `avance_etape`…). */
+export function coutChamp(champ: string): number {
+  return CHAMPS_MODELE_FORT.includes(champ) ? COUT_REDACTION_CHAMP_FORT : COUT_REDACTION_CHAMP;
+}
+
+/** Crédits de « Compléter avec l'IA » pour ces champs vides (somme des coûts). */
+export function coutCompletion(champs: readonly string[]): number {
+  return champs.reduce((total, c) => total + coutChamp(c), 0);
 }
 
 /** Plafond de pages d'un import photo, tenu côté serveur (`mc_debiter_credits`). */
@@ -186,11 +195,15 @@ export function lignesCoutIA(featureKey: string): LigneCout[] | null {
       ];
     case 'redaction_ia':
       return [
-        { label: 'Rédaction d’un texte', texte: fourchette(COUT_REDACTION_CHAMP, COUT_REDACTION_CHAMP), precision: 'description, conseils, conservation…' },
+        {
+          label: 'Rédaction d’un texte',
+          texte: fourchette(COUT_REDACTION_CHAMP, COUT_REDACTION_CHAMP_FORT),
+          precision: `${COUT_REDACTION_CHAMP} crédit pour une description ou des conseils, ${COUT_REDACTION_CHAMP_FORT} pour la conservation et les quantités`,
+        },
         {
           label: 'Compléter les champs vides',
-          texte: `${libelleCredits(COUT_COMPLETION_MIN)} IA et plus`,
-          precision: `1 crédit par tranche de ${CHAMPS_PAR_CREDIT} champs, ${COUT_COMPLETION_MIN} au minimum`,
+          texte: 'Somme des champs',
+          precision: `${COUT_REDACTION_CHAMP} ou ${COUT_REDACTION_CHAMP_FORT} crédits par champ vide, selon sa nature`,
         },
       ];
     default:

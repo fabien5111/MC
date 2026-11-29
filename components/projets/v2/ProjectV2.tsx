@@ -1291,7 +1291,7 @@ export function ProjectV2({
           {
             id: 'completer-ia',
             icon: 'auto_awesome',
-            label: libelleCompletion(completionIA ? { nbChamps: completionIA.cibles.length, cout: coutCompletion(completionIA.cibles.length) } : null),
+            label: libelleCompletion(completionIA ? { nbChamps: completionIA.cibles.length, cout: coutCompletion(completionIA.cibles.map((c) => c.champ)) } : null),
             variant: 'outline' as const,
             onClick: () => setCompletionOuverte(true),
             disabled: busy || leaving,
