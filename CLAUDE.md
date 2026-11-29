@@ -1798,8 +1798,7 @@ ses fournées précédentes d'une recette. Plan gratuit, sans IA. Logique pure :
   `libelleCoefficient`, `FourneeReference.facteur` = `batches.factor`). Lecture
   seule, épingles comprises ; `StepState.srcId` (id d'étape en base à l'ouverture)
   sert de `source_step_id`, les étapes ajoutées dans l'éditeur ne s'apparient que
-  par titre. Une sous-étape retouchée depuis ne s'apparie plus : sa remarque reste
-  dans le bloc. L'épingle est aussi dans le **résumé** d'une fournée close (`SummaryPanel`,
+  par titre. Une sous-étape ou un ingrédient retouché **pendant l'édition** garde son retour sous lui (JEP-435) : `CreerForm` retient ce que chaque étape enregistrée contenait à l'ouverture (`origineRetours`) et cherche le retour avec le texte / nom + unité d'ORIGINE de la ligne (`lignesOrigine`, `apparier`) — comme la fenêtre « Modifier cette préparation » du mode projet. Une ligne ajoutée n'a pas de retour. Une ligne déjà retouchée à l'ouverture (recette modifiée depuis la fournée) ne s'apparie pas : sa remarque reste dans le bloc. L'épingle est aussi dans le **résumé** d'une fournée close (`SummaryPanel`,
   `ChoixRemarque`) : on y trie à chaud ce que la fournée suivante affichera, et
   on y rétablit une remarque écartée. `no-print` partout.
 - **En fournée, les retours se posent sous la ligne qu'ils concernent** (Préparer et Pâtisser, tout membre, auteur ou non) : `RetoursSousEtape` sous chaque sous-étape, `RetoursIngredient` sous chaque ingrédient (`BatchStepDonePanel`, `BatchIngredientsEditor`, `StepCookCard`), comme dans `/creer` ; le bloc sous la date de l'étape (`DerniereFoisEtape`) ne garde que le commentaire de l'étape. Une remarque qui ne s'apparie à aucune ligne affichée reste dans le bloc de tête (`RetoursAuteur`).
@@ -1928,6 +1927,36 @@ mobile » (piste A retenue).
   (`PatisserBody`) ne sert plus qu'à l'impression** (`hidden print:flex`) : le lien « Voir
   tout le déroulé » a été retiré (25/11/2026). Mêmes règles de coche (`gestesEtape`).
   Géométrie non vérifiée visuellement.
+
+## Ajuster les quantités d'une étape, sans fournée (JEP-435)
+
+Dans `/creer`, l'auteur corrige les quantités d'une étape en disant ce qu'il a
+obtenu, ce qu'il vise ou un coefficient — sans lancer de fournée. Logique pure et
+testée : `lib/ajustement-etape.ts` ; écran : `components/recipe/AjusteurQuantitesEtape.tsx`
+(panneau déplié dans la carte dès 768 px, `BottomSheet` en dessous), posé juste
+au-dessus de la liste « INGRÉDIENTS » de chaque étape.
+
+- **Trois saisies** : « Quantité obtenue » (en trop / manquants, en g), « Poids visé »,
+  « Coefficient ». Écart et poids passent par la **masse de l'étape par le référentiel**
+  (`estimateWeightGrams`, comme en fournée, lait en ml compris) ; une ligne sans
+  conversion rend le calcul non fiable et **désactive « Appliquer »** (le mode
+  coefficient reste libre). Coefficient arrondi à 3 décimales, quantités par
+  `arrondiQuantite` (seuils `units.round_from`) ; une quantité non chiffrée reste telle quelle.
+- **Rien n'est écrit avant « Enregistrer »** : « Appliquer » réécrit les quantités du
+  formulaire (`appliquerAjustement`, `CreerForm`). « Annuler l'ajustement » rétablit les
+  lignes encore à la valeur appliquée — une ligne retouchée à la main depuis n'est pas écrasée.
+- **Portée** : « Cette étape » (défaut) ou « Toute la recette » (le coefficient calculé sur
+  l'étape est appliqué à toutes les étapes). Le choix n'apparaît que s'il y a plus d'une étape.
+- **Retour de fournée** : le bouton « Ajuster les ingrédients de cette étape (×N) » de
+  `RetoursEtape` n'applique plus rien (plus de confirmation) : il **ouvre ce panneau** sur
+  « Quantité obtenue », prérempli avec l'écart qui redonne exactement le coefficient du bouton
+  (l'écart d'une fournée à ×1,56 est exprimé pour SA quantité ; la note du panneau dit les deux).
+  Quand un tel bouton est proposé (`useEcartProposeEtape`, `DerniereFois.tsx`, même calcul que
+  `PropositionEcart` via `evaluerProposition`), le bouton « Ajuster les quantités » se masque :
+  une seule porte. Le mode projet et la fournée gardent le comportement de `PropositionEcart`.
+- **Hors périmètre** : mode projet (`StepEditorCard`, qui a son propre coefficient par
+  préparation) et relecture d'import. Pas de quantité d'origine en italique : la base ne
+  porte pas `base_quantity` pour une recette ordinaire.
 
 ## Photos de réalisation d'une fournée (JEP-382)
 

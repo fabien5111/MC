@@ -13,6 +13,7 @@ import {
   leconsPrecedentes,
   ligneDecision,
   libelleCoefficient,
+  lignesOrigine,
   nombreEtapesAnnotees,
   normaliserBilan,
   remarquesAffichees,
@@ -398,5 +399,26 @@ describe('phraseDejaValidee', () => {
     ]);
     expect(t).toContain('2 fournées sont déjà validées');
     expect(t).toContain('03/11');
+  });
+});
+
+describe('lignesOrigine (JEP-435)', () => {
+  it('rend le texte d\'origine d\'une ligne retouchée', () => {
+    expect(lignesOrigine(['Pocher la ganache sur le brownie', 'Saupoudrer de cacao'], ['Pocher la ganache', 'Saupoudrer de cacao'])).toEqual([
+      'Pocher la ganache',
+      'Saupoudrer de cacao',
+    ]);
+  });
+  it('garde le retour sous la bonne ligne quand deux lignes changent', () => {
+    expect(lignesOrigine(['A modifiée', 'B modifiée'], ['A', 'B'])).toEqual(['A', 'B']);
+  });
+  it('une ligne ajoutée garde son propre texte', () => {
+    expect(lignesOrigine(['A', 'B', 'Nouvelle'], ['A', 'B'])).toEqual(['A', 'B', 'Nouvelle']);
+  });
+  it('une ligne identique garde sa place même si une autre a été supprimée', () => {
+    expect(lignesOrigine(['B'], ['A', 'B'])).toEqual(['B']);
+  });
+  it('sans origine, chaque ligne garde son texte', () => {
+    expect(lignesOrigine(['A', 'B'], [])).toEqual(['A', 'B']);
   });
 });
