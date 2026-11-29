@@ -13,7 +13,7 @@ import {
 } from '@/lib/redaction-ia';
 
 /** Version de l'invite, journalisée avec chaque appel (comparaisons futures). */
-export const VERSION_INVITE_REDACTION = 'v3';
+export const VERSION_INVITE_REDACTION = 'v4';
 
 // Répartition des rôles reprise de la compétence `fiche-composant` (19/11/2026) :
 // le conseil d'ÉTAPE porte tout ce qui aide à réussir cette étape (il s'affiche
@@ -30,7 +30,7 @@ const CONSIGNE: Record<CibleRedaction['champ'], string> = {
   conseil_etape:
     "Conseils de l'étape : lus par le pâtissier PENDANT qu'il réalise l'étape, donc courts et actionnables, 1 à 3 phrases. Point critique, repère de texture, de température ou de couleur, erreur à éviter, geste qui fait la différence — propres à CETTE étape, rien qui concerne une autre étape ni la recette en général.",
   avance_etape:
-    "Préparation à l'avance de l'étape : indique si le résultat de cette étape peut RÉELLEMENT être préparé à l'avance, d'après la recette, et conservé avant la suite (« possible »). Si oui, une note d'une seule ligne qui décrit l'étape elle-même, pas le dessert fini : durée courte, lieu et emballage (ex. « 48 h au réfrigérateur, filmée au contact »). Si non (appareil à utiliser aussitôt : blancs montés, caramel, pâte levée en cours de pousse…) ou en cas de doute, « possible » vaut false et le texte est vide.",
+    "Préparation à l'avance de l'étape : indique si le résultat de cette étape peut RÉELLEMENT être préparé à l'avance, d'après la recette, et conservé avant la suite (« possible »). Si oui, une note d'une seule ligne qui décrit l'étape elle-même, pas le dessert fini : durée de conservation PRUDENTE mais RÉALISTE pour ce type de préparation (repères de la pâtisserie professionnelle), lieu, emballage (hermétique, filmé au contact) et, seulement si elle convient réellement, congélation avec sa décongélation (ex. « 48 h au réfrigérateur, filmée au contact »). Le temps de repos, de prise ou de réfrigération écrit dans l'étape (« placer 4 h au réfrigérateur ») est une durée MINIMALE de fabrication, jamais la durée de conservation : ne le reprends pas comme limite. Si non (appareil à utiliser aussitôt : blancs montés, caramel, pâte levée en cours de pousse…) ou en cas de doute, « possible » vaut false et le texte est vide.",
 };
 
 /** Champs de conservation : traités par un modèle plus fort (cf. `REDACTION_CONSERVATION_MODEL`). */
@@ -71,8 +71,9 @@ RÈGLES
 - Chaque champ a son rôle et un contenu n'apparaît qu'à UN endroit : conseils d'étape (réalisation de l'étape), conseils de la recette (général), dégustation et conservation (conservation), description (envie de goûter). Ne répète pas d'un champ à l'autre, ni ce que la recette contient déjà.
 - Style d'une fiche recette : phrases simples, à l'infinitif ou au vouvoiement, sans emoji, sans titre, sans markdown.
 - Le texte sera relu par l'auteur avant d'être ajouté : propose un texte prêt à l'emploi, pas une liste d'options.
-- Ce que la recette ou l'auteur a déjà écrit PRIME : une durée, une température ou une précision de conservation déjà écrite (dans la recette ou dans une note de l'auteur) n'est jamais raccourcie, rallongée ni contredite.
-- Sécurité alimentaire : œufs crus, crèmes, refroidissement, chaîne du froid. Pour une durée que tu dois proposer toi-même (la recette n'en dit rien), reste prudent et, en cas de doute, choisis la plus courte.
+- Ce que la recette ou l'auteur a déjà écrit PRIME : une durée de CONSERVATION, une température ou une précision de conservation déjà écrite (dans la recette ou dans une note de l'auteur) n'est jamais raccourcie, rallongée ni contredite.
+- Ne confonds jamais un temps de repos, de prise, de cristallisation ou de réfrigération écrit dans les étapes (« placer 4 h au réfrigérateur ») avec une durée de conservation : c'est un MINIMUM avant de passer à la suite, il ne borne jamais la conservation.
+- Sécurité alimentaire : œufs crus, crèmes, refroidissement, chaîne du froid. Pour une durée de conservation que tu dois proposer toi-même (la recette n'en dit rien), reste prudent et, en cas de doute, choisis la plus courte des durées réalistes pour ce type de préparation — jamais le temps de repos de la recette.
 - Les numéros d'étape ("etape") partent de 0 dans la réponse : l'étape 1 est "etape": 0.
 
 RECETTE
