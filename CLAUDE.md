@@ -3909,6 +3909,15 @@ page : `etatRedaction` (`lib/redaction-ia-data.ts`).
   que pour une durée que l'IA doit proposer elle-même. Cause du décalage avec la compétence
   `fiche-composant` (note « 5 jours » contredite par une proposition « 1 jour ») : consignes
   de prudence contraires à la note existante, envoyée en « complément ».
+- **Temps de repos ≠ durée de conservation (v4, 29/11/2026, sans ticket)** : seule une
+  durée de CONSERVATION écrite fait foi. Un temps de repos, de prise ou de réfrigération
+  des étapes (« placer 4 h au réfrigérateur ») est un MINIMUM de fabrication : il ne borne
+  jamais la conservation. Bug constaté sur une ganache (prise de 4 h → proposition « Jusqu'à
+  4 h au réfrigérateur » au lieu d'environ 3 jours) : la règle PRIME, la « durée courte » de
+  la consigne et « en cas de doute, la plus courte » poussaient toutes vers les 4 h. La
+  consigne `avance_etape` demande désormais une durée prudente mais réaliste pour le type
+  de préparation, le contenant (hermétique, filmé au contact) et la congélation si elle
+  convient. La prudence reste : « la plus courte des durées réalistes », jamais le repos.
 - **Le contexte envoyé** est la recette telle qu'elle est À L'ÉCRAN (titre,
   rendement, étapes, ingrédients, temps, textes déjà saisis) — un champ déjà
   rempli est COMPLÉTÉ, sans répétition. Mode projet : la recette de la page lit
