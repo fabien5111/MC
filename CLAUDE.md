@@ -3907,8 +3907,7 @@ page : `etatRedaction` (`lib/redaction-ia-data.ts`).
   `IMPORT_MODEL` (Haiku) : une durée fausse peut rendre malade, et ces champs sont le
   plus souvent vides (le modèle raisonne seul) ou à vérifier. Un appel par groupe, en
   parallèle ; un groupe en échec n'annule pas l'autre (crédits rendus seulement si rien
-  n'est revenu). **Coût inchangé : 1 crédit par champ**, à remesurer sur `ai_usage` (grille
-  à relever si l'écart pèse). **Ce que l'auteur a écrit PRIME** : une durée déjà écrite
+  n'est revenu). **Coût : 2 crédits par champ du modèle fort** (JEP-438, cf. « Coût » ci-dessus), à remesurer sur `ai_usage`. **Ce que l'auteur a écrit PRIME** : une durée déjà écrite
   n'est jamais raccourcie ni contredite, et la note de préparation à l'avance n'est pas
   « complétée » (l'IA la reprend telle quelle) ; la prudence « durée la plus courte » ne vaut
   que pour une durée que l'IA doit proposer elle-même. Cause du décalage avec la compétence
