@@ -17,7 +17,7 @@ import { useSeuilsArrondi } from '@/components/SeuilsArrondiProvider';
 import { saisieIngredient } from '@/lib/saisie-ingredient';
 import { LeconsProvider, PorteeEdition, RetoursAuteur, RetoursEtape, RetoursIngredient, RetoursSousEtape } from '@/components/batch/DerniereFois';
 import type { DonneesRemarques } from '@/lib/batch-lecons-data';
-import { arrondiQuantite, nombre, type DecisionRemarque, type Remarque } from '@/lib/batch-lecons';
+import { arrondiQuantite, lignesOrigine, nombre, type DecisionRemarque, type Remarque } from '@/lib/batch-lecons';
 import { AjusteurQuantitesEtape, type DemandeAjusteur, type PorteeAjustement } from '@/components/recipe/AjusteurQuantitesEtape';
 import type { AjustementEcart } from '@/components/batch/DerniereFois';
 import { fmtNum } from '@/lib/recipe-plan';
@@ -1401,13 +1401,40 @@ export function CreerForm({
     setAjustDernier(null);
   };
   const idIngredientRetours = (si: number, ii: number) => (si + 1) * 1000 + ii;
+  // Ce que chaque étape enregistrée contenait à l'ouverture (JEP-435) : sous-
+  // étapes et ingrédients. Les retours de fournée se posent sous la ligne
+  // d'ORIGINE à laquelle la ligne courante est rattachée, pas sous son texte
+  // courant — sinon ils disparaissaient dès qu'on retouchait la ligne. Pris une
+  // fois, au premier rendu ; une étape ou une ligne ajoutée n'a pas d'origine.
+  const origineRetours = useRef<Map<string, { sous: string[]; ings: { name: string; unit: string }[] }> | null>(null);
+  if (origineRetours.current === null) {
+    origineRetours.current = new Map(
+      steps
+        .filter((st) => st.srcId != null)
+        .map((st) => [st.key, { sous: st.subSteps ?? [], ings: st.ings.map((g) => ({ name: g.name, unit: g.unit })) }] as const),
+    );
+  }
+  const cleIng = (g: { name: string; unit: string }) => `${g.name}|${g.unit}`;
+  // Texte d'origine d'une sous-étape courante (le sien, si elle n'en a pas).
+  const texteOrigineSousEtape = (st: StepState, idx: number): string => {
+    const courantes = st.subSteps ?? [];
+    return lignesOrigine(courantes, origineRetours.current?.get(st.key)?.sous ?? [])[idx] ?? courantes[idx] ?? '';
+  };
+  // Nom et unité d'origine d'un ingrédient courant (les siens, sans origine).
+  const ingredientsOrigine = (st: StepState): { name: string; unit: string }[] => {
+    const orig = origineRetours.current?.get(st.key)?.ings ?? [];
+    const lien = lignesOrigine(st.ings.map(cleIng), orig.map(cleIng));
+    const parCle = new Map(orig.map((g) => [cleIng(g), g] as const));
+    return st.ings.map((g, i) => parCle.get(lien[i]) ?? { name: g.name, unit: g.unit });
+  };
   const signatureRetours = steps.map((st) => `${st.srcId ?? ''}|${st.title}|${st.ings.map((g) => `${g.name}/${g.unit}`).join(',')}`).join('§');
   const { courantesRetours, ingredientsRetours } = useMemo(
     () => ({
       courantesRetours: steps.map((st, si) => ({ id: idEtapeRetours(si), source_step_id: st.srcId ?? null, title: st.title, order_index: si })),
-      ingredientsRetours: steps.flatMap((st, si) =>
-        st.ings.map((g, ii) => ({ id: idIngredientRetours(si, ii), batch_step_id: idEtapeRetours(si), name: g.name, unit: g.unit })),
-      ),
+      ingredientsRetours: steps.flatMap((st, si) => {
+        const origines = ingredientsOrigine(st);
+        return st.ings.map((_, ii) => ({ id: idIngredientRetours(si, ii), batch_step_id: idEtapeRetours(si), name: origines[ii].name, unit: origines[ii].unit }));
+      }),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [signatureRetours],
@@ -2661,7 +2688,7 @@ export function CreerForm({
                               <span className="material-symbols-outlined text-[18px]">delete</span>
                             </button>
                           </div>
-                          <RetoursSousEtape stepId={idEtapeRetours(si)} texte={t} />
+                          <RetoursSousEtape stepId={idEtapeRetours(si)} texte={texteOrigineSousEtape(st, idx)} />
                           </Fragment>
                         ))}
                         <div className="flex flex-wrap items-center gap-6">

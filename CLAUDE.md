@@ -1798,8 +1798,7 @@ ses fournées précédentes d'une recette. Plan gratuit, sans IA. Logique pure :
   `libelleCoefficient`, `FourneeReference.facteur` = `batches.factor`). Lecture
   seule, épingles comprises ; `StepState.srcId` (id d'étape en base à l'ouverture)
   sert de `source_step_id`, les étapes ajoutées dans l'éditeur ne s'apparient que
-  par titre. Une sous-étape retouchée depuis ne s'apparie plus : sa remarque reste
-  dans le bloc. L'épingle est aussi dans le **résumé** d'une fournée close (`SummaryPanel`,
+  par titre. Une sous-étape ou un ingrédient retouché **pendant l'édition** garde son retour sous lui (JEP-435) : `CreerForm` retient ce que chaque étape enregistrée contenait à l'ouverture (`origineRetours`) et cherche le retour avec le texte / nom + unité d'ORIGINE de la ligne (`lignesOrigine`, `apparier`) — comme la fenêtre « Modifier cette préparation » du mode projet. Une ligne ajoutée n'a pas de retour. Une ligne déjà retouchée à l'ouverture (recette modifiée depuis la fournée) ne s'apparie pas : sa remarque reste dans le bloc. L'épingle est aussi dans le **résumé** d'une fournée close (`SummaryPanel`,
   `ChoixRemarque`) : on y trie à chaud ce que la fournée suivante affichera, et
   on y rétablit une remarque écartée. `no-print` partout.
 - **En fournée, les retours se posent sous la ligne qu'ils concernent** (Préparer et Pâtisser, tout membre, auteur ou non) : `RetoursSousEtape` sous chaque sous-étape, `RetoursIngredient` sous chaque ingrédient (`BatchStepDonePanel`, `BatchIngredientsEditor`, `StepCookCard`), comme dans `/creer` ; le bloc sous la date de l'étape (`DerniereFoisEtape`) ne garde que le commentaire de l'étape. Une remarque qui ne s'apparie à aucune ligne affichée reste dans le bloc de tête (`RetoursAuteur`).

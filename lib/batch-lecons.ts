@@ -478,6 +478,16 @@ export function apparier(courantes: string[], origines: string[]): (number | nul
   return res;
 }
 
+// Texte d'ORIGINE de chaque ligne courante (JEP-435) : celui de la ligne qu'elle
+// était à l'ouverture de l'éditeur (`apparier`), ou son propre texte quand elle
+// n'a pas d'origine (ligne ajoutée). C'est ce texte qui retrouve le retour de
+// fournée : comparé au texte courant, le retour disparaissait à la première
+// lettre tapée, au moment même où l'on corrige la ligne.
+export function lignesOrigine(courantes: string[], origines: string[]): string[] {
+  const lien = apparier(courantes, origines);
+  return courantes.map((c, i) => (lien[i] != null ? origines[lien[i] as number] : c));
+}
+
 // Éditeur de recette : l'écart de quantité d'un ingrédient, avec le coefficient
 // de la fournée et la quantité ramenée à un coefficient 1.
 //   « ×1,5 : 180 g utilisés (120 g à coefficient 1) »
