@@ -17,7 +17,9 @@ import { useSeuilsArrondi } from '@/components/SeuilsArrondiProvider';
 import { saisieIngredient } from '@/lib/saisie-ingredient';
 import { LeconsProvider, PorteeEdition, RetoursAuteur, RetoursEtape, RetoursIngredient, RetoursSousEtape } from '@/components/batch/DerniereFois';
 import type { DonneesRemarques } from '@/lib/batch-lecons-data';
-import { arrondiQuantite, libelleEcartProduit, nombre, type DecisionRemarque, type Remarque } from '@/lib/batch-lecons';
+import { arrondiQuantite, nombre, type DecisionRemarque, type Remarque } from '@/lib/batch-lecons';
+import { AjusteurQuantitesEtape, type DemandeAjusteur, type PorteeAjustement } from '@/components/recipe/AjusteurQuantitesEtape';
+import type { AjustementEcart } from '@/components/batch/DerniereFois';
 import { fmtNum } from '@/lib/recipe-plan';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -1310,33 +1312,93 @@ export function CreerForm({
   // des « étapes courantes » (id = rang + 1 ; ingrédient = (rang + 1) × 1000 +
   // rang dans l'étape), appariés par `source_step_id` puis par titre.
   const idEtapeRetours = (si: number) => si + 1;
-  // Quantité obtenue en fournée (« 50 g en trop ») : le coefficient calculé
-  // par `RetoursEtape` est appliqué aux quantités chiffrées de l'étape, dans
-  // le formulaire seulement — rien n'est écrit avant « Enregistrer ». Les
-  // quantités non chiffrées (« 1 pincée ») restent telles quelles.
-  const ajusterEtape = async (si: number, coef: number, r: Remarque) => {
+  // « Ajuster les quantités » sans fournée (JEP-435) : le panneau de chaque
+  // étape (`AjusteurQuantitesEtape`) réécrit les quantités du formulaire —
+  // rien n'est écrit avant « Enregistrer ». Le bouton « Ajuster les
+  // ingrédients de cette étape » des retours de fournée n'applique plus rien
+  // lui-même : il ouvre ce panneau, sur « Quantité obtenue », prérempli.
+  const [demandesAjust, setDemandesAjust] = useState<Record<string, DemandeAjusteur>>({});
+  // Dernier ajustement appliqué (annulable) : pour chaque étape touchée, les
+  // quantités avant / après de chaque ligne modifiée.
+  const [ajustDernier, setAjustDernier] = useState<{
+    cleEtape: string;
+    coef: number;
+    portee: PorteeAjustement;
+    lignes: Record<string, Record<string, { avant: string; apres: string }>>;
+  } | null>(null);
+
+  const lignesMasseDe = (st: StepState) =>
+    st.ings
+      .filter((g) => g.name.trim())
+      .map((g) => {
+        const q = parseFloat(String(g.qty).replace(',', '.'));
+        return { name: g.name, quantity: isFinite(q) ? q : null, unit: g.unit || null, ref_id: resolveIngredientRefId(g.name, ingredientRefIds) };
+      });
+  const estimerMasse = (ls: Parameters<NonNullable<AjustementEcart['estimerMasse']>>[0]) => {
+    // Masse par le référentiel, comme en fournée : l'écart porte sur le total
+    // de l'étape, lait en ml compris.
+    const e = estimateWeightGrams(ls, conversions, units, ingredientDensities);
+    return { grammes: e.grams, nonConvertis: e.unconverted.map((u) => u.name) };
+  };
+
+  // Bouton des retours de fournée : ouvre le panneau de l'étape. La valeur
+  // préremplie est l'écart qui redonne EXACTEMENT le coefficient du bouton
+  // (l'écart de la fournée est exprimé pour SA quantité, ×1,56 par exemple).
+  const ouvrirAjusteur = (si: number, coef: number, r: Remarque) => {
     const st = steps[si];
     if (!st) return;
-    const chiffrees = st.ings.filter((g) => nombre(g.qty) != null).length;
-    if (!chiffrees) return;
-    const ok = await dialog.confirm(
-      `Fournée : ${libelleEcartProduit(r.ecartProduit) ?? 'écart'}.\n\nMultiplier les ${chiffrees} quantité${chiffrees > 1 ? 's' : ''} de cette étape par ${fmtNum(coef)} ? La modification n’est enregistrée qu’avec la recette.`,
-      { okLabel: 'Ajuster', cancelLabel: 'Annuler' },
-    );
-    if (!ok) return;
+    const m = estimerMasse(lignesMasseDe(st)).grammes;
+    const equivalent = Math.round(Math.abs(m * (1 - coef)) * 100) / 100;
+    const trop = coef < 1;
+    const origine = r.ecart ?? 'écart';
+    const note = `Fournée${r.date ? ` du ${new Date(r.date).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })}` : ''} : ${origine}${r.facteur && r.facteur !== 1 ? ` (coef ×${fmtNum(r.facteur)})` : ''}. Pour cette recette à ×1 : ${fmtNum(equivalent)} g ${trop ? 'en trop' : 'manquants'}.`;
+    setDemandesAjust((d) => ({
+      ...d,
+      [st.key]: { n: (d[st.key]?.n ?? 0) + 1, mode: 'ecart', sens: trop ? 'trop' : 'manque', valeur: fmtNum(equivalent), note },
+    }));
+  };
+  const ajustementDe = (si: number, st: StepState): AjustementEcart => ({
+    lignes: st.ings.map((g) => ({ quantity: g.qty, unit: g.unit })),
+    libelle: 'Ajuster les ingrédients de cette étape',
+    lignesMasse: lignesMasseDe(st),
+    estimerMasse,
+    onAjuster: (coef, r) => ouvrirAjusteur(si, coef, r),
+  });
+
+  const appliquerAjustement = (si: number, coef: number, portee: PorteeAjustement) => {
+    const cible = steps[si];
+    if (!cible) return;
+    const lignes: Record<string, Record<string, { avant: string; apres: string }>> = {};
+    const nouvelles = steps.map((x, k) => {
+      if (portee === 'etape' && k !== si) return x;
+      const modifs: Record<string, { avant: string; apres: string }> = {};
+      const ings = x.ings.map((g) => {
+        const q = nombre(g.qty);
+        if (q == null) return g;
+        const apres = fmtNum(arrondiQuantite(q * coef, g.unit, seuils));
+        if (apres === g.qty) return g;
+        modifs[g.key] = { avant: g.qty, apres };
+        return { ...g, qty: apres };
+      });
+      if (Object.keys(modifs).length) lignes[x.key] = modifs;
+      return { ...x, ings };
+    });
+    setSteps(nouvelles);
+    setAjustDernier({ cleEtape: cible.key, coef, portee, lignes });
+  };
+  // Annuler : seules les lignes encore à la valeur appliquée reviennent (une
+  // quantité retouchée à la main depuis n'est pas écrasée).
+  const annulerAjustement = () => {
+    const d = ajustDernier;
+    if (!d) return;
     setSteps((s) =>
-      s.map((x, k) =>
-        k !== si
-          ? x
-          : {
-              ...x,
-              ings: x.ings.map((g) => {
-                const q = nombre(g.qty);
-                return q == null ? g : { ...g, qty: fmtNum(arrondiQuantite(q * coef, g.unit, seuils)) };
-              }),
-            },
-      ),
+      s.map((x) => {
+        const l = d.lignes[x.key];
+        if (!l) return x;
+        return { ...x, ings: x.ings.map((g) => (l[g.key] && g.qty === l[g.key].apres ? { ...g, qty: l[g.key].avant } : g)) };
+      }),
     );
+    setAjustDernier(null);
   };
   const idIngredientRetours = (si: number, ii: number) => (si + 1) * 1000 + ii;
   const signatureRetours = steps.map((st) => `${st.srcId ?? ''}|${st.title}|${st.ings.map((g) => `${g.name}/${g.unit}`).join(',')}`).join('§');
@@ -2108,26 +2170,7 @@ export function CreerForm({
 
               {!st.collapsed && (
                 <div className="space-y-8 mt-8">
-                  <RetoursEtape
-                    stepId={idEtapeRetours(si)}
-                    ajustement={{
-                      lignes: st.ings.map((g) => ({ quantity: g.qty, unit: g.unit })),
-                      libelle: 'Ajuster les ingrédients de cette étape',
-                      // Masse par le référentiel, comme en fournée : l'écart porte
-                      // sur le total de l'étape, lait en ml compris.
-                      lignesMasse: st.ings
-                        .filter((g) => g.name.trim())
-                        .map((g) => {
-                          const q = parseFloat(String(g.qty).replace(',', '.'));
-                          return { name: g.name, quantity: isFinite(q) ? q : null, unit: g.unit || null, ref_id: resolveIngredientRefId(g.name, ingredientRefIds) };
-                        }),
-                      estimerMasse: (ls) => {
-                        const e = estimateWeightGrams(ls, conversions, units, ingredientDensities);
-                        return { grammes: e.grams, nonConvertis: e.unconverted.map((u) => u.name) };
-                      },
-                      onAjuster: (coef, r) => void ajusterEtape(si, coef, r),
-                    }}
-                  />
+                  <RetoursEtape stepId={idEtapeRetours(si)} ajustement={ajustementDe(si, st)} />
                   <div className="border-b border-outline-variant/60 pb-4 flex flex-wrap items-center gap-3">
                     <label className="font-label-md text-label-md text-outline uppercase">Ajustement des quantités de cette étape</label>
                     <select
@@ -2255,6 +2298,21 @@ export function CreerForm({
                   </>
                   )}
                   </ZoneRedaction>
+
+                  <AjusteurQuantitesEtape
+                    lignes={st.ings.map((g) => ({ name: g.name, qty: g.qty, unit: g.unit }))}
+                    lignesMasse={lignesMasseDe(st)}
+                    estimerMasse={estimerMasse}
+                    seuils={seuils}
+                    totalEtapes={steps.length}
+                    totalLignes={steps.reduce((n, x) => n + x.ings.filter((g) => nombre(g.qty) != null).length, 0)}
+                    stepId={idEtapeRetours(si)}
+                    ajustement={ajustementDe(si, st)}
+                    demande={demandesAjust[st.key] ?? null}
+                    dernier={ajustDernier && ajustDernier.cleEtape === st.key ? { coef: ajustDernier.coef, portee: ajustDernier.portee } : null}
+                    onAppliquer={(coef, portee) => appliquerAjustement(si, coef, portee)}
+                    onAnnuler={annulerAjustement}
+                  />
 
                   <div className="flex flex-col">
                     {/* En-tête « INGRÉDIENTS » (+ miroirs quantité/unité,
