@@ -13,6 +13,7 @@
 //
 // Module sans accès base : lu par la route, l'invite IA et les composants.
 import { ADVANCE_NOTE_MAX } from '@/lib/recipe-view';
+import { uniteMasseVolume } from '@/lib/projects';
 import type { EtatCredits } from '@/lib/credits-ia';
 
 /** Clé de droit (grille des formules) : PLUS, PRO, essai PRO. */
@@ -22,16 +23,17 @@ export const DROIT_REDACTION = 'redaction_ia';
 export type EtatRedaction = { acces: boolean; credits: EtatCredits | null };
 
 /** Champs que l'IA sait proposer. */
-export const CHAMPS_REDACTION = ['description', 'conseils', 'degustation', 'conseil_etape', 'avance_etape'] as const;
+export const CHAMPS_REDACTION = ['description', 'conseils', 'degustation', 'complement', 'conseil_etape', 'avance_etape'] as const;
 export type ChampRedaction = (typeof CHAMPS_REDACTION)[number];
 
 /** Champs de la recette (les autres sont portés par une étape). */
-export const CHAMPS_RECETTE: readonly ChampRedaction[] = ['description', 'conseils', 'degustation'];
+export const CHAMPS_RECETTE: readonly ChampRedaction[] = ['description', 'conseils', 'degustation', 'complement'];
 
 export const LIBELLE_CHAMP: Record<ChampRedaction, string> = {
   description: 'Description',
   conseils: 'Conseils et astuces de la recette',
   degustation: 'Dégustation et conservation',
+  complement: 'Complément d’informations sur les quantités',
   conseil_etape: 'Conseils de l’étape',
   avance_etape: 'Préparation à l’avance',
 };
@@ -41,6 +43,7 @@ export const LONGUEUR_MAX: Record<ChampRedaction, number> = {
   description: 600,
   conseils: 900,
   degustation: 700,
+  complement: 600,
   conseil_etape: 400,
   avance_etape: ADVANCE_NOTE_MAX,
 };
@@ -79,6 +82,15 @@ export type RecetteRedaction = {
   etapes: EtapeRedaction[];
   conseils: string;
   degustation: string;
+  /** Complément d'informations sur les quantités déjà saisi (JEP-438). */
+  complement?: string;
+  /**
+   * Rendement « par nombre d'unités / poids » seulement (JEP-438) : quantité et
+   * unité telles que saisies. Vides pour un moule, des dimensions ou des parts :
+   * le complément n'est alors pas proposé (`complementPossible`).
+   */
+  rendementQte?: string;
+  rendementUnite?: string;
 };
 
 export type CibleRedaction = { champ: ChampRedaction; etape?: number };
@@ -117,6 +129,9 @@ export function normaliserRecette(input: unknown): RecetteRedaction | null {
     etapes,
     conseils: chaine(r.conseils, 3000),
     degustation: chaine(r.degustation, 2000),
+    complement: chaine(r.complement, 2000),
+    rendementQte: chaine(r.rendementQte, 20),
+    rendementUnite: chaine(r.rendementUnite, 20),
   };
   if (!recette.titre && !etapes.some((e) => e.titre || e.texte || e.ingredients.length)) return null;
   return recette;
@@ -127,9 +142,22 @@ function etapeRenseignee(e: EtapeRedaction): boolean {
   return Boolean(e.titre || e.texte || e.ingredients.length);
 }
 
+/**
+ * Le complément d'informations sur les quantités n'a de sens que pour une
+ * recette donnée en POIDS ou en VOLUME (ganache de 500 g, crème de 1 l) : on
+ * y dit ce qu'on peut en faire. Une recette en moule ou en parts se règle par
+ * les ajustements de fournée ; une recette en pièces se lit telle quelle
+ * (arbitrage du 29/11/2026, JEP-438). Revérifié par la route.
+ */
+export function complementPossible(r: RecetteRedaction): boolean {
+  const qte = Number(String(r.rendementQte ?? '').replace(',', '.'));
+  return Number.isFinite(qte) && qte > 0 && uniteMasseVolume(r.rendementUnite);
+}
+
 /** La cible désigne-t-elle un champ qui existe dans cette recette ? */
 export function cibleValide(r: RecetteRedaction, c: CibleRedaction): boolean {
   if (!CHAMPS_REDACTION.includes(c.champ)) return false;
+  if (c.champ === 'complement') return c.etape == null && complementPossible(r);
   if (CHAMPS_RECETTE.includes(c.champ)) return c.etape == null;
   return Number.isInteger(c.etape) && (c.etape as number) >= 0 && (c.etape as number) < r.etapes.length && etapeRenseignee(r.etapes[c.etape as number]);
 }
@@ -159,6 +187,7 @@ export function champsVides(r: RecetteRedaction): { cibles: CibleRedaction[]; et
   if (!r.description) cibles.push({ champ: 'description' });
   if (!r.conseils) cibles.push({ champ: 'conseils' });
   if (!r.degustation) cibles.push({ champ: 'degustation' });
+  if (!r.complement && complementPossible(r)) cibles.push({ champ: 'complement' });
   let traitees = 0;
   let etapesIgnorees = 0;
   r.etapes.forEach((e, i) => {
@@ -186,6 +215,7 @@ export function valeurActuelle(r: RecetteRedaction, c: CibleRedaction): string {
   if (c.champ === 'description') return r.description;
   if (c.champ === 'conseils') return r.conseils;
   if (c.champ === 'degustation') return r.degustation;
+  if (c.champ === 'complement') return r.complement ?? '';
   const e = c.etape != null ? r.etapes[c.etape] : undefined;
   if (!e) return '';
   return c.champ === 'conseil_etape' ? e.conseils : e.avanceNote;
@@ -195,7 +225,9 @@ export function valeurActuelle(r: RecetteRedaction, c: CibleRedaction): string {
 
 /**
  * Une proposition. Pour la préparation à l'avance, `possible` dit si l'étape
- * s'y prête ; `texte` est alors la note (vide si impossible).
+ * s'y prête ; `texte` est alors la note (vide si impossible). Même forme pour
+ * le complément sur les quantités (JEP-438) : « rien à ajouter » est une
+ * réponse (`possible: false`), pas un échec.
  */
 export type PropositionRedaction = CibleRedaction & { texte: string; possible?: boolean };
 
@@ -218,6 +250,14 @@ export function normaliserPropositions(raw: unknown, cibles: CibleRedaction[]): 
     if (!attendues.has(cle) || vues.has(cle)) continue;
     const o = p as Record<string, unknown>;
     let texte = typeof o.texte === 'string' ? o.texte.trim() : '';
+    if (cible.champ === 'complement') {
+      const possible = o.possible !== false;
+      texte = texte.slice(0, LONGUEUR_MAX.complement).trim();
+      if (possible && !texte) continue;
+      vues.add(cle);
+      sortie.push({ ...cible, possible, texte: possible ? texte : '' });
+      continue;
+    }
     if (cible.champ === 'avance_etape') {
       texte = texte.replace(/\s+/g, ' ').slice(0, ADVANCE_NOTE_MAX).trim();
       const possible = o.possible !== false;
@@ -270,6 +310,7 @@ export function texteRecette(r: RecetteRedaction): string {
   const l: string[] = [];
   l.push(`TITRE : ${r.titre || '(sans titre)'}`);
   if (r.rendement) l.push(`RENDEMENT : ${r.rendement}`);
+  if (r.complement) l.push(`COMPLÉMENT SUR LES QUANTITÉS ACTUEL :\n${r.complement}`);
   if (r.description) l.push(`DESCRIPTION ACTUELLE :\n${r.description}`);
   r.etapes.forEach((e, i) => {
     l.push('');

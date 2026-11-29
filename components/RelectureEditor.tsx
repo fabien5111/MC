@@ -26,6 +26,7 @@ import {
   ajouterNoteAvance,
   ajouterTexte,
   champsVides,
+  complementPossible,
   coutCompletion,
   ligneIngredient,
   minutes,
@@ -1313,6 +1314,10 @@ export function RelectureEditor({
     titre: titre.trim(),
     description: description.trim(),
     rendement: rendementLabel.trim(),
+    // Complément sur les quantités (JEP-438) : seulement pour un rendement en poids ou en volume.
+    complement: yieldNotes.trim(),
+    rendementQte: measure === 'units' ? qtyAmount.trim() : '',
+    rendementUnite: measure === 'units' ? qtyUnit : '',
     etapes: sps.map((sp) => ({
       titre: sp.nom.trim(),
       texte: sp.etapes.map((e) => e.texte.trim()).filter(Boolean).join('\n'),
@@ -1325,6 +1330,7 @@ export function RelectureEditor({
     conseils: notes.trim(),
     degustation: servingAdvice.trim(),
   };
+  const complementIAPossible = complementPossible(recetteIA);
   const completionIA = redactionIA ? champsVides(recetteIA) : null;
   const [completionOuverte, setCompletionOuverte] = useState(false);
 
@@ -1333,6 +1339,7 @@ export function RelectureEditor({
       if (p.champ === 'description') setDescription((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'conseils') setNotes((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'degustation') setServingAdvice((v) => ajouterTexte(v, p.texte));
+      else if (p.champ === 'complement' && p.possible !== false) setYieldNotes((v) => ajouterTexte(v, p.texte));
     }
     const parEtape = ps.filter((p) => p.etape != null);
     if (parEtape.length) {
@@ -1685,8 +1692,14 @@ export function RelectureEditor({
               />
             )}
 
-            <label className="flex flex-col gap-1 mt-4">
-              <span className="text-xs text-on-surface-variant">Complément d&apos;informations sur les quantités</span>
+            <ZoneRedaction cible={{ champ: 'complement' }} valeur={yieldNotes} onAppliquer={setYieldNotes}>
+              {(boutonIA, panneauIA) => (
+            <div className="flex flex-col gap-1 mt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-on-surface-variant">Complément d&apos;informations sur les quantités</span>
+                {/* JEP-438 : proposé seulement pour un rendement en poids ou en volume. */}
+                {complementIAPossible && boutonIA}
+              </div>
               <textarea
                 ref={autoGrow}
                 value={yieldNotes}
@@ -1698,7 +1711,10 @@ export function RelectureEditor({
                 className={`${champ} text-sm resize-none overflow-hidden`}
                 placeholder="Précisions utiles à un ajustement des quantités par IA (ex : le moule est rempli aux 3/4, prévoir une marge de fonçage…)"
               />
-            </label>
+              {complementIAPossible && panneauIA}
+            </div>
+              )}
+            </ZoneRedaction>
               </div>
             </div>
           </div>
