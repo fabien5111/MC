@@ -369,6 +369,76 @@ body {
   white-space: nowrap;
   pointer-events: none;
 }
+/* JEP-418 — rail trop haut pour la fenêtre (portable 1920×1080 à 125 % : ~864 px).
+   1) Replié, le rail fait 58 px : l'ascenseur de la liste (≈ 10 px sous Windows)
+      rognait les pictos et les sous-entrées. Il n'apparaît qu'à l'ouverture.
+   2) Les sous-entrées ne sont décalées de 34 px que rail ouvert : replié, leur
+      picto doit tenir entier dans les 58 px.
+   3) Les actions du pied ne se laissent plus écraser ni ne repoussent la liste :
+      elles défilent au-delà d'un plafond, la liste garde une hauteur minimale.
+   4) Sur un écran peu haut, entrées et ronds d'action sont resserrés. */
+.recipe-toc ul {
+  min-height: 120px;
+  scrollbar-width: none;
+}
+.recipe-toc ul::-webkit-scrollbar {
+  display: none;
+}
+.recipe-toc:hover ul,
+.recipe-toc:focus-within ul,
+.recipe-toc.is-pinned ul {
+  scrollbar-width: thin;
+}
+.recipe-toc:hover ul::-webkit-scrollbar,
+.recipe-toc:focus-within ul::-webkit-scrollbar,
+.recipe-toc.is-pinned ul::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.recipe-toc .sub a {
+  padding-left: 19px;
+}
+.recipe-toc:hover .sub a,
+.recipe-toc:focus-within .sub a,
+.recipe-toc.is-pinned .sub a {
+  padding-left: 34px;
+}
+.recipe-toc .actions {
+  flex-shrink: 0;
+  max-height: 45%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.recipe-toc .actions::-webkit-scrollbar {
+  display: none;
+}
+@media (max-height: 900px) {
+  .recipe-toc a {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .recipe-toc ul {
+    padding: 4px 0;
+  }
+  .recipe-toc .actions {
+    gap: 6px;
+    padding: 8px 11px;
+  }
+  .recipe-toc .actions .badge {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    font-size: 16px;
+  }
+  .recipe-toc .actions button {
+    gap: 12px;
+  }
+  /* Même axe que les pictos du sommaire : 58 px − 32 px = 13 px de chaque côté. */
+  .recipe-toc .actions {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
 /* Le rail latéral n'a pas de sens sur un écran étroit : en dessous, c'est le
    bouton flottant et son tiroir (`.recipe-toc-fab` / `.recipe-toc-sheet`) qui
    prennent le relais, sur les écrans qui le demandent (prop `mobile`). */
