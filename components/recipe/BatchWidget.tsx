@@ -816,9 +816,10 @@ export function BatchWidget({
           </span>
         </p>
       )}
-      {/* Ordinateur (≥ 1024 px) : saisie à gauche, « Ce qui est pris en compte »
-          à droite ; en dessous, une seule colonne (JEP-436). */}
-      <div className="lg:grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
+      {/* Une seule colonne à toute largeur (JEP-436) : l'origine et le calcul sont des
+          volets comme les autres, jamais une colonne latérale (illisible dès qu'il y a
+          beaucoup de formats). */}
+      <div>
         <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <label className={LBL} htmlFor="plan-date">
@@ -837,7 +838,7 @@ export function BatchWidget({
 
           {/* Rappel de la production d'origine, au-dessus du choix d'ajustement
             (dans la colonne de droite sur ordinateur). */}
-          {ajustable && qtyInfoBlock && <div className="lg:hidden">{qtyInfoBlock}</div>}
+          {ajustable && qtyInfoBlock}
 
           {/* Ajustement selon le type de mesure */}
           {recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0 && (
@@ -1049,7 +1050,7 @@ export function BatchWidget({
             </div>
           )}
 
-          {calcBlock && <div className="lg:hidden">{calcBlock}</div>}
+          {calcBlock}
 
           {notesOuvertes ? (
             <div className="flex flex-col gap-2">
@@ -1074,18 +1075,10 @@ export function BatchWidget({
 
         </div>
 
-        {/* Colonne de droite (ordinateur) : ce qui détermine les quantités. */}
-        {ajustable && (qtyInfoBlock || calcBlock) && (
-          <aside className="hidden flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-4 lg:sticky lg:top-24 lg:flex">
-            <span className={LBL}>Ce qui est pris en compte</span>
-            {qtyInfoBlock}
-            {calcBlock}
-          </aside>
-        )}
-      </div>
+        </div>
 
-      {/* Boutons de lancement (JEP-436) : sous les deux colonnes, sur toute la largeur du
-          panneau, pour que les trois tiennent sur une seule ligne dès 1024 px. */}
+      {/* Boutons de lancement (JEP-436) : sur toute la largeur du panneau, les trois
+          tiennent sur une seule ligne dès 1024 px. */}
     {editMode && existingBatch ? (
       <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
         <button type="button" onClick={() => validate()} disabled={busy} className={`${BTN} bg-primary px-8 text-on-primary hover:shadow-xl`}>
