@@ -564,7 +564,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
             auteur={isOwner}
           >
           <div className="no-print">
-          <BatchWidget recipe={recipe} moldTypes={moldTypes} ingredients={merged} peutAjusterIA={peutAjusterIA} quotaIA={quotaIA} helpBlocks={helpPages.fournee ?? []} derniereFois={!!user} />
+          <BatchWidget recipe={recipe} moldTypes={moldTypes} ingredients={merged} peutAjusterIA={peutAjusterIA} quotaIA={quotaIA} helpBlocks={helpPages.fournee ?? []} />
           </div>
 
           {/* Retours de mes fournées (JEP-381) : tout membre connecté voit les siens

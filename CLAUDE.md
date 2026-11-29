@@ -1442,7 +1442,8 @@ directes :
   à la main (DDL par `psql`, nœud 216075), absente des types générés, lue par
   le `select('*')` de `BATCH_FULL_SELECT` — sans elle la fournée se crée quand
   même, sans détail. Les fournées antérieures n'ont que le coefficient.
-- **Le coefficient se saisit toujours à la main** (27/11/2026, `BatchWidget`) : radio « Saisir le coefficient » dans les modes « unités » et « moule » (les recettes en dimensions libres avaient déjà leur champ), ouverte à toutes les formules, **sans droit ni crédit IA**. Libellé `Coefficient : ×N` (`adjust_label`), reconnu à la reprise en édition ; événement GA `ajuster_recette` avec `mode: 'coefficient'`. État propre (`coefSaisi`), jamais mêlé à `aiCoef`.
+- **Panneau « Lancer une fournée » (JEP-436, 29/11/2026, `BatchWidget`)** : le type d'ajustement se choisit dans une **liste déroulante native** (`selecteurType`, plus de boutons radio en ligne, qui passaient à la ligne sur téléphone) ; l'option IA reste listée sans le droit (« non inclus dans votre formule » → lien `/plans`, `iaNonInclus`) et est désactivée crédits épuisés. **Replié par défaut** : le rendement d'origine (une ligne, le complément d'informations dessous), le résumé « Calcul ×coef → résultat » (`compute(true)`, appel silencieux, sans alerte, recalculé à chaque rendu) et l'explication de l'IA (le coefficient proposé reste visible). Commentaire derrière « + Ajouter un commentaire ». Une seule colonne à toute largeur : pas de colonne latérale (illisible avec beaucoup de formats). **Deux boutons de même largeur, toujours affichés** : « Lancer et préparer » (`?mode=preparer`) et « Lancer et pâtisser » (`?mode=patisser`) — **plus de confirmation à la création** ; elle ne reste qu'en modification quand l'ajustement change (quantités retouchées réinitialisées). Les retours de fournées n'y sont plus.
+- **Le coefficient se saisit toujours à la main** (27/11/2026, `BatchWidget`) : option « Coefficient saisi » dans les modes « unités » et « moule » (les recettes en dimensions libres avaient déjà leur champ), ouverte à toutes les formules, **sans droit ni crédit IA**. Libellé `Coefficient : ×N` (`adjust_label`), reconnu à la reprise en édition ; événement GA `ajuster_recette` avec `mode: 'coefficient'`. État propre (`coefSaisi`), jamais mêlé à `aiCoef`.
 - **L'ajustement d'une fournée se modifie après coup** (« Modifier
   l'ajustement », bloc « Quantité produite » du mode Préparer, fournée non
   close) : le panneau de lancement (`BatchWidget`) rouvert en édition, avec une
@@ -1778,11 +1779,9 @@ ses fournées précédentes d'une recette. Plan gratuit, sans IA. Logique pure :
   silence. Ingrédients : `ingredientKey` + unité. Remarques de plusieurs
   fournées sous une même étape : la plus récente d'abord, la date rappelée pour
   les anciennes.
-- **Où** (`LeconsProvider` + contexte) : en tête du panneau « Lancer une
-  fournée », sous le picto d'aide, **le même bloc « Retours de mes
-  fournées » que sur la fiche** (`RetoursAuteur`, `BatchWidget`, prop
-  `derniereFois`, jamais en modification d'un ajustement ; le lien « Modifier
-  cette étape » n'y est offert qu'à l'auteur) ; en tête de la fournée, dans les deux modes, **le même bloc « Retours de mes
+- **Où** (`LeconsProvider` + contexte) : **plus dans le panneau « Lancer une
+  fournée »** (retirés par JEP-436 : ils n'entrent dans aucun calcul et sont
+  déjà sur la fiche, juste au-dessus) ; en tête de la fournée, dans les deux modes, **le même bloc « Retours de mes
   fournées »** (`RetoursAuteur`, `ancrePrefixe`, avec un lien « Aller à l'étape » vers
   l'ancre `#etape-<id>` de la page au lieu de « Modifier cette étape » : les étapes
   d'une fournée ne sont pas celles de la recette) ; **sous la date de chaque étape** (intitulé « Retours de mes fournées »), en

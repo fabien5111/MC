@@ -39,12 +39,10 @@ import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { translateQuotaError } from '@/lib/quota-message-client';
 import { connexionHref } from '@/lib/nav';
 import { trackEvent } from '@/lib/analytics';
-import { LockedAction, LockedHint } from '@/components/LockedAction';
 import { HelpBlockSlot } from '@/components/help/HelpBlockSlot';
 import { useHelpBlocks } from '@/components/help/useHelpBlocks';
 import type { VisibleHelpBlock } from '@/lib/help';
 import { libelleAjustement, lireAjustementIA, lireAjustementIngredient, type AjustementIA } from '@/lib/batch-ai';
-import { RetoursAuteur } from '@/components/batch/DerniereFois';
 import { ingredientKey } from '@/lib/ingredient-name';
 
 const num = (v: string | number | null | undefined): number | null => {
@@ -101,11 +99,7 @@ export function BatchWidget({
   peutAjusterIA = false,
   quotaIA = null,
   helpBlocks,
-  derniereFois = false,
 }: {
-  // « La dernière fois » (JEP-381) : encadré en tête du panneau, lu dans le
-  // `LeconsProvider` posé par la fiche. Jamais en modification d'un ajustement.
-  derniereFois?: boolean;
   recipe: RecipeFull;
   moldTypes: { id: number; name: string; forme: string | null }[];
   ingredients: MergedIngredient[];
@@ -153,16 +147,17 @@ export function BatchWidget({
   // sortie ; crédit épuisé, il n'y en a pas à proposer (il se renouvelle),
   // doctrine JEP-77 conservée.
   // Coût et solde annoncés AVANT le clic (JEP-405) : 1 crédit IA par ajustement.
-  const soldeIA = creditsRestants({ limite: quotaIA?.limit ?? null, utilises: quotaIA?.usage ?? null });
-  const libelleIA = (
-    <>
-      Ajuster les quantités par IA
-      <span className="font-normal text-on-surface-variant">
-        {' '}
-        ({libelleCredits(COUT_AJUSTEMENT)} IA{soldeIA != null ? `, il vous en reste ${soldeIA}` : ''})
-      </span>
-    </>
-  );
+  const soldeIA = creditsRestants({
+    limite: quotaIA?.limit ?? null,
+    utilises: quotaIA?.usage ?? null,
+  });
+  // Libellé de l'option IA de la liste « Type d'ajustement » (JEP-436) : une
+  // <option> ne porte que du texte, le coût et le motif y sont donc écrits.
+  const optionIA = !peutAjusterIA
+    ? 'Par IA (non inclus dans votre formule)'
+    : iaEpuise
+      ? 'Par IA (crédits IA épuisés ce mois-ci)'
+      : `Par IA · ${libelleCredits(COUT_AJUSTEMENT)} IA${soldeIA != null ? ` (il vous en reste ${soldeIA})` : ''}`;
   const iaMessage = peutAjusterIA
     ? `Crédits IA épuisés ce mois-ci (${quotaIA?.usage ?? quotaIA?.limit}/${quotaIA?.limit}). Ils se renouvellent à la prochaine période.`
     : "L'ajustement des quantités par IA n'est pas inclus dans votre formule.";
@@ -174,6 +169,9 @@ export function BatchWidget({
 
   const [date, setDate] = useState(today);
   const [notes, setNotes] = useState('');
+  // Commentaire replié derrière « + Ajouter un commentaire » (JEP-436), déplié
+  // d'office quand la fournée modifiée en porte déjà un.
+  const [notesOuvertes, setNotesOuvertes] = useState(false);
   const [busy, setBusy] = useState(false);
 
   // Le panneau est placé en haut de la fiche (avant la photo) : les
@@ -181,7 +179,11 @@ export function BatchWidget({
   // pas s'il est déjà visible.
   const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (open) panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (open)
+      panelRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+      });
   }, [open]);
 
   // Ré-initialise le formulaire à chaque ouverture, selon le mode (création vs
@@ -201,6 +203,7 @@ export function BatchWidget({
     if (editMode && existingBatch) {
       setDate(existingBatch.planned_date || today);
       setNotes(existingBatch.notes || '');
+      setNotesOuvertes(!!existingBatch.notes);
       const facteur = Number(existingBatch.factor) || 1;
       if (recipe.measure_type === 'units') {
         const y = num(recipe.yield_qty);
@@ -243,6 +246,7 @@ export function BatchWidget({
       setDate(today);
       setQty(recipe.yield_qty || '');
       setNotes('');
+      setNotesOuvertes(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, editMode]);
@@ -299,7 +303,11 @@ export function BatchWidget({
             titre: recipe.title,
             rendement: yInfo?.value ?? null,
             yield_notes: recipe.yield_notes,
-            ingredients: ingredients.map((m) => ({ nom: m.name, quantite: m.qty, unite: m.unit })),
+            ingredients: ingredients.map((m) => ({
+              nom: m.name,
+              quantite: m.qty,
+              unite: m.unit,
+            })),
           },
           moules_reference: [],
         }),
@@ -326,7 +334,19 @@ export function BatchWidget({
     }
   }
 
-  function compute(): { factor: number; label: string | null; moldCoefs: { surface: number; volume: number } | null } | null {
+  function compute(silencieux = false): {
+    factor: number;
+    label: string | null;
+    moldCoefs: { surface: number; volume: number } | null;
+  } | null {
+    // `silencieux` : appel de l'aperçu « Calcul » (à chaque rendu), qui ne
+    // doit jamais ouvrir d'alerte — seul le lancement explique ce qui manque.
+    const echec = (message: string) => {
+      if (!silencieux) dialog.alert(message);
+      return null;
+    };
+    const modeIAChoisi = (recipe.measure_type === 'units' && uMode === 'ia') || (recipe.measure_type === 'mold' && mMode === 'ia');
+    if (modeIAChoisi && !peutAjusterIA) return echec("L'ajustement par IA n'est pas inclus dans votre formule : choisissez un autre type d'ajustement.");
     let factor = 1;
     let label: string | null = null;
     let moldCoefs: { surface: number; volume: number } | null = null;
@@ -338,32 +358,28 @@ export function BatchWidget({
         const base = num(m?.qty);
         const want = num(ingQty);
         if (!m || !base || !want || want <= 0) {
-          dialog.alert('Indiquez une quantité valide.');
-          return null;
+          return echec('Indiquez une quantité valide.');
         }
         factor = want / base;
         label = `Ajustement ${m.name} : ${want} ${m.unit || ''}`.trim();
       } else if (uMode === 'coef') {
         const c = num(coefSaisi);
         if (!(c && c > 0)) {
-          dialog.alert('Indiquez un coefficient supérieur à 0.');
-          return null;
+          return echec('Indiquez un coefficient supérieur à 0.');
         }
         factor = c;
         label = `Coefficient : ×${fr(c)}`;
       } else if (uMode === 'ia') {
         const c = num(aiCoef);
         if (!(c && c > 0)) {
-          dialog.alert("Cliquez d'abord sur « Calculer le coefficient avec l'IA ».");
-          return null;
+          return echec("Cliquez d'abord sur « Calculer le coefficient avec l'IA ».");
         }
         factor = c;
         label = aiPrompt.trim() ? `IA : ${aiPrompt.trim().slice(0, 60)}` : `Coefficient : ×${fr(c)}`;
       } else {
         const want = num(qty);
         if (!want || want <= 0) {
-          dialog.alert('Indiquez une quantité valide.');
-          return null;
+          return echec('Indiquez une quantité valide.');
         }
         factor = want / num(recipe.yield_qty)!;
         label = `Quantité : ${want} ${unitLbl}`.trim();
@@ -371,16 +387,14 @@ export function BatchWidget({
     } else if (recipe.measure_type === 'mold' && mMode === 'coef') {
       const c = num(coefSaisi);
       if (!(c && c > 0)) {
-        dialog.alert('Indiquez un coefficient supérieur à 0.');
-        return null;
+        return echec('Indiquez un coefficient supérieur à 0.');
       }
       factor = c;
       label = `Coefficient : ×${fr(c)}`;
     } else if (recipe.measure_type === 'mold' && mMode === 'ia') {
       const c = num(aiCoef);
       if (!(c && c > 0)) {
-        dialog.alert("Cliquez d'abord sur « Calculer le coefficient avec l'IA ».");
-        return null;
+        return echec("Cliquez d'abord sur « Calculer le coefficient avec l'IA ».");
       }
       factor = c;
       label = aiPrompt.trim() ? `IA : ${aiPrompt.trim().slice(0, 60)}` : `Coefficient : ×${fr(c)}`;
@@ -399,7 +413,10 @@ export function BatchWidget({
       const coefSurf = src.surface && tgt.surface ? (nRatio * tgt.surface) / src.surface : null;
       const round = (x: number) => Math.round(x * 1000) / 1000;
       if (coefVol || coefSurf || nRatio !== 1) {
-        moldCoefs = { surface: coefSurf != null ? round(coefSurf) : round(nRatio), volume: coefVol != null ? round(coefVol) : round(nRatio) };
+        moldCoefs = {
+          surface: coefSurf != null ? round(coefSurf) : round(nRatio),
+          volume: coefVol != null ? round(coefVol) : round(nRatio),
+        };
         factor = moldCoefs.volume;
       }
       const dimTxt = Object.entries(tgtDims).map(([k, v]) => (k === 'diametre' ? 'Ø ' : '') + v + ' cm').join(' × ');
@@ -408,8 +425,7 @@ export function BatchWidget({
     } else if (recipe.measure_type === 'dimensions') {
       const c = num(aiCoef);
       if (dimensionsParIA && aiPrompt.trim() && !(c && c > 0)) {
-        dialog.alert("Cliquez d'abord sur « Calculer le coefficient avec l'IA ».");
-        return null;
+        return echec("Cliquez d'abord sur « Calculer le coefficient avec l'IA ».");
       }
       if (c && c > 0) {
         factor = c;
@@ -442,7 +458,10 @@ export function BatchWidget({
     return aiDetail && modeAjustement(res) === 'ia' ? aiDetail : null;
   }
 
-  async function validate() {
+  // `destination` (JEP-436) : mode d'ouverture de la fournée créée, choisi par
+  // le bouton de lancement (« Lancer et préparer » / « Lancer et pâtisser »).
+  // Sans effet en modification d'un ajustement (on reste sur la fournée).
+  async function validate(destination: 'preparer' | 'patisser' = 'preparer') {
     if (!writeGuard('Création d’une fournée')) return;
     if (!date) {
       dialog.alert('Choisissez une date.');
@@ -459,14 +478,27 @@ export function BatchWidget({
     // pour rien les quantités individuellement modifiées dans l'éditeur.
     const adjustmentChanged = !!editing && (res.factor !== (existingBatch.factor ?? 1) || libelleAjustement(res.label) !== libelleAjustement(existingBatch.adjust_label));
 
-    const dateTxt = new Date(date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const lines = [editing ? `Modifier cette fournée de « ${recipe.title} » pour le ${dateTxt} ?` : `Lancer une fournée de « ${recipe.title} » pour le ${dateTxt} ?`];
-    if (res.label) lines.push(res.label);
-    if (res.factor !== 1) lines.push(`Les quantités seront multipliées par ${fmtNum(res.factor)}.`);
-    if (adjustmentChanged) lines.push('Les quantités individuellement modifiées dans le détail des ingrédients seront réinitialisées selon ce nouvel ajustement.');
-    if (adjustmentChanged && etapesCochees > 0)
-      lines.push(`Attention : ${etapesCochees} étape${etapesCochees > 1 ? 's sont déjà cochées' : ' est déjà cochée'} — les quantités de leurs ingrédients seront recalculées elles aussi.`);
-    if (!(await dialog.confirm(lines.join('\n')))) return;
+    // JEP-436 : plus de confirmation au lancement — les deux boutons disent
+    // ce qui va se passer, et le résumé « Calcul » montre le coefficient.
+    // Elle reste quand on CHANGE l'ajustement d'une fournée existante : ce
+    // geste réinitialise des quantités retouchées à la main.
+    if (adjustmentChanged) {
+      const dateTxt = new Date(date + 'T00:00:00').toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+      const lines = [`Modifier cette fournée de « ${recipe.title} » pour le ${dateTxt} ?`];
+      if (res.label) lines.push(res.label);
+      if (res.factor !== 1) lines.push(`Les quantités seront multipliées par ${fmtNum(res.factor)}.`);
+      lines.push('Les quantités individuellement modifiées dans le détail des ingrédients seront réinitialisées selon ce nouvel ajustement.');
+      if (etapesCochees > 0)
+        lines.push(
+          `Attention : ${etapesCochees} étape${etapesCochees > 1 ? 's sont déjà cochées' : ' est déjà cochée'} — les quantités de leurs ingrédients seront recalculées elles aussi.`,
+        );
+      if (!(await dialog.confirm(lines.join('\n')))) return;
+    }
 
     setBusy(true);
     const supabase = createClient();
@@ -474,7 +506,11 @@ export function BatchWidget({
     if (editing) {
       const { error } = await supabase
         .from('batches')
-        .update({ planned_date: date, notes: notes.trim() || null, ...(adjustmentChanged ? { factor: res.factor, adjust_label: res.label } : {}) })
+        .update({
+          planned_date: date,
+          notes: notes.trim() || null,
+          ...(adjustmentChanged ? { factor: res.factor, adjust_label: res.label } : {}),
+        })
         .eq('id', existingBatch.id);
       if (error) {
         dialog.alert('Erreur : ' + error.message);
@@ -558,11 +594,9 @@ export function BatchWidget({
     close();
     // `busy` reste vrai jusqu'au démontage par la navigation : le spinner doit
     // rester affiché pendant la transition vers la fiche de la fournée.
-    // `mode=preparer` : la fournée qui vient d'être lancée s'ouvre toujours
-    // sur Préparer, jamais sur Pâtisser — même si la date de dégustation est
-    // aujourd'hui, l'ajustement se fait au calme avant de passer aux
-    // fourneaux (cf. BatchView.defaultMode).
-    router.push(`/fournee/${batchRow.id}?mode=preparer`);
+    // Le membre choisit le mode d'ouverture par le bouton de lancement
+    // (JEP-436) : Préparer pour planifier, Pâtisser pour commencer tout de suite.
+    router.push(`/fournee/${batchRow.id}?mode=${destination}`);
   }
 
   // Rendu même panneau fermé (après `close()` en fin de validation) : la
@@ -573,19 +607,31 @@ export function BatchWidget({
   const INPUT = 'border border-outline-variant rounded px-3 py-2 bg-white font-body-md text-on-surface focus:outline-none focus:border-primary';
   const LBL = 'font-label-md text-label-md text-on-surface-variant uppercase tracking-widest text-[10px]';
 
-  // Rappel de la quantité de base de la recette, affiché sous les sélecteurs
-  // d'ajustement pour que le choix (quantité / ingrédient / moule…) se fasse
-  // en connaissance de la production initiale.
-  const qtyInfoBlock = (yInfo?.value || recipe.yield_notes) && (
-    <div className="flex flex-col gap-1">
-      {yInfo?.value && (
-        <span className="font-body-md text-on-surface">
-          <span className={LBL}>Quantité produite par la recette d&apos;origine : </span> {yInfo.value}
-        </span>
-      )}
-      {recipe.yield_notes && <p className="font-body-md text-body-md italic text-on-surface-variant whitespace-pre-line">{recipe.yield_notes}</p>}
-    </div>
-  );
+  // Rendement de la recette d'origine (JEP-436) : une ligne, et le complément
+  // d'informations (souvent une liste de formats) replié dessous — il prenait
+  // tout le haut du panneau, avant même le choix de l'ajustement.
+  const premiereLigneNotes = recipe.yield_notes?.split('\n').find((l) => l.trim()) || '';
+  const qtyInfoBlock =
+    (yInfo?.value || recipe.yield_notes) &&
+    (recipe.yield_notes ? (
+      <details className="group rounded-lg border border-outline-variant bg-white">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 [&::-webkit-details-marker]:hidden">
+          <span className="flex min-w-0 flex-col">
+            <span className="font-body-md text-on-surface">
+              <span className="font-semibold">Recette d&apos;origine</span>
+              {yInfo?.value ? <> : {yInfo.value}</> : null}
+            </span>
+            <span className="line-clamp-1 text-xs text-on-surface-variant group-open:hidden">{premiereLigneNotes}</span>
+          </span>
+          <span className="material-symbols-outlined ml-auto text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+        </summary>
+        <p className="px-3 pb-3 font-body-md text-sm italic text-on-surface-variant whitespace-pre-line">{recipe.yield_notes}</p>
+      </details>
+    ) : (
+      <p className="font-body-md text-on-surface">
+        <span className="font-semibold">Recette d&apos;origine</span> : {yInfo?.value}
+      </p>
+    ));
 
   // Bloc d'ajustement par IA (texte libre → coefficient), partagé entre le mode
   // « dimensions » et le troisième mode « unités » réservé aux administrateurs.
@@ -609,7 +655,7 @@ export function BatchWidget({
           type="button"
           onClick={askAi}
           disabled={aiBusy}
-          className="flex items-center gap-2 bg-secondary text-on-secondary px-5 py-2 rounded-full font-label-md text-label-md hover:shadow-lg transition-all active:scale-95 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-secondary px-5 py-2 font-label-md text-label-md text-on-secondary transition-all hover:shadow-lg active:scale-95 disabled:opacity-60 sm:w-auto"
         >
           <span className={`material-symbols-outlined text-[18px]${aiBusy ? ' animate-spin' : ''}`}>{aiBusy ? 'progress_activity' : 'auto_awesome'}</span>
           Calculer le coefficient avec l&apos;IA
@@ -617,29 +663,48 @@ export function BatchWidget({
       </div>
       {aiMsg != null && (
         <div className="border border-secondary rounded-xl bg-white p-4 flex flex-col gap-3">
-          <p className="font-body-md text-on-surface">{aiMsg}</p>
-          {aiDetail && (aiDetail.propositions.length > 0 || aiDetail.complement) && (
-            <div className="flex flex-col gap-1">
-              {aiDetail.propositions.length === 1 && (
-                <span className="font-body-md text-on-surface">
-                  <span className={LBL}>Quantité produite ajustée </span> {aiDetail.propositions[0]}
-                </span>
-              )}
-              {aiDetail.propositions.length > 1 && (
-                <>
-                  <span className={LBL}>Quantité produite ajustée, au choix :</span>
-                  <ul className="list-disc pl-5 font-body-md text-on-surface">
-                    {aiDetail.propositions.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {aiDetail.complement && <p className="font-body-md text-body-md italic text-on-surface-variant whitespace-pre-line">{aiDetail.complement}</p>}
-              {num(aiCoef) !== aiDetail.coefficient && (
-                <span className="text-xs text-on-surface-variant">Calculé pour le coefficient ×{fmtNum(aiDetail.coefficient)} proposé par l&apos;IA.</span>
-              )}
-            </div>
+          {/* JEP-436 : le raisonnement de l'IA est replié, le coefficient
+              (seul utile pour lancer) reste visible. Sans réponse exploitable
+              (erreur), le message s'affiche tel quel. */}
+          {aiDetail ? (
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center gap-1 font-body-md text-sm text-secondary [&::-webkit-details-marker]:hidden">
+                Explication de l&apos;IA
+                <span className="material-symbols-outlined text-[18px] transition-transform group-open:rotate-180">expand_more</span>
+              </summary>
+              <div className="mt-2 flex flex-col gap-3">
+                <p className="font-body-md text-on-surface">{aiMsg}</p>
+                {aiDetail && (aiDetail.propositions.length > 0 || aiDetail.complement) && (
+                  <div className="flex flex-col gap-1">
+                    {aiDetail.propositions.length === 1 && (
+                      <span className="font-body-md text-on-surface">
+                        <span className={LBL}>Quantité produite ajustée </span> {aiDetail.propositions[0]}
+                      </span>
+                    )}
+                    {aiDetail.propositions.length > 1 && (
+                      <>
+                        <span className={LBL}>Quantité produite ajustée, au choix :</span>
+                        <ul className="list-disc pl-5 font-body-md text-on-surface">
+                          {aiDetail.propositions.map((p) => (
+                            <li key={p}>{p}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                    {aiDetail.complement && (
+                      <p className="font-body-md text-body-md italic text-on-surface-variant whitespace-pre-line">{aiDetail.complement}</p>
+                    )}
+                    {num(aiCoef) !== aiDetail.coefficient && (
+                      <span className="text-xs text-on-surface-variant">
+                        Calculé pour le coefficient ×{fmtNum(aiDetail.coefficient)} proposé par l&apos;IA.
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            </details>
+          ) : (
+            <p className="font-body-md text-on-surface">{aiMsg}</p>
           )}
           {aiCoef && (
             <div className="flex items-end gap-3">
@@ -655,294 +720,413 @@ export function BatchWidget({
     </div>
   );
 
+  // Choix du type d'ajustement (JEP-436) : une liste déroulante native plutôt
+  // que des boutons radio en ligne, qui passaient à la ligne au milieu d'un
+  // libellé sur téléphone ; le système y ouvre sa propre liste, à grandes cibles.
+  const selecteurType = (value: string, onChange: (v: string) => void, options: { value: string; label: string; disabled?: boolean }[]) => (
+    <div className="flex flex-col gap-2">
+      <label htmlFor="plan-type" className={LBL}>
+        Type d&apos;ajustement
+      </label>
+      <select id="plan-type" value={value} onChange={(e) => onChange(e.target.value)} className={`${INPUT} min-h-[46px] w-full sm:max-w-sm`}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value} disabled={o.disabled}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  // Option IA choisie sans le droit : l'option reste listée (le membre sait
+  // que la fonction existe, JEP-130) et mène aux formules.
+  const iaNonInclus = (
+    <p className="rounded-lg border border-outline-variant bg-white px-4 py-3 font-body-md text-sm text-on-surface">
+      <span className="material-symbols-outlined align-middle text-[18px] text-on-surface-variant">lock</span> {iaMessage}{' '}
+      <Link href="/plans" className="text-primary underline">
+        Voir les formules
+      </Link>
+    </p>
+  );
+
+  // Résumé du calcul (JEP-436) : « ×coef → résultat » sur une ligne, détail
+  // replié. Recalculé à chaque rendu, sans alerte (`compute(true)`).
+  const apercu = compute(true);
+  const ajustable =
+    (recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0) || recipe.measure_type === 'mold' || recipe.measure_type === 'dimensions';
+  const resultatApercu =
+    apercu && recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0
+      ? `${fmtNum(Math.round(num(recipe.yield_qty)! * apercu.factor * 100) / 100)} ${UNITS_LBL[recipe.yield_unit || ''] || recipe.yield_unit || ''}`.trim()
+      : null;
+  const calcBlock = ajustable && (
+    <details className="group rounded-lg border border-outline-variant bg-white">
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 font-body-md [&::-webkit-details-marker]:hidden">
+        <span className="text-on-surface-variant">Calcul</span>
+        {apercu ? (
+          <>
+            <span className="font-headline-md text-lg text-primary tabular-nums">×{fmtNum(apercu.factor)}</span>
+            {resultatApercu && <span className="text-on-surface-variant tabular-nums">→ {resultatApercu}</span>}
+          </>
+        ) : (
+          <span className="text-sm italic text-on-surface-variant">à compléter</span>
+        )}
+        <span className="material-symbols-outlined ml-auto text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+      </summary>
+      <div className="flex flex-col gap-1 px-3 pb-3 font-body-md text-sm text-on-surface-variant">
+        {!apercu ? (
+          <span>Complétez l&apos;ajustement pour voir le coefficient appliqué.</span>
+        ) : (
+          <>
+            {apercu.label && <span className="text-on-surface">{apercu.label}</span>}
+            {apercu.moldCoefs ? (
+              <span>
+                Pâtes et glaçages suivent la surface (×
+                {fmtNum(apercu.moldCoefs.surface)}), appareils et crèmes le volume (×
+                {fmtNum(apercu.moldCoefs.volume)}).
+              </span>
+            ) : apercu.factor === 1 ? (
+              <span>Les quantités de la recette d&apos;origine sont gardées.</span>
+            ) : (
+              <span>Toutes les quantités sont multipliées par {fmtNum(apercu.factor)}.</span>
+            )}
+          </>
+        )}
+      </div>
+    </details>
+  );
+
+  const BTN =
+    'flex items-center justify-center rounded-full px-4 py-3 text-center lg:whitespace-nowrap font-label-md text-label-md uppercase leading-snug tracking-[0.12em] transition-all active:scale-95 disabled:opacity-60';
+
   return (
-    <div ref={panelRef} className="mb-12 border border-secondary bg-surface-container-low p-8 rounded-xl">
+    <div ref={panelRef} className="mb-12 rounded-xl border border-secondary bg-surface-container-low p-5 sm:p-8">
       <LoadingOverlay visible={busy} label="Enregistrement de la fournée…" />
       <h3 className="font-headline-md text-primary mb-6 flex items-center gap-3 text-titre-section">
         <span className="material-symbols-outlined">calendar_month</span>
         {editMode && existingBatch ? "Modifier l'ajustement de la fournée" : 'Lancer une fournée'}
         {!(editMode && existingBatch) && <HelpBlockSlot blockKey="fournee.lancer" help={help} className="ml-auto" />}
       </h3>
-      {/* JEP-381 : le même bloc « Retours de mes fournées » que sur la fiche,
-          en tête du panneau, sous le titre (et son picto d'aide). */}
-      {derniereFois && !(editMode && existingBatch) && (
-        <div className="mb-6 empty:hidden">
-          <RetoursAuteur
-            recipeId={recipe.id}
-            etapes={[...(recipe.recipe_steps || [])]
-              .sort((a, b) => (a.order_index || 0) - (b.order_index || 0))
-              .map((st) => ({ id: st.id, title: st.title }))}
-            compact
-          />
-        </div>
-      )}
       {etapesCochees > 0 && (
         <p className="mb-6 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 font-body-md text-sm text-on-surface">
           <span className="material-symbols-outlined text-[18px] text-amber-700">warning</span>
           <span>
-            {etapesCochees} étape{etapesCochees > 1 ? 's sont déjà cochées' : ' est déjà cochée'} dans cette fournée. Changer l&apos;ajustement
-            recalcule aussi les quantités de leurs ingrédients.
+            {etapesCochees} étape
+            {etapesCochees > 1 ? 's sont déjà cochées' : ' est déjà cochée'} dans cette fournée. Changer l&apos;ajustement recalcule aussi les quantités de
+            leurs ingrédients.
           </span>
         </p>
       )}
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <label className={LBL} htmlFor="plan-date">
-            Date de dégustation
-          </label>
-          <input id="plan-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={INPUT} style={{ width: '10rem', maxWidth: '100%' }} />
-        </div>
-
-        {/* Rappel de la production d'origine, au-dessus du choix d'ajustement */}
-        {((recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0) || recipe.measure_type === 'mold' || recipe.measure_type === 'dimensions') && qtyInfoBlock}
-
-        {/* Ajustement selon le type de mesure */}
-        {recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0 && (
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap gap-6">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="umode" checked={uMode === 'qty'} onChange={() => setUMode('qty')} /> Ajuster par quantité produite
-              </label>
-              {numeric.length > 0 && (
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="umode" checked={uMode === 'ing'} onChange={() => setUMode('ing')} /> Ajuster par quantité d&apos;un ingrédient
-                </label>
-              )}
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="umode" checked={uMode === 'coef'} onChange={() => setUMode('coef')} /> Saisir le coefficient
-              </label>
-              {!peutAjusterIA ? (
-                // Sans le droit, il n'y a pas de contrôle à conserver : un
-                // radio mort n'offre aucune issue. Le repère prend sa place
-                // et mène aux formules.
-                <LockedAction label="Ajuster les quantités par IA" message={iaMessage}>
-                  Ajuster les quantités par IA
-                </LockedAction>
-              ) : (
-                <LockedHint message={iaMessage} active={iaEpuise}>
-                  <label className={`flex items-center gap-2${iaEpuise ? ' cursor-not-allowed opacity-50' : ' cursor-pointer'}`}>
-                    <input type="radio" name="umode" checked={uMode === 'ia'} onChange={() => setUMode('ia')} disabled={iaEpuise} />
-                    <span className="flex items-center gap-1">
-                      <span className={`material-symbols-outlined text-[18px]${iaEpuise ? '' : ' text-primary'}`}>
-                        {iaEpuise ? 'block' : 'auto_awesome'}
-                      </span>
-                      {libelleIA}
-                    </span>
-                  </label>
-                </LockedHint>
-              )}
-            </div>
-            {uMode === 'ia' ? (
-              aiBlock
-            ) : uMode === 'coef' ? (
-              coefBlock
-            ) : uMode === 'qty' ? (
-              <div className="flex items-end gap-3">
-                <div className="flex flex-col gap-2">
-                  <label className={LBL}>Quantité à produire</label>
-                  <input type="number" min={0} step="any" value={qty} onChange={(e) => setQty(e.target.value)} className={INPUT} style={{ width: '8rem' }} />
-                </div>
-                <span className="font-body-md text-on-surface-variant pb-2">{UNITS_LBL[recipe.yield_unit || ''] || recipe.yield_unit || ''}</span>
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-end gap-4">
-                <div className="flex min-w-0 max-w-full flex-col gap-2">
-                  <label className={LBL}>Ingrédient</label>
-                  <select
-                    value={ingIdx}
-                    onChange={(e) => {
-                      const i = Number(e.target.value);
-                      setIngIdx(i);
-                      const enFournee = editMode && existingBatch ? quantiteDansFournee(existingBatch, numeric[i]) : null;
-                      setIngQty(String(enFournee ?? (num(numeric[i]?.qty) || '')));
-                    }}
-                    className={`${INPUT} max-w-full`}
-                    style={{ minWidth: 'min(14rem, 100%)' }}
-                  >
-                    {numeric.map((m, i) => (
-                      <option key={i} value={i}>
-                        {m.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label className={LBL}>Quantité disponible</label>
-                  <input type="number" min={0} step="any" value={ingQty} onChange={(e) => setIngQty(e.target.value)} className={INPUT} style={{ width: '8rem' }} />
-                </div>
-                <span className="font-body-md text-on-surface-variant pb-2">{numeric[ingIdx]?.unit || ''}</span>
-                {editMode && existingBatch && numeric[ingIdx] && (
-                  <p className="w-full font-body-md text-xs italic text-on-surface-variant">
-                    Recette d&apos;origine : {fmtNum(num(numeric[ingIdx].qty) || 0)} {numeric[ingIdx].unit || ''}
-                  </p>
-                )}
-              </div>
-            )}
+      {/* Une seule colonne à toute largeur (JEP-436) : l'origine et le calcul sont des
+          volets comme les autres, jamais une colonne latérale (illisible dès qu'il y a
+          beaucoup de formats). */}
+      <div>
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <label className={LBL} htmlFor="plan-date">
+              Date de dégustation
+            </label>
+            <input
+              id="plan-date"
+              type="date"
+              min={today}
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={INPUT}
+              style={{ width: '10rem', maxWidth: '100%' }}
+            />
           </div>
-        )}
 
-        {recipe.measure_type === 'mold' && (
-          <div className="flex flex-col gap-4">
-            {/* Le groupe entier était masqué sans le droit — donc aussi le
-                mode « par moule », pourtant ouvert à tous : le membre ne
-                voyait aucun choix, et surtout aucune trace du mode IA
-                (JEP-130). */}
-            <div className="flex flex-wrap gap-6">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="mmode" checked={mMode === 'mold'} onChange={() => setMMode('mold')} /> Ajuster par moule
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="mmode" checked={mMode === 'coef'} onChange={() => setMMode('coef')} /> Saisir le coefficient
-              </label>
-              {!peutAjusterIA ? (
-                <LockedAction label="Ajuster les quantités par IA" message={iaMessage}>
-                  Ajuster les quantités par IA
-                </LockedAction>
-              ) : (
-                <LockedHint message={iaMessage} active={iaEpuise}>
-                  <label className={`flex items-center gap-2${iaEpuise ? ' cursor-not-allowed opacity-50' : ' cursor-pointer'}`}>
-                    <input type="radio" name="mmode" checked={mMode === 'ia'} onChange={() => setMMode('ia')} disabled={iaEpuise} />
-                    <span className="flex items-center gap-1">
-                      <span className={`material-symbols-outlined text-[18px]${iaEpuise ? '' : ' text-primary'}`}>
-                        {iaEpuise ? 'block' : 'auto_awesome'}
-                      </span>
-                      {libelleIA}
-                    </span>
-                  </label>
-                </LockedHint>
+          {/* Rappel de la production d'origine, au-dessus du choix d'ajustement
+            (dans la colonne de droite sur ordinateur). */}
+          {ajustable && qtyInfoBlock}
+
+          {/* Ajustement selon le type de mesure */}
+          {recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0 && (
+            <div className="flex flex-col gap-4">
+              {selecteurType(
+              uMode,
+              (v) => {
+                setUMode(v as typeof uMode);
+                // Premier ingrédient présélectionné : sa quantité de la recette sert de
+                // point de départ (JEP-436), sans écraser une saisie déjà faite.
+                if (v === 'ing' && !ingQty) setIngQty(String(num(numeric[ingIdx]?.qty) || ''));
+              },
+              [
+                { value: 'qty', label: 'Quantité à produire' },
+                ...(numeric.length > 0
+                  ? [
+                      {
+                        value: 'ing',
+                        label: "D'après un ingrédient disponible",
+                      },
+                    ]
+                  : []),
+                { value: 'coef', label: 'Coefficient saisi' },
+                {
+                  value: 'ia',
+                  label: optionIA,
+                  disabled: iaEpuise && uMode !== 'ia',
+                },
+              ]
               )}
-            </div>
-            {mMode === 'ia' ? (
-              aiBlock
-            ) : mMode === 'coef' ? (
-              coefBlock
-            ) : (
-              <div className="flex flex-col gap-3" style={{ maxWidth: '32rem' }}>
-                <div className="flex flex-wrap items-end gap-4">
-                  <div className="flex flex-col gap-1">
-                    <label className={LBL}>Nombre</label>
-                    <input type="number" min={1} value={moldCount} onChange={(e) => setMoldCount(e.target.value)} className={INPUT} style={{ width: '6rem' }} />
-                  </div>
-                  <select
-                    value={targetType}
-                    onChange={(e) => {
-                      setTargetType(e.target.value);
-                      setDims({});
-                    }}
-                    className={`${INPUT} min-w-0 max-w-full flex-1`}
-                    style={{ minWidth: 'min(220px, 100%)' }}
-                  >
-                    <option value="">{moldSummary ? `Moule de la recette — ${moldSummary}` : 'Moule de la recette'}</option>
-                    {moldTypes.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="flex flex-wrap gap-4 items-end">
-                  {(MOLD_FORME_DIMS[targetForme || ''] || []).map((k) => (
-                    <div key={k} className="flex flex-col">
-                      <label className={LBL}>{DIM_LABELS[k] || k}</label>
-                      <div className="flex items-baseline gap-2">
-                        <input type="number" min={0} step="any" value={dims[k] || ''} onChange={(e) => setDims((p) => ({ ...p, [k]: e.target.value }))} className={INPUT} style={{ width: '6.5rem' }} />
-                        <span className="text-sm text-on-surface-variant">cm</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-on-surface-variant">
-                  Indiquez le nombre et les dimensions visés : les quantités seront recalculées (pâte et glaçage selon la
-                  surface, appareil selon le volume).
-                </p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {recipe.measure_type === 'dimensions' && (
-          <div className="flex flex-col gap-4">
-            {dimensionsIADispo && (
-              <div className="flex flex-wrap gap-6">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="dmode" checked={dMode === 'manuel'} onChange={() => setDMode('manuel')} /> Ajustement manuel
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="radio" name="dmode" checked={dMode === 'ia'} onChange={() => setDMode('ia')} />
-                  <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[18px] text-primary">auto_awesome</span>
-                    Ajustement par IA
-                  </span>
-                </label>
-              </div>
-            )}
-            {dimensionsParIA ? (
-              aiBlock
-            ) : (
-              // Sans le droit, ou le droit mais quota épuisé, le coefficient
-              // manuel est le SEUL mode d'ajustement de ce type de recette
-              // (§9, docs/abonnements.md) ; avec le droit, c'est le choix
-              // « manuel » du radio.
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-end gap-3">
+              {uMode === 'ia' ? (
+                peutAjusterIA ? (
+                  aiBlock
+                ) : (
+                  iaNonInclus
+                )
+              ) : uMode === 'coef' ? (
+                coefBlock
+              ) : uMode === 'qty' ? (
+                <div className="flex items-end gap-3">
                   <div className="flex flex-col gap-2">
-                    <label className={`${LBL} whitespace-nowrap`}>Coefficient d&apos;ajustement</label>
-                    <input type="number" min={0} step="any" value={aiCoef} onChange={(e) => setAiCoef(e.target.value)} className={INPUT} style={{ width: '8rem' }} />
+                    <label className={LBL}>Quantité à produire</label>
+                    <input type="number" min={0} step="any" value={qty} onChange={(e) => setQty(e.target.value)} className={INPUT} style={{ width: '8rem' }} />
                   </div>
-                  <span className="text-xs text-on-surface-variant pb-2 whitespace-nowrap">Laissez vide pour garder la recette telle quelle.</span>
+                  <span className="font-body-md text-on-surface-variant pb-2">{UNITS_LBL[recipe.yield_unit || ''] || recipe.yield_unit || ''}</span>
                 </div>
-                {!dimensionsIADispo && (
+              ) : (
+                <div className="flex flex-wrap items-end gap-4">
+                  <div className="flex min-w-0 max-w-full flex-col gap-2">
+                    <label className={LBL}>Ingrédient</label>
+                    <select
+                      value={ingIdx}
+                      onChange={(e) => {
+                        const i = Number(e.target.value);
+                        setIngIdx(i);
+                        const enFournee = editMode && existingBatch ? quantiteDansFournee(existingBatch, numeric[i]) : null;
+                        setIngQty(String(enFournee ?? (num(numeric[i]?.qty) || '')));
+                      }}
+                      className={`${INPUT} max-w-full`}
+                      style={{ minWidth: 'min(14rem, 100%)' }}
+                    >
+                      {numeric.map((m, i) => (
+                        <option key={i} value={i}>
+                          {m.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className={LBL}>Quantité disponible</label>
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      value={ingQty}
+                      onChange={(e) => setIngQty(e.target.value)}
+                      className={INPUT}
+                      style={{ width: '8rem' }}
+                    />
+                  </div>
+                  <span className="font-body-md text-on-surface-variant pb-2">{numeric[ingIdx]?.unit || ''}</span>
+                  {editMode && existingBatch && numeric[ingIdx] && (
+                    <p className="w-full font-body-md text-xs italic text-on-surface-variant">
+                      Recette d&apos;origine : {fmtNum(num(numeric[ingIdx].qty) || 0)} {numeric[ingIdx].unit || ''}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {recipe.measure_type === 'mold' && (
+            <div className="flex flex-col gap-4">
+              {selecteurType(mMode, (v) => setMMode(v as typeof mMode), [
+                { value: 'mold', label: 'Par moule' },
+                { value: 'coef', label: 'Coefficient saisi' },
+                {
+                  value: 'ia',
+                  label: optionIA,
+                  disabled: iaEpuise && mMode !== 'ia',
+                },
+              ])}
+              {mMode === 'ia' ? (
+                peutAjusterIA ? (
+                  aiBlock
+                ) : (
+                  iaNonInclus
+                )
+              ) : mMode === 'coef' ? (
+                coefBlock
+              ) : (
+                <div className="flex flex-col gap-3" style={{ maxWidth: '32rem' }}>
+                  <div className="flex flex-wrap items-end gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label className={LBL}>Nombre</label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={moldCount}
+                        onChange={(e) => setMoldCount(e.target.value)}
+                        className={INPUT}
+                        style={{ width: '6rem' }}
+                      />
+                    </div>
+                    <select
+                      value={targetType}
+                      onChange={(e) => {
+                        setTargetType(e.target.value);
+                        setDims({});
+                      }}
+                      className={`${INPUT} min-w-0 max-w-full flex-1`}
+                      style={{ minWidth: 'min(220px, 100%)' }}
+                    >
+                      <option value="">{moldSummary ? `Moule de la recette — ${moldSummary}` : 'Moule de la recette'}</option>
+                      {moldTypes.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="flex flex-wrap gap-4 items-end">
+                    {(MOLD_FORME_DIMS[targetForme || ''] || []).map((k) => (
+                      <div key={k} className="flex flex-col">
+                        <label className={LBL}>{DIM_LABELS[k] || k}</label>
+                        <div className="flex items-baseline gap-2">
+                          <input
+                            type="number"
+                            min={0}
+                            step="any"
+                            value={dims[k] || ''}
+                            onChange={(e) => setDims((p) => ({ ...p, [k]: e.target.value }))}
+                            className={INPUT}
+                            style={{ width: '6.5rem' }}
+                          />
+                          <span className="text-sm text-on-surface-variant">cm</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   <p className="text-xs text-on-surface-variant">
-                    {iaEpuise ? (
-                      <>Crédits IA épuisés ce mois-ci ({quotaIA?.usage ?? quotaIA?.limit}/{quotaIA?.limit}) — ils se renouvellent à la prochaine période.</>
-                    ) : (
-                      <>
-                        Ajustement automatique par IA non inclus dans votre formule —{' '}
-                        <Link href="/plans" className="text-primary underline">
-                          voir les formules
-                        </Link>
-                        .
-                      </>
-                    )}
+                    Indiquez le nombre et les dimensions visés : les quantités seront recalculées (pâte et glaçage selon la surface, appareil selon le volume).
                   </p>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+                </div>
+              )}
+            </div>
+          )}
 
-        <div className="flex flex-col gap-2">
-          <label className={LBL} htmlFor="plan-notes">
-            Commentaire
-          </label>
-          <textarea
-            id="plan-notes"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            rows={3}
-            className={INPUT}
-            placeholder="Une note personnelle sur cette fournée…"
-          />
+          {recipe.measure_type === 'dimensions' && (
+            <div className="flex flex-col gap-4">
+              {dimensionsIADispo &&
+                selecteurType(dMode, (v) => setDMode(v as typeof dMode), [
+                  { value: 'manuel', label: 'Coefficient saisi' },
+                  { value: 'ia', label: optionIA },
+                ])}
+              {dimensionsParIA ? (
+                aiBlock
+              ) : (
+                // Sans le droit, ou le droit mais quota épuisé, le coefficient
+                // manuel est le SEUL mode d'ajustement de ce type de recette
+                // (§9, docs/abonnements.md) ; avec le droit, c'est le choix
+                // « manuel » du radio.
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-end gap-3">
+                    <div className="flex flex-col gap-2">
+                      <label className={`${LBL} whitespace-nowrap`}>Coefficient d&apos;ajustement</label>
+                      <input
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={aiCoef}
+                        onChange={(e) => setAiCoef(e.target.value)}
+                        className={INPUT}
+                        style={{ width: '8rem' }}
+                      />
+                    </div>
+                    <span className="text-xs text-on-surface-variant pb-2 whitespace-nowrap">Laissez vide pour garder la recette telle quelle.</span>
+                  </div>
+                  {!dimensionsIADispo && (
+                    <p className="text-xs text-on-surface-variant">
+                      {iaEpuise ? (
+                        <>
+                          Crédits IA épuisés ce mois-ci ({quotaIA?.usage ?? quotaIA?.limit}/{quotaIA?.limit}) — ils se renouvellent à la prochaine période.
+                        </>
+                      ) : (
+                        <>
+                          Ajustement automatique par IA non inclus dans votre formule —{' '}
+                          <Link href="/plans" className="text-primary underline">
+                            voir les formules
+                          </Link>
+                          .
+                        </>
+                      )}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {calcBlock}
+
+          {notesOuvertes ? (
+            <div className="flex flex-col gap-2">
+              <label className={LBL} htmlFor="plan-notes">
+                Commentaire
+              </label>
+              <textarea
+                id="plan-notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                rows={3}
+                className={INPUT}
+                placeholder="Une note personnelle sur cette fournée…"
+                autoFocus={!notes}
+              />
+            </div>
+          ) : (
+            <button type="button" onClick={() => setNotesOuvertes(true)} className="self-start font-body-md text-sm text-secondary hover:underline">
+              + Ajouter un commentaire
+            </button>
+          )}
+
         </div>
 
-        <div className="flex items-center gap-4 flex-wrap pt-2">
-          <button
-            type="button"
-            onClick={validate}
-            disabled={busy}
-            className="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md text-label-md uppercase tracking-[0.15em] hover:shadow-xl active:scale-95 transition-all disabled:opacity-60"
-          >
-            {editMode && existingBatch ? 'Enregistrer les modifications' : 'Lancer la fournée'}
-          </button>
-          <button
-            type="button"
-            onClick={close}
-            className="border border-outline px-6 py-3 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors"
-          >
-            Annuler
-          </button>
         </div>
+
+      {/* Boutons de lancement (JEP-436) : sur toute la largeur du panneau, les trois
+          tiennent sur une seule ligne dès 1024 px. */}
+    {editMode && existingBatch ? (
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onClick={() => validate()} disabled={busy} className={`${BTN} bg-primary px-8 text-on-primary hover:shadow-xl`}>
+          Enregistrer les modifications
+        </button>
+        <button
+          type="button"
+          onClick={close}
+          className="rounded-full border border-outline px-6 py-3 font-label-md text-label-md text-on-surface-variant transition-colors hover:bg-surface-container"
+        >
+          Annuler
+        </button>
       </div>
+    ) : (
+      // Deux destinations, même largeur, toujours affichées (JEP-436).
+      // Sous 1024 px : deux boutons côte à côte, « Annuler » en lien dessous.
+      // Dès `lg` : trois boutons de même hauteur sur une rangée. Toujours centrés.
+      <div className="mt-6 flex flex-col items-center gap-2 lg:flex-row lg:flex-nowrap lg:justify-center lg:gap-3">
+        <div className="grid w-full max-w-md grid-cols-2 gap-3 lg:contents">
+          <button type="button" onClick={() => validate('preparer')} disabled={busy} className={`${BTN} bg-primary text-on-primary hover:shadow-xl`}>
+            Lancer et préparer
+          </button>
+          <button
+            type="button"
+            onClick={() => validate('patisser')}
+            disabled={busy}
+            className={`${BTN} border border-outline bg-white text-on-surface hover:bg-surface-container`}
+          >
+            Lancer et pâtisser
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={close}
+          className="px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline lg:flex lg:items-center lg:justify-center lg:rounded-full lg:border lg:border-outline lg:px-6 lg:py-3 lg:font-label-md lg:text-label-md lg:uppercase lg:tracking-[0.12em] lg:no-underline lg:transition-colors lg:hover:bg-surface-container lg:hover:no-underline">
+          Annuler
+        </button>
+      </div>
+    )}
     </div>
   );
 }
