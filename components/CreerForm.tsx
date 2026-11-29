@@ -48,6 +48,7 @@ import {
   ajouterNoteAvance,
   ajouterTexte,
   champsVides,
+  complementPossible,
   coutCompletion,
   ligneIngredient,
   minutes,
@@ -1356,6 +1357,10 @@ export function CreerForm({
     titre: title.trim(),
     description: description.trim(),
     rendement: qtyAmount ? `${qtyAmount} ${qtyUnit === 'unite' ? 'unité(s)' : qtyUnit}` : '',
+    // Complément sur les quantités (JEP-438) : seulement pour un rendement en poids ou en volume.
+    complement: yieldNotes.trim(),
+    rendementQte: measure === 'units' ? qtyAmount.trim() : '',
+    rendementUnite: measure === 'units' ? qtyUnit : '',
     etapes: steps.map((st) => ({
       titre: st.title.trim(),
       texte: (st.subSteps ? st.subSteps.filter((x) => x.trim()).join('\n') : st.description).trim(),
@@ -1368,6 +1373,7 @@ export function CreerForm({
     conseils: tips.trim(),
     degustation: servingAdvice.trim(),
   };
+  const complementIAPossible = complementPossible(recetteIA);
   const completionIA = redactionIA ? champsVides(recetteIA) : null;
   const [completionOuverte, setCompletionOuverte] = useState(false);
 
@@ -1378,6 +1384,7 @@ export function CreerForm({
       if (p.champ === 'description') setDescription((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'conseils') setTips((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'degustation') setServingAdvice((v) => ajouterTexte(v, p.texte));
+      else if (p.champ === 'complement' && p.possible !== false) setYieldNotes((v) => ajouterTexte(v, p.texte));
     }
     const parEtape = ps.filter((p) => p.etape != null);
     if (parEtape.length) {
@@ -1919,10 +1926,16 @@ export function CreerForm({
               </div>
             )}
 
+            <ZoneRedaction cible={{ champ: 'complement' }} valeur={yieldNotes} onAppliquer={setYieldNotes}>
+              {(boutonIA, panneauIA) => (
             <div className="mt-6">
-              <label className="font-label-md text-label-md text-outline uppercase mb-2 block">
-                Complément d&apos;informations sur les quantités
-              </label>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <label className="font-label-md text-label-md text-outline uppercase block">
+                  Complément d&apos;informations sur les quantités
+                </label>
+                {/* JEP-438 : proposé seulement pour un rendement en poids ou en volume. */}
+                {complementIAPossible && boutonIA}
+              </div>
               <textarea
                 ref={autoGrow}
                 value={yieldNotes}
@@ -1934,7 +1947,10 @@ export function CreerForm({
                 placeholder="Précisions utiles à un ajustement des quantités par IA (ex : le moule est rempli aux 3/4, prévoir une marge de fonçage…)"
                 rows={3}
               />
+              {complementIAPossible && panneauIA}
             </div>
+              )}
+            </ZoneRedaction>
           </div>
         </section>
 

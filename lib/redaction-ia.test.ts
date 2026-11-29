@@ -4,6 +4,7 @@ import {
   ajouterTexte,
   champsVides,
   cibleValide,
+  complementPossible,
   coutCompletion,
   lireCible,
   normaliserPropositions,
@@ -193,5 +194,51 @@ describe('mise en texte', () => {
     expect(estChampConservation({ champ: 'avance_etape', etape: 0 })).toBe(true);
     expect(estChampConservation({ champ: 'conseil_etape', etape: 0 })).toBe(false);
     expect(estChampConservation({ champ: 'conseils' })).toBe(false);
+  });
+});
+
+// JEP-438 — complément d'informations sur les quantités
+describe('complément sur les quantités (JEP-438)', () => {
+  const poids = (qte: string, unite: string, p: Partial<RecetteRedaction> = {}) =>
+    recette({ rendementQte: qte, rendementUnite: unite, ...p });
+
+  it('possible seulement pour un rendement en poids ou en volume', () => {
+    expect(complementPossible(poids('500', 'g'))).toBe(true);
+    expect(complementPossible(poids('1,2', 'kg'))).toBe(true);
+    expect(complementPossible(poids('1', 'l'))).toBe(true);
+    // pièces, unités, personnes : exclus ; moule / dimensions : rendement vide
+    expect(complementPossible(poids('30', 'unite'))).toBe(false);
+    expect(complementPossible(poids('6', 'pers'))).toBe(false);
+    expect(complementPossible(recette())).toBe(false);
+    expect(complementPossible(poids('', 'g'))).toBe(false);
+    expect(complementPossible(poids('0', 'g'))).toBe(false);
+  });
+  it('cibleValide refuse le champ pour une recette hors poids / volume', () => {
+    expect(cibleValide(poids('500', 'g'), { champ: 'complement' })).toBe(true);
+    expect(cibleValide(poids('30', 'unite'), { champ: 'complement' })).toBe(false);
+    expect(cibleValide(poids('500', 'g'), { champ: 'complement', etape: 0 })).toBe(false);
+  });
+  it('champsVides ne propose le complément que si possible et vide', () => {
+    const cles = (r: RecetteRedaction) => champsVides(r).cibles.map((c) => c.champ);
+    expect(cles(poids('500', 'g'))).toContain('complement');
+    expect(cles(poids('500', 'g', { complement: 'déjà écrit' }))).not.toContain('complement');
+    expect(cles(poids('3', 'unite'))).not.toContain('complement');
+  });
+  it('normaliserRecette borne les nouveaux champs', () => {
+    const r = normaliserRecette({ titre: 'Ganache', complement: 'x'.repeat(3000), rendementQte: '500', rendementUnite: 'g' });
+    expect(r?.complement).toHaveLength(2000);
+    expect(r?.rendementUnite).toBe('g');
+  });
+  it('« rien à ajouter » est une réponse, pas un échec', () => {
+    const cibles = [{ champ: 'complement' as const }];
+    expect(normaliserPropositions({ propositions: [{ champ: 'complement', texte: '', possible: false }] }, cibles)).toEqual([
+      { champ: 'complement', possible: false, texte: '' },
+    ]);
+    expect(normaliserPropositions({ propositions: [{ champ: 'complement', texte: '' }] }, cibles)).toEqual([]);
+    expect(normaliserPropositions({ propositions: [{ champ: 'complement', texte: ' ≈ 450 g utilisables ' }] }, cibles)[0].texte).toBe('≈ 450 g utilisables');
+  });
+  it('passe par le modèle fort et l’invite cite le champ', () => {
+    expect(estChampConservation({ champ: 'complement' })).toBe(true);
+    expect(buildRedaction(poids('500', 'g'), [{ champ: 'complement' }])).toContain('"champ": "complement"');
   });
 });
