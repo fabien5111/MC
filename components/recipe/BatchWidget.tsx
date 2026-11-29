@@ -1087,10 +1087,10 @@ export function BatchWidget({
             </div>
           ) : (
             // Deux destinations, même largeur, toujours affichées (JEP-436).
-            // Téléphone : deux boutons côte à côte, « Annuler » en lien dessous.
-            // Dès `sm` : trois boutons de même hauteur sur une rangée centrée.
-            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
-              <div className="grid grid-cols-2 gap-3 sm:contents">
+            // Sous 1024 px : deux boutons côte à côte, « Annuler » en lien dessous.
+            // Dès `lg` : trois boutons de même hauteur sur une rangée. Toujours centrés.
+            <div className="flex flex-col items-center gap-2 pt-2 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-3">
+              <div className="grid w-full max-w-md grid-cols-2 gap-3 lg:contents">
                 <button type="button" onClick={() => validate('preparer')} disabled={busy} className={`${BTN} bg-primary text-on-primary hover:shadow-xl`}>
                   Lancer et préparer
                 </button>
@@ -1106,8 +1106,7 @@ export function BatchWidget({
               <button
                 type="button"
                 onClick={close}
-                className="self-start px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline sm:flex sm:items-center sm:justify-center sm:self-auto sm:rounded-full sm:border sm:border-outline sm:px-6 sm:py-3 sm:font-label-md sm:text-label-md sm:uppercase sm:tracking-[0.12em] sm:no-underline sm:transition-colors sm:hover:bg-surface-container sm:hover:no-underline"
-              >
+                className="px-1 py-1 font-body-md text-sm text-on-surface-variant hover:underline lg:flex lg:items-center lg:justify-center lg:rounded-full lg:border lg:border-outline lg:px-6 lg:py-3 lg:font-label-md lg:text-label-md lg:uppercase lg:tracking-[0.12em] lg:no-underline lg:transition-colors lg:hover:bg-surface-container lg:hover:no-underline">
                 Annuler
               </button>
             </div>
