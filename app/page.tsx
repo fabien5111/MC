@@ -249,7 +249,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
                   <h1 className="font-headline-md text-headline-md text-primary mb-6 leading-tight">
                     {featured.title}
                   </h1>
-                  <p className="font-body-md text-on-surface-variant mb-8 leading-relaxed">
+                  <p className="font-body-md text-on-surface-variant mb-8 leading-relaxed text-justify hyphens-auto">
                     {featured.description || ''}
                   </p>
                   <div className="flex flex-wrap gap-8 mb-10">
