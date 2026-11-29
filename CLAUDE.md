@@ -3867,9 +3867,14 @@ invite : `lib/ai/redaction.ts` ; route : `POST /api/recette/rediger` ;
 composants : `components/redaction/RedactionIA.tsx` (`ZoneRedaction` rend le bouton et le panneau de relecture séparément : le bouton va dans l'en-tête du champ, y compris dans un `<summary>` — son clic rouvre le volet sans le basculer —, le panneau sous le champ) ; droit et solde lus par la
 page : `etatRedaction` (`lib/redaction-ia-data.ts`).
 
-- **Coût** (`lib/credits-ia.ts`) : 1 crédit par champ (`redaction_champ`) ;
-  « Compléter » (`redaction_completion`) = 1 crédit par tranche de 3 champs
-  vides, 2 au minimum, au plus 12 étapes par appel. **Le serveur recompte les
+- **Coût** (`lib/credits-ia.ts`) : **suit le modèle qui rédige le champ**
+  (JEP-438, 29/11/2026) — 1 crédit pour un champ du modèle rapide (description,
+  conseils de la recette, conseils d'une étape), **2 pour un champ du modèle fort**
+  (dégustation et conservation, préparation à l'avance, complément sur les
+  quantités : `CHAMPS_MODELE_FORT`, liste unique dont `estChampConservation` déduit le
+  modèle appelé — prix et modèle ne peuvent pas diverger). « Compléter »
+  (`redaction_completion`) **additionne le coût de chaque champ vide** (plus de
+  tranche de 3 ni de minimum), au plus 12 étapes par appel. **Le serveur recompte les
   champs vides** sur la recette reçue (`champsVides`) : le navigateur ne peut
   pas payer moins en en annonçant moins. Modèle `IMPORT_MODEL` (Haiku).
   Crédits rendus si l'appel échoue. Coût à remesurer sur `ai_usage`
@@ -3902,8 +3907,7 @@ page : `etatRedaction` (`lib/redaction-ia-data.ts`).
   `IMPORT_MODEL` (Haiku) : une durée fausse peut rendre malade, et ces champs sont le
   plus souvent vides (le modèle raisonne seul) ou à vérifier. Un appel par groupe, en
   parallèle ; un groupe en échec n'annule pas l'autre (crédits rendus seulement si rien
-  n'est revenu). **Coût inchangé : 1 crédit par champ**, à remesurer sur `ai_usage` (grille
-  à relever si l'écart pèse). **Ce que l'auteur a écrit PRIME** : une durée déjà écrite
+  n'est revenu). **Coût : 2 crédits par champ du modèle fort** (JEP-438, cf. « Coût » ci-dessus), à remesurer sur `ai_usage`. **Ce que l'auteur a écrit PRIME** : une durée déjà écrite
   n'est jamais raccourcie ni contredite, et la note de préparation à l'avance n'est pas
   « complétée » (l'IA la reprend telle quelle) ; la prudence « durée la plus courte » ne vaut
   que pour une durée que l'IA doit proposer elle-même. Cause du décalage avec la compétence
@@ -3918,7 +3922,7 @@ page : `etatRedaction` (`lib/redaction-ia-data.ts`).
   consigne `avance_etape` demande désormais une durée prudente mais réaliste pour le type
   de préparation, le contenant (hermétique, filmé au contact) et la congélation si elle
   convient. La prudence reste : « la plus courte des durées réalistes », jamais le repos.
-- **Complément d'informations sur les quantités** (JEP-438, 29/11/2026) : sixième champ (`complement`, `yield_notes`), dans `/creer` et la relecture d'import, pas dans le mode projet. **Proposé seulement pour un rendement « Par nombre d'unités / poids » en g, kg, ml, cl ou l** (`complementPossible`, `lib/redaction-ia.ts`, qui réutilise `uniteMasseVolume`) : pièces, unités, personnes, moule et dimensions sont exclus — un moule se règle par les ajustements de fournée (moule, IA), qu'un texte figé doublerait et contredirait. La **route revérifie** (`cibleValide`, `champsVides`) d'après `rendementQte` / `rendementUnite` envoyés : le navigateur masque le bouton, il ne décide pas. L'IA y donne la masse UTILISABLE (nette de la perte de réalisation) puis des utilisations chiffrées par format, ou « rien de pertinent » (`possible: false`, réponse affichée, rien à ajouter, crédit débité). **Modèle fort** (`REDACTION_CONSERVATION_MODEL`, Sonnet) comme la conservation (`estChampConservation`) ; 1 crédit, comme les autres champs ; invite v5. Aucune migration : action `redaction_champ` existante.
+- **Complément d'informations sur les quantités** (JEP-438, 29/11/2026) : sixième champ (`complement`, `yield_notes`), dans `/creer` et la relecture d'import, pas dans le mode projet. **Proposé seulement pour un rendement « Par nombre d'unités / poids » en g, kg, ml, cl ou l** (`complementPossible`, `lib/redaction-ia.ts`, qui réutilise `uniteMasseVolume`) : pièces, unités, personnes, moule et dimensions sont exclus — un moule se règle par les ajustements de fournée (moule, IA), qu'un texte figé doublerait et contredirait. La **route revérifie** (`cibleValide`, `champsVides`) d'après `rendementQte` / `rendementUnite` envoyés : le navigateur masque le bouton, il ne décide pas. L'IA y donne la masse UTILISABLE (nette de la perte de réalisation) puis des utilisations chiffrées par format, ou « rien de pertinent » (`possible: false`, réponse affichée, rien à ajouter, crédit débité). **Modèle fort** (`REDACTION_CONSERVATION_MODEL`, Sonnet) comme la conservation (`estChampConservation`) ; 2 crédits (modèle fort) ; invite v5. Aucune migration : action `redaction_champ` existante.
 - **Le contexte envoyé** est la recette telle qu'elle est À L'ÉCRAN (titre,
   rendement, étapes, ingrédients, temps, textes déjà saisis) — un champ déjà
   rempli est COMPLÉTÉ, sans répétition. Mode projet : la recette de la page lit

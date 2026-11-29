@@ -16,7 +16,7 @@ import { callClaude, parseStrictJson, IMPORT_MODEL, REDACTION_CONSERVATION_MODEL
 import { buildRedaction, estChampConservation, jetonsMax, VERSION_INVITE_REDACTION } from '@/lib/ai/redaction';
 import { collecteurAppelsIa, enregistrerAppelsIa } from '@/lib/ai/usage-log';
 import { estRefusCredits, reserverCredits } from '@/lib/quota-route';
-import { COUT_REDACTION_CHAMP, coutCompletion } from '@/lib/credits-ia';
+import { coutChamp, coutCompletion } from '@/lib/credits-ia';
 import { refusSiCompteBloque } from '@/lib/moderation-route';
 import {
   champsVides,
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
   }
 
   const action = tout ? 'redaction_completion' : 'redaction_champ';
-  const cout = tout ? coutCompletion(cibles.length) : COUT_REDACTION_CHAMP;
+  const cout = tout ? coutCompletion(cibles.map((c) => c.champ)) : coutChamp(cibles[0].champ);
   const quota = await reserverCredits(user.id, action, cout, {
     detail: { champs: cibles.length, invite: VERSION_INVITE_REDACTION },
   });

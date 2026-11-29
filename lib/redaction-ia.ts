@@ -4,8 +4,8 @@
 // geste (« Ajouter », « Remplacer », ou « Ajouter la sélection »). Deux usages,
 // une seule route (`POST /api/recette/rediger`) :
 //   - un CHAMP à la fois (bouton à côté du champ), 1 crédit ;
-//   - « Compléter avec l'IA » : tous les champs VIDES d'un coup, 1 crédit par
-//     tranche de 3 champs, 2 au minimum (`coutCompletion`).
+//   - « Compléter avec l'IA » : tous les champs VIDES d'un coup, somme du coût
+//     de chaque champ (`coutCompletion`).
 //
 // Le navigateur envoie la recette telle qu'elle est dans l'éditeur (rien n'est
 // encore enregistré) ; le serveur la borne (`normaliserRecette`) et RECOMPTE
@@ -52,8 +52,8 @@ export const LONGUEUR_MAX: Record<ChampRedaction, number> = {
 
 export {
   COUT_REDACTION_CHAMP,
-  CHAMPS_PAR_CREDIT,
-  COUT_COMPLETION_MIN,
+  COUT_REDACTION_CHAMP_FORT,
+  coutChamp,
   ETAPES_MAX_COMPLETION,
   coutCompletion,
 } from '@/lib/credits-ia';

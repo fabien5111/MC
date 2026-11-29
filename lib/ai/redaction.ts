@@ -4,6 +4,7 @@
 // la recette est envoyée UNE fois, suivie de la liste des champs demandés.
 // Les règles de prudence sur la conservation sont ici et nulle part ailleurs :
 // une durée fausse peut rendre malade, contrairement à une quantité fausse.
+import { CHAMPS_MODELE_FORT } from '@/lib/credits-ia';
 import {
   LONGUEUR_MAX,
   texteRecette,
@@ -41,7 +42,7 @@ const CONSIGNE: Record<CibleRedaction['champ'], string> = {
  * quantités (JEP-438, un calcul d'usage à tenir juste — choix du 29/11/2026).
  */
 export function estChampConservation(c: CibleRedaction): boolean {
-  return c.champ === 'degustation' || c.champ === 'avance_etape' || c.champ === 'complement';
+  return CHAMPS_MODELE_FORT.includes(c.champ);
 }
 
 /**

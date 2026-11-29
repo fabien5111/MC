@@ -30,7 +30,7 @@ import {
   ajouterTexte,
   champsVides,
   cleCible,
-  COUT_REDACTION_CHAMP,
+  coutChamp,
   coutCompletion,
   libelleCible,
   LONGUEUR_MAX,
@@ -188,7 +188,7 @@ export function ZoneRedaction({
 
   const avance = cible.champ === 'avance_etape';
   const complement = cible.champ === 'complement';
-  const suffisant = soldeSuffisant(ctx.credits, COUT_REDACTION_CHAMP);
+  const suffisant = soldeSuffisant(ctx.credits, coutChamp(cible.champ));
 
   async function proposer(e: MouseEvent<HTMLButtonElement>) {
     // Dans un <summary> : ne pas basculer le volet, mais l'ouvrir s'il est fermé.
@@ -232,7 +232,7 @@ export function ZoneRedaction({
       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
         auto_awesome
       </span>
-      {libelle} · {libelleCredits(COUT_REDACTION_CHAMP)} IA
+      {libelle} · {libelleCredits(coutChamp(cible.champ))} IA
     </button>
   );
 
@@ -342,7 +342,7 @@ export function FenetreCompletion({
 
   const recette = ctx.lire();
   const { cibles, etapesIgnorees } = champsVides(recette);
-  const cout = coutCompletion(cibles.length);
+  const cout = coutCompletion(cibles.map((c) => c.champ));
   const suffisant = soldeSuffisant(ctx.credits, cout);
 
   async function lancer() {
@@ -421,7 +421,7 @@ export function FenetreCompletion({
                 </p>
               )}
               <p className="text-[13px] text-on-surface-variant">
-                Coût : <strong>{libelleCredits(cout)} IA</strong> (1 crédit par tranche de 3 champs). {texteSolde(ctx.credits)}
+                Coût : <strong>{libelleCredits(cout)} IA</strong> (1 crédit par champ rédigé par le modèle rapide, 2 par champ de conservation ou de quantités). {texteSolde(ctx.credits)}
               </p>
               <div className="flex flex-wrap justify-end gap-2">
                 <button type="button" onClick={fermer} className="rounded-full px-5 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container">
