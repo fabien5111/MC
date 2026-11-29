@@ -98,7 +98,14 @@ VÉRIFICATION AVANT DE RÉPONDRE
 JSON valide ; une entrée par champ demandé ; aucun chiffre ni geste qui contredise la recette ; aucun conseil de recette qui répète un conseil d'étape ; aucune conservation hors du champ dégustation et conservation ; durées de conservation prudentes ; chaque texte dans sa limite de caractères.`;
 }
 
-/** Plafond de jetons de sortie, proportionné au nombre de champs. */
-export function jetonsMax(nbCibles: number): number {
-  return Math.min(4000, 300 + 220 * Math.max(1, nbCibles));
+/**
+ * Plafond de jetons de sortie, proportionné au nombre de champs. Le complément
+ * sur les quantités (JEP-438) demande un CALCUL (masse utilisable, perte, usages) :
+ * le modèle fort raisonne avant de répondre et ces jetons comptent dans le
+ * plafond — à 520, la réponse était coupée avant le JSON (« L'IA n'a rien
+ * proposé »). D'où une marge de raisonnement.
+ */
+export function jetonsMax(nbCibles: number, avecCalcul = false): number {
+  const base = Math.min(4000, 300 + 220 * Math.max(1, nbCibles));
+  return avecCalcul ? base + 4000 : base;
 }

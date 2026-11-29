@@ -86,8 +86,15 @@ export async function POST(req: Request) {
     ].filter((g) => g.cibles.length);
     const reponses = await Promise.allSettled(
       groupes.map(async (g) => {
-        const raw = await callClaude(apiKey, buildRedaction(recette, g.cibles), jetonsMax(g.cibles.length), 50_000, g.modele, undefined, undefined, sink);
-        return normaliserPropositions(parseStrictJson(raw.text), g.cibles);
+        const avecCalcul = g.cibles.some((c) => c.champ === 'complement');
+        const raw = await callClaude(apiKey, buildRedaction(recette, g.cibles), jetonsMax(g.cibles.length, avecCalcul), 50_000, g.modele, undefined, undefined, sink);
+        try {
+          return normaliserPropositions(parseStrictJson(raw.text), g.cibles);
+        } catch (e) {
+          // Réponse coupée ou hors format : le début du texte dit lequel des deux.
+          console.error(`recette/rediger : réponse illisible (${raw.usage.outputTokens} jetons) :`, raw.text.slice(0, 200));
+          throw e;
+        }
       }),
     );
     // Un groupe en échec n'annule pas l'autre : les crédits ne sont rendus
