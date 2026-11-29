@@ -843,7 +843,15 @@ export function BatchWidget({
           {/* Ajustement selon le type de mesure */}
           {recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0 && (
             <div className="flex flex-col gap-4">
-              {selecteurType(uMode, (v) => setUMode(v as typeof uMode), [
+              {selecteurType(
+              uMode,
+              (v) => {
+                setUMode(v as typeof uMode);
+                // Premier ingrédient présélectionné : sa quantité de la recette sert de
+                // point de départ (JEP-436), sans écraser une saisie déjà faite.
+                if (v === 'ing' && !ingQty) setIngQty(String(num(numeric[ingIdx]?.qty) || ''));
+              },
+              [
                 { value: 'qty', label: 'Quantité à produire' },
                 ...(numeric.length > 0
                   ? [
@@ -859,7 +867,8 @@ export function BatchWidget({
                   label: optionIA,
                   disabled: iaEpuise && uMode !== 'ia',
                 },
-              ])}
+              ]
+              )}
               {uMode === 'ia' ? (
                 peutAjusterIA ? (
                   aiBlock
