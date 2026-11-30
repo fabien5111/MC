@@ -89,6 +89,13 @@ export const RUBRIQUES = [
       'afficher, avec la recette concernée et une copie du texte au moment du choix.',
   },
   {
+    cle: 'tutos_video_vus',
+    titre: 'Tutos vidéo vus',
+    description:
+      "Les tutos vidéo de la page Aide que vous avez regardés : progression, position de reprise et " +
+      "indication « vue », par vidéo.",
+  },
+  {
     cle: 'photos_de_realisation',
     titre: 'Photos de réalisation',
     description:

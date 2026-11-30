@@ -115,7 +115,7 @@ export function AccountMenuItems({
           </Link>
         )}
         <Link href="/aide" role="menuitem" prefetch={false} onClick={onNavigate} className={ITEM}>
-          <span className="material-symbols-outlined text-[20px] text-outline">help</span> Aide
+          <span className="material-symbols-outlined text-[20px] text-outline">help</span> Aide &amp; Tutos
         </Link>
         <Link href="/contact" role="menuitem" prefetch={false} onClick={onNavigate} className={ITEM}>
           <span className="material-symbols-outlined text-[20px] text-outline">mail</span> Contact

@@ -1113,6 +1113,41 @@ actions (Lancer une fournée, Éditer, Dupliquer…) n'arrivant qu'en dessous.
   focus, Échap, `inert`) pour les deux orientations ; le panneau gauche ajoute
   un en-tête avec titre et croix (`title`, défaut `label`).
 
+## Tutos vidéo de la page Aide (JEP-439, lot 1)
+
+`/aide` a deux onglets : « Aide » (les blocs d'aide, inchangés) et « Tutos
+vidéo » (`/aide?onglet=tutos`, l'onglet vit dans l'adresse). **L'onglet n'est
+proposé que s'il y a au moins une vidéo visible** : tables absentes (migration
+pas jouée) ou vides, la page reste celle d'avant. Logique pure et testée :
+`lib/tutos.ts` ; lecture en cache des référentiels (`getTutoSectionsReference`,
+`getTutosReference`, accès non typé) ; affichage `components/help/TutosSections.tsx` ;
+gestion Admin → Tutos vidéo (`/admin/tutos`, admin complet, `TutosManager`).
+
+- **On enregistre l'identifiant YouTube, jamais l'adresse saisie** (`idYoutube`).
+  Titre et auteur sont copiés à l'enregistrement par `POST /api/admin/tutos/youtube`
+  (oEmbed public, sans clé) ; l'adresse interrogée est **reconstruite** côté
+  serveur (jamais celle du client : SSRF). Miniature déduite de l'identifiant
+  (`i.ytimg.com/vi/<id>/mqdefault.jpg`), rien n'est stocké ni redéposé sur Swift.
+  `tutos.title` (facultatif) prime sur `youtube_title` (`titreAffiche`).
+- **Durée facultative** : seulement si `YOUTUBE_API_KEY` (YouTube Data API v3,
+  lecture publique) est posée sur le nœud ; sinon la colonne reste vide, rien ne casse.
+- **Lecteur au clic seulement** (`youtube-nocookie.com`, fenêtre `z-[120]`) :
+  YouTube n'est contacté qu'à l'ouverture. La page Confidentialité devra le dire.
+- **Vidéo vue / en cours (lot 2), membres connectés seulement** : table `tuto_vues`
+  (`user_id`, `tuto_id`, `progress`, `position_seconds`, `seen`), écrite par le
+  navigateur sous la session (RLS propriétaire, + `impersonation_ro_*` et
+  `blocked_user_*`), lue par la page sous la session (`getVuesDuMembre`, `null` =
+  visiteur ou table absente : aucun badge, aucune écriture). La progression est lue
+  dans le lecteur par l'API JS de YouTube (chargée à la première ouverture du
+  lecteur) : écrite toutes les 15 s en lecture, à la pause, à la fin et à la
+  fermeture. **Vue dès 90 %** (`SEUIL_VUE`) ; jamais de recul sur la part la plus
+  avancée (`progressionApres`, pur et testé) ; une vidéo vue repart du début, une
+  vidéo en cours reprend à sa position. « Marquer comme vue / non vue » dans le
+  lecteur couvre la vidéo regardée hors du site. Aucun suivi en session « en tant
+  que » en lecture seule. YouTube ne donne aucun historique : seul ce qui est lu
+  DANS le lecteur du site compte. Dans `TABLES_A_VIDER` et l'export
+  (`tutos_video_vus`).
+
 ## Recherche textuelle sans accents
 
 **Toute zone de recherche du site ignore la casse ET les accents** (JEP-254) :
@@ -4087,6 +4122,7 @@ par texte collé lui donne depuis toujours : du texte déjà linéarisé.
 | `TRANSCRIBE_MODEL` | Modèle de lecture des photos (optionnel, défaut `claude-sonnet-5`) | Serveur uniquement |
 | `PSEUDO_MODERATION_MODEL` | Modèle du contrôle des pseudos à l'inscription (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `COMMENT_MODERATION_MODEL` | Modèle du score IA sur les avis d'une fournée terminée (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
+| `YOUTUBE_API_KEY` | Durée des tutos vidéo (JEP-439, optionnelle) : YouTube Data API v3, lecture publique. Absente : pas de durée, rien ne casse. Lue à l'exécution | Serveur uniquement |
 | `IMPORT_DAILY_QUOTA` | Quota d'imports/jour (optionnel) | Serveur uniquement |
 | `COMING_SOON` | `true` affiche la page d'attente (`/bientot-disponible`) à la place du site — posée sur le projet Vercel résiduel, qui sert encore `www.jepatisse.com`. Voir « Domaines » : `dev.jepatisse.com` en est exempté par `middleware.ts`, quel que soit ce réglage. | Serveur uniquement |
 | `CRON_SECRET` | Protège les routes planifiées (`/api/cron/*`) : l'appelant doit envoyer `Authorization: Bearer <CRON_SECRET>`. Vercel l'ajoutait automatiquement à ses appels programmés ; une fois les crons portés sur GitHub Actions, c'est au workflow de poser l'en-tête. | Serveur uniquement |
