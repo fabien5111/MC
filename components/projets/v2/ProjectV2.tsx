@@ -412,8 +412,10 @@ export function ProjectV2({
   // jamais par-dessus une structure déjà composée.
   // Déjà une proposition (ou un format saisi) : le bouton devient « Redemander
   // une proposition » et prévient avant d'écraser le format.
-  const dejaPropose = !!project.measure_type || project.components.length > 0;
-  const libelleIA = `${dejaPropose ? 'Redemander une proposition (IA)' : 'Proposer format et préparations (IA)'} · ${libelleCredits(COUT_PROJET_STRUCTURE)} IA`;
+  const dejaPropose = project.components.length > 0;
+  const libelleIA = `${project.components.length > 0 ? 'Redemander une proposition (IA)' : 'Proposer avec l’IA'} · ${libelleCredits(COUT_PROJET_STRUCTURE)} IA`;
+  // Format déjà saisi : l'IA ne le rediscute pas, elle compose les préparations pour lui.
+  const formatFige = !!project.measure_type;
   async function proposerIA() {
     const texte = intent.trim().slice(0, INTENT_MAX);
     if (!texte) {
@@ -426,9 +428,10 @@ export function ProjectV2({
     const resolues = project.components.filter((c) => c.resolved);
     const aRemplacer = project.components.filter((c) => !c.resolved);
     if (dejaPropose) {
-      const parts = ['Le format actuel sera remplacé par la nouvelle proposition.'];
+      const parts: string[] = [];
       if (aRemplacer.length) parts.push(`${aRemplacer.length} préparation(s) à résoudre seront remplacées.`);
       if (resolues.length) parts.push(`${resolues.length} préparation(s) déjà résolue(s) seront conservées.`);
+      if (!parts.length) parts.push('Les préparations proposées seront ajoutées à la suite.');
       if (!(await dialog.confirm(`${parts.join(' ')} Continuer ?`))) return;
     }
     setThinking(true);
@@ -437,7 +440,12 @@ export function ProjectV2({
       const r = await fetch('/api/projet/structure', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ intent: texte }),
+        body: JSON.stringify({
+          intent: texte,
+          formatConnu: formatFige
+            ? [PROJECT_FORMATS[format].label, project.yield_desc, servings ? `${servings} parts` : null].filter(Boolean).join(' — ')
+            : undefined,
+        }),
       });
       data = r.ok ? ((await r.json()) as ProposedStructure & { erreur?: string }) : null;
     } catch {
@@ -446,7 +454,7 @@ export function ProjectV2({
       setThinking(false);
     }
     if (data?.erreur) await dialog.alert(data.erreur);
-    if (!data || (!data.format && !data.components?.length)) {
+    if (!data || (!data.components?.length && (formatFige || !data.format))) {
       const intentOk = await mutate(
         () => createClient().from('recipe_projects').update({ intent: texte } as never).eq('recipe_id', project.id),
         { errorLabel: "Enregistrement de l'intention" },
@@ -456,22 +464,27 @@ export function ProjectV2({
       return;
     }
 
-    // Champs du format pré-remplis avec la proposition, puis enregistrés
-    // s'ils suffisent (nombre de parts connu).
-    const f = data.format ?? format;
-    const d = Object.keys(data.dims || {}).length
+    // Format déjà saisi : jamais réécrit par la proposition. Sinon, champs du
+    // format pré-remplis avec la proposition, puis enregistrés s'ils suffisent
+    // (nombre de parts connu).
+    const f = formatFige ? format : (data.format ?? format);
+    const d = !formatFige && Object.keys(data.dims || {}).length
       ? Object.fromEntries(Object.entries(data.dims).map(([k, v]) => [k, String(v)]))
       : dims;
-    const s = data.servings ? String(data.servings) : servings;
-    const n = data.count ? String(data.count) : count;
+    const s = !formatFige && data.servings ? String(data.servings) : servings;
+    const n = !formatFige && data.count ? String(data.count) : count;
     const moule = f !== format ? '' : moldTypeId;
-    setFormat(f);
-    setDims(d);
-    setServings(s);
-    setCount(n);
-    setMoldTypeId(moule);
+    if (!formatFige) {
+      setFormat(f);
+      setDims(d);
+      setServings(s);
+      setCount(n);
+      setMoldTypeId(moule);
+    }
     const titre = project.title === 'Nouveau projet' && data.title ? data.title : project.title;
-    const built = buildProjectFormatUpdate({ format: f, title: titre, servings: s, count: n, dims: d, moldTypeId: moule });
+    const built: { error: string } | { payload: Record<string, unknown> | null } = formatFige
+      ? { payload: null }
+      : buildProjectFormatUpdate({ format: f, title: titre, servings: s, count: n, dims: d, moldTypeId: moule });
     const proposees = (data.components ?? []).slice(0, Math.max(0, MAX_COMPONENTS - resolues.length));
 
     const ecrit = await mutate(
@@ -479,7 +492,7 @@ export function ProjectV2({
         const supabase = createClient();
         const { error } = await supabase.from('recipe_projects').update({ intent: texte } as never).eq('recipe_id', project.id);
         if (error) return { error };
-        if ('payload' in built) {
+        if ('payload' in built && built.payload) {
           const { error: fErr } = await supabase.from('recipes').update(built.payload as never).eq('id', project.id);
           if (fErr) return { error: fErr };
         }
@@ -514,11 +527,11 @@ export function ProjectV2({
       { errorLabel: 'Enregistrement de la proposition' },
     );
     if (ecrit) setIntentEnregistree(texte);
-    if (ecrit && 'payload' in built) {
+    if (ecrit && 'payload' in built && built.payload) {
       setFormatEnregistre(empreinteFormat({ format: f, dims: d, moldTypeId: moule, servings: s, count: n }));
       await signalerQuantites(built.payload);
     }
-    if ('error' in built) dialog.alert(`Proposition reportée dans le format : ${built.error}`);
+    if ('error' in built && !formatFige) dialog.alert(`Proposition reportée dans le format : ${built.error}`);
   }
 
   // ── Le dessert : titre + description ──────────────────────────────────
@@ -1409,30 +1422,6 @@ export function ProjectV2({
               placeholder="Une tarte au praliné pour huit, avec un croustillant et une crème légère…"
               className={`${champ} resize-none overflow-hidden`}
             />
-            <div className="flex flex-wrap items-center gap-3">
-              {!peutGenererIA ? (
-                <LockedAction label={libelleIA} message={iaMessage} className={btnGhost}>
-                  {libelleIA}
-                </LockedAction>
-              ) : (
-                <LockedHint message={iaMessage} active={iaEpuise}>
-                  <button type="button" onClick={() => void proposerIA()} disabled={busy || iaEpuise} className={dejaPropose ? btnGhost : btnPrimary}>
-                    {libelleIA}
-                  </button>
-                </LockedHint>
-              )}
-              {peutGenererIA && soldeProjet != null && (
-                <span className="self-center text-[12px] text-on-surface-variant">
-                  (il vous en reste {soldeProjet} ce mois-ci)
-                </span>
-              )}
-            </div>
-            {project.components.length > 0 && (
-              <p className="text-[12px] text-on-surface-variant">
-                Une nouvelle proposition remplace le format et les préparations « À résoudre » ; celles qui ont déjà
-                leur recette sont conservées.
-              </p>
-            )}
           </div>,
           <HelpBlockSlot blockKey="projet.intention" help={help} />,
           // Volet replié : rappel de l'intention enregistrée (4 lignes au plus,
@@ -1451,6 +1440,35 @@ export function ProjectV2({
               Du bas vers le haut de l’assemblage. Le rôle et l’ajustement (volume ou surface) décident du calcul des
               quantités.
             </p>
+            <div className="flex flex-wrap items-center gap-3">
+              {!peutGenererIA ? (
+                <LockedAction label={libelleIA} message={iaMessage} className={btnGhost}>
+                  {libelleIA}
+                </LockedAction>
+              ) : (
+                <LockedHint message={iaMessage} active={iaEpuise}>
+                  <button
+                    type="button"
+                    onClick={() => void proposerIA()}
+                    disabled={busy || thinking || iaEpuise}
+                    className={dejaPropose ? btnGhost : btnPrimary}
+                  >
+                    {libelleIA}
+                  </button>
+                </LockedHint>
+              )}
+              {peutGenererIA && soldeProjet != null && (
+                <span className="self-center text-[12px] text-on-surface-variant">
+                  (il vous en reste {soldeProjet} ce mois-ci)
+                </span>
+              )}
+            </div>
+            {project.components.length > 0 && (
+              <p className="text-[12px] text-on-surface-variant">
+                Une nouvelle proposition remplace les préparations « À résoudre » ; celles qui ont déjà leur recette
+                sont conservées. Le format déjà saisi n’est pas modifié.
+              </p>
+            )}
             <ProjectStructureList
               components={composants}
               extra={(c) => (

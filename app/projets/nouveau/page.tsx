@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { requireUser } from '@/lib/auth';
 import { requireWritableSession } from '@/lib/impersonation';
 import { canAccess } from '@/lib/entitlements';
-import { getEntitlements, checkQuota } from '@/lib/entitlements-data';
-import { CLE_CREDITS_IA } from '@/lib/credits-ia';
+import { getEntitlements } from '@/lib/entitlements-data';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileNav } from '@/components/MobileNav';
@@ -25,8 +24,6 @@ export default async function NouveauProjetPage() {
 
   const droits = await getEntitlements(user.id);
   const peutProjet = canAccess(droits, 'mode_projet');
-  const peutGenererIA = peutProjet && canAccess(droits, 'mode_projet_ia_mensuel');
-  const quotaProjetIA = peutGenererIA ? await checkQuota(user.id, CLE_CREDITS_IA) : null;
 
   return (
     <>
@@ -37,7 +34,7 @@ export default async function NouveauProjetPage() {
           Nouveau projet
         </h1>
         {peutProjet ? (
-          <NewProjectStart peutGenererIA={peutGenererIA} quotaProjetIA={quotaProjetIA} />
+          <NewProjectStart />
         ) : (
           // La route /api/projet refuserait de toute façon (`verifierAcces`) :
           // on le dit avant la saisie plutôt qu'après.

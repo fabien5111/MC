@@ -2238,6 +2238,18 @@ fournées d'essai, puis figer le tout en une recette du carnet. **Seul le
 socle de données est en place** — le parcours guidé, les quantités, les
 essais et la validation arrivent par lots successifs.
 
+- **Lancement : une seule question, l'intention (30/11/2026, sans ticket).**
+  `/projets/nouveau` ne propose plus de choisir entre « IA » et « manuel » :
+  un champ d'intention (5 caractères au moins), « Créer le projet », aucun
+  appel IA ni crédit débité à ce stade. **L'IA se sollicite ensuite, depuis le
+  bloc « Structure »** de `/projets/[id]` : bouton « Proposer avec l'IA » (puis
+  « Redemander une proposition »), coût et solde affichés, verrou / grisé comme
+  avant (`proposerIA`, `ProjectV2`). Il n'est plus dans le bloc Intention.
+  **Un format déjà saisi n'est jamais réécrit** : l'écran l'envoie à
+  `/api/projet/structure` (`formatConnu`, bornée à `FORMAT_CONNU_MAX`), l'invite
+  le donne comme contrainte et seules les préparations « À résoudre » sont
+  remplacées ; sans format, la proposition le pose comme avant. Bloc d'aide
+  `projet.structure` à relire (Admin → Blocs d'aide).
 - **Le projet n'est créé qu'au passage à l'étape 2** (JEP-254). Le bouton
   « Créer un projet » du menu « Créer » du carnet (`CreateMenuButton` : menu
   déroulant dès 768 px, feuille remontante en dessous) est un simple lien vers `/projets/nouveau`, qui

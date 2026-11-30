@@ -1,59 +1,31 @@
 'use client';
 
 // `/projets/nouveau` — étape 1 d'un projet qui n'existe pas encore (JEP-254,
-// points 1 et 2). Rien n'est écrit tant que l'utilisateur ne passe pas à
-// l'étape 2 : c'est alors seulement que /api/projet crée la recette-projet,
-// avec l'intention et, si l'IA a été sollicitée, sa proposition (titre,
-// format, composants). Le parcours reprend ensuite sur `/projets/[id]`, à
-// l'étape 2, pré-rempli depuis la base — aucune donnée ne voyage d'une page à
-// l'autre par le navigateur.
+// point 1). Rien n'est écrit tant que l'utilisateur ne valide pas : c'est
+// alors seulement que /api/projet crée la recette-projet avec son intention.
+// Aucun appel à l'IA ici : la proposition de préparations se demande ensuite,
+// depuis le bloc « Structure » de `/projets/[id]`. La page projet se relit
+// depuis la base — aucune donnée ne voyage d'une page à l'autre par le
+// navigateur.
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDialog } from '@/components/Dialog';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
-import { ProjectIntentStep, type ProjectStartMode } from '@/components/projets/ProjectIntentStep';
-import type { ProposedStructure } from '@/lib/ai/project-structure';
+import { ProjectIntentStep } from '@/components/projets/ProjectIntentStep';
 
-export function NewProjectStart({
-  peutGenererIA,
-  quotaProjetIA,
-}: {
-  peutGenererIA: boolean;
-  quotaProjetIA: { allowed: boolean; limit?: number; usage?: number } | null;
-}) {
+export function NewProjectStart() {
   const router = useRouter();
   const dialog = useDialog();
   const [busy, setBusy] = useState(false);
-  const [label, setLabel] = useState<string | undefined>(undefined);
 
-  async function demarrer(mode: ProjectStartMode, intent: string) {
+  async function demarrer(intent: string) {
     if (busy) return;
     setBusy(true);
     try {
-      let proposal: ProposedStructure | null = null;
-      if (mode === 'ai') {
-        setLabel('Composition du projet…');
-        // Best-effort (spec §12) : une proposition indisponible ne bloque
-        // rien, le projet est créé et l'étape 2 s'ouvre vierge.
-        try {
-          const r = await fetch('/api/projet/structure', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ intent }),
-          });
-          const data = (await r.json()) as ProposedStructure & { erreur?: string };
-          if (data?.erreur) await dialog.alert(data.erreur);
-          if (r.ok && data) proposal = data;
-        } catch {
-          // Silencieux : même comportement que sans IA.
-        }
-      }
-
-      setLabel('Création du projet…');
       const r = await fetch('/api/projet', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ intent, proposal }),
+        body: JSON.stringify({ intent }),
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data?.id) {
@@ -73,13 +45,8 @@ export function NewProjectStart({
 
   return (
     <>
-      <LoadingOverlay visible={busy} label={label} />
-      <ProjectIntentStep
-        peutGenererIA={peutGenererIA}
-        quotaProjetIA={quotaProjetIA}
-        disabled={busy}
-        onSubmit={(mode, intent) => void demarrer(mode, intent)}
-      />
+      <LoadingOverlay visible={busy} label="Création du projet…" />
+      <ProjectIntentStep disabled={busy} onSubmit={(intent) => void demarrer(intent)} />
     </>
   );
 }

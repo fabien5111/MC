@@ -9,7 +9,7 @@ import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { isReadOnlySession } from '@/lib/impersonation';
 import { callClaude, parseStrictJson } from '@/lib/ai/claude';
-import { buildStructureContenu, normaliseStructure, INTENT_MAX } from '@/lib/ai/project-structure';
+import { buildStructureContenu, normaliseStructure, INTENT_MAX, FORMAT_CONNU_MAX } from '@/lib/ai/project-structure';
 import { MAX_COMPONENTS } from '@/lib/projects';
 import { collecteurAppelsIa, enregistrerAppelsIa } from '@/lib/ai/usage-log';
 import { estRefusCredits, reserverCredits } from '@/lib/quota-route';
@@ -36,6 +36,10 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const intent = typeof body?.intent === 'string' ? body.intent.trim().slice(0, INTENT_MAX) : '';
   if (intent.length < 5) return NextResponse.json(VIDE);
+  // Format déjà saisi (texte composé par l'écran) : donné à l'IA comme
+  // contrainte, jamais comme une valeur à écrire — c'est une donnée du
+  // navigateur, bornée et passée au prompt seulement.
+  const formatConnu = typeof body?.formatConnu === 'string' ? body.formatConnu.trim().slice(0, FORMAT_CONNU_MAX) : '';
 
   // Quota réservé avant l'appel, rendu s'il échoue. Le refus est rendu en 200
   // avec la proposition vide : cette route est best-effort par construction
@@ -55,7 +59,7 @@ export async function POST(req: Request) {
     // avant que l'hébergeur ne coupe la fonction.
     const raw = await callClaude(
       apiKey,
-      buildStructureContenu(intent),
+      buildStructureContenu(intent, formatConnu || null),
       1200,
       25_000,
       undefined,
