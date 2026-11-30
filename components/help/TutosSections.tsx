@@ -43,6 +43,15 @@ export function TutosSections({
   const [vues, setVues] = useState<Vues>(vuesInitiales ?? {});
   const [courante, setCourante] = useState<string | null>(null);
   const [ouverte, setOuverte] = useState<Video | null>(null);
+  // Sections repliées par le visiteur (dépliées à l'arrivée), non mémorisé.
+  const [repliees, setRepliees] = useState<Set<string>>(new Set());
+  const basculer = (id: string) =>
+    setRepliees((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const affichees = sections.filter((s) => courante === null || s.id === courante);
   const afficheSuivi = vuesInitiales !== null;
   const tous = sections.flatMap((s) => s.videos);
@@ -92,36 +101,53 @@ export function TutosSections({
         {affichees.map((s) => {
           const r = resumeVues(s.videos, vues);
           return (
-            <section key={s.id} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 md:p-6">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <h2 className="font-headline-md text-primary text-titre-section">{s.title}</h2>
-                <span className="text-xs text-on-surface-variant">
-                  {s.videos.length} vidéo{s.videos.length > 1 ? 's' : ''}
-                  {afficheSuivi && ` · ${r.vues} vue${r.vues > 1 ? 's' : ''}`}
-                </span>
-              </div>
-              {s.description && <p className="mt-1 text-sm text-on-surface-variant">{s.description}</p>}
-              <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {s.videos.map((v) => {
-                  const vue = vues[v.id];
-                  const etat = etatVue(vue);
-                  return (
-                    <li key={v.id} className="min-w-0">
-                      <button type="button" onClick={() => setOuverte(v)} className="group grid w-full grid-cols-[128px_minmax(0,1fr)] items-start gap-3 text-left sm:flex sm:flex-col sm:gap-2">
-                        <Vignette video={v} vue={afficheSuivi ? vue : undefined} />
-                        <span className="flex min-w-0 flex-col gap-1">
-                          <span className="line-clamp-3 text-sm font-semibold leading-snug text-on-surface group-hover:text-primary sm:line-clamp-2">{titreAffiche(v)}</span>
-                          {afficheSuivi && (
-                            <span className={`text-xs ${etat === 'vue' ? 'text-green-700' : 'text-on-surface-variant'}`}>
-                              {etat === 'vue' ? 'Vue' : etat === 'encours' ? `En cours · ${vue?.progress ?? 0} %` : 'Pas encore vue'}
+            <section key={s.id} className="rounded-xl border border-outline-variant bg-surface-container-lowest">
+              <h2>
+                <button
+                  type="button"
+                  onClick={() => basculer(s.id)}
+                  aria-expanded={!repliees.has(s.id)}
+                  aria-controls={`tutos-${s.id}`}
+                  className="flex w-full items-center gap-3 p-4 text-left md:px-6 md:py-5"
+                >
+                  <span className="material-symbols-outlined shrink-0 text-[24px] text-on-surface-variant">
+                    {repliees.has(s.id) ? 'expand_more' : 'expand_less'}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="font-headline-md text-primary text-titre-section">{s.title}</span>
+                    <span className="ml-3 text-xs text-on-surface-variant">
+                      {s.videos.length} vidéo{s.videos.length > 1 ? 's' : ''}
+                      {afficheSuivi && ` · ${r.vues} vue${r.vues > 1 ? 's' : ''}`}
+                    </span>
+                  </span>
+                </button>
+              </h2>
+              {!repliees.has(s.id) && (
+                <div id={`tutos-${s.id}`} className="border-t border-outline-variant p-4 md:p-6">
+                  {s.description && <p className="mb-4 text-sm text-on-surface-variant">{s.description}</p>}
+                  <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {s.videos.map((v) => {
+                      const vue = vues[v.id];
+                      const etat = etatVue(vue);
+                      return (
+                        <li key={v.id} className="min-w-0">
+                          <button type="button" onClick={() => setOuverte(v)} className="group grid w-full grid-cols-[128px_minmax(0,1fr)] items-start gap-3 text-left sm:flex sm:flex-col sm:gap-2">
+                            <Vignette video={v} vue={afficheSuivi ? vue : undefined} />
+                            <span className="flex min-w-0 flex-col gap-1">
+                              <span className="line-clamp-3 text-sm font-semibold leading-snug text-on-surface group-hover:text-primary sm:line-clamp-2">{titreAffiche(v)}</span>
+                              {afficheSuivi && (
+                                <span className={`text-xs ${etat === 'vue' ? 'text-green-700' : 'text-on-surface-variant'}`}>
+                                  {etat === 'vue' ? 'Vue' : etat === 'encours' ? `En cours · ${vue?.progress ?? 0} %` : 'Pas encore vue'}
+                                </span>
+                              )}
                             </span>
-                          )}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
             </section>
           );
         })}
