@@ -42,9 +42,11 @@ export const miniatureYoutube = (id: string) => `https://i.ytimg.com/vi/${id}/mq
 
 export const lienYoutube = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-/** Lecteur intégré, sans cookie tant qu'on ne lit pas ; `autoplay` car il est ouvert par un clic. */
-export const lecteurYoutube = (id: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+/** Lecteur intégré, sans cookie tant qu'on ne lit pas ; `autoplay` car il est ouvert par un clic. `suivi` active l'API JS (progression), `debut` reprend à une position. */
+export const lecteurYoutube = (id: string, { debut = 0, suivi = false }: { debut?: number; suivi?: boolean } = {}) =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1` +
+  (suivi ? '&enablejsapi=1' : '') +
+  (debut > 0 ? `&start=${Math.floor(debut)}` : '');
 
 export const titreAffiche = (t: Pick<Tuto, 'title' | 'youtube_title'>) => t.title?.trim() || t.youtube_title;
 
@@ -83,4 +85,48 @@ export function sectionsDeTutos(
       videos: tutos.filter((t) => t.section_id === s.id && (garderMasquees || t.visible)).sort(parPosition),
     }))
     .filter((s) => garderVides || s.videos.length > 0);
+}
+
+// ---------------------------------------------------------------------------
+// Vidéo vue / en cours (lot 2) — membres connectés seulement
+// ---------------------------------------------------------------------------
+
+/** Part de la vidéo lue, en %, à partir de laquelle elle compte comme vue. */
+export const SEUIL_VUE = 90;
+
+export type VueTuto = {
+  tuto_id: string;
+  /** 0 à 100 ; mémoire de la lecture la plus avancée. */
+  progress: number;
+  /** Position de reprise en secondes (0 une fois la vidéo vue : on la rejoue depuis le début). */
+  position_seconds: number;
+  seen: boolean;
+};
+
+export type EtatVue = 'vue' | 'encours' | 'nouveau';
+
+export function etatVue(v: VueTuto | undefined | null): EtatVue {
+  if (v?.seen) return 'vue';
+  return v && (v.progress > 0 || v.position_seconds > 0) ? 'encours' : 'nouveau';
+}
+
+/** Progression après une lecture : `seen` dès le seuil, jamais de recul sur la part la plus avancée. */
+export function progressionApres(
+  precedente: VueTuto | undefined | null,
+  position: number,
+  duree: number,
+): Pick<VueTuto, 'progress' | 'position_seconds' | 'seen'> {
+  const pos = Math.max(0, Number.isFinite(position) ? position : 0);
+  const pct = duree > 0 ? Math.min(100, Math.round((pos / duree) * 100)) : 0;
+  const seen = !!precedente?.seen || pct >= SEUIL_VUE;
+  return {
+    seen,
+    progress: seen ? 100 : Math.max(precedente?.progress ?? 0, pct),
+    // Vue : on repart du début ; sinon on reprend là où on s'est arrêté (sans les 5 premières secondes).
+    position_seconds: seen ? 0 : pos < 5 ? 0 : Math.floor(pos),
+  };
+}
+
+export function resumeVues(videos: Tuto[], vues: Record<string, VueTuto>): { vues: number; total: number } {
+  return { vues: videos.filter((t) => vues[t.id]?.seen).length, total: videos.length };
 }

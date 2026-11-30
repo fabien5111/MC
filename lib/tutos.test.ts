@@ -58,3 +58,42 @@ describe('titreAffiche', () => {
     expect(titreAffiche({ title: '  ', youtube_title: 'YT' })).toBe('YT');
   });
 });
+
+import { etatVue, progressionApres, resumeVues, SEUIL_VUE, type VueTuto } from './tutos';
+
+const vue = (p: Partial<VueTuto> = {}): VueTuto => ({ tuto_id: 'x', progress: 0, position_seconds: 0, seen: false, ...p });
+
+describe('etatVue', () => {
+  it('distingue nouveau, en cours et vue', () => {
+    expect(etatVue(undefined)).toBe('nouveau');
+    expect(etatVue(vue())).toBe('nouveau');
+    expect(etatVue(vue({ progress: 40, position_seconds: 100 }))).toBe('encours');
+    expect(etatVue(vue({ seen: true, progress: 100 }))).toBe('vue');
+  });
+});
+
+describe('progressionApres', () => {
+  it('garde la position de reprise en cours de lecture', () => {
+    expect(progressionApres(null, 100, 250)).toEqual({ seen: false, progress: 40, position_seconds: 100 });
+  });
+  it('ne recule jamais sur la part la plus avancée', () => {
+    expect(progressionApres(vue({ progress: 80 }), 30, 250).progress).toBe(80);
+  });
+  it('compte comme vue au seuil et repart du début', () => {
+    expect(progressionApres(null, (250 * SEUIL_VUE) / 100, 250)).toEqual({ seen: true, progress: 100, position_seconds: 0 });
+  });
+  it('une vidéo vue le reste', () => {
+    expect(progressionApres(vue({ seen: true, progress: 100 }), 10, 250).seen).toBe(true);
+  });
+  it('ignore un début de lecture et une durée inconnue', () => {
+    expect(progressionApres(null, 3, 250).position_seconds).toBe(0);
+    expect(progressionApres(null, 100, 0)).toEqual({ seen: false, progress: 0, position_seconds: 100 });
+  });
+});
+
+describe('resumeVues', () => {
+  it('compte les vidéos vues', () => {
+    const v = [t('1', 'a', 1), t('2', 'a', 2)];
+    expect(resumeVues(v, { '1': vue({ seen: true }) })).toEqual({ vues: 1, total: 2 });
+  });
+});

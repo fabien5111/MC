@@ -244,6 +244,8 @@ export async function exporterDonneesMembre(
 
     // Remarques gardées ou écartées (JEP-381).
     const remarquesGardees = await lire(db, 'remarques_gardees', { colonne: 'user_id', valeur: membreId });
+    // Tutos vidéo vus (JEP-439, lot 2).
+    const tutosVus = await lire(db, 'tuto_vues', { colonne: 'user_id', valeur: membreId }, 'tuto_id');
     // Photos de réalisation des fournées (JEP-382) : adresses seulement.
     const photosRealisation = await lire(db, 'batch_photos', { colonne: 'user_id', valeur: membreId });
 
@@ -361,6 +363,7 @@ export async function exporterDonneesMembre(
       listes_de_recettes: imbriquer(nettoyer(listesRecettes, 'recipe_lists'), nettoyer(contenuListes, 'recipe_list_items'), 'list_id', 'recettes'),
       fournees: fourneesCompletes,
       remarques_de_fournees: nettoyer(remarquesGardees, 'remarques_gardees'),
+      tutos_video_vus: nettoyer(tutosVus, 'tuto_vues'),
       photos_de_realisation: nettoyer(photosRealisation, 'batch_photos'),
       avis: nettoyer(avis, 'comments'),
       idees: {

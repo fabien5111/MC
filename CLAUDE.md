@@ -1133,8 +1133,20 @@ gestion Admin → Tutos vidéo (`/admin/tutos`, admin complet, `TutosManager`).
   lecture publique) est posée sur le nœud ; sinon la colonne reste vide, rien ne casse.
 - **Lecteur au clic seulement** (`youtube-nocookie.com`, fenêtre `z-[120]`) :
   YouTube n'est contacté qu'à l'ouverture. La page Confidentialité devra le dire.
-- **Lot 2 (à venir)** : état « vue / en cours » par membre connecté (table `tuto_vues`,
-  seuil 90 %, membres seulement), à ajouter à `TABLES_A_VIDER` et à l'export RGPD.
+- **Vidéo vue / en cours (lot 2), membres connectés seulement** : table `tuto_vues`
+  (`user_id`, `tuto_id`, `progress`, `position_seconds`, `seen`), écrite par le
+  navigateur sous la session (RLS propriétaire, + `impersonation_ro_*` et
+  `blocked_user_*`), lue par la page sous la session (`getVuesDuMembre`, `null` =
+  visiteur ou table absente : aucun badge, aucune écriture). La progression est lue
+  dans le lecteur par l'API JS de YouTube (chargée à la première ouverture du
+  lecteur) : écrite toutes les 15 s en lecture, à la pause, à la fin et à la
+  fermeture. **Vue dès 90 %** (`SEUIL_VUE`) ; jamais de recul sur la part la plus
+  avancée (`progressionApres`, pur et testé) ; une vidéo vue repart du début, une
+  vidéo en cours reprend à sa position. « Marquer comme vue / non vue » dans le
+  lecteur couvre la vidéo regardée hors du site. Aucun suivi en session « en tant
+  que » en lecture seule. YouTube ne donne aucun historique : seul ce qui est lu
+  DANS le lecteur du site compte. Dans `TABLES_A_VIDER` et l'export
+  (`tutos_video_vus`).
 
 ## Recherche textuelle sans accents
 

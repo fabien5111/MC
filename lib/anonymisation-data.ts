@@ -89,6 +89,8 @@ const TABLES_A_VIDER: [table: string, colonne: string][] = [
   // fournées ; nommées pour qu'aucune ligne ne survive à une fournée orpheline.
   ['batch_photos', 'user_id'],
   ['remarques_gardees', 'user_id'],
+  // Vidéos vues des tutos (JEP-439, lot 2).
+  ['tuto_vues', 'user_id'],
   ['shopping_lists', 'user_id'],
   ['shopping_items', 'user_id'],
   ['favorites', 'user_id'],

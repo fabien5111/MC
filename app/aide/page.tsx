@@ -12,6 +12,8 @@ import { AideSections } from '@/components/help/AideSections';
 import { TutosSections } from '@/components/help/TutosSections';
 import { getHelpBlocksReference, getTutoSectionsReference, getTutosReference } from '@/lib/data/reference';
 import { sectionsDeTutos } from '@/lib/tutos';
+import { getVuesDuMembre } from '@/lib/tutos-vues-data';
+import { getCurrentUser } from '@/lib/auth';
 import { HELP_BLOCKS, HELP_PAGES } from '@/lib/help-blocks';
 
 export const metadata: Metadata = { title: 'Aide | Je pâtisse !' };
@@ -27,6 +29,9 @@ export default async function AidePage({ searchParams }: { searchParams: Promise
   const tutos = sectionsDeTutos(sectionsTutos, tutosBruts);
   const nbTutos = tutos.reduce((n, s) => n + s.videos.length, 0);
   const surTutos = nbTutos > 0 && (await searchParams).onglet === 'tutos';
+  // Suivi « vue / en cours » : membres connectés seulement, et seulement sur l'onglet Tutos.
+  const user = surTutos ? await getCurrentUser() : null;
+  const vues = surTutos ? await getVuesDuMembre(user?.id ?? null) : null;
   const parCle = new Map(contenus.map((c) => [c.key, c]));
 
   const sections = HELP_PAGES.map((page) => ({
@@ -77,7 +82,7 @@ export default async function AidePage({ searchParams }: { searchParams: Promise
         )}
 
         {surTutos ? (
-          <TutosSections sections={tutos} />
+          <TutosSections sections={tutos} vues={vues} userId={user?.id ?? null} />
         ) : sections.length === 0 ? (
           <p className="text-on-surface-variant italic">Les textes d&apos;aide arrivent bientôt.</p>
         ) : (
