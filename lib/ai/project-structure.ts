@@ -24,15 +24,26 @@ export type ProposedStructure = {
   components: ProposedComponent[];
 };
 
-export function buildStructureContenu(intent: string): string {
+// `formatConnu` : format déjà saisi par le pâtissier (texte libre, déjà
+// composé par l'appelant). Il n'est jamais rediscuté : la proposition ne
+// porte alors que sur les préparations, pensées pour ce format.
+export const FORMAT_CONNU_MAX = 200;
+
+export function buildStructureContenu(intent: string, formatConnu?: string | null): string {
   const texte = intent.replace(/\s+/g, ' ').trim().slice(0, INTENT_MAX);
+  const format = (formatConnu ?? '').replace(/\s+/g, ' ').trim().slice(0, FORMAT_CONNU_MAX);
+  const blocFormat = format
+    ? `\nFormat DÉJÀ FIXÉ par le pâtissier : "${format}". Ne le remets pas en cause :
+reprends-le tel quel dans "format", "dimensions", "parts" et "nombre", et
+choisis des préparations cohérentes avec lui (taille, nombre de parts).\n`
+    : '';
   return `Tu aides un pâtissier à composer un dessert à partir de son intention,
 exprimée en une phrase. Tu ne rédiges AUCUNE recette : tu proposes seulement le
 format visé et la liste ordonnée des préparations de base qui composent ce
 dessert.
 
 Intention du pâtissier : "${texte}"
-
+${blocFormat}
 Réponds UNIQUEMENT par un objet JSON valide, sans texte ni balises autour :
 {
   "titre": "<nom court du dessert, en français, sans guillemets>",
