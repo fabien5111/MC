@@ -26,7 +26,11 @@ export function TutosManager({ sections }: { sections: TutoSectionAvecVideos[] }
   const [trouvee, setTrouvee] = useState<Trouvee | null>(null);
   const [recherche, setRecherche] = useState(false);
   const [titrePerso, setTitrePerso] = useState('');
-  const [sectionId, setSectionId] = useState(sections[0]?.id ?? '');
+  const [sectionChoisie, setSectionChoisie] = useState('');
+  // La section effective suit la liste : une section créée après l'ouverture de la page,
+  // ou supprimée depuis, ne doit jamais laisser une valeur périmée (bouton grisé à tort).
+  const sectionId = sections.find((s) => s.id === sectionChoisie)?.id ?? sections[0]?.id ?? '';
+  const setSectionId = setSectionChoisie;
 
   const ecrire = (write: () => PromiseLike<{ error: { message: string } | null }>, errorLabel = 'Erreur') =>
     mutate(
@@ -86,8 +90,7 @@ export function TutosManager({ sections }: { sections: TutoSectionAvecVideos[] }
   async function nouvelleSection() {
     const nom = await dialog.prompt('Nom de la nouvelle section', { required: true, singleLine: true, maxLength: 80 });
     if (!nom?.trim()) return;
-    const ok = await ecrire(() => table('tuto_sections').insert({ title: nom.trim(), position: maxPosition(sections) + 1 }));
-    if (ok) setSectionId('');
+    await ecrire(() => table('tuto_sections').insert({ title: nom.trim(), position: maxPosition(sections) + 1 }));
   }
 
   async function renommerSection(s: TutoSectionAvecVideos) {
