@@ -56,6 +56,7 @@ import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/lib/database.types';
 import type { ConversionRef, IngredientRefOption } from '@/lib/ingredient-conversions';
 import { liensAffichables, type LienSocial } from '@/lib/social-links';
+import type { Tuto, TutoSection } from '@/lib/tutos';
 import { ingredientKey, type NomsAccordables, type NomsReference } from '@/lib/ingredient-name';
 
 type Client = SupabaseClient<Database>;
@@ -441,6 +442,40 @@ export const getHelpBlocksReference = referenceAccessor<HelpBlockContent>({
   table: 'help_blocks',
   revalidate: JOUR,
   query: async (sb) => lignes(await sb.from('help_blocks').select('key, text, video_url')),
+});
+
+// ---------------------------------------------------------------------------
+// tuto_sections / tutos — tutos vidéo de la page Aide (JEP-439)
+// ---------------------------------------------------------------------------
+//
+// Même doctrine que `social_links` : tables créées à la main (absentes de
+// `database.types.ts`, accès non typé), lecture publique, `allowEmpty` — avant
+// la migration, ou sans aucun tuto, la lecture est vide et l'onglet « Tutos
+// vidéo » n'est simplement pas proposé. Invalidé par Admin → Tutos vidéo
+// (`revalidateReference('tutos')` : toute invalidation de référentiel vide le
+// cache de tous, quelle que soit la table nommée).
+type LecteurNonType<T> = {
+  select: (c: string) => Promise<{ data: T[] | null; error: { message: string } | null }>;
+};
+
+export const getTutoSectionsReference = referenceAccessor<TutoSection>({
+  table: 'tuto_sections',
+  revalidate: JOUR,
+  allowEmpty: true,
+  query: async (sb) =>
+    lignes(await (sb.from('tuto_sections' as never) as unknown as LecteurNonType<TutoSection>).select('id, title, description, position')),
+});
+
+export const getTutosReference = referenceAccessor<Tuto>({
+  table: 'tutos',
+  revalidate: JOUR,
+  allowEmpty: true,
+  query: async (sb) =>
+    lignes(
+      await (sb.from('tutos' as never) as unknown as LecteurNonType<Tuto>).select(
+        'id, section_id, youtube_id, youtube_title, title, author, duration_seconds, position, visible',
+      ),
+    ),
 });
 
 // ---------------------------------------------------------------------------

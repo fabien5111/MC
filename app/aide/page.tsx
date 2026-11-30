@@ -9,13 +9,24 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { MobileNav } from '@/components/MobileNav';
 import { AideSections } from '@/components/help/AideSections';
-import { getHelpBlocksReference } from '@/lib/data/reference';
+import { TutosSections } from '@/components/help/TutosSections';
+import { getHelpBlocksReference, getTutoSectionsReference, getTutosReference } from '@/lib/data/reference';
+import { sectionsDeTutos } from '@/lib/tutos';
 import { HELP_BLOCKS, HELP_PAGES } from '@/lib/help-blocks';
 
 export const metadata: Metadata = { title: 'Aide | Je pâtisse !' };
 
-export default async function AidePage() {
-  const contenus = await getHelpBlocksReference();
+export default async function AidePage({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
+  const [contenus, sectionsTutos, tutosBruts] = await Promise.all([
+    getHelpBlocksReference(),
+    getTutoSectionsReference(),
+    getTutosReference(),
+  ]);
+  // Onglet « Tutos vidéo » proposé seulement s'il y a au moins une vidéo visible
+  // (tables absentes ou vides : la page reste celle d'avant). L'onglet vit dans l'adresse.
+  const tutos = sectionsDeTutos(sectionsTutos, tutosBruts);
+  const nbTutos = tutos.reduce((n, s) => n + s.videos.length, 0);
+  const surTutos = nbTutos > 0 && (await searchParams).onglet === 'tutos';
   const parCle = new Map(contenus.map((c) => [c.key, c]));
 
   const sections = HELP_PAGES.map((page) => ({
@@ -42,7 +53,32 @@ export default async function AidePage() {
           </p>
         </section>
 
-        {sections.length === 0 ? (
+        {nbTutos > 0 && (
+          <div role="tablist" aria-label="Aide et tutos" className="mb-6 flex gap-1 border-b border-outline-variant">
+            {[
+              { href: '/aide', label: 'Aide', actif: !surTutos },
+              { href: '/aide?onglet=tutos', label: 'Tutos vidéo', actif: surTutos, n: nbTutos },
+            ].map((o) => (
+              <Link
+                key={o.href}
+                href={o.href}
+                role="tab"
+                aria-selected={o.actif}
+                scroll={false}
+                className={`-mb-px inline-flex flex-1 items-center justify-center gap-2 border-b-2 px-4 py-2.5 text-[14.5px] md:flex-none md:justify-start ${
+                  o.actif ? 'border-primary font-semibold text-primary' : 'border-transparent font-medium text-on-surface-variant hover:text-primary'
+                }`}
+              >
+                {o.label}
+                {o.n !== undefined && <span className="rounded-pill bg-surface-container-high px-2 text-[11px] font-semibold text-on-surface-variant">{o.n}</span>}
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {surTutos ? (
+          <TutosSections sections={tutos} />
+        ) : sections.length === 0 ? (
           <p className="text-on-surface-variant italic">Les textes d&apos;aide arrivent bientôt.</p>
         ) : (
           <AideSections sections={sections} />
