@@ -16,7 +16,6 @@ import { dureeTexte, miniatureYoutube, titreAffiche, type Tuto, type TutoSection
 type Trouvee = { youtube_id: string; youtube_title: string; author: string | null; duration_seconds: number | null; miniature: string };
 
 // Tables absentes de `database.types.ts` : accès non typé.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const table = (nom: string) => (createClient() as any).from(nom);
 
 export function TutosManager({ sections }: { sections: TutoSectionAvecVideos[] }) {
