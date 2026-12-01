@@ -1,7 +1,7 @@
 const { clip, glide, glideTo, sleep } = require('../../.claude/skills/tuto-video/scripts/rec.js');
 const fs = require('fs'); const path = require('path'); const PL = require('./plan.json');
 const BASE = 'https://dev.jepatisse.com';
-const PHOTOS = ['../import-commun/photos/manuscrit2-1-sale.jpg', '../import-commun/photos/manuscrit2-2-sale.jpg'].map(f => path.resolve(f));
+const PHOTOS = ['../import-commun/photos/cahier-page-1.jpg', '../import-commun/photos/cahier-page-2.jpg'].map(f => path.resolve(f));
 const MONTRE = 'file://' + path.resolve('../import-commun/sources/montre.html');
 const D = (c, s) => PL[c].decalages[s]; const LEN = c => PL[c].longueur;
 const which = process.argv[2] || 'all';
@@ -30,7 +30,7 @@ const importer = async p => { await ongletPhoto(p); await deposer(p); await p.ge
       await at(t('s07') + 0.7); await glideTo(p, co, 800);
       await at(t('s07') + 3.9); await glideTo(p, dep, 800); await at(t('s07') + 5.4); await dep.click(); await p.waitForTimeout(1500);
       await at(t('s07') + 8.0); await p.keyboard.press('Escape'); await p.waitForTimeout(500);
-      await at(t('s08') + 0.4); await glideTo(p, p.getByText(/manuscrit2-1-sale/).first(), 800, -230);
+      await at(t('s08') + 0.4); await glideTo(p, p.getByText(/cahier-page-1/).first(), 800, -230);
       const bas = p.locator('button[title="Descendre"]').first();
       await at(t('s08') + 3.0); await glideTo(p, bas, 700); await at(t('s08') + 3.7); await bas.click(); await p.waitForTimeout(400);
       await at(t('s08') + 5.0); await glideTo(p, bas, 500); await bas.click(); await p.waitForTimeout(400);
@@ -53,8 +53,8 @@ const importer = async p => { await ongletPhoto(p); await deposer(p); await p.ge
       await at(t('s13') + 5.0); await glideTo(p, alerte, 900, 230);
       await at(t('s14') + 0.8); await glideTo(p, p.getByText(/À vérifier à la relecture/i).first(), 900, 120, 55);
       const l = p.getByText('Relire et créer la recette').first();
-      await at(t('s14') + 3.4); await glideTo(p, l, 800); await at(t('s14') + 5.0); await l.click(); await p.waitForURL(/relecture/); await p.waitForLoadState('networkidle');
+      await at(t('s14') + 3.4); await glideTo(p, l, 800); await at(t('s14') + 5.0); await l.click(); await p.waitForURL(/relecture/); await p.waitForLoadState('networkidle'); fs.writeFileSync('relecture-id.txt', p.url().split('/').pop());
       await at(LEN('P4')); } });
-  await run('P5', { url: BASE + '/relecture/239', prep: async p => { await p.waitForTimeout(1000); },
+  await run('P5', { url: BASE + '/relecture/' + (fs.existsSync('relecture-id.txt') ? fs.readFileSync('relecture-id.txt', 'utf8').trim() : '0'), prep: async p => { await p.waitForTimeout(1000); },
     act: async (p, { at }) => { await at(0.8); await glide(p, 980, 410, 900); await at(3.2); await glide(p, 900, 660, 900); await at(LEN('P5')); } });
 })().catch(e => { console.error('ERREUR', e.message.split('\n')[0]); process.exit(1); });
