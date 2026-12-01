@@ -1115,8 +1115,12 @@ actions (Lancer une fournée, Éditer, Dupliquer…) n'arrivant qu'en dessous.
 
 ## Tutos vidéo de la page Aide (JEP-439, lot 1)
 
-`/aide` a deux onglets : « Aide » (les blocs d'aide, inchangés) et « Tutos
-vidéo » (`/aide?onglet=tutos`, l'onglet vit dans l'adresse). **L'onglet n'est
+`/aide` (titre « Aide & Tutos ») a deux onglets : « Aide » (les blocs d'aide,
+inchangés, `/aide?onglet=aide`) et « Tutos vidéo » (**onglet par défaut**, `/aide` ;
+l'onglet vit dans l'adresse). Un ancien lien `/aide#<page>` arrive donc sur les tutos :
+les liens vers un thème d'aide doivent porter `?onglet=aide`. Sections **repliées par
+défaut**, vidéos **en liste** (vignette à gauche, titre à droite), une pastille de
+section ouvre la section choisie. **L'onglet n'est
 proposé que s'il y a au moins une vidéo visible** : tables absentes (migration
 pas jouée) ou vides, la page reste celle d'avant. Logique pure et testée :
 `lib/tutos.ts` ; lecture en cache des référentiels (`getTutoSectionsReference`,

@@ -43,10 +43,10 @@ export function TutosSections({
   const [vues, setVues] = useState<Vues>(vuesInitiales ?? {});
   const [courante, setCourante] = useState<string | null>(null);
   const [ouverte, setOuverte] = useState<Video | null>(null);
-  // Sections repliées par le visiteur (dépliées à l'arrivée), non mémorisé.
-  const [repliees, setRepliees] = useState<Set<string>>(new Set());
+  // Sections dépliées par le visiteur (toutes repliées à l'arrivée), non mémorisé.
+  const [depliees, setDepliees] = useState<Set<string>>(new Set());
   const basculer = (id: string) =>
-    setRepliees((prev) => {
+    setDepliees((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -74,7 +74,10 @@ export function TutosSections({
             <button
               key={s.id ?? 'toutes'}
               type="button"
-              onClick={() => setCourante(s.id)}
+              onClick={() => {
+                setCourante(s.id);
+                if (s.id) setDepliees((prev) => new Set(prev).add(s.id));
+              }}
               aria-pressed={courante === s.id}
               className={`shrink-0 whitespace-nowrap rounded-pill border px-4 py-1.5 font-label-md text-[12.5px] transition-colors ${
                 courante === s.id ? 'border-primary bg-surface-container-low text-primary' : 'border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary'
@@ -106,12 +109,12 @@ export function TutosSections({
                 <button
                   type="button"
                   onClick={() => basculer(s.id)}
-                  aria-expanded={!repliees.has(s.id)}
+                  aria-expanded={depliees.has(s.id)}
                   aria-controls={`tutos-${s.id}`}
                   className="flex w-full items-center gap-3 p-4 text-left md:px-6 md:py-5"
                 >
                   <span className="material-symbols-outlined shrink-0 text-[24px] text-on-surface-variant">
-                    {repliees.has(s.id) ? 'expand_more' : 'expand_less'}
+                    {depliees.has(s.id) ? 'expand_less' : 'expand_more'}
                   </span>
                   <span className="min-w-0">
                     <span className="font-headline-md text-primary text-titre-section">{s.title}</span>
@@ -122,19 +125,19 @@ export function TutosSections({
                   </span>
                 </button>
               </h2>
-              {!repliees.has(s.id) && (
+              {depliees.has(s.id) && (
                 <div id={`tutos-${s.id}`} className="border-t border-outline-variant p-4 md:p-6">
                   {s.description && <p className="mb-4 text-sm text-on-surface-variant">{s.description}</p>}
-                  <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="flex flex-col gap-4">
                     {s.videos.map((v) => {
                       const vue = vues[v.id];
                       const etat = etatVue(vue);
                       return (
                         <li key={v.id} className="min-w-0">
-                          <button type="button" onClick={() => setOuverte(v)} className="group grid w-full grid-cols-[128px_minmax(0,1fr)] items-start gap-3 text-left sm:flex sm:flex-col sm:gap-2">
+                          <button type="button" onClick={() => setOuverte(v)} className="group grid w-full grid-cols-[128px_minmax(0,1fr)] items-start gap-3 text-left md:grid-cols-[176px_minmax(0,1fr)] md:gap-4">
                             <Vignette video={v} vue={afficheSuivi ? vue : undefined} />
                             <span className="flex min-w-0 flex-col gap-1">
-                              <span className="line-clamp-3 text-sm font-semibold leading-snug text-on-surface group-hover:text-primary sm:line-clamp-2">{titreAffiche(v)}</span>
+                              <span className="line-clamp-3 text-sm font-semibold leading-snug text-on-surface group-hover:text-primary md:text-base">{titreAffiche(v)}</span>
                               {afficheSuivi && (
                                 <span className={`text-xs ${etat === 'vue' ? 'text-green-700' : 'text-on-surface-variant'}`}>
                                   {etat === 'vue' ? 'Vue' : etat === 'encours' ? `En cours · ${vue?.progress ?? 0} %` : 'Pas encore vue'}

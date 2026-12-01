@@ -16,7 +16,7 @@ import { getVuesDuMembre } from '@/lib/tutos-vues-data';
 import { getCurrentUser } from '@/lib/auth';
 import { HELP_BLOCKS, HELP_PAGES } from '@/lib/help-blocks';
 
-export const metadata: Metadata = { title: 'Aide | Je pâtisse !' };
+export const metadata: Metadata = { title: 'Aide & Tutos | Je pâtisse !' };
 
 export default async function AidePage({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
   const [contenus, sectionsTutos, tutosBruts] = await Promise.all([
@@ -28,7 +28,8 @@ export default async function AidePage({ searchParams }: { searchParams: Promise
   // (tables absentes ou vides : la page reste celle d'avant). L'onglet vit dans l'adresse.
   const tutos = sectionsDeTutos(sectionsTutos, tutosBruts);
   const nbTutos = tutos.reduce((n, s) => n + s.videos.length, 0);
-  const surTutos = nbTutos > 0 && (await searchParams).onglet === 'tutos';
+  // Onglet Tutos par défaut (JEP-439) ; `?onglet=aide` ouvre les textes d'aide.
+  const surTutos = nbTutos > 0 && (await searchParams).onglet !== 'aide';
   // Suivi « vue / en cours » : membres connectés seulement, et seulement sur l'onglet Tutos.
   const user = surTutos ? await getCurrentUser() : null;
   const vues = surTutos ? await getVuesDuMembre(user?.id ?? null) : null;
@@ -46,7 +47,7 @@ export default async function AidePage({ searchParams }: { searchParams: Promise
       <Header />
       <main className="max-w-[900px] mx-auto pb-24 px-margin-mobile md:px-margin-desktop">
         <section className="pt-12 pb-8">
-          <h1 className="font-headline-lg text-primary text-titre-page">Aide</h1>
+          <h1 className="font-headline-lg text-primary text-titre-page">Aide &amp; Tutos</h1>
           <div className="h-1 w-12 bg-secondary mt-1 mb-4" />
           <p className="text-on-surface-variant max-w-[65ch]">
             Les conseils derrière les pictos « ? » des écrans, rassemblés au même endroit. Une question qui n&apos;est pas
@@ -61,8 +62,8 @@ export default async function AidePage({ searchParams }: { searchParams: Promise
         {nbTutos > 0 && (
           <div role="tablist" aria-label="Aide et tutos" className="mb-6 flex gap-1 border-b border-outline-variant">
             {[
-              { href: '/aide', label: 'Aide', actif: !surTutos },
-              { href: '/aide?onglet=tutos', label: 'Tutos vidéo', actif: surTutos, n: nbTutos },
+              { href: '/aide?onglet=aide', label: 'Aide', actif: !surTutos },
+              { href: '/aide', label: 'Tutos vidéo', actif: surTutos, n: nbTutos },
             ].map((o) => (
               <Link
                 key={o.href}
