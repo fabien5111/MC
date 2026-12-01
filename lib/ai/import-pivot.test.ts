@@ -72,3 +72,26 @@ describe('cleanPivotRecette — nouveaux champs', () => {
     expect(r.etapes![0].ingredients![1].commentaire).toBe('avec œuf');
   });
 });
+
+describe('ustensiles — nom et complément', () => {
+  it('sépare le nom et le complément (dimensions) vers la relecture', () => {
+    const r: RecetteIA = {
+      titre: 'Test',
+      ustensiles: [{ nom: ' cercle à entremet ', complement: ' 22 cm de diamètre ' }, { nom: 'fouet' }],
+      etapes: [],
+    };
+    cleanPivotRecette(r);
+    expect(r.ustensiles).toEqual([{ nom: 'Cercle à entremet', complement: '22 cm de diamètre' }, { nom: 'Fouet' }]);
+    expect(toPivotInterne(r, UNITS).materiel).toEqual([
+      { nom: 'Cercle à entremet', commentaire: '22 cm de diamètre' },
+      { nom: 'Fouet', commentaire: '' },
+    ]);
+  });
+
+  it('accepte encore une liste de textes (ancien format) et écarte les lignes vides', () => {
+    const r: RecetteIA = { titre: 'Test', ustensiles: ['maryse', '  ', { nom: '', complement: 'x' }], etapes: [] };
+    cleanPivotRecette(r);
+    expect(r.ustensiles).toEqual([{ nom: 'Maryse' }]);
+    expect(toPivotInterne(r, UNITS).materiel).toEqual([{ nom: 'Maryse', commentaire: '' }]);
+  });
+});
