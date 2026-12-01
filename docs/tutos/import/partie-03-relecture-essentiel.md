@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 3 sur 8 : Relire l'essentiel
+# Script — Import d'une recette, partie 3 sur 7 : Relire l'essentiel
 
 > Série « Import d'une recette ». Voix : Victoria, vitesse 1,15. Règles : `../regles-voix-elevenlabs.md`.
 > Écran relevé sur dev le 01/12/2026 (import n° 244, issu des photos du cahier ; compte Julie, formule Pro, 97 crédits restants).
@@ -9,7 +9,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 3 sur 8 · **Relire l'essentiel** · Dans cette partie : comprendre l'écran · le titre, la source et
+Import d'une recette · Partie 3 sur 7 · **Relire l'essentiel** · Dans cette partie : comprendre l'écran · le titre, la source et
 les catégories · la description · la photo de la recette.
 
 ## Texte de voix (15 phrases, une par ligne, 2 s de silence entre elles)

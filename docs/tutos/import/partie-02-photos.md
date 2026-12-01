@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 2 sur 8 : Importer depuis des photos
+# Script — Import d'une recette, partie 2 sur 7 : Importer depuis des photos
 
 > Série « Import d'une recette ». Formules Plus et Pro. Voix : Victoria, vitesse 1,15. Règles : `../regles-voix-elevenlabs.md`.
 > Écran relevé sur dev le 01/12/2026 (compte Julie, formule Pro). Sources de démo : `tutos-video/import-commun/photos/page-1-sale.jpg`
@@ -8,7 +8,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 2 sur 8 · **Importer depuis des photos** · Dans cette partie : photographier la recette ·
+Import d'une recette · Partie 2 sur 7 · **Importer depuis des photos** · Dans cette partie : photographier la recette ·
 ajouter les photos · lancer l'import · relire avec attention.
 
 ## Texte de voix (15 phrases, une par ligne, 2 s de silence entre elles)

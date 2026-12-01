@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 7 sur 8 : Vérifier et créer la recette
+# Script — Import d'une recette, partie 7 sur 7 : Vérifier et créer la recette
 
 > Série « Import d'une recette ». Voix : Victoria, vitesse 1,15. Règles : `../regles-voix-elevenlabs.md`.
 > Écran relevé sur dev le 01/12/2026. **Cette partie crée une vraie recette sur le compte de Julie** (brouillon privé), avec l'accord de l'utilisateur (01/12/2026) :
@@ -9,7 +9,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 7 sur 8 · **Vérifier et créer la recette** · Dans cette partie : le récapitulatif des ingrédients · les conseils et les indications globales ·
+Import d'une recette · Partie 7 sur 7 · **Vérifier et créer la recette** · Dans cette partie : le récapitulatif des ingrédients · les conseils et les indications globales ·
 créer la recette.
 
 ## Texte de voix (15 phrases, une par ligne, 2 s de silence entre elles)

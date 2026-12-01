@@ -1,6 +1,6 @@
 { "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Import d'une recette",
   "cartes": [
-    { "nom": "garde3", "type": "garde", "kicker": "Partie 3 sur 8", "titre": "Import d'une recette", "sous_titre": "Relire l'essentiel", "points": ["Comprendre l'écran", "Titre, source et catégories", "La description", "La photo de la recette"] },
+    { "nom": "garde3", "type": "garde", "kicker": "Partie 3 sur 7", "titre": "Import d'une recette", "sous_titre": "Relire l'essentiel", "points": ["Comprendre l'écran", "Titre, source et catégories", "La description", "La photo de la recette"] },
     { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Comprendre l'écran" },
     { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Titre, source et catégories" },
     { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "La description" },

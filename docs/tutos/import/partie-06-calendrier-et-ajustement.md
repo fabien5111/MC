@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 6 sur 8 : Le calendrier et l'ajustement des quantités
+# Script — Import d'une recette, partie 6 sur 7 : Le calendrier et l'ajustement des quantités
 
 > Série « Import d'une recette ». Voix : Victoria, vitesse 1,15. Règles : `../regles-voix-elevenlabs.md`.
 > Écran relevé sur dev le 01/12/2026 (import n° 244). Aucun crédit IA consommé (le bouton « Proposer avec l'IA · 2 crédits IA » n'est pas cliqué).
@@ -9,7 +9,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 6 sur 8 · **Le calendrier et l'ajustement des quantités** · Dans cette partie : le jour de préparation · préparer à l'avance ·
+Import d'une recette · Partie 6 sur 7 · **Le calendrier et l'ajustement des quantités** · Dans cette partie : le jour de préparation · préparer à l'avance ·
 le planning · l'ajustement des quantités.
 
 ## Texte de voix (14 phrases, une par ligne, 2 s de silence entre elles)

@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 1 sur 8 : Importer un texte ou un PDF
+# Script — Import d'une recette, partie 1 sur 7 : Importer un texte ou un PDF
 
 > Série « Import d'une recette ». Formules Plus et Pro (import IA). Voix : Victoria, vitesse 1,15.
 > Règles : `../regles-voix-elevenlabs.md`. Écran relevé sur dev le 01/12/2026 (compte Julie, formule Pro).
@@ -7,7 +7,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 1 sur 8 · **Importer un texte ou un PDF** · Dans cette partie : ouvrir l'import ·
+Import d'une recette · Partie 1 sur 7 · **Importer un texte ou un PDF** · Dans cette partie : ouvrir l'import ·
 coller un texte · importer un PDF · retrouver ses imports.
 
 ## Texte de voix (19 phrases, une par ligne, 2 s de silence entre elles)

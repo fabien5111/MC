@@ -71,3 +71,48 @@ node chap.js CF                                                     # refile un 
 - **Les sons n'ont pas été écoutés** par l'outil de production (aucun moyen de transcrire l'audio) : seuls les niveaux et le calage image/voix ont été contrôlés.
 - Les fichiers mp3 bruts d'ElevenLabs ne sont pas archivés : `seg/` contient la voix finale, phrase par phrase.
 - Parties 4 et 5 : la chaîne d'origine n'a pas été migrée vers la compétence ; `partie-4-et-5-heritage/` est un instantané de travail, non nettoyé.
+
+---
+
+# Série « Import d'une recette » (7 parties, 1er décembre 2026)
+
+Même chaîne que la série « Création / modification d'une recette » (voix Victoria / ElevenLabs, tournage Playwright sur `dev.jepatisse.com`, montage ffmpeg, jingle).
+Une partie 8 (« Rédiger avec l'IA ») était prévue puis **supprimée** : les boutons d'IA sont déjà montrés dans chaque partie.
+
+- **Scripts de voix et plans** : `docs/tutos/import/partie-0N-*.md`.
+- **Sources** : `tutos-video/import-N/` (`cartes.json`, `spec.json`, `plan.json`, `chap.js`, `seg-flac/` voix, `clips/` plans filmés) ; `import-commun/` (sources de démonstration).
+- **Vidéos** : `tutos-video/videos/import{1..7}-*.mp4`.
+
+| Partie | Vidéo | Durée |
+|---|---|---|
+| 1 | `import1-texte-et-pdf.mp4` | 2 min 11 |
+| 2 | `import2-photos.mp4` | 1 min 54 |
+| 3 | `import3-relecture-essentiel.mp4` | 2 min 04 |
+| 4 | `import4-taille-et-ustensiles.mp4` | 2 min 01 |
+| 5 | `import5-etapes.mp4` | 1 min 50 |
+| 6 | `import6-calendrier-et-ajustement.mp4` | 1 min 49 |
+| 7 | `import7-verifier-et-creer.mp4` | 1 min 58 |
+
+## Sources de démonstration (`import-commun/`)
+
+Recette de référence : « Tarte au citron meringuée » de Julie. `sources/` : double page de livre (HTML), PDF (texte seul, puis PDF illustré à 3 pages),
+`tarte-texte.txt` (texte à coller). `photos/` : `cahier-page-1.jpg` / `cahier-page-2.jpg` (cahier manuscrit photographié, version retenue) et les autres versions (livre, manuscrit régulier).
+Scripts : `photographier.py` / `photographier_sale.py` (effet « photo de téléphone »), `manuscrit.py` / `manuscrit_v2.py` (pages manuscrites, police Caveat OFL), `pdf*.js`, `rendre*.js`.
+
+## Remonter une partie sans refilmer
+
+```bash
+cd tutos-video/import-3
+for f in seg-flac/*.flac; do ffmpeg -v error -y -i "$f" "seg/$(basename "${f%.flac}").wav"; done   # la voix est archivée en FLAC
+node ../../.claude/skills/tuto-video/scripts/cartes.js cartes.json cards
+python3 ../../.claude/skills/tuto-video/scripts/monter.py spec.json
+```
+
+Les parties 1 et 3 à 7 enchaînent des plans filmés ; l'attente de l'IA est coupée au montage (`couper_attente.py`, fichiers `*.cut.json`).
+
+## Points d'attention de la production
+
+- **Imports de démonstration** : le tournage utilise des imports déjà créés sur le compte de Julie (n° 238, 239, 244, 245, 246). Les plans des parties 3 à 6 reposent sur l'import n° 244 : ne pas le convertir en recette.
+- **Recette réelle créée** (partie 7) : « Tarte au citron meringuée », brouillon privé, `10fd160a-f011-4cbf-9451-6350dabbc52d` (issue de l'import n° 238). La scène de création a été filmée sur l'import n° 239, jusqu'au survol de « Confirmer » (sans cliquer) ; la coupe vers l'éditeur est un montage.
+- **À nettoyer sur le compte de Julie** : la recette ci-dessus et les imports de test et de tournage « Tarte au citron meringuée » (n° 234 à 246 et ceux des tournages, environ 16).
+- **Sons non écoutés** par l'outil de production : prononciations, rythme et niveau du jingle (plus faible que la voix) restent à vérifier à l'écoute.

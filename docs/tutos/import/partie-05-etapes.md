@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 5 sur 8 : Vérifier les étapes
+# Script — Import d'une recette, partie 5 sur 7 : Vérifier les étapes
 
 > Série « Import d'une recette ». Voix : Victoria, vitesse 1,15. Règles : `../regles-voix-elevenlabs.md`.
 > Écran relevé sur dev le 01/12/2026 (imports n° 244 et 245). Aucun crédit IA n'est consommé dans cette partie.
@@ -9,7 +9,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 5 sur 8 · **Vérifier les étapes** · Dans cette partie : les ingrédients · les sous-étapes · les temps ·
+Import d'une recette · Partie 5 sur 7 · **Vérifier les étapes** · Dans cette partie : les ingrédients · les sous-étapes · les temps ·
 les photos et les conseils.
 
 ## Texte de voix (15 phrases, une par ligne, 2 s de silence entre elles)

@@ -1,4 +1,4 @@
-# Script — Import d'une recette, partie 4 sur 8 : La taille, la difficulté et les ustensiles
+# Script — Import d'une recette, partie 4 sur 7 : La taille, la difficulté et les ustensiles
 
 > Série « Import d'une recette ». Voix : Victoria, vitesse 1,15. Règles : `../regles-voix-elevenlabs.md`.
 > Écran relevé sur dev le 01/12/2026 (import n° 244). Aucun crédit IA n'est consommé dans cette partie.
@@ -9,7 +9,7 @@
 
 ## Page de garde
 
-Import d'une recette · Partie 4 sur 8 · **La taille, la difficulté et les ustensiles** · Dans cette partie : la taille de la recette ·
+Import d'une recette · Partie 4 sur 7 · **La taille, la difficulté et les ustensiles** · Dans cette partie : la taille de la recette ·
 la difficulté · les ustensiles.
 
 ## Texte de voix (13 phrases, une par ligne, 2 s de silence entre elles)
