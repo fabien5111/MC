@@ -1700,6 +1700,7 @@ function PreparerView({
                         className="font-normal"
                       />
                     ))}
+                  {help && <HelpBlockSlot blockKey="fournee.remplacement_etape" help={help} />}
                 </h4>
                 {added && (
                   <span className="font-body-md text-[12px] text-green-700 font-normal">

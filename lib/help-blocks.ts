@@ -123,6 +123,12 @@ export const HELP_BLOCKS: HelpBlockDef[] = [
     adminLabel: "Mode Préparer, en-tête du bloc « Ajouter à une liste de courses »",
   },
   {
+    key: 'fournee.remplacement_etape',
+    title: 'Remplacer une étape par une recette',
+    page: 'fournee',
+    adminLabel: "Mode Préparer, 1ʳᵉ étape, à côté du titre de l'étape",
+  },
+  {
     key: 'fournee.deja_realise',
     title: 'Marquer une étape comme déjà réalisée',
     page: 'fournee',
