@@ -39,7 +39,7 @@ Dans l'onglet PDF, déposez le fichier, ou choisissez-le sur votre appareil ou d
 <break time="2.0s" />
 Le fichier est lu dans votre navigateur : seul son texte est envoyé à l'I A. Les photos qu'il contient sont récupérées, pour illustrer vos étapes.
 <break time="2.0s" />
-Un PDF scanné ne contient que des images, sans texte : le site vous le signale. Photographiez alors les pages, et passez par l'onglet Photo.
+Un PDF scanné ne contient que des images, sans texte : le site vous le signale, et vous propose une autre façon d'importer la recette.
 <break time="2.0s" />
 Quatrième point : retrouver ses imports.
 <break time="2.0s" />
@@ -71,7 +71,7 @@ Estimation : 358 mots, soit environ 2 min 05 de voix à 170 mots/min ; avec les 
 | 11 | Écran « 3 — Importer un PDF » | — |
 | 12 | Onglet PDF | Clic sur l'onglet, curseur sur la zone de dépôt, fichier déposé (`setInputFiles`) |
 | 13 | Idem | Curseur sur le texte « La recette est lue dans votre navigateur… » |
-| 14 | Idem | Plan fixe sur la zone, curseur vers l'onglet « Photo » (sans cliquer) |
+| 14 | Idem | Plan fixe sur la zone de dépôt |
 | 15 | Écran « 4 — Retrouver ses imports » | — |
 | 16 | Résumé de l'import (texte collé, phrase 10) | Curseur : titre, « N étapes · N ingrédients », bloc « À vérifier à la relecture » (+2 s) |
 | 17 | Idem | Curseur sur « Relire et créer la recette », clic : relecture ouverte (+2 s) |
@@ -85,7 +85,7 @@ Estimation : 358 mots, soit environ 2 min 05 de voix à 170 mots/min ; avec les 
   (nombre d'étapes, alertes) et vérifier que la recette est bien lue.
 - **Phrase 9** : la fenêtre « Depuis… » de l'onglet texte doit proposer Google Docs. Sans compte Google sur le navigateur
   de tournage, on ne montre que l'ouverture de la fenêtre et sa liste.
-- **Phrase 14** : le site, sur un PDF sans texte, conseille de copier-coller dans « Texte collé ». La voix conseille la photo,
+- **Phrase 14** : alignée sur le message d'erreur du site (PDF sans texte), sans nommer d'onglet — arbitrage du 01/12/2026.
   plus réaliste pour un scan. À trancher : garder la voix, ou s'aligner sur le message du site (à corriger alors).
 - **Phrase 12** : le PDF de démo n'a pas de photo ; « les photos sont récupérées » est dit, pas montré.
 - **Bloc d'aide `importer.intro`** (picto « ? » à droite des onglets) : texte à relire pour ne pas le répéter.
