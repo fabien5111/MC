@@ -7,6 +7,7 @@ from PIL import Image, ImageFilter, ImageDraw
 
 src, dst, seed, cote = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 rng = np.random.default_rng(seed)
+FORCE = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0   # 1 = salissure normale, 1.5 = plus abîmée
 W, H = 1536, 2048
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
@@ -97,7 +98,7 @@ dist = np.sqrt((xx / W - lx) ** 2 + (yy / H - ly) ** 2)
 img *= (1.12 - 0.42 * dist)[..., None]
 om = Image.new('L', (W, H), 0); dm = ImageDraw.Draw(om)
 ox = W * (0.75 if seed % 2 == 0 else 0.1)
-dm.ellipse([ox - 380, H * 0.55, ox + 520, H * 1.25], fill=107)
+dm.ellipse([ox - 380, H * 0.55, ox + 520, H * 1.25], fill=int(min(170, 107 * FORCE)))
 img *= (1 - np.array(om.filter(ImageFilter.GaussianBlur(120))).astype(np.float32) / 255)[..., None]
 img[..., 0] *= 1.04; img[..., 2] *= 0.86   # dominante jaune
 img = (img - 128) * 0.9 + 128 + 6           # contraste écrasé
@@ -107,8 +108,8 @@ base = Image.fromarray(img.clip(0, 255).astype(np.uint8))
 # ── Mise au point inégale + bougé, bruit de capteur ──
 flou = np.asarray(base.filter(ImageFilter.GaussianBlur(2.6))).astype(np.float32)
 net = np.asarray(base.filter(ImageFilter.GaussianBlur(0.6))).astype(np.float32)
-poids = ((yy / H) ** 1.6 * 0.9)[..., None]   # le bas, plus près de l'objectif, est flou
+poids = ((yy / H) ** 1.6 * min(0.95, 0.9 * FORCE))[..., None]   # le bas, plus près de l'objectif, est flou
 img = net * (1 - poids) + flou * poids
-img += rng.normal(0, 7, img.shape) + bruit_lisse(3)[..., None] * 3
+img += rng.normal(0, 7 * FORCE, img.shape) + bruit_lisse(3)[..., None] * 3
 out = Image.fromarray(img.clip(0, 255).astype(np.uint8)).rotate(rng.uniform(-2.5, 2.5), Image.BICUBIC, fillcolor=(90, 70, 50))
 out.save(dst, quality=68)
