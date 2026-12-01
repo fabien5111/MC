@@ -60,10 +60,14 @@ node chap.js CF                                                     # refile un 
 | 7 | `partie7-quantites.mp4` | 1 min 59 | Une phrase corrigée par DTW ; tournage sur l'étape « Pâte sucrée » |
 | 8 | `partie8-ia.mp4` | 1 min 37 | Attente de l'IA coupée au montage (`P4.cut.json` régénéré à chaque tournage) |
 
+## Décisions de l'utilisateur (1er décembre 2026)
+
+- **Écrans de chapitre** : on garde ceux produits avec les vidéos (titre du chapitre sur le visuel de garde). L'utilisateur ne fournit pas de visuels dédiés ; s'il le fait plus tard, ils remplaceront `cards/chapN.png` (via `cartes.json`) puis on remonte avec `produire.sh`.
+- **Pages de garde des parties 1 et 2** : on garde les 4 points ; le dernier frôle le logo, c'est accepté.
+- **Validation** : les 8 parties sont validées ; le compte de démonstration a été nettoyé.
+
 ## Limites connues
 
 - **Les sons n'ont pas été écoutés** par l'outil de production (aucun moyen de transcrire l'audio) : seuls les niveaux et le calage image/voix ont été contrôlés.
-- **Écrans de chapitre provisoires** : l'utilisateur doit fournir les siens ; ils remplacent `cards/chapN.png` via `cartes.json`.
-- **Pages de garde des parties 1 et 2** : le dernier point de la liste frôle le logo ; à ramener à 3 points.
 - Les fichiers mp3 bruts d'ElevenLabs ne sont pas archivés : `seg/` contient la voix finale, phrase par phrase.
 - Parties 4 et 5 : la chaîne d'origine n'a pas été migrée vers la compétence ; `partie-4-et-5-heritage/` est un instantané de travail, non nettoyé.
