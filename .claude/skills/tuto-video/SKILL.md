@@ -1,0 +1,114 @@
+---
+name: tuto-video
+description: Produire un tutoriel vidéo du site « Je pâtisse ! » — texte de voix off pour ElevenLabs, découpe de l'audio, tournage des gestes sur dev.jepatisse.com avec Playwright, pages de garde et écrans de chapitre, montage ffmpeg avec jingle. À utiliser dès que l'utilisateur parle d'un tuto, d'une partie de la série « Création / modification d'une recette », d'un script de voix, du tournage ou du montage d'une vidéo d'aide.
+---
+
+# Produire un tutoriel vidéo du site
+
+Pipeline éprouvé sur les parties 4 et 5 de « Création / modification d'une recette » (novembre 2026).
+L'utilisateur **ne filme pas** : il fournit la voix (ElevenLabs), des visuels et un jingle ; Claude écrit
+le texte, filme les gestes sur dev, monte et livre. Lire `references/pieges.md` avant de filmer : chaque
+ligne vient d'une erreur réellement commise.
+
+## Constantes
+
+- **Voix : Victoria (ElevenLabs), vitesse 1,15** ≈ 170 mots/minute. Durée estimée = mots / 170 min + pauses.
+- **Durée visée par partie : 60 à 90 s** (gabarit `TEMPLATE_tuto.md` : 90 s, dérogation 120 s possible).
+- **Compte de démonstration** : variables d'environnement `DEMO_EMAIL` / `DEMO_PASSWORD` (compte « Julie pâtisse »,
+  formule Plus). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
+- **Environnement** : `https://dev.jepatisse.com` (jamais `www`). Playwright + Chromium et `ffmpeg` sont déjà installés.
+- **Résolution** : 1920×1080, 25 images/s.
+
+## Cadre éditorial (décisions de l'utilisateur, à respecter)
+
+1. **Série « Création / modification d'une recette », en parties numérotées** (« Partie N sur 8 »). Un tutoriel ne
+   mélange pas deux sujets : le calendrier d'une étape (jour J, préparation à l'avance) et l'ajustement des
+   quantités sont deux parties distinctes. On est dans la **saisie** d'une recette ; la planification n'en est que le résultat.
+2. **Page de garde** : le visuel fourni par l'utilisateur, grand titre « Création / modification d'une recette »,
+   « Partie N sur 8 », titre de la partie et liste « Dans cette partie ». La voix dit l'ouverture pendant la garde.
+3. **Un écran titre par chapitre** (numéro + titre), la voix annonce le chapitre pendant l'écran. Les visuels des écrans
+   de chapitre sont ceux de l'utilisateur quand il les fournit ; sinon ils sont provisoires (à dire).
+4. **Une coupe nette entre deux fonctionnalités** et un état de départ propre à chaque chapitre.
+5. **Du temps sur les résultats** : +2 s de plan fixe sur ce que la fonction produit (carte, fiche, fournée).
+6. **Voix « formatrice »** : elle explique à voix posée (pourquoi, puis comment), au vouvoiement, sans commenter l'évident.
+7. **Jamais de « Bonjour »** en ouverture, **jamais de renvoi vers « la prochaine partie »** (les parties ne se regardent pas dans l'ordre).
+8. **Jingle de fin** fourni par l'utilisateur, ajouté tel quel après la conclusion.
+9. Ne pas répéter ce que dit déjà le bloc d'aide « ? » de l'écran : la vidéo le **montre**. Les textes des blocs sont dans
+   Admin → Blocs d'aide (en base, illisibles par Claude : demander une capture ou un collage) ; clés dans `lib/help-blocks.ts`.
+10. Ne montrer que des fonctions **actives** (OneDrive, OneNote, Notion ne le sont pas) et signaler celles réservées aux formules Plus/Pro.
+
+## Étape 1 — Écrire le texte de voix (format ElevenLabs)
+
+Un fichier = les phrases de la partie, **une par ligne, sans numéro ni identifiant** (ElevenLabs les lirait).
+- **Les nombres en chiffres** (« 28 centimètres », « 1,51 »), jamais en lettres.
+- Pause dans une phrase : `<break time="0.3s" />`. **Entre deux phrases : `<break time="2.0s" />`** (silence détecté puis
+  coupé automatiquement ; maximum 3 s par balise). Pas de pause après la dernière phrase.
+- Mots anglais en **prononciation littérale** (« lémeune keurd » pour *lemon curd*) ; à valider à l'oreille par l'utilisateur.
+- Les balises `<break>` fonctionnent avec Multilingual v2 / Turbo, pas avec v3.
+- Annoncer chaque chapitre par une courte phrase isolée (« Premier point : le jour de préparation. ») : elle passera sur l'écran titre.
+- Donner à l'utilisateur la **liste ordonnée** des phrases (chaque phrase = un segment, il générera un seul mp3).
+- Se baser sur ce que l'écran **affiche réellement** (libellés exacts, valeurs). Vérifier par une capture avant d'écrire.
+  Les écrans changent : l'écran de lancement d'une fournée et l'éditeur ont été modifiés en cours de projet.
+- Garder le script (voix + plans) dans `docs/tutos/NN-nom.md` selon `TEMPLATE_tuto.md` ; règles dans `docs/tutos/regles-voix-elevenlabs.md`.
+
+## Étape 2 — Recevoir et couper l'audio
+
+```bash
+python3 .claude/skills/tuto-video/scripts/couper_audio.py <fichier.mp3> seg s01,s02,s03,...
+```
+Écrit `seg/<nom>.wav` et `seg/durations.json`. **Le nombre de noms doit égaler le nombre de segments** (sinon le script
+échoue : demander un nouveau fichier avec des pauses de 2 s). Claude **ne peut pas transcrire** l'audio (Hugging Face
+est bloqué) ni l'écouter : si l'utilisateur a modifié le texte, lui demander le texte final pour les scripts. Pour retirer un
+mot d'ouverture, couper après le silence qui le suit (`silencedetect` sur les 2 premières secondes) et mettre à jour `durations.json`.
+
+## Étape 3 — Préparer les données de démonstration
+
+1. `node .claude/skills/tuto-video/scripts/connexion.js` → `state.json` (session du compte de démo, cookies refusés).
+2. **Ne jamais modifier les vraies recettes du compte.** Dupliquer la recette de référence (« Dupliquer la recette » → « Confirmer »),
+   travailler sur la copie « … - copie », puis tout supprimer **avec l'accord de l'utilisateur** (copie, fournées créées).
+3. Après chaque duplication : vérifier qu'il n'existe **qu'une** copie (carnet `?scope=mine&q=copie`).
+4. **Après chaque « Enregistrer en brouillon », attendre au moins 12 s** et relire les titres d'étapes : une page quittée en cours
+   d'enregistrement fait perdre des étapes (la recette est supprimée puis réinsérée).
+5. Modifier les données de démo (ex. ajouter une étape) par script, puis **relire** le résultat avant de filmer.
+
+## Étape 4 — Filmer
+
+`scripts/rec.js` : `clip(nom, { url, prep, act })`. `prep` s'exécute **hors caméra** (chargement, dépliage, défilement) ;
+`act(p, { at })` est l'action filmée, planifiée sur le temps de la voix : `await at(décalage)` attend l'instant voulu.
+Le clip sort dans `clips/<nom>.mp4`, déjà coupé au bon instant grâce à l'éclair magenta de synchronisation.
+
+1. Écrire `spec.json` (voir `references/exemple-spec.json`), puis `python3 scripts/monter.py spec.json --plan` :
+   donne la **longueur à filmer** de chaque plan et le **décalage de chaque phrase** (`plan.json`). Filmer des plans
+   de longueur ≥ planifiée ; `await at(plan.nom.longueur)` en fin d'action.
+2. Caler chaque geste sur sa phrase : `await at(décalage_de_la_phrase + délai_dans_la_phrase)`. Le geste suit ce que la voix dit.
+3. Un plan = un chapitre ou un résultat ; ne pas enchaîner deux fonctions dans le même plan (coupe entre fonctionnalités).
+4. Les résultats : curseur **sur l'élément qui prouve** (picto calendrier de la carte, coefficient du tableau), pas à côté ; +2 s de fin.
+5. Une action qui **enregistre** (`after` du clip) se fait après l'action filmée et attend 12 s.
+6. Contrôler chaque plan par une image (`ffmpeg -ss … -frames:v 1`) avant de continuer ; relancer le plan seul s'il est faux
+   (un plan qui ne modifie rien se rejoue sans risque ; un plan qui modifie exige un état de départ propre).
+
+## Étape 5 — Pages de garde et écrans de chapitre
+
+`node scripts/cartes.js cartes.json cards` (polices et couleurs du site, visuel de l'utilisateur en fond). Le texte de la garde
+reste **au-dessus du logo** du visuel : regarder l'image produite, ajuster, renvoyer si le visuel change.
+
+## Étape 6 — Monter
+
+```bash
+python3 .claude/skills/tuto-video/scripts/monter.py spec.json
+```
+Cartes + plans, fondu rapide sur fond crème entre morceaux, voix posée phrase par phrase, jingle en fin. Le script affiche
+les instants de chaque phrase et avertit si un plan est plus court que prévu.
+
+## Étape 7 — Vérifier sans écouter
+
+`scripts/planche.sh video.mp4 t1 t2 …` → `planche.png`. Prendre les instants où la voix décrit un geste (début de la phrase,
+dans la phrase) et regarder que l'image montre ce geste : curseur sur le bon champ, valeur saisie, écran attendu.
+Vérifier aussi : début de la voix propre (`silencedetect` sur 1,5 s), jingle audible (`volumedetect` sur les 5 dernières secondes).
+**Claude n'écoute pas le son** : le dire à chaque livraison (prononciations, rythme, niveau du jingle).
+
+## Étape 8 — Livrer
+
+Envoyer la vidéo avec `SendUserFile` (`display: render`). Message : ce qui est dans la vidéo, ce qui a changé depuis la
+version précédente, **ce qui reste à vérifier à l'écoute**, et l'**état du compte de démo à nettoyer** (copies, fournées).
+Les fichiers de travail restent dans le dossier de travail de Claude (éphémère) : rappeler à l'utilisateur de récupérer les vidéos.
