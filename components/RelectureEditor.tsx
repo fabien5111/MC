@@ -51,6 +51,8 @@ import { demanderVignettes, televerserImage } from '@/lib/storage-client';
 import { connexionHref } from '@/lib/nav';
 import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
 import { PictoAvance } from '@/components/recipe/PictoAvance';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 import { allergeneDeReference, estIngredientConnu, ingredientsConnus } from '@/lib/ingredient-ref-lookup';
 
 type MeasureType = 'units' | 'mold' | 'dimensions';
@@ -466,6 +468,8 @@ export function RelectureEditor({
   const [dragSp, setDragSp] = useState<number | null>(null);
   // Sous-étape en cours de glisser-déposer (étape + index), null si aucune.
   const [dragEtape, setDragEtape] = useState<{ si: number; ei: number } | null>(null);
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
 
   const alertes = Array.isArray(importRow.alertes) ? (importRow.alertes as string[]) : [];
   const STATUT_LBL: Record<string, [string, string]> = {
@@ -2223,6 +2227,13 @@ export function RelectureEditor({
                       dragEtape?.si === si && dragEtape.ei === ei ? 'opacity-50' : ''
                     }`}
                   >
+                    {tactile ? (
+                      <FlechesSousEtape
+                        index={ei}
+                        total={sp.etapes.length}
+                        onDeplacer={(d) => moveEtape(si, ei, ei + d)}
+                      />
+                    ) : (
                     <span
                       className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                       title="Glisser pour déplacer la sous-étape"
@@ -2235,6 +2246,7 @@ export function RelectureEditor({
                     >
                       drag_indicator
                     </span>
+                    )}
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-x-6 gap-y-1 items-start flex-1">
                       <div className="text-sm text-on-surface-variant lg:pt-2">
                         {e.imported ? e.imported : <span className="italic opacity-60">ajoutée</span>}

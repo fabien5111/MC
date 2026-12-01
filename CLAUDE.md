@@ -1967,6 +1967,10 @@ mobile » (piste A retenue).
   tout le déroulé » a été retiré (25/11/2026). Mêmes règles de coche (`gestesEtape`).
   Géométrie non vérifiée visuellement.
 
+## Sous-étapes : flèches au doigt (01/12/2026, sans ticket)
+
+Le glisser-déposer HTML5 ne fonctionnant pas au toucher, **sur appareil tactile** (`useTactile`, `pointer: coarse`) la poignée `drag_indicator` d'une sous-étape est remplacée par deux flèches empilées « Monter / Descendre » (`components/FlechesSousEtape.tsx`, grisées en bout de liste), qui appellent la même fonction de déplacement que le glisser-déposer. À la souris, la poignée reste. Quatre écrans : `/creer` (`CreerForm`), relecture d'import (`RelectureEditor`), « Modifier cette préparation » du mode projet (`StepEditorCard`) et mode Préparer d'une fournée (`BatchStepDonePanel`, masqué sur une fournée close comme la poignée). Un nouvel écran à sous-étapes réordonnables doit faire de même.
+
 ## Ajuster les quantités d'une étape, sans fournée (JEP-435)
 
 Dans `/creer`, l'auteur corrige les quantités d'une étape en disant ce qu'il a

@@ -28,6 +28,8 @@ import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { useDialog } from '@/components/Dialog';
 import type { PlanRecalculAmont } from '@/lib/batch-expansion-recalcul';
 import { LockedAction } from '@/components/LockedAction';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 import { fmtNum, batchDayLabel, stepDayMoved, stepComplete, type BatchIngredientRow, type BatchStepRow, type BatchSubstepRow } from '@/lib/recipe-plan';
 import { dayLabel } from '@/lib/recipe-view';
 
@@ -152,6 +154,8 @@ export function BatchStepDonePanel({
   // de liste (cf. addSubstep) — entre des sous-étapes existantes, sans quoi
   // elle resterait coincée en dernière position.
   const [dragSubstep, setDragSubstep] = useState<number | null>(null);
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
   // Repliée par défaut si repliable ; sinon toujours dépliée (étape active).
   const [open, setOpen] = useState(!collapsible);
   // Bascule sur repliée dès que l'étape DEVIENT repliable en cours de
@@ -634,6 +638,15 @@ export function BatchStepDonePanel({
                   <div className="flex gap-1.5 items-start">
                   {readOnly ? (
                     <span className="no-print shrink-0 w-[18px]" />
+                  ) : tactile ? (
+                    <FlechesSousEtape
+                      petit
+                      index={idx}
+                      total={sortedSubsteps.length}
+                      onDeplacer={(d) => {
+                        if (idx + d >= 0 && idx + d < sortedSubsteps.length) void moveSubstep(idx, idx + d);
+                      }}
+                    />
                   ) : (
                     <span
                       draggable
