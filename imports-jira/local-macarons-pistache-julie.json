@@ -1,0 +1,155 @@
+{
+  "ticket": "local-macarons-pistache-julie",
+  "recette": {
+    "titre": "Macarons à la pistache (meringue française)",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Coques lisses et finement croustillantes montées à la meringue française, parfumées à la poudre de pistache, garnies d'une ganache blanche à la pâte de pistache onctueuse. Un classique de salon de thé, à servir seul ou en assiette de mignardises.",
+    "rendement": "32 macarons Ø 4 cm (64 coques) garnis — environ 710 g de macarons garnis utilisables (780 g d'ingrédients, perte ≈ 9 %)",
+    "ustensiles": [
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Batteur électrique",
+        "complement": "avec fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Poche à douille"
+      },
+      {
+        "nom": "Douille unie",
+        "complement": "n° 10"
+      },
+      {
+        "nom": "Tapis de cuisson en silicone"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Récipient haut",
+        "complement": "adapté au mixeur plongeant"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Coques en meringue française",
+        "page": null,
+        "temps_preparation_minutes": 35,
+        "temps_attente_minutes": 45,
+        "temps_cuisson_minutes": 14,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Poudre d'amande",
+            "quantite": 120,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre de pistache",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 90,
+            "unite": "g",
+            "commentaire": "à température ambiante"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Colorant vert pistache",
+            "quantite": null,
+            "unite": "g",
+            "commentaire": "en poudre ou en gel, quelques gouttes"
+          }
+        ],
+        "instructions": [
+          "Tamiser ensemble la poudre d'amande, la poudre de pistache et le sucre glace.",
+          "Monter les blancs au batteur à vitesse moyenne, en ajoutant le sucre semoule en trois fois, jusqu'à une meringue ferme en bec d'oiseau.",
+          "Incorporer le colorant en fin de montage et fouetter 10 secondes pour l'homogénéiser.",
+          "Verser les poudres tamisées sur la meringue et macaronner à la maryse en raclant le fond du cul-de-poule, jusqu'à une pâte lisse et brillante qui forme un ruban et se fond en 10 secondes.",
+          "Verser la pâte dans une poche munie d'une douille unie n° 10 et coucher des disques de 4 cm de diamètre bien espacés sur un tapis en silicone posé sur une plaque.",
+          "Frapper la plaque sur le plan de travail pour chasser les bulles, puis laisser croûter 30 minutes jusqu'à ce que la surface ne colle plus au doigt, en préchauffant le four à 150 °C.",
+          "Cuire à 150 °C pendant 14 minutes, puis laisser refroidir complètement avant de décoller les coques."
+        ],
+        "conseils_etape": "Les blancs vieillis 24 h au frais montent mieux ; ne fouettez pas la meringue au-delà du bec d'oiseau : une meringue serrée et grainée donne des coques craquelées. Arrêtez de macaronner dès que la pâte retombe en ruban lisse : trop travaillée, elle est liquide et les coques s'étalent sans former de pieds. Si les coques sont collantes au décollage, prolongez la cuisson de 1 à 2 minutes."
+      },
+      {
+        "nom_etape": "Ganache à la pistache",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 1560,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 180,
+            "unite": "g",
+            "commentaire": "haché"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 120,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Pâte de pistache",
+            "quantite": 60,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Hacher le chocolat blanc et le placer dans un récipient haut.",
+          "Chauffer la crème dans une casserole jusqu'au frémissement.",
+          "Verser la crème chaude en trois fois sur le chocolat en émulsionnant à chaque fois pour obtenir un noyau lisse.",
+          "Ajouter la pâte de pistache et mixer au mixeur plongeant jusqu'à une ganache brillante et homogène.",
+          "Filmer au contact et réserver au réfrigérateur au moins 2 heures, jusqu'à la texture d'une pâte à tartiner.",
+          "Lisser la ganache à la maryse et la verser dans une poche munie d'une douille unie.",
+          "Pocher la ganache sur la moitié des coques, refermer avec les autres, puis laisser maturer 24 heures au réfrigérateur."
+        ],
+        "conseils_etape": "Mixez sans incorporer d'air pour éviter une ganache mousseuse qui garnit mal. La pâte de pistache apporte déjà du gras : n'ajoutez pas de beurre. Une ganache trop froide et dure ne se poche pas : détendez-la à la maryse, sans la réchauffer, juste avant le pochage."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — 6 macarons Ø 4 cm (12 coques) : ≈ 135 g de macarons garnis, soit ×0,19 de la recette.",
+      "Utilisation — 12 macarons Ø 4 cm (24 coques) : ≈ 265 g de macarons garnis, soit ×0,37 de la recette.",
+      "Utilisation — 20 macarons Ø 4 cm (40 coques) : ≈ 445 g de macarons garnis, soit ×0,63 de la recette.",
+      "Utilisation — Mignardises Ø 3 cm : ≈ 56 macarons avec la recette entière (≈ 12,5 g de macaron garni chacun, soit ×0,02 par pièce).",
+      "Utilisation — Gros macarons Ø 6 cm : ≈ 14 pièces avec la recette entière (≈ 50 g chacun, soit ×0,07 par pièce).",
+      "Utilisation — Macarons Ø 5 cm pour un goûter ou un dessert à l'assiette : ≈ 20 pièces avec la recette entière (≈ 35 g chacun, soit ×0,05 par pièce).",
+      "Variante — Macaron chocolat blanc-framboise : remplacer la ganache pistache par une ganache chocolat blanc et un cœur de confiture de framboise.",
+      "Variante — Coques sans colorant : omettre le colorant pour obtenir des coques beige clair, plus naturelles."
+    ],
+    "conseils_conservation": "Macarons garnis : 3 à 4 jours au réfrigérateur en boîte hermétique ; ils sont meilleurs après 24 h de maturation. Congélation : 1 mois, garnis, en boîte hermétique, à décongeler au réfrigérateur environ 2 heures, puis 15 minutes à température ambiante avant dégustation. Coques non garnies : 2 jours en boîte hermétique ; la ganache se prépare la veille."
+  }
+}
