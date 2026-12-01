@@ -1,0 +1,157 @@
+// Galerie de réalisations d'un profil (JEP-420) — lectures côté SERVEUR, sous
+// la session du visiteur : la RLS fait la règle (policies de lecture publique
+// de `batch_photos`, limitées aux photos `publiee`, et de `portfolio_photos`).
+// Tables ou colonne `publiee` absentes (migration pas jouée) : rien n'est
+// affiché, aucune erreur. Logique pure : `lib/galerie-profil.ts`.
+import { createClient } from '@/lib/supabase/server';
+import { estTableAbsente } from '@/lib/batch-photos';
+import { GALERIE_MAX, PORTFOLIO_MAX, fusionnerGalerie, type GaleriePhoto } from '@/lib/galerie-profil';
+
+async function db(): Promise<{ from: (t: string) => any }> {
+  // Tables absentes des types générés : accès non typé.
+  return (await createClient()) as unknown as { from: (t: string) => any };
+}
+
+type LigneFournee = {
+  id: number;
+  url: string;
+  thumb_url: string | null;
+  legende: string | null;
+  created_at: string;
+  publiee?: boolean | null;
+  // Absent côté visiteur (voir `getGaleriePublique`).
+  batches?: { recipe_id: string | null; planned_date: string | null } | null;
+};
+type LignePortfolio = {
+  id: number;
+  url: string;
+  thumb_url: string | null;
+  legende: string | null;
+  order_index: number;
+  created_at: string;
+};
+
+/** Titre d'une recette seulement si elle est publiée et lisible par le visiteur (RLS). */
+async function titresPublies(ids: string[]): Promise<Map<string, string>> {
+  const m = new Map<string, string>();
+  const uniques = [...new Set(ids)];
+  if (uniques.length === 0) return m;
+  const { data } = await (await db())
+    .from('recipes')
+    .select('id, title')
+    .in('id', uniques)
+    .eq('status', 'published')
+    .eq('is_public', true);
+  for (const r of (data ?? []) as { id: string; title: string }[]) m.set(r.id, r.title);
+  return m;
+}
+
+function depuisFournee(l: LigneFournee, titres: Map<string, string>, publiee: boolean): GaleriePhoto {
+  const rid = l.batches?.recipe_id ?? null;
+  const titre = rid ? titres.get(rid) : undefined;
+  return {
+    cle: `f-${l.id}`,
+    id: l.id,
+    source: 'fournee',
+    url: l.url,
+    thumb_url: l.thumb_url,
+    legende: l.legende,
+    date: l.created_at,
+    recette: rid && titre ? { id: rid, titre } : null,
+    publiee,
+    ordre: 0,
+  };
+}
+
+function depuisPortfolio(l: LignePortfolio): GaleriePhoto {
+  return { cle: `p-${l.id}`, id: l.id, source: 'portfolio', url: l.url, thumb_url: l.thumb_url, legende: l.legende, date: l.created_at, recette: null, publiee: true, ordre: l.order_index };
+}
+
+async function lirePortfolio(userId: string): Promise<{ disponible: boolean; lignes: LignePortfolio[] }> {
+  const { data, error } = await (await db())
+    .from('portfolio_photos')
+    .select('id, url, thumb_url, legende, order_index, created_at')
+    .eq('user_id', userId)
+    .order('order_index', { ascending: true })
+    .limit(PORTFOLIO_MAX);
+  if (error) {
+    if (!estTableAbsente(error)) console.error('lirePortfolio:', error.message);
+    return { disponible: false, lignes: [] };
+  }
+  return { disponible: true, lignes: (data ?? []) as LignePortfolio[] };
+}
+
+/** Ce que voit un visiteur : photos de fournée publiées + portfolio, la plus récente d'abord. */
+export async function getGaleriePublique(authorId: string): Promise<GaleriePhoto[]> {
+  const [fournees, portfolio] = await Promise.all([
+    (await db())
+      .from('batch_photos')
+      // Pas de jointure sur `batches` : sa RLS est réservée au propriétaire, un
+      // visiteur n'y verrait aucune ligne. La photo publique se suffit à elle-même.
+      .select('id, url, thumb_url, legende, created_at')
+      .eq('user_id', authorId)
+      .eq('publiee', true)
+      .is('batch_step_id', null)
+      .order('created_at', { ascending: false })
+      .limit(GALERIE_MAX),
+    lirePortfolio(authorId),
+  ]);
+  if (fournees.error && !estTableAbsente(fournees.error) && !/publiee/.test(fournees.error.message ?? '')) {
+    console.error('getGaleriePublique:', fournees.error.message);
+  }
+  const lignes = (fournees.error ? [] : fournees.data ?? []) as LigneFournee[];
+  return fusionnerGalerie(
+    lignes.map((l) => depuisFournee(l, new Map(), true)),
+    portfolio.lignes.map(depuisPortfolio),
+  );
+}
+
+export type GalerieProprietaire = {
+  /** Photos de TOUTES mes fournées (sans étape), avec leur état de publication. */
+  fournees: GaleriePhoto[];
+  portfolio: GaleriePhoto[];
+  /** Faux : colonne `publiee` absente, le choix des photos de fournée est masqué. */
+  publicationDisponible: boolean;
+  /** Faux : table `portfolio_photos` absente, le portfolio est masqué. */
+  portfolioDisponible: boolean;
+};
+
+/** Ce que voit le propriétaire pour gérer sa galerie (RLS propriétaire). */
+export async function getGalerieProprietaire(userId: string): Promise<GalerieProprietaire> {
+  const client = await db();
+  const [avecPublication, portfolio] = await Promise.all([
+    client
+      .from('batch_photos')
+      .select('id, url, thumb_url, legende, created_at, publiee, batches!inner(recipe_id, planned_date)')
+      .eq('user_id', userId)
+      .is('batch_step_id', null)
+      .order('created_at', { ascending: false })
+      .limit(GALERIE_MAX),
+    lirePortfolio(userId),
+  ]);
+  let publicationDisponible = true;
+  let lignes: LigneFournee[] = [];
+  if (avecPublication.error) {
+    // Colonne `publiee` pas encore posée : on relit sans elle, pour que le
+    // portfolio reste utilisable, et on masque le choix des photos de fournée.
+    publicationDisponible = false;
+    const repli = await client
+      .from('batch_photos')
+      .select('id, url, thumb_url, legende, created_at, batches!inner(recipe_id, planned_date)')
+      .eq('user_id', userId)
+      .is('batch_step_id', null)
+      .order('created_at', { ascending: false })
+      .limit(GALERIE_MAX);
+    if (repli.error && !estTableAbsente(repli.error)) console.error('getGalerieProprietaire:', repli.error.message);
+    lignes = (repli.error ? [] : repli.data ?? []) as LigneFournee[];
+  } else {
+    lignes = (avecPublication.data ?? []) as LigneFournee[];
+  }
+  const titres = await titresPublies(lignes.map((l) => l.batches?.recipe_id).filter((x): x is string => !!x));
+  return {
+    fournees: lignes.map((l) => depuisFournee(l, titres, !!l.publiee)),
+    portfolio: portfolio.lignes.map(depuisPortfolio),
+    publicationDisponible,
+    portfolioDisponible: portfolio.disponible,
+  };
+}

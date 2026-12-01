@@ -1152,6 +1152,41 @@ gestion Admin → Tutos vidéo (`/admin/tutos`, admin complet, `TutosManager`).
   DANS le lecteur du site compte. Dans `TABLES_A_VIDER` et l'export
   (`tutos_video_vus`).
 
+## Profil public d'un membre (JEP-420)
+
+`/u/[handle]` : variante B des maquettes du 01/12/2026. Bannière, puis photo (au-dessus du nom sous 768 px,
+`relative z-10` : la bannière, positionnée, la masquerait), **nom + réseaux + picto de partage sur une ligne**
+(`PartageProfilButton`, rond comme les réseaux), stats sous le nom, présentation **justifiée**, puis sous le texte :
+**« Modifier le profil » en lien discret** pour le propriétaire, **« Suivre »** pour un visiteur. Bande « Dernières
+réalisations » (8 photos, `BandeRealisations`) puis onglets **Recettes / Réalisations** (`?onglet=realisations` ; l'onglet
+n'existe que s'il y a une photo, sauf pour le propriétaire).
+
+- **Filtres des recettes** (`PublicRecipeFilters`, `lib/profil-params.ts` pur et testé) : recherche (3 caractères
+  minimum, sans accents : `withNormColumn` sur `title_norm`), catégorie, difficulté, **note minimale** (3, 4, 4,5 ; une
+  recette sans avis disparaît dès qu'un seuil est choisi), tri (récentes, mieux notées, alphabétique). **L'URL est le
+  seul état** (`parseProfilParams` / `profilParamsToQuery`, aucun défaut écrit). Barre de réglages dès 1 024 px ; en
+  dessous, languette + panneau gauche de `BottomSheet`, **brouillon local appliqué par « Afficher les résultats »**,
+  comme le carnet. Saisie du texte en silence (debounce 400 ms, sans voile). Catégories et difficultés listées : celles
+  des recettes publiées du membre seulement. **Pas de filtre de statut ni de temps total** : un profil ne montre que du
+  publié, et le temps total demande la logique SQL d'`effectiveTimes`.
+- **Galerie = deux sources, une grille** (`lib/galerie-profil.ts`, pur et testé ; lectures `lib/galerie-profil-data.ts`) :
+  1. **photos de fournée que le membre choisit de montrer** — `batch_photos.publiee` (booléen, **faux par défaut** : tout
+     reste privé tant que le membre ne l'a pas décidé). Seul le résultat de la fournée (sans étape) est proposé ;
+  2. **portfolio** — table `portfolio_photos` (photos sans fournée, **24 au plus pour toutes les formules**,
+     `PORTFOLIO_MAX`, plafond tenu par trigger en base). Mêmes objets Swift `realisations/` que les photos de fournée.
+  Le propriétaire gère tout dans l'onglet (`GalerieProprietaire` : ajout, légende, suppression, bascule « Visible sur mon
+  profil » par photo) ; le visiteur voit `GaleriePublique`. Le visiteur ne voit que la photo et sa légende (la RLS de
+  `batches` est réservée au propriétaire : aucune jointure possible, donc aucun titre de recette côté public) ; le propriétaire
+  voit le titre de la recette sur ses photos de fournée. **Jamais de lien vers une fournée** (privée).
+- **Migration à jouer AVANT le déploiement** (DDL par `psql`, nœud 216075) : colonne `publiee`, table `portfolio_photos`
+  et leurs policies (lecture publique, motif `blocked_user_*` / `impersonation_ro_*`). Avant elle, rien ne casse :
+  `getGaleriePublique` ignore les tables absentes, `getGalerieProprietaire` retombe sans `publiee` et masque le choix des
+  photos de fournée.
+- **`reconcilier_stockage.py` lit `portfolio_photos`** (table obligatoire : sans elle le script s'arrête avant toute
+  suppression). RGPD : `portfolio_photos` dans `TABLES_A_VIDER`, suppression des objets Swift à l'anonymisation, rubrique
+  `portfolio` de l'export. **Retirer une photo du profil ne rend pas secrète une adresse déjà communiquée** (dit dans
+  `/confidentialite`).
+
 ## Recherche textuelle sans accents
 
 **Toute zone de recherche du site ignore la casse ET les accents** (JEP-254) :

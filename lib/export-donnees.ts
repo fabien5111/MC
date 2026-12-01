@@ -103,6 +103,13 @@ export const RUBRIQUES = [
       'légende, la fournée et l’étape auxquelles elles sont rattachées.',
   },
   {
+    cle: 'portfolio',
+    titre: 'Portfolio du profil',
+    description:
+      'Les photos de réalisation que vous avez ajoutées à votre profil public, hors fournées (adresses de la photo ' +
+      'et de sa vignette, légende, ordre).',
+  },
+  {
     cle: 'avis',
     titre: 'Avis',
     description: 'Les notes et commentaires que vous avez laissés sur des recettes, avec leur statut de modération.',
