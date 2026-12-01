@@ -1,0 +1,7 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Import d'une recette",
+  "cartes": [
+    { "nom": "garde6", "type": "garde", "kicker": "Partie 6 sur 8", "titre": "Import d'une recette", "sous_titre": "Le calendrier et l'ajustement des quantités", "points": ["Le jour de préparation", "Préparer à l'avance", "Le planning", "L'ajustement des quantités"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Le jour de préparation" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Préparer à l'avance" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Le planning" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "L'ajustement des quantités" } ] }
