@@ -142,6 +142,7 @@ export const HELP_BLOCKS: HelpBlockDef[] = [
   },
   { key: 'fournee.notes', title: 'Ma note et le commentaire du jour J', page: 'fournee', adminLabel: "Mode Préparer, 1ʳᵉ étape, avant « Ma note »" },
   { key: 'fournee.patisser_intro', title: 'Cuisiner pas à pas', page: 'fournee', adminLabel: "Mode Pâtisser, en tête de l'écran" },
+  { key: 'fournee.cloture', title: 'Clôturer sa fournée', page: 'fournee', adminLabel: "Écran « Fin de la fournée », à côté du titre" },
   // Mode projet (JEP-373, lot 1) — page `projet`, /projets/[id].
   { key: 'projet.intention', title: 'Décrire son projet de dessert', page: 'projet', adminLabel: "Bloc « Votre intention », avant le champ" },
   { key: 'projet.structure', title: 'Composer ses préparations', page: 'projet', adminLabel: "Bloc « Structure », avant la liste des préparations" },

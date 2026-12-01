@@ -16,7 +16,9 @@ import { createPortal } from 'react-dom';
 import { StepVideoPlayer } from '@/components/recipe/StepVideoPlayer';
 import type { VisibleHelpBlock } from '@/lib/help';
 
-export function HelpBlock({ block }: { block: VisibleHelpBlock }) {
+// `auDessus` : à poser quand le picto vit dans une fenêtre plein écran en `z-[110]`
+// (écran de fin de fournée) — sans lui, l'aide s'ouvrirait derrière elle.
+export function HelpBlock({ block, auDessus }: { block: VisibleHelpBlock; auDessus?: boolean }) {
   const [ouvert, setOuvert] = useState(false);
   const fermerRef = useRef<HTMLButtonElement>(null);
   const declencheurRef = useRef<HTMLButtonElement>(null);
@@ -58,7 +60,7 @@ export function HelpBlock({ block }: { block: VisibleHelpBlock }) {
       {ouvert &&
         createPortal(
           <div
-            className="no-print fixed inset-0 z-[105] flex items-start justify-center overflow-y-auto bg-background/60 backdrop-blur-[2px] p-4 md:items-center"
+            className={`no-print fixed inset-0 ${auDessus ? 'z-[125]' : 'z-[105]'} flex items-start justify-center overflow-y-auto bg-background/60 backdrop-blur-[2px] p-4 md:items-center`}
             onPointerDown={(e) => {
               appuiSurVoile.current = e.target === e.currentTarget;
             }}

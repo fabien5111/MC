@@ -644,6 +644,7 @@ export function BatchView({
         <EcranFinFournee
           batchId={batch.id}
           titre={titreAffiche}
+          aide={help ? <HelpBlockSlot blockKey="fournee.cloture" help={help} auDessus /> : undefined}
           bilanInitial={batch.commentaire_global}
           deja={!!(batch as { refaisable?: boolean }).refaisable}
           essaiProjet={essaiProjet}
