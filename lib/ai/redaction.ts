@@ -100,11 +100,13 @@ JSON valide ; une entrée par champ demandé ; aucun chiffre ni geste qui contre
 }
 
 /**
- * Plafond de jetons de sortie, proportionné au nombre de champs. Le complément
- * sur les quantités (JEP-438) demande un CALCUL (masse utilisable, perte, usages) :
- * le modèle fort raisonne avant de répondre et ces jetons comptent dans le
- * plafond — à 520, la réponse était coupée avant le JSON (« L'IA n'a rien
- * proposé »). D'où une marge de raisonnement.
+ * Plafond de jetons de sortie, proportionné au nombre de champs. `avecCalcul` :
+ * appel au modèle fort (conservation, préparation à l'avance, complément sur les
+ * quantités) — il raisonne avant de répondre et ces jetons comptent dans le
+ * plafond. À 520, la réponse était coupée avant le JSON (« L'IA n'a rien
+ * proposé ») : constaté sur le complément (JEP-438), puis sur la préparation à
+ * l'avance d'une étape seule (01/12/2026). D'où une marge de raisonnement pour
+ * tout le groupe du modèle fort.
  */
 export function jetonsMax(nbCibles: number, avecCalcul = false): number {
   const base = Math.min(4000, 300 + 220 * Math.max(1, nbCibles));
