@@ -21,3 +21,6 @@ import-*/voix*.mp3
 import-*/segA/
 import-*/segB/
 relecture-id.txt
+
+# Vidéos finales : produites par produire.sh / monter.py, livrées par téléchargement, jamais versionnées
+videos/

@@ -12,7 +12,7 @@ Série de 8 vidéos d'aide pour le site **Je pâtisse !**, produites en novembre
 
 | Dossier | Rôle |
 |---|---|
-| `videos/` | Les 8 vidéos finales (jingle compris, ≈ 47 Mo) |
+| `videos/` | Les 8 vidéos finales (jingle compris, ≈ 47 Mo) — **non versionnées** depuis le 01/12/2026 (dossier ignoré par git), à régénérer avec `produire.sh` |
 | `assets/` | Visuel de la page de garde (`fond-garde.webp`, fourni par l'utilisateur) et jingle (`jingle.mp4`) |
 | `partie-N/` (N = 1, 2, 3, 6, 7, 8) | `chap.js` (tournage), `spec.json` (montage), `cartes.json` (garde et chapitres), `plan.json` (longueurs et décalages calculés), `seg/` (la voix, une phrase par fichier, en FLAC), `clips/` (plans filmés), photos de démonstration |
 | `partie-4-et-5-heritage/` | Parties 4 et 5 : produites avec l'ancienne chaîne (avant la compétence), scripts tels quels |
@@ -81,7 +81,7 @@ Une partie 8 (« Rédiger avec l'IA ») était prévue puis **supprimée** : les
 
 - **Scripts de voix et plans** : `docs/tutos/import/partie-0N-*.md`.
 - **Sources** : `tutos-video/import-N/` (`cartes.json`, `spec.json`, `plan.json`, `chap.js`, `seg-flac/` voix, `clips/` plans filmés) ; `import-commun/` (sources de démonstration).
-- **Vidéos** : `tutos-video/videos/import{1..7}-*.mp4`.
+- **Vidéos** : `tutos-video/videos/import{1..7}-*.mp4` — **non versionnées** (dossier ignoré par git) ; régénérables sans refilmer, voir « Remonter une partie » ci-dessous.
 
 | Partie | Vidéo | Durée |
 |---|---|---|
@@ -116,3 +116,10 @@ Les parties 1 et 3 à 7 enchaînent des plans filmés ; l'attente de l'IA est co
 - **Recette réelle créée** (partie 7) : « Tarte au citron meringuée », brouillon privé, `10fd160a-f011-4cbf-9451-6350dabbc52d` (issue de l'import n° 238). La scène de création a été filmée sur l'import n° 239, jusqu'au survol de « Confirmer » (sans cliquer) ; la coupe vers l'éditeur est un montage.
 - **À nettoyer sur le compte de Julie** : la recette ci-dessus et les imports de test et de tournage « Tarte au citron meringuée » (n° 234 à 246 et ceux des tournages, environ 16).
 - **Sons non écoutés** par l'outil de production : prononciations, rythme et niveau du jingle (plus faible que la voix) restent à vérifier à l'écoute.
+
+## Vidéos finales hors de git (01/12/2026)
+
+Les vidéos finales (`videos/`, 15 fichiers, ≈ 87 Mo) ne sont plus suivies par git : elles alourdissaient la PR. Elles se régénèrent à partir des sources
+versionnées (voix en FLAC, plans filmés dans `clips/`, cartes) — `produire.sh N` pour la série « Création », la procédure « Remonter une partie sans refilmer » ci-dessus
+pour la série « Import ». Les plans filmés (`clips/*.mp4`, ≈ 100 Mo) restent versionnés : ce sont les sources qui évitent de refilmer.
+**L'historique de la branche contient encore les anciennes versions** des vidéos ; seule une réécriture d'historique les en retirerait.
