@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PORTFOLIO_MAX, compterPubliees, fusionnerGalerie, ordreSuivantPortfolio, placesPortfolio, type GaleriePhoto } from './galerie-profil';
 
 const photo = (cle: string, date: string, publiee = true): GaleriePhoto => ({
-  cle, id: 1, source: cle.startsWith('f') ? 'fournee' : 'portfolio', url: 'u', thumb_url: null, legende: null, date, recette: null, publiee, ordre: 0,
+  cle, id: 1, source: cle.startsWith('f') ? 'fournee' : 'portfolio', url: 'u', thumb_url: null, legende: null, date, dateFournee: null, recette: null, publiee, ordre: 0,
 });
 
 describe('fusionnerGalerie', () => {

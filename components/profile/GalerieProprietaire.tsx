@@ -14,6 +14,7 @@ import { useDialog } from '@/components/Dialog';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { useReadOnly, useWriteGuard } from '@/components/ImpersonationProvider';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
+import { formatDate } from '@/lib/format';
 import { LEGENDE_MAX } from '@/lib/batch-photos';
 import {
   PORTFOLIO_MAX,
@@ -250,7 +251,11 @@ export function GalerieProprietaire({
                     </span>
                     {p.publiee ? 'Visible sur mon profil' : 'Privée'}
                   </button>
-                  <span className="truncate text-[11px] text-on-surface-variant">{p.recette?.titre ?? p.legende ?? ''}</span>
+                  <span className="truncate text-[11px] text-on-surface-variant">
+                    {[p.dateFournee ? `Fournée du ${formatDate(p.dateFournee)}` : formatDate(p.date), p.recette?.titre ?? p.legende ?? '']
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
                 </li>
               ))}
             </ul>

@@ -21,9 +21,11 @@ export type GaleriePhoto = {
   url: string;
   thumb_url: string | null;
   legende: string | null;
-  /** Date ISO servant au tri (prise de la fournée si connue, sinon dépôt). */
+  /** Date ISO servant au tri (date de la fournée si connue, sinon dépôt). */
   date: string;
-  /** Recette d'origine (propriétaire seulement : la RLS de `batches` interdit la jointure à un visiteur). */
+  /** Date de la fournée (aaaa-mm-jj), affichée sous la photo ; `null` pour un portfolio. */
+  dateFournee: string | null;
+  /** Recette d'origine, seulement si le lecteur peut la lire (publique, partagée avec lui ou la sienne : c'est la RLS des recettes qui tranche). */
   recette: { id: string; titre: string } | null;
   /** Photo de fournée visible sur le profil public (toujours vrai côté public). */
   publiee: boolean;

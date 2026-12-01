@@ -1176,9 +1176,14 @@ n'existe que s'il y a une photo, sauf pour le propriétaire).
   2. **portfolio** — table `portfolio_photos` (photos sans fournée, **24 au plus pour toutes les formules**,
      `PORTFOLIO_MAX`, plafond tenu par trigger en base). Mêmes objets Swift `realisations/` que les photos de fournée.
   Le propriétaire gère tout dans l'onglet (`GalerieProprietaire` : ajout, légende, suppression, bascule « Visible sur mon
-  profil » par photo) ; le visiteur voit `GaleriePublique`. Le visiteur ne voit que la photo et sa légende (la RLS de
-  `batches` est réservée au propriétaire : aucune jointure possible, donc aucun titre de recette côté public) ; le propriétaire
-  voit le titre de la recette sur ses photos de fournée. **Jamais de lien vers une fournée** (privée).
+  profil » par photo) ; le visiteur voit `GaleriePublique`. **Date de la fournée toujours affichée** sous une photo de fournée (« Fournée du 3 novembre 2026 ») ; **titre de la recette
+  + lien vers sa fiche seulement si le LECTEUR peut la lire** (publique, partagée avec lui directement ou par un carnet
+  partagé, ou la sienne). La RLS de `batches` étant réservée au propriétaire, un visiteur passe par la vue
+  `galerie_fournees_publiques` (propriétaire `postgres`, donc hors RLS) qui n'expose que la photo, `recipe_id` et
+  `planned_date` des photos `publiee`, sans titre ; `titresLisibles` relit ensuite `recipes` **sans aucun filtre, sous la
+  session du visiteur** : c'est la RLS des recettes qui décide, une recette privée ne rend rien (ni titre, ni lien, ni
+  message). L'identifiant d'une recette privée est donc visible dans la vue, jamais son contenu. Vue absente : repli sur
+  `batch_photos`, photo et légende seules. Photos du portfolio : légende seule, sans date. **Jamais de lien vers une fournée** (privée).
 - **Migration à jouer AVANT le déploiement** (DDL par `psql`, nœud 216075) : colonne `publiee`, table `portfolio_photos`
   et leurs policies (lecture publique, motif `blocked_user_*` / `impersonation_ro_*`). Avant elle, rien ne casse :
   `getGaleriePublique` ignore les tables absentes, `getGalerieProprietaire` retombe sans `publiee` et masque le choix des

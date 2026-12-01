@@ -7,14 +7,18 @@
 // publiée. Jamais de lien vers une fournée (elle est privée).
 import Link from 'next/link';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
+import { formatDate } from '@/lib/format';
 import type { GaleriePhoto } from '@/lib/galerie-profil';
 
 const GRILLE = 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
 
 function Legende({ photo }: { photo: GaleriePhoto }) {
-  if (!photo.legende && !photo.recette) return null;
+  if (!photo.legende && !photo.recette && !photo.dateFournee) return null;
   return (
     <div className="flex min-w-0 flex-col">
+      {photo.dateFournee && (
+        <span className="truncate text-[11px] text-on-surface-variant">Fournée du {formatDate(photo.dateFournee)}</span>
+      )}
       {photo.recette && (
         <Link
           href={`/recette/${photo.recette.id}`}

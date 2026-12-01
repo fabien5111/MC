@@ -41,6 +41,7 @@ export async function ajouterPhotoPortfolio(p: { file: File; userId: string; ord
     thumb_url: data.thumb_url,
     legende: data.legende,
     date: data.created_at,
+    dateFournee: null,
     recette: null,
     publiee: true,
     ordre: data.order_index,

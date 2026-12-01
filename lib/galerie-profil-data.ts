@@ -19,8 +19,11 @@ type LigneFournee = {
   legende: string | null;
   created_at: string;
   publiee?: boolean | null;
-  // Absent côté visiteur (voir `getGaleriePublique`).
+  // Propriétaire : jointure directe sur ses fournées.
   batches?: { recipe_id: string | null; planned_date: string | null } | null;
+  // Visiteur : vue `galerie_fournees_publiques` (aplatie).
+  recipe_id?: string | null;
+  planned_date?: string | null;
 };
 type LignePortfolio = {
   id: number;
@@ -31,24 +34,25 @@ type LignePortfolio = {
   created_at: string;
 };
 
-/** Titre d'une recette seulement si elle est publiée et lisible par le visiteur (RLS). */
-async function titresPublies(ids: string[]): Promise<Map<string, string>> {
+/**
+ * Titre d'une recette seulement si le LECTEUR peut la lire : publique, partagée
+ * avec lui (directement ou par un carnet partagé) ou la sienne. Aucun filtre ici,
+ * c'est la RLS des recettes, sous la session du visiteur, qui tranche — une
+ * recette privée ne rend aucune ligne, donc ni titre ni lien.
+ */
+async function titresLisibles(ids: string[]): Promise<Map<string, string>> {
   const m = new Map<string, string>();
   const uniques = [...new Set(ids)];
   if (uniques.length === 0) return m;
-  const { data } = await (await db())
-    .from('recipes')
-    .select('id, title')
-    .in('id', uniques)
-    .eq('status', 'published')
-    .eq('is_public', true);
+  const { data } = await (await db()).from('recipes').select('id, title').in('id', uniques);
   for (const r of (data ?? []) as { id: string; title: string }[]) m.set(r.id, r.title);
   return m;
 }
 
 function depuisFournee(l: LigneFournee, titres: Map<string, string>, publiee: boolean): GaleriePhoto {
-  const rid = l.batches?.recipe_id ?? null;
+  const rid = l.batches?.recipe_id ?? l.recipe_id ?? null;
   const titre = rid ? titres.get(rid) : undefined;
+  const dateFournee = l.batches?.planned_date ?? l.planned_date ?? null;
   return {
     cle: `f-${l.id}`,
     id: l.id,
@@ -56,7 +60,8 @@ function depuisFournee(l: LigneFournee, titres: Map<string, string>, publiee: bo
     url: l.url,
     thumb_url: l.thumb_url,
     legende: l.legende,
-    date: l.created_at,
+    date: dateFournee ?? l.created_at,
+    dateFournee,
     recette: rid && titre ? { id: rid, titre } : null,
     publiee,
     ordre: 0,
@@ -64,7 +69,7 @@ function depuisFournee(l: LigneFournee, titres: Map<string, string>, publiee: bo
 }
 
 function depuisPortfolio(l: LignePortfolio): GaleriePhoto {
-  return { cle: `p-${l.id}`, id: l.id, source: 'portfolio', url: l.url, thumb_url: l.thumb_url, legende: l.legende, date: l.created_at, recette: null, publiee: true, ordre: l.order_index };
+  return { cle: `p-${l.id}`, id: l.id, source: 'portfolio', url: l.url, thumb_url: l.thumb_url, legende: l.legende, date: l.created_at, dateFournee: null, recette: null, publiee: true, ordre: l.order_index };
 }
 
 async function lirePortfolio(userId: string): Promise<{ disponible: boolean; lignes: LignePortfolio[] }> {
@@ -81,27 +86,46 @@ async function lirePortfolio(userId: string): Promise<{ disponible: boolean; lig
   return { disponible: true, lignes: (data ?? []) as LignePortfolio[] };
 }
 
-/** Ce que voit un visiteur : photos de fournée publiées + portfolio, la plus récente d'abord. */
+/**
+ * Ce que voit un visiteur : photos de fournée publiées + portfolio, la plus
+ * récente d'abord. Les photos de fournée viennent de la vue
+ * `galerie_fournees_publiques` (la RLS de `batches` interdit toute jointure à un
+ * visiteur) : elle donne la date de la fournée et l'identifiant de la recette,
+ * jamais son titre — celui-ci n'est relu que si la session peut lire la recette.
+ * Vue absente (migration pas jouée) : repli sur `batch_photos`, sans date ni lien.
+ */
 export async function getGaleriePublique(authorId: string): Promise<GaleriePhoto[]> {
-  const [fournees, portfolio] = await Promise.all([
-    (await db())
+  const client = await db();
+  const [vue, portfolio] = await Promise.all([
+    client
+      .from('galerie_fournees_publiques')
+      .select('id, url, thumb_url, legende, created_at, recipe_id, planned_date')
+      .eq('user_id', authorId)
+      .order('created_at', { ascending: false })
+      .limit(GALERIE_MAX),
+    lirePortfolio(authorId),
+  ]);
+  let lignes: LigneFournee[] = [];
+  if (!vue.error) {
+    lignes = (vue.data ?? []) as LigneFournee[];
+  } else {
+    if (!estTableAbsente(vue.error)) console.error('getGaleriePublique (vue):', vue.error.message);
+    const repli = await client
       .from('batch_photos')
-      // Pas de jointure sur `batches` : sa RLS est réservée au propriétaire, un
-      // visiteur n'y verrait aucune ligne. La photo publique se suffit à elle-même.
       .select('id, url, thumb_url, legende, created_at')
       .eq('user_id', authorId)
       .eq('publiee', true)
       .is('batch_step_id', null)
       .order('created_at', { ascending: false })
-      .limit(GALERIE_MAX),
-    lirePortfolio(authorId),
-  ]);
-  if (fournees.error && !estTableAbsente(fournees.error) && !/publiee/.test(fournees.error.message ?? '')) {
-    console.error('getGaleriePublique:', fournees.error.message);
+      .limit(GALERIE_MAX);
+    if (repli.error && !estTableAbsente(repli.error) && !/publiee/.test(repli.error.message ?? '')) {
+      console.error('getGaleriePublique:', repli.error.message);
+    }
+    lignes = (repli.error ? [] : repli.data ?? []) as LigneFournee[];
   }
-  const lignes = (fournees.error ? [] : fournees.data ?? []) as LigneFournee[];
+  const titres = await titresLisibles(lignes.map((l) => l.recipe_id).filter((x): x is string => !!x));
   return fusionnerGalerie(
-    lignes.map((l) => depuisFournee(l, new Map(), true)),
+    lignes.map((l) => depuisFournee(l, titres, true)),
     portfolio.lignes.map(depuisPortfolio),
   );
 }
@@ -147,7 +171,7 @@ export async function getGalerieProprietaire(userId: string): Promise<GaleriePro
   } else {
     lignes = (avecPublication.data ?? []) as LigneFournee[];
   }
-  const titres = await titresPublies(lignes.map((l) => l.batches?.recipe_id).filter((x): x is string => !!x));
+  const titres = await titresLisibles(lignes.map((l) => l.batches?.recipe_id).filter((x): x is string => !!x));
   return {
     fournees: lignes.map((l) => depuisFournee(l, titres, !!l.publiee)),
     portfolio: portfolio.lignes.map(depuisPortfolio),
