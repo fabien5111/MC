@@ -77,7 +77,10 @@ STRUCTURE — clés exactes, aucune clé en plus :
   "video_url": null,
   "description": "2 phrases : texture, goût, rôle dans un dessert.",
   "rendement": "Format de référence — environ N g de <préparation> utilisable (S g d'ingrédients, perte ≈ P %)",
-  "ustensiles": ["Ustensile 1", "Ustensile 2"],
+  "ustensiles": [
+    { "nom": "Cercle à entremet", "complement": "20 cm de diamètre" },
+    { "nom": "Fouet" }
+  ],
   "etapes": [
     {
       "nom_etape": "Nom de la sous-préparation",
@@ -117,7 +120,7 @@ Quantités — tout en grammes
 Liquides en grammes (lait, crème, eau : 100 ml ≈ 100 g). Gélatine en grammes, le type dans le nom ("Gélatine en feuilles" : 1 feuille ≈ 2 g, ou "Gélatine en poudre", avec son eau d'hydratation en ingrédient distinct "Eau d'hydratation").
 Petites quantités en décimales avec un point (0.5, 2.5). Jamais de fraction ni de texte dans "quantite".
 "quantite": null seulement pour un colorant ou un ingrédient « quantité suffisante » (beurre pour le moule…).
-"nom" = l'ingrédient seul, sous son nom courant : "Farine T55", "Sucre semoule", "Sucre glace", "Beurre doux", "Crème liquide 30%", "Poudre d'amande". La crème liquide s'écrit toujours "Crème liquide 30%", jamais 35%, même si la source indique autre chose. L'état (fondu, tamisé, tempéré, à température ambiante) va dans les instructions, JAMAIS dans le nom. Un même ingrédient utilisé deux fois dans une étape se distingue par une parenthèse : "Sucre semoule (meringue)".
+"nom" = l'ingrédient seul, sous son nom courant : "Farine T55", "Sucre semoule", "Sucre glace", "Beurre doux", "Crème liquide 30%", "Poudre d'amande". Crème liquide : sélectionner TOUJOURS la "Crème liquide 30%", à la place de la crème liquide 35 % (ni "Crème liquide 35%", ni "Crème liquide entière"), même si la source indique autre chose. L'état ou le geste propre à l'ingrédient (à chauffer, froide, fondu, tamisé, tempéré, à température ambiante) va dans son "commentaire" (ex. { "nom": "Crème liquide 30%", "quantite": 300, "unite": "g", "commentaire": "à chauffer" }), et le geste reste décrit dans les instructions ; JAMAIS dans le nom. Un même ingrédient utilisé deux fois dans une étape se distingue par une parenthèse : "Sucre semoule (meringue)".
 
 Perte de réalisation
 Tout ce qui est pesé n'arrive pas dans le moule : ce qui reste sur le fouet, la maryse, dans le cul-de-poule et la poche, et ce qui s'évapore pendant une cuisson à la casserole. Estime cette perte P (en %) pour CE composant, d'après sa préparation réelle :
@@ -141,7 +144,8 @@ Ajouter ensuite 0 à 3 entrées commençant par "Variante — " : variantes de p
 Autres champs
 "anticipation_jours" : nombre de jours AVANT le moment où le composant doit être prêt (0 = le jour même ; 1 pour une pâte qui repose une nuit).
 "peut_preparer_avance" / "precisions_avance" : à n'écrire (true + une phrase de 200 caractères au plus, ex. « Se garde 3 jours au frais, filmée au contact ») que pour une étape réellement préparable à l'avance, d'après la recette ; sinon OMETTRE les deux clés. À ne pas confondre avec "anticipation_jours" (jour prévu).
-"commentaire" (ingrédient, facultatif) : précision de la ligne (« mou », « tamisée »), le nom restant l'ingrédient seul ; omettre sans précision.
+"commentaire" (ingrédient, facultatif) : précision de la ligne (« mou », « tamisée », « à chauffer », « froide »), le nom restant l'ingrédient seul ; omettre sans précision.
+"ustensiles" : un objet par ustensile. "nom" = l'ustensile générique, sans dimension (« Cercle à entremet », « Cadre », « Douille unie ») ; "complement" = ce qui le précise : dimensions, contenance, numéro, matière (« 20 cm de diamètre », « 18 x 18 cm, 4 cm de haut », « n° 10 »). Omettre "complement" sans précision.
 "temps_attente_minutes" : repos, refroidissement, prise au froid. null quand il n'y en a pas, comme pour les autres temps.
 "conseils_conservation" : durée au réfrigérateur et au congélateur, emballage, décongélation, et moment idéal pour l'utiliser dans un montage.
 "auteur_origine" : l'auteur si les précisions imposent une source précise, sinon null.
@@ -179,7 +183,9 @@ C. Utilisations
 D. Format
 - 3 étapes au plus, 3 à 8 instructions chacune, une action par instruction.
 - Étape unique : son "nom_etape" est identique au "titre" de la recette (corrige sinon).
-- Noms d'ingrédients nus : ni état, ni quantité dans "nom".
+- Noms d'ingrédients nus : ni état, ni quantité dans "nom" ; l'état ou le geste (« à chauffer », « froide ») est dans "commentaire".
+- Crème liquide : toujours "Crème liquide 30%", jamais 35 %.
+- Ustensiles : objets { "nom", "complement" } ; aucune dimension dans "nom" (« Cercle à entremet » + « 20 cm de diamètre »).
 - Chaque ustensile cité dans les instructions figure dans "ustensiles".
 - Conseils à leur place : tout conseil qui aide à RÉUSSIR une étape est dans le "conseils_etape" de cette étape (jamais vide) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — » (variantes de parfum, de texture, substitutions). Déplace ce qui est mal rangé.
 - JSON valide, clés exactes, aucune clé en plus.

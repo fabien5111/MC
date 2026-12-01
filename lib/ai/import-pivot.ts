@@ -38,13 +38,17 @@ export type EtapeIA = {
   conseils_etape?: string | null;
 };
 
+export type UstensileIA = { nom?: string | null; complement?: string | null };
+
 export type RecetteIA = {
   titre?: string;
   auteur_origine?: string | null;
   video_url?: string | null;
   description?: string | null;
   rendement?: string | null;
-  ustensiles?: string[];
+  // Ustensile : nom générique + complément (dimensions, contenance, matière…).
+  // Un texte seul reste accepté (ancien format, fichiers `imports-jira/`).
+  ustensiles?: (string | UstensileIA)[];
   etapes?: EtapeIA[];
   astuces_recette?: string[];
   conseils_conservation?: string | null;
@@ -60,7 +64,10 @@ Le JSON doit respecter scrupuleusement la structure et les clés suivantes :
   "video_url": "URL Youtube (null si non trouvé)",
   "description": "Description courte de la recette",
   "rendement": "Taille, nombre d'unités ou de personnes (ex: 1 gâteau de 20cm, 8 personnes)",
-  "ustensiles": ["ustensile 1", "ustensile 2"],
+  "ustensiles": [
+    { "nom": "Cercle à entremet", "complement": "22 cm de diamètre" },
+    { "nom": "Fouet" }
+  ],
   "etapes": [
     {
       "nom_etape": "Nom du regroupement (ex: Biscuit cuillère)",
@@ -93,7 +100,9 @@ Le JSON doit respecter scrupuleusement la structure et les clés suivantes :
 
 PRÉPARATION À L'AVANCE. "peut_preparer_avance": true UNIQUEMENT si la recette dit explicitement que l'étape peut être faite à l'avance ou se conserve avant l'assemblage (« se prépare la veille », « se garde 3 jours au frais », « peut être congelée »). Ne le déduis jamais de ta connaissance de la pâtisserie, et ne le confonds pas avec "anticipation_jours" (le jour où l'étape est prévue) ni avec un simple temps de repos. "precisions_avance" reprend la phrase de la recette sur la conservation, telle qu'elle est écrite (200 caractères au plus). Si l'étape n'est pas concernée, OMETS les deux clés.
 
-COMMENTAIRE D'INGRÉDIENT. "nom" ne contient que l'ingrédient (« Beurre », « Farine T55 ») ; la précision écrite à côté (« mou », « tamisée », « à température ambiante », « 35 % MG ») va dans "commentaire", recopiée telle quelle. Sans précision, OMETS la clé.
+COMMENTAIRE D'INGRÉDIENT. "nom" ne contient que l'ingrédient (« Beurre », « Farine T55 », « Crème liquide 30% ») ; la précision écrite à côté — état ou geste à faire sur l'ingrédient (« mou », « tamisée », « à température ambiante », « à chauffer », « froide », « fondu ») — va dans "commentaire", recopiée telle quelle. Ex. « 300 g de crème liquide 30 % à chauffer » → "nom": "Crème liquide 30%", "commentaire": "à chauffer". Sans précision, OMETS la clé.
+
+USTENSILES. Chaque ustensile est un objet : "nom" porte l'ustensile générique, sans dimension (« Cercle à entremet », « Moule à cake », « Douille cannelée ») ; "complement" porte ce qui le précise, recopié tel quel : dimensions, contenance, numéro, matière (« 22 cm de diamètre », « 24 x 8 cm », « n° 10 », « en silicone »). Ex. « un cercle à entremet de 22 cm de diamètre » → { "nom": "Cercle à entremet", "complement": "22 cm de diamètre" }. Sans précision, OMETS "complement".
 
 Si le contenu comporte des marqueurs « --- page N --- », renseigne "page" avec le numéro de la page où commence chaque étape. Sinon, mets "page": null.
 
@@ -265,7 +274,7 @@ export function cleanPivotRecette(r: RecetteIA): void {
     (Array.isArray(v) ? v : []).map((x) => ligatureOeuf(String(x ?? '')).trim()).filter(Boolean);
 
   r.astuces_recette = textes(r.astuces_recette);
-  r.ustensiles = textes(r.ustensiles).map(capitalize);
+  r.ustensiles = normaliseUstensiles(r.ustensiles);
 
   (r.etapes || []).forEach((e) => {
     if (typeof e.nom_etape === 'string') e.nom_etape = ligatureOeuf(e.nom_etape).trim();
@@ -277,6 +286,19 @@ export function cleanPivotRecette(r: RecetteIA): void {
       if (typeof ing.commentaire === 'string') ing.commentaire = ligatureOeuf(ing.commentaire).trim() || null;
     });
   });
+}
+
+// Ustensiles de la sortie IA → `{ nom, complement }` nettoyés. Accepte un texte
+// seul (ancien format) comme un objet ; lignes sans nom écartées.
+export function normaliseUstensiles(v: unknown): UstensileIA[] {
+  return (Array.isArray(v) ? v : [])
+    .map((x): UstensileIA => {
+      const brut = typeof x === 'string' ? { nom: x } : x && typeof x === 'object' ? (x as UstensileIA) : {};
+      const nom = capitalize(ligatureOeuf(String(brut.nom ?? '')).trim());
+      const complement = ligatureOeuf(String(brut.complement ?? '')).trim();
+      return complement ? { nom, complement } : { nom };
+    })
+    .filter((u) => u.nom);
 }
 
 // ── Validation (§4) ──────────────────────────────────────────
@@ -419,7 +441,8 @@ export function toPivotInterne(r: RecetteIA, unitsDisponibles: UniteRef[]): Pivo
       materiel: [],
     })),
     // Ustensiles globaux : le schéma ne les rattache plus à une étape.
-    materiel: Array.isArray(r.ustensiles) ? r.ustensiles : [],
+    // Complément de l'ustensile → commentaire de la ligne en relecture.
+    materiel: normaliseUstensiles(r.ustensiles).map((u) => ({ nom: u.nom, commentaire: u.complement || '' })),
     notes: (r.astuces_recette || []).join('\n') || null,
     conseils_degustation: r.conseils_conservation || null,
     source: {
