@@ -6,7 +6,6 @@ import { getFavoriteIds } from '@/lib/favorites';
 import {
   getPublicProfile,
   getPublicProfileStats,
-  getPublicProfileCategories,
   getPublicProfileDifficulties,
   getPublicProfileRecipes,
 } from '@/lib/public-profile';
@@ -59,10 +58,9 @@ export default async function PublicProfilePage({ params, searchParams }: Params
   }
 
   const surRecettes = reglages.onglet === 'recettes';
-  const [user, stats, categories, difficulties, recipes, galerie, favIds, followCounts, defaultPhoto] = await Promise.all([
+  const [user, stats, difficulties, recipes, galerie, favIds, followCounts, defaultPhoto] = await Promise.all([
     getCurrentUser(),
     getPublicProfileStats(profile.id),
-    surRecettes ? getPublicProfileCategories(profile.id) : Promise.resolve([]),
     surRecettes ? getPublicProfileDifficulties(profile.id) : Promise.resolve([]),
     surRecettes ? getPublicProfileRecipes(profile.id, reglages) : Promise.resolve([]),
     getGaleriePublique(profile.id),
@@ -204,7 +202,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
         {/* ── Bande de réalisations (variante B) ──────────────────────── */}
         {galerie.length > 0 && (
           <section className="mx-auto mt-10 max-w-[1200px] px-margin-mobile md:px-margin-desktop" aria-labelledby="bande-realisations">
-            <div className="mb-3 flex items-baseline justify-between gap-3">
+            <div className="mb-3 flex flex-col items-start gap-1">
               <h2 id="bande-realisations" className="text-titre-section font-headline-md text-primary">
                 Dernières réalisations
               </h2>
@@ -246,9 +244,9 @@ export default async function PublicProfilePage({ params, searchParams }: Params
 
           {reglages.onglet === 'recettes' ? (
             <>
-              {(categories.length > 0 || difficulties.length > 0 || stats.recipeCount > 0 || filtreActif) && (
+              {(difficulties.length > 0 || stats.recipeCount > 0 || filtreActif) && (
                 <div className="mb-8">
-                  <PublicRecipeFilters params={reglages} categories={categories} difficulties={difficulties} total={recipes.length} />
+                  <PublicRecipeFilters params={reglages} categories={[]} difficulties={difficulties} total={recipes.length} />
                 </div>
               )}
               {recipes.length > 0 ? (

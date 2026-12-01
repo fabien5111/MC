@@ -1162,11 +1162,12 @@ réalisations » (8 photos, `BandeRealisations`) puis onglets **Recettes / Réal
 n'existe que s'il y a une photo, sauf pour le propriétaire).
 
 - **Filtres des recettes** (`PublicRecipeFilters`, `lib/profil-params.ts` pur et testé) : recherche (3 caractères
-  minimum, sans accents : `withNormColumn` sur `title_norm`), catégorie, difficulté, **note minimale** (3, 4, 4,5 ; une
+  minimum, sans accents : `withNormColumn` sur `title_norm`), difficulté, **note minimale** (3, 4, 4,5 ; une
   recette sans avis disparaît dès qu'un seuil est choisi), tri (récentes, mieux notées, alphabétique). **L'URL est le
   seul état** (`parseProfilParams` / `profilParamsToQuery`, aucun défaut écrit). Barre de réglages dès 1 024 px ; en
   dessous, languette + panneau gauche de `BottomSheet`, **brouillon local appliqué par « Afficher les résultats »**,
-  comme le carnet. Saisie du texte en silence (debounce 400 ms, sans voile). Catégories et difficultés listées : celles
+  comme le carnet. Saisie du texte en silence (debounce 400 ms, sans voile). **Les pastilles de catégories (tags) ne sont plus affichées** (01/12/2026 : une trentaine de tags noyaient la barre) ;
+  `?cat=` reste lu et appliqué par `getPublicProfileRecipes`, mais plus aucun écran ne le pose. Difficultés listées : celles
   des recettes publiées du membre seulement. **Pas de filtre de statut ni de temps total** : un profil ne montre que du
   publié, et le temps total demande la logique SQL d'`effectiveTimes`.
 - **Galerie = deux sources, une grille** (`lib/galerie-profil.ts`, pur et testé ; lectures `lib/galerie-profil-data.ts`) :
