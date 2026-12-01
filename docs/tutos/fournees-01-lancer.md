@@ -20,7 +20,7 @@ Partie 1 sur 10 · **Lancer une fournée** · Dans cette partie : ouvrir le pann
 9. Avec « D'après un ingrédient disponible », vous partez de la quantité que vous avez d'un ingrédient, et tout le reste suit.
 10. Avec « Coefficient saisi », vous indiquez directement le multiplicateur.
 11. Enfin, « Par IA » vous permet de décrire votre besoin avec vos mots. Il est réservé aux formules payantes, et chaque demande coûte 1 crédit IA.
-12. Vous pouvez aussi ajouter un commentaire, par exemple l'occasion de cette fournée.
+12. Vous pouvez aussi ajouter un commentaire, par exemple « Goûter du dimanche ».
 13. Troisième point : lancer la fournée.
 14. « Lancer et préparer » ouvre la fournée en mode Préparer : vous organisez les jours, les ingrédients et vos courses avant de cuisiner.
 15. « Lancer et pâtisser » vous emmène directement en cuisine, étape par étape.
@@ -51,7 +51,7 @@ Avec « Coefficient saisi », vous indiquez directement le multiplicateur.
 <break time="2.0s" />
 Enfin, « Par IA » vous permet de décrire votre besoin avec vos mots. Il est réservé aux formules payantes, et chaque demande coûte 1 crédit IA.
 <break time="2.0s" />
-Vous pouvez aussi ajouter un commentaire, par exemple l'occasion de cette fournée.
+Vous pouvez aussi ajouter un commentaire, par exemple « Goûter du dimanche ».
 <break time="2.0s" />
 Troisième point : lancer la fournée.
 <break time="2.0s" />
@@ -77,7 +77,7 @@ Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pou
 | 9 | Option « D'après un ingrédient disponible » | Sélection ; champs ingrédient / quantité visibles |
 | 10 | Option « Coefficient saisi » | Sélection ; champ coefficient |
 | 11 | Option « Par IA · 1 crédit IA » | Sélection ; zone de saisie et solde ; puis **retour sur « Quantité à produire » à 50** |
-| 12 | « + Ajouter un commentaire » | Clic, saisie « Pour l'anniversaire de Chloé » |
+| 12 | « + Ajouter un commentaire » | Clic, saisie « Goûter du dimanche » |
 | 13 | Écran « 3 — Lancer la fournée » | — |
 | 14 | Bouton « Lancer et préparer » | Curseur, clic : la fournée s'ouvre en mode Préparer (fournée conservée pour les parties suivantes) |
 | 15 | Fiche recette, bouton « Lancer et pâtisser » | Curseur seul (pas de clic : on ne crée pas de seconde fournée) |
@@ -88,4 +88,4 @@ Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pou
 - Valeur affichée par « Calcul » pour 50 (×1,5625 : arrondi à l'écran à relever, la voix ne cite pas le chiffre).
 - La liste déroulante native n'apparaît pas dans la vidéo (piège connu) : sélection par `selectOption`, curseur posé sur la liste.
 - La fournée créée en phrase 14 sert aux parties 2, 4, 7 à 10 : ne pas la supprimer avant la fin de la série.
-- Le commentaire saisi en phrase 12 est écrit dans `batches.notes` ; la note « Pour l'anniversaire de Chloé » de la partie 2 est la note personnelle (`user_note`) : choisir un autre exemple pour l'une des deux si l'utilisateur préfère.
+- Le commentaire de la phrase 12 (« Goûter du dimanche », `batches.notes`) est distinct de la note personnelle de la partie 2 (« Pour l'anniversaire de Chloé », `user_note`).

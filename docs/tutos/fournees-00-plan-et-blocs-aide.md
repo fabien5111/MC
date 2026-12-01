@@ -11,7 +11,7 @@
 | # | Titre | Recette | Contenu |
 |---|---|---|---|
 | 1 | Lancer une fournée | Macarons | Date, types d'ajustement, 50 macarons (100 coques), commentaire, « Lancer et préparer » / « Lancer et pâtisser » |
-| 2 | Préparer : note et ajustement | Macarons | Note de fournée, « Ma note » d'étape, « Modifier l'ajustement » (130 g de blancs au lieu de 140,6 g) ; retour à 50 macarons |
+| 2 | Préparer : note et ajustement | Macarons | Note de fournée, « Ma note » d'étape, « Modifier l'ajustement » (130 g de blancs au lieu de 141 g) ; retour à 50 macarons |
 | 3 | Préparer : retoucher les ingrédients et les gestes | Tarte au chocolat | Coefficient d'un ingrédient, chocolat noir supprimé → « Chocolat 66 % » ajouté, sous-étape « Casser les chocolats… » ajoutée et remontée, total des ingrédients ; retours |
 | 4 | Préparer : remplacer par une recette | Macarons | Pâte de pistache → recette « Pâte de pistache » ; coques meringue française → « Coques de macarons à la meringue italienne » ; annulations |
 | 5 | Préparer : organiser sa fournée | Tarte au chocolat | Jour d'une étape (rétablir), pâte sucrée « réalisée » au congélateur en gardant la cuisson, liste de courses (tuto dédié à venir) |
@@ -63,5 +63,6 @@ La vidéo **montre** ; elle ne relit pas ces textes.
   réalisations », mise en avant sur le profil public) ; « Fournée validée » (repère dans la fiche, point de départ d'une
   nouvelle fournée) ; terminer et donner un avis avec 2 photos.
 
-> À vérifier au tournage : le libellé réel de la case « Réalisée partiellement ou complètement » (la documentation
-> technique parle de « Déjà réalisée avant la fournée »).
+> Libellé réel relevé sur dev (01/12/2026) : la case s'appelle « Déjà réalisée avant la fournée » (à droite du
+> titre de l'étape) ; le bloc d'aide parle encore de « Réalisée partiellement ou complètement ».
+> Pas de bloc d'aide pour le planning, l'avis ni « Mes réalisations » : parties 6, 9 et 10 écrites d'après le code.
