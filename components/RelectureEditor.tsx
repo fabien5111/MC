@@ -1979,21 +1979,6 @@ export function RelectureEditor({
                   <span className="text-xs text-on-surface-variant">j</span>
                 </span>
               </label>
-              <label
-                className="flex flex-col items-center text-center gap-1 cursor-pointer"
-                title="L'étape peut être préparée à l'avance"
-              >
-                <span className="font-label-md text-[9px] uppercase tracking-widest text-on-surface-variant">À l&apos;avance</span>
-                <span className="flex items-center gap-1 h-[2.125rem]">
-                  <input
-                    type="checkbox"
-                    checked={sp.avance}
-                    onChange={(e) => patchSp(si, { avance: e.target.checked })}
-                    className="w-4 h-4 accent-primary"
-                  />
-                  <span className="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
-                </span>
-              </label>
               <ZoneRedaction
                 cible={{ champ: 'avance_etape', etape: si }}
                 valeur={sp.avance ? sp.avanceNote : ''}
@@ -2001,8 +1986,23 @@ export function RelectureEditor({
               >
               {(boutonIA, panneauIA) => (
               <>
-              <span className="self-end pb-0.5">{boutonIA}</span>
-              <HelpBlockSlot blockKey="relecture.jour_et_avance" help={help} className="ml-auto self-center" />
+              {/* Case et bouton IA sur une même ligne, comme dans /creer : en
+                  dernière colonne des temps, le bouton passait seul à la ligne,
+                  loin de la case qu'il concerne. */}
+              <div className="basis-full flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-3 cursor-pointer w-fit">
+                  <input
+                    type="checkbox"
+                    checked={sp.avance}
+                    onChange={(e) => patchSp(si, { avance: e.target.checked })}
+                    className="w-4 h-4 accent-primary"
+                  />
+                  <span className="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
+                  <span className="font-label-md text-label-md text-outline">PEUT ÊTRE PRÉPARÉE À L&apos;AVANCE</span>
+                </label>
+                {boutonIA}
+                <HelpBlockSlot blockKey="relecture.jour_et_avance" help={help} className="ml-auto" />
+              </div>
               {sp.avance && (
                 <div className="basis-full flex flex-col gap-1">
                   <textarea
