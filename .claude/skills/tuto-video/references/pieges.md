@@ -1,0 +1,48 @@
+# Pièges rencontrés (chacun a coûté un tournage)
+
+## Données de démonstration
+- **Enregistrer = supprimer puis réinsérer** les étapes de la recette. Quitter ou recharger la page avant la fin
+  (≈ 5 à 10 s) laisse une recette amputée (étapes perdues). Toujours attendre **≥ 12 s** après « Enregistrer en brouillon »,
+  puis relire les titres d'étapes. Une copie abîmée se supprime et se refait ; ne jamais réparer à la main.
+- **Duplication** : `waitForURL(/recette/)` est vrai tout de suite (l'adresse courante contient déjà `/recette/`). Attendre
+  `/creer?id=` et **vérifier ensuite qu'il n'existe qu'une copie** ; deux duplications silencieuses ont déjà créé deux copies.
+- **Suppression** d'une carte : remonter depuis le lien `a[href^="/recette/<id>"]` jusqu'au plus petit ancêtre qui ne contient
+  qu'un seul `button[title="Supprimer"]` — jamais le premier bouton Supprimer de la page.
+- Nettoyer à la fin, **avec l'accord de l'utilisateur** : copie de la recette et fournées créées (carte « En cuisine », corbeille).
+
+## Sélecteurs
+- **Jamais `following::button[1]` depuis un titre** : sur une étape, le premier bouton suivant est « Insérer une étape avant
+  celle-ci » ; il a créé des étapes vides. Utiliser les attributs `title` (`button[title="Replier / déplier l'étape"]`, `button[title="Supprimer"]`).
+- `locator` strict : plusieurs éléments → erreur. Utiliser `.first()`, un texte plus précis, ou `:visible`.
+- Les listes natives (`<select>`) ne se dessinent pas dans la vidéo : changer la valeur avec `selectOption` (la valeur affichée change).
+- Un champ caché identique (`select` `invisible`) précède parfois le champ visible : filtrer sur `:visible` après avoir replié les autres étapes.
+- Libellé « Tout replier / Tout déplier » pour isoler une étape ; un volet replié ne rend pas ses champs.
+
+## Synchronisation
+- Le début réel de la vidéo ≠ l'instant mesuré dans le script (écart de 0 à 2 s selon la charge). **L'éclair magenta** inséré par
+  `rec.js` donne l'instant exact : c'est lui qui coupe le début du clip. Ne pas s'en passer.
+- Un déplacement de curseur « par pas » dure bien plus que prévu (chaque pas coûte un aller-retour) et décale tout ce qui suit :
+  `glide()` est donc basé sur l'horloge.
+- Les actions ne peuvent que **retarder** (`at()` n'avance jamais) : prévoir une marge en fin de plan et garder des gestes courts.
+- Les plans qui enregistrent (`after`) ne doivent pas faire partie de la durée filmée.
+
+## Interface
+- **Les écrans évoluent** : l'écran « Lancer une fournée » (type d'ajustement, bloc « Calcul ×… » dépliable, « Lancer et préparer ») et
+  l'éditeur (bouton « Ajuster les quantités ») ont changé pendant le projet. Avant chaque tournage : capture de l'écran réel, lecture
+  des libellés, puis script. Ne jamais filmer sur la foi d'une ancienne capture.
+- Un « Calcul » déplié donne des chiffres vrais à citer (coefficients surface / volume) : les lire à l'écran plutôt que les calculer.
+- Bandeau de cookies : cliquer « Refuser » avant de filmer (déjà fait par `rec.js` et `connexion.js`).
+- Le libellé d'ajustement dépend du mode de taille : « Ajustement selon la taille du moule (volume) » en mode moule,
+  « Proportionnel à la quantité à produire » en mode nombre d'unités / poids.
+
+## Audio
+- ElevenLabs lit tout ce qui est écrit : pas de numéros, identifiants ni titres dans le texte. Nombres en chiffres.
+- Un seul fichier avec des silences de 2 s : le découpage est automatique, mais il faut **exactement** autant de segments que de phrases.
+- Claude ne peut ni écouter ni transcrire. Si l'utilisateur ajuste le texte, il faut lui demander le texte final.
+- La durée réelle d'une phrase est connue après découpe : les plans se calent sur elle, pas sur l'estimation.
+- Retirer un « Bonjour » : couper juste avant la fin du silence suivant (`silencedetect`), avec un fondu de 20 ms.
+
+## Montage
+- Les clips filmés doivent être au moins aussi longs que planifiés (`monter.py` avertit sinon).
+- Le jingle (1920×1080, 30 i/s, AAC 48 kHz stéréo) est converti en 25 i/s et 48 kHz stéréo avant concaténation.
+- Vérifier sur planche-contact ; regarder aussi les cartes à l'œil (texte non chevauché avec le logo du visuel).
