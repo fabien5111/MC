@@ -4,7 +4,7 @@
 // mcShoppingValidate de recette.html) : sélection des ingrédients, ajout à une
 // liste existante ou création d'une nouvelle, puis redirection vers la liste.
 import { NomIngredient } from '@/components/IngredientNomsProvider';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
@@ -26,6 +26,7 @@ export function ShoppingWidget({
   isLoggedIn,
   conversions,
   units,
+  aide,
 }: {
   recipeId: string;
   recipeTitle: string;
@@ -34,6 +35,8 @@ export function ShoppingWidget({
   isLoggedIn: boolean;
   conversions: ConversionRef[];
   units: UnitRef[];
+  // Picto « ? » posé dans l'en-tête (fournée seulement, bloc `fournee.courses`).
+  aide?: ReactNode;
 }) {
   const router = useRouter();
   const dialog = useDialog();
@@ -175,6 +178,12 @@ export function ShoppingWidget({
         <span className="font-label-md text-label-md text-primary flex items-center gap-2">
           <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span> Ajouter à une liste de
           courses
+          {aide && (
+            // Le clic sur le « ? » ouvre l'aide sans replier / déplier le volet.
+            <span className="inline-flex" onClick={(e) => e.preventDefault()}>
+              {aide}
+            </span>
+          )}
         </span>
         <span className="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
       </summary>

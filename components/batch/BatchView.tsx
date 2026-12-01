@@ -1643,6 +1643,7 @@ function PreparerView({
             isLoggedIn
             conversions={conversions}
             units={units}
+            aide={help ? <HelpBlockSlot blockKey="fournee.courses" help={help} /> : undefined}
           />
         </div>
       )}

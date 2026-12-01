@@ -117,6 +117,12 @@ export const HELP_BLOCKS: HelpBlockDef[] = [
   { key: 'fournee.lancer', title: 'Lancer une fournée', page: 'fournee', adminLabel: "Panneau « Lancer une fournée », en tête (fiche recette)" },
   { key: 'fournee.preparer_intro', title: 'Préparer sa fournée', page: 'fournee', adminLabel: "Mode Préparer, en tête de l'écran" },
   {
+    key: 'fournee.courses',
+    title: 'Ajouter les ingrédients à une liste de courses',
+    page: 'fournee',
+    adminLabel: "Mode Préparer, en-tête du bloc « Ajouter à une liste de courses »",
+  },
+  {
     key: 'fournee.deja_realise',
     title: 'Marquer une étape comme déjà réalisée',
     page: 'fournee',
