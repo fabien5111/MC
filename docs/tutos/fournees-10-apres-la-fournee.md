@@ -7,11 +7,11 @@
 
 ## Page de garde
 
-Partie 10 sur 10 · **Après la fournée** · Dans cette partie : retrouver vos fournées · relire vos retours · refaire une fournée.
+Partie 10 sur 10 · **Après la fournée** · Dans cette partie : retrouver vos fournées · relire vos retours · refaire une fournée · illustrer votre recette.
 
-## Texte de voix (une phrase par ligne, 2 s de silence entre elles) — 15 phrases
+## Texte de voix (une phrase par ligne, 2 s de silence entre elles) — 20 phrases
 
-1. Dans cette partie, nous allons voir ce qu'il reste de vos fournées une fois terminées : les retrouver, relire vos retours, puis refaire une fournée.
+1. Dans cette partie, nous allons voir ce qu'il reste de vos fournées une fois terminées : les retrouver, relire vos retours, refaire une fournée, puis réutiliser vos photos pour illustrer votre recette.
 2. Premier point : retrouver vos fournées.
 3. Dans « En cuisine », le bloc « Archives » regroupe vos fournées terminées. Cliquez sur l'une d'elles pour la relire, en lecture seule.
 4. Une pastille verte « Fournée validée » signale celles où tout s'est bien passé.
@@ -25,12 +25,17 @@ Partie 10 sur 10 · **Après la fournée** · Dans cette partie : retrouver vos 
 12. Cliquez sur « Refaire » : choisissez la nouvelle date, et gardez ou modifiez le commentaire.
 13. La fournée est reprise à l'identique : ajustements, ingrédients retirés ou remplacés, notes. Seul l'avancement repart de zéro.
 14. Elle s'ouvre en mode Préparer, avec vos retours épinglés rappelés : vous partez de ce que vous avez appris.
-15. Voilà : chaque fournée prépare la suivante, et votre recette s'améliore à chaque fois.
+15. Quatrième point : illustrer votre recette avec vos photos.
+16. Vous êtes l'auteur de la recette ? Ouvrez-la dans l'éditeur, et cliquez sur le nuage « Depuis… » d'un emplacement libre de photo d'étape.
+17. Choisissez « Mes fournées » : la fenêtre propose d'abord les photos prises sur cette étape lors de vos fournées, avec la date et le nom de l'étape.
+18. Cochez « Afficher aussi les photos des autres étapes » pour élargir le choix.
+19. Sélectionnez la photo, cliquez sur « Ajouter », puis enregistrez la recette : la photo est rattachée à l'étape sans être copiée.
+20. Voilà : chaque fournée prépare la suivante, et votre recette s'améliore à chaque fois.
 
 ### Version à coller dans ElevenLabs
 
 ```
-Dans cette partie, nous allons voir ce qu'il reste de vos fournées une fois terminées : les retrouver, relire vos retours, puis refaire une fournée.
+Dans cette partie, nous allons voir ce qu'il reste de vos fournées une fois terminées : les retrouver, relire vos retours, refaire une fournée, puis réutiliser vos photos pour illustrer votre recette.
 <break time="2.0s" />
 Premier point : retrouver vos fournées.
 <break time="2.0s" />
@@ -58,6 +63,16 @@ La fournée est reprise à l'identique : ajustements, ingrédients retirés ou r
 <break time="2.0s" />
 Elle s'ouvre en mode Préparer, avec vos retours épinglés rappelés : vous partez de ce que vous avez appris.
 <break time="2.0s" />
+Quatrième point : illustrer votre recette avec vos photos.
+<break time="2.0s" />
+Vous êtes l'auteur de la recette ? Ouvrez-la dans l'éditeur, et cliquez sur le nuage « Depuis… » d'un emplacement libre de photo d'étape.
+<break time="2.0s" />
+Choisissez « Mes fournées » : la fenêtre propose d'abord les photos prises sur cette étape lors de vos fournées, avec la date et le nom de l'étape.
+<break time="2.0s" />
+Cochez « Afficher aussi les photos des autres étapes » pour élargir le choix.
+<break time="2.0s" />
+Sélectionnez la photo, cliquez sur « Ajouter », puis enregistrez la recette : la photo est rattachée à l'étape sans être copiée.
+<break time="2.0s" />
 Voilà : chaque fournée prépare la suivante, et votre recette s'améliore à chaque fois.
 ```
 
@@ -75,11 +90,18 @@ Voilà : chaque fournée prépare la suivante, et votre recette s'améliore à c
 | 11 | Écran « 3 — Refaire une fournée » | — |
 | 12 | « Mes fournées terminées » | Clic sur « Refaire » : fenêtre, date, commentaire |
 | 13–14 | Même fenêtre puis fournée créée | Validation ; la nouvelle fournée s'ouvre en mode Préparer |
-| 15 | Nouvelle fournée | Plan fixe (+2 s) |
+| 15 | Écran « 4 — Illustrer votre recette » | — |
+| 16 | Éditeur `/creer`, étape 2 « Ganache à la pistache » | Nuage « Depuis… » de l'emplacement libre (l'étape 1 compte déjà 8 photos : le nuage n'y propose pas « Mes fournées ») |
+| 17 | Fenêtre « Ajouter des photos depuis… » puis « Photos de mes fournées » | Clic sur « Mes fournées » ; la photo de l'étape apparaît avec « 05/12/2026 · Ganache à la pist… » |
+| 18 | Même fenêtre | Case « Afficher aussi les photos des autres étapes » (cochée puis décochée) |
+| 19 | Même fenêtre | Sélection de la photo, « Ajouter » : la photo prend l'emplacement ; curseur sur « Enregistrer en brouillon » **sans cliquer** (l'enregistrement réécrit les étapes de la recette : on ne l'enregistre pas) ; retour : « Quitter » sans enregistrer |
+| 20 | Nouvelle fournée (Refaire) ou fiche recette | Plan fixe (+2 s) |
 
 ## À vérifier avant tournage
 
 - Le bandeau « La recette a changé depuis cette fournée » est possible si la recette a été réenregistrée après la fournée n° 232 : à vérifier (il perturberait le plan de la fiche).
 - La fenêtre « Refaire » : libellés du champ date et du commentaire, bouton de validation à relever (la création prend du temps sous le voile).
 - **La fournée créée par « Refaire » est réelle** : à supprimer après tournage (avec la n° 232, la n° 234 de la tarte et la photo de réalisation) — nettoyage final de la série, à confirmer avec vous.
+- **Quatrième point (relevé sur dev)** : « Mes fournées » n'apparaît que sous un emplacement libre ; l'étape 1 des macarons est pleine (8/8). On tourne donc sur l'étape 2 (ganache), avec une photo de réalisation rattachée à cette étape (fournée n° 232, déjà posée). La photo ajoutée n'est pas enregistrée : « Quitter » sans enregistrer rend l'éditeur intact.
+- La photo de la ganache (fournée n° 232, rattachée à l'étape 2) et celle des coques (étape 1) sont conservées pour cette prise ; à supprimer au nettoyage final.
 - Phrase 9 : le lien « Modifier cette étape » n'est offert qu'à l'auteur (Julie l'est pour les macarons).
