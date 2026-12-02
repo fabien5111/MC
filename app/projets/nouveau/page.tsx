@@ -8,6 +8,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileNav } from '@/components/MobileNav';
 import { NewProjectStart } from '@/components/projets/NewProjectStart';
+import { HelpSlotClient } from '@/components/help/HelpSlotClient';
+import { getVisibleHelpBlocks } from '@/lib/help';
 
 export const metadata: Metadata = { title: 'Nouveau projet | Je pâtisse !' };
 export const dynamic = 'force-dynamic';
@@ -22,7 +24,7 @@ export default async function NouveauProjetPage() {
   // session « en tant que » en lecture seule n'y entre pas.
   await requireWritableSession();
 
-  const droits = await getEntitlements(user.id);
+  const [droits, helpBlocks] = await Promise.all([getEntitlements(user.id), getVisibleHelpBlocks('projet', user.id)]);
   const peutProjet = canAccess(droits, 'mode_projet');
 
   return (
@@ -30,9 +32,10 @@ export default async function NouveauProjetPage() {
       <Header />
       <main className="mx-auto mb-24 max-w-[900px] px-margin-mobile py-12 md:px-margin-desktop">
         <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">Mode projet</p>
-        <h1 className="mb-8 font-headline-lg text-primary text-titre-page">
-          Nouveau projet
-        </h1>
+        <div className="mb-8 flex items-center gap-3">
+          <h1 className="font-headline-lg text-primary text-titre-page">Nouveau projet</h1>
+          <HelpSlotClient blockKey="projet.nouveau" blocks={helpBlocks} />
+        </div>
         {peutProjet ? (
           <NewProjectStart />
         ) : (
