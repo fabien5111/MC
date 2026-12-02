@@ -229,6 +229,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
                   portfolio={gestion.portfolio}
                   fournees={gestion.fournees}
                   portfolioDisponible={gestion.portfolioDisponible}
+                  ordreDisponible={gestion.ordreDisponible}
                 />
               </StockageEnLigneProvider>
             ) : (

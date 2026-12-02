@@ -12,24 +12,34 @@ import { TuileAjoutPortfolio } from '@/components/profile/TuileAjoutPortfolio';
 import { useGestionGalerie } from '@/components/profile/useGestionGalerie';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
 import { LEGENDE_MAX } from '@/lib/batch-photos';
-import { BANDE_MAX, fusionnerGalerie, type GaleriePhoto } from '@/lib/galerie-profil';
+import { BoutonsOrdrePhoto } from '@/components/BoutonsOrdrePhoto';
+import { usePhotoDragReorder } from '@/lib/use-photo-drag-reorder';
+import { BANDE_MAX, type GaleriePhoto } from '@/lib/galerie-profil';
 
 export function BandeProprietaire({
   userId,
   portfolio: portfolioInitial,
   fournees: fourneesInitiales,
   portfolioDisponible,
+  ordreDisponible,
 }: {
   userId: string;
   portfolio: GaleriePhoto[];
   fournees: GaleriePhoto[];
   portfolioDisponible: boolean;
+  ordreDisponible: boolean;
 }) {
-  const { portfolio, fournees, busy, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer } =
+  const { visibles, busy, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer, reordonner, decaler } =
     useGestionGalerie({ userId, portfolio: portfolioInitial, fournees: fourneesInitiales });
 
-  // Ce que voit le public : le portfolio et les photos de fournée montrées.
-  const photos = fusionnerGalerie(portfolio, fournees.filter((p) => p.publiee)).slice(0, BANDE_MAX);
+  // Ce que voit le public, dans l'ordre du profil : les 8 premières photos.
+  const photos = visibles.slice(0, BANDE_MAX);
+  // Glisser-déposer (souris) ; les flèches de chaque photo servent au doigt.
+  const deplacable = ordreDisponible && !lectureSeule;
+  const reorder = usePhotoDragReorder(
+    (de, vers) => void reordonner(de, vers, 'centre'),
+    (de, vers, zone) => void reordonner(de, vers, zone),
+  );
 
   const tuileAjout =
     portfolioDisponible && !lectureSeule ? (
@@ -45,6 +55,17 @@ export function BandeProprietaire({
         photos={photos}
         grille="grid-flow-col auto-cols-[8.5rem] sm:auto-cols-[12.5rem] overflow-x-auto pb-2 snap-x"
         fin={tuileAjout}
+        propsVignette={
+          deplacable
+            ? (k) => ({
+                ...reorder.dragProps(photos[k].cle),
+                ...reorder.dropProps(photos[k].cle),
+                title: 'Glisser pour changer l’ordre',
+                className: `cursor-grab active:cursor-grabbing ${reorder.overKey === photos[k].cle ? 'ring-2 ring-primary' : ''} ${reorder.classeDepot(photos[k].cle)}`,
+              })
+            : undefined
+        }
+        surVignette={deplacable ? (k) => <BoutonsOrdrePhoto index={k} total={visibles.length} onDeplacer={(d) => void decaler(photos[k].cle, d)} /> : undefined}
         sousVignette={(i) => {
           const p = photos[i];
           if (p.source === 'portfolio') {

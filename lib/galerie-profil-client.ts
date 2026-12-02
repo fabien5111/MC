@@ -11,7 +11,7 @@ import { resizeDataUrlToThumb, resizeImageToDataUrl } from '@/lib/images';
 import { televerserImage } from '@/lib/storage-client';
 import { PHOTO_LARGEUR, VIGNETTE_LARGEUR, normaliserLegende } from '@/lib/batch-photos';
 import { refusFichier } from '@/lib/batch-photos-client';
-import type { GaleriePhoto } from '@/lib/galerie-profil';
+import type { ChangementOrdre, GaleriePhoto } from '@/lib/galerie-profil';
 
 function table(nom: 'portfolio_photos' | 'batch_photos') {
   return (createClient() as unknown as { from: (t: string) => any }).from(nom);
@@ -45,6 +45,7 @@ export async function ajouterPhotoPortfolio(p: { file: File; userId: string; ord
     recette: null,
     publiee: true,
     ordre: data.order_index,
+    ordreProfil: null,
   };
 }
 
@@ -62,6 +63,22 @@ export async function supprimerPhotoPortfolio(id: number): Promise<string | null
 
 /** Montre ou retire une photo de fournée du profil public. Message d'erreur, `null` si tout va bien. */
 export async function publierPhotoFournee(id: number, publiee: boolean): Promise<string | null> {
+  // Une photo qu'on montre à nouveau repasse en tête : son ancien rang n'a plus de sens.
+  // Colonne `ordre_profil` absente : on écrit la publication seule.
+  const avec = await table('batch_photos').update({ publiee, ordre_profil: null }).eq('id', id);
+  if (!avec.error) return null;
+  if (!/ordre_profil/.test(avec.error.message ?? '')) return avec.error.message;
   const { error } = await table('batch_photos').update({ publiee }).eq('id', id);
   return error ? error.message : null;
+}
+
+/** Écrit le rang des photos qui ont changé de place. Message d'erreur, `null` si tout va bien. */
+export async function enregistrerOrdre(changements: ChangementOrdre[]): Promise<string | null> {
+  const resultats = await Promise.all(
+    changements.map((c) =>
+      table(c.source === 'portfolio' ? 'portfolio_photos' : 'batch_photos').update({ ordre_profil: c.ordre }).eq('id', c.id),
+    ),
+  );
+  const echec = resultats.find((r) => r.error);
+  return echec ? echec.error.message : null;
 }

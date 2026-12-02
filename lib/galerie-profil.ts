@@ -11,6 +11,8 @@ export const GALERIE_MAX = 120;
 /** Photos de la bande d'aperçu posée avant les onglets. */
 export const BANDE_MAX = 8;
 
+import { destinationInsertion, moveAt, swapAt } from '@/lib/photo-reorder';
+
 export type SourceGalerie = 'fournee' | 'portfolio';
 
 export type GaleriePhoto = {
@@ -31,15 +33,62 @@ export type GaleriePhoto = {
   publiee: boolean;
   /** Rang dans le portfolio (0 pour une photo de fournée). */
   ordre: number;
+  /**
+   * Rang choisi par le membre dans la galerie du profil (toutes sources
+   * confondues). `null` : jamais placée — elle passe en tête, la plus récente
+   * d'abord, jusqu'à ce que le membre la range.
+   */
+  ordreProfil: number | null;
 };
 
-/** Réunit les deux sources, la plus récente d'abord (stable à date égale). */
+/**
+ * Réunit les deux sources dans l'ordre du profil : d'abord les photos jamais
+ * rangées (la plus récente d'abord), puis celles que le membre a placées, par
+ * rang croissant. Stable à égalité.
+ */
 export function fusionnerGalerie(...listes: GaleriePhoto[][]): GaleriePhoto[] {
   return listes
     .flat()
     .map((p, i) => ({ p, i }))
-    .sort((a, b) => (a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : a.i - b.i))
+    .sort((a, b) => {
+      const oa = a.p.ordreProfil;
+      const ob = b.p.ordreProfil;
+      if (oa == null && ob == null) return a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : a.i - b.i;
+      if (oa == null) return -1;
+      if (ob == null) return 1;
+      return oa - ob || a.i - b.i;
+    })
     .map((x) => x.p);
+}
+
+/**
+ * Nouvel ordre après avoir déposé la photo `de` sur la photo `vers` : au centre
+ * elles s'échangent, sur un bord elle s'insère avant ou après (comme les photos
+ * d'étape). Clé inconnue ou identique : liste inchangée.
+ */
+export function reordonnerGalerie(liste: GaleriePhoto[], de: string, vers: string, zone: 'avant' | 'centre' | 'apres'): GaleriePhoto[] {
+  const from = liste.findIndex((p) => p.cle === de);
+  const cible = liste.findIndex((p) => p.cle === vers);
+  if (from < 0 || cible < 0 || from === cible) return liste;
+  if (zone === 'centre') return swapAt(liste, from, cible);
+  return moveAt(liste, from, destinationInsertion(from, cible, zone));
+}
+
+/** Décale une photo d'un cran vers le début (-1) ou la fin (+1) — le geste du doigt. */
+export function decalerGalerie(liste: GaleriePhoto[], cle: string, delta: -1 | 1): GaleriePhoto[] {
+  const from = liste.findIndex((p) => p.cle === cle);
+  return from < 0 ? liste : moveAt(liste, from, from + delta);
+}
+
+export type ChangementOrdre = { source: SourceGalerie; id: number; ordre: number };
+
+/** Lignes à réécrire pour que la liste, dans cet ordre, devienne le rang du profil : seulement celles qui changent. */
+export function changementsOrdre(liste: GaleriePhoto[]): ChangementOrdre[] {
+  const sortie: ChangementOrdre[] = [];
+  liste.forEach((p, i) => {
+    if (p.ordreProfil !== i) sortie.push({ source: p.source, id: p.id, ordre: i });
+  });
+  return sortie;
 }
 
 /** Places libres dans le portfolio. */

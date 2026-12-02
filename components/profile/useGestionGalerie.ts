@@ -10,9 +10,18 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useDialog } from '@/components/Dialog';
 import { useReadOnly, useWriteGuard } from '@/components/ImpersonationProvider';
-import { ordreSuivantPortfolio, placesPortfolio, type GaleriePhoto } from '@/lib/galerie-profil';
+import {
+  changementsOrdre,
+  decalerGalerie,
+  fusionnerGalerie,
+  ordreSuivantPortfolio,
+  placesPortfolio,
+  reordonnerGalerie,
+  type GaleriePhoto,
+} from '@/lib/galerie-profil';
 import {
   ajouterPhotoPortfolio,
+  enregistrerOrdre,
   modifierLegendePortfolio,
   publierPhotoFournee,
   supprimerPhotoPortfolio,
@@ -118,5 +127,31 @@ export function useGestionGalerie({
     router.refresh();
   }
 
-  return { portfolio, fournees, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer };
+  // Ce que voit le public, dans l'ordre du profil : base du déplacement des photos.
+  const visibles = fusionnerGalerie(portfolio, fournees.filter((p) => p.publiee));
+
+  /** Applique un nouvel ordre : état local d'abord, écriture ensuite, retour arrière si elle échoue. */
+  async function appliquerOrdre(nouvelle: GaleriePhoto[]) {
+    const changements = changementsOrdre(nouvelle);
+    if (!changements.length || !writeGuard('Galerie')) return;
+    const rang = new Map(nouvelle.map((p, i) => [p.cle, i]));
+    const place = (liste: GaleriePhoto[]) => liste.map((p) => (rang.has(p.cle) ? { ...p, ordreProfil: rang.get(p.cle)! } : p));
+    const avantPortfolio = portfolio;
+    const avantFournees = fournees;
+    setPortfolio(place);
+    setFournees(place);
+    const erreur = await enregistrerOrdre(changements);
+    if (erreur) {
+      setPortfolio(avantPortfolio);
+      setFournees(avantFournees);
+      await dialog.alert('L’ordre n’a pas pu être enregistré. Réessayez.');
+      return;
+    }
+    router.refresh();
+  }
+  const reordonner = (de: string, vers: string, zone: 'avant' | 'centre' | 'apres') =>
+    appliquerOrdre(reordonnerGalerie(visibles, de, vers, zone));
+  const decaler = (cle: string, delta: -1 | 1) => appliquerOrdre(decalerGalerie(visibles, cle, delta));
+
+  return { portfolio, fournees, visibles, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer, reordonner, decaler };
 }

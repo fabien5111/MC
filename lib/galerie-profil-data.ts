@@ -19,6 +19,7 @@ type LigneFournee = {
   legende: string | null;
   created_at: string;
   publiee?: boolean | null;
+  ordre_profil?: number | null;
   // Propriétaire : jointure directe sur ses fournées.
   batches?: { recipe_id: string | null; planned_date: string | null } | null;
   // Visiteur : vue `galerie_fournees_publiques` (aplatie).
@@ -31,6 +32,7 @@ type LignePortfolio = {
   thumb_url: string | null;
   legende: string | null;
   order_index: number;
+  ordre_profil?: number | null;
   created_at: string;
 };
 
@@ -65,25 +67,32 @@ function depuisFournee(l: LigneFournee, titres: Map<string, string>, publiee: bo
     recette: rid && titre ? { id: rid, titre } : null,
     publiee,
     ordre: 0,
+    ordreProfil: l.ordre_profil ?? null,
   };
 }
 
 function depuisPortfolio(l: LignePortfolio): GaleriePhoto {
-  return { cle: `p-${l.id}`, id: l.id, source: 'portfolio', url: l.url, thumb_url: l.thumb_url, legende: l.legende, date: l.created_at, dateFournee: null, recette: null, publiee: true, ordre: l.order_index };
+  return { cle: `p-${l.id}`, id: l.id, source: 'portfolio', url: l.url, thumb_url: l.thumb_url, legende: l.legende, date: l.created_at, dateFournee: null, recette: null, publiee: true, ordre: l.order_index, ordreProfil: l.ordre_profil ?? null };
 }
 
-async function lirePortfolio(userId: string): Promise<{ disponible: boolean; lignes: LignePortfolio[] }> {
-  const { data, error } = await (await db())
-    .from('portfolio_photos')
-    .select('id, url, thumb_url, legende, order_index, created_at')
-    .eq('user_id', userId)
-    .order('order_index', { ascending: true })
-    .limit(PORTFOLIO_MAX);
+const manqueOrdre = (e: { message?: string } | null | undefined) => /ordre_profil/.test(e?.message ?? '');
+
+async function lirePortfolio(userId: string): Promise<{ disponible: boolean; ordreDisponible: boolean; lignes: LignePortfolio[] }> {
+  const requete = async (cols: string) =>
+    (await db()).from('portfolio_photos').select(cols).eq('user_id', userId).order('order_index', { ascending: true }).limit(PORTFOLIO_MAX);
+  const base = 'id, url, thumb_url, legende, order_index, created_at';
+  // Colonne `ordre_profil` pas encore posée : on relit sans elle, le portfolio reste lisible.
+  let ordreDisponible = true;
+  let { data, error } = await requete(`${base}, ordre_profil`);
+  if (error && manqueOrdre(error)) {
+    ordreDisponible = false;
+    ({ data, error } = await requete(base));
+  }
   if (error) {
     if (!estTableAbsente(error)) console.error('lirePortfolio:', error.message);
-    return { disponible: false, lignes: [] };
+    return { disponible: false, ordreDisponible: false, lignes: [] };
   }
-  return { disponible: true, lignes: (data ?? []) as LignePortfolio[] };
+  return { disponible: true, ordreDisponible, lignes: (data ?? []) as LignePortfolio[] };
 }
 
 /**
@@ -96,15 +105,14 @@ async function lirePortfolio(userId: string): Promise<{ disponible: boolean; lig
  */
 export async function getGaleriePublique(authorId: string): Promise<GaleriePhoto[]> {
   const client = await db();
-  const [vue, portfolio] = await Promise.all([
-    client
-      .from('galerie_fournees_publiques')
-      .select('id, url, thumb_url, legende, created_at, recipe_id, planned_date')
-      .eq('user_id', authorId)
-      .order('created_at', { ascending: false })
-      .limit(GALERIE_MAX),
-    lirePortfolio(authorId),
-  ]);
+  const lireVue = async () => {
+    const requete = (cols: string) =>
+      client.from('galerie_fournees_publiques').select(cols).eq('user_id', authorId).order('created_at', { ascending: false }).limit(GALERIE_MAX);
+    const base = 'id, url, thumb_url, legende, created_at, recipe_id, planned_date';
+    const avec = await requete(`${base}, ordre_profil`);
+    return avec.error && manqueOrdre(avec.error) ? requete(base) : avec;
+  };
+  const [vue, portfolio] = await Promise.all([lireVue(), lirePortfolio(authorId)]);
   let lignes: LigneFournee[] = [];
   if (!vue.error) {
     lignes = (vue.data ?? []) as LigneFournee[];
@@ -138,21 +146,28 @@ export type GalerieProprietaire = {
   publicationDisponible: boolean;
   /** Faux : table `portfolio_photos` absente, le portfolio est masqué. */
   portfolioDisponible: boolean;
+  /** Faux : colonne `ordre_profil` absente, le déplacement des photos est masqué. */
+  ordreDisponible: boolean;
 };
 
 /** Ce que voit le propriétaire pour gérer sa galerie (RLS propriétaire). */
 export async function getGalerieProprietaire(userId: string): Promise<GalerieProprietaire> {
   const client = await db();
-  const [avecPublication, portfolio] = await Promise.all([
-    client
-      .from('batch_photos')
-      .select('id, url, thumb_url, legende, created_at, publiee, batches!inner(recipe_id, planned_date)')
-      .eq('user_id', userId)
-      .is('batch_step_id', null)
-      .order('created_at', { ascending: false })
-      .limit(GALERIE_MAX),
-    lirePortfolio(userId),
-  ]);
+  const lireFournees = async () => {
+    const requete = (cols: string) =>
+      client
+        .from('batch_photos')
+        .select(`${cols}, batches!inner(recipe_id, planned_date)`)
+        .eq('user_id', userId)
+        .is('batch_step_id', null)
+        .order('created_at', { ascending: false })
+        .limit(GALERIE_MAX);
+    const base = 'id, url, thumb_url, legende, created_at, publiee';
+    const avec = await requete(`${base}, ordre_profil`);
+    if (avec.error && manqueOrdre(avec.error)) return { ...(await requete(base)), ordreOk: false };
+    return { ...avec, ordreOk: !avec.error };
+  };
+  const [avecPublication, portfolio] = await Promise.all([lireFournees(), lirePortfolio(userId)]);
   let publicationDisponible = true;
   let lignes: LigneFournee[] = [];
   if (avecPublication.error) {
@@ -177,5 +192,6 @@ export async function getGalerieProprietaire(userId: string): Promise<GaleriePro
     portfolio: portfolio.lignes.map(depuisPortfolio),
     publicationDisponible,
     portfolioDisponible: portfolio.disponible,
+    ordreDisponible: avecPublication.ordreOk && portfolio.ordreDisponible && portfolio.disponible,
   };
 }
