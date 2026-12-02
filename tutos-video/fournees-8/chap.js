@@ -38,13 +38,18 @@ async function ajouterPhoto(p) { await vers(p, tuile(p), 300); await tuile(p).cl
     act: async (p, { at }) => { const L = D('PE', 'q07'); await at(L + 0.6); await glide(p, 215, 300, 700); await at(L + 3.0); await glide(p, 215, 480, 800); await at(LEN('PE')); } });
   await run('PF', { url: URL, prep: async p => { await vers(p, p.locator('h3', { hasText: 'Ingrédients' }).first(), 130); },
     act: async (p, { at }) => { const A = D('PF', 'q09'), B = D('PF', 'q10'), C = D('PF', 'q11');
-      await at(A + 0.8); await glideTo(p, noter(p, 'Sucre glace'), 500); await noter(p, 'Sucre glace').click(); await p.waitForTimeout(500);
-      const note = p.getByPlaceholder(/Note \(ex/); await at(A + 2.4); await glideTo(p, note, 500); await note.pressSequentially('Tamisé deux fois', { delay: 70 });
-      await at(A + 5.6); const ok = p.getByRole('button', { name: 'OK', exact: true }).first(); await glideTo(p, ok, 500); await ok.click(); await repos(p);
-      await at(B + 0.6); await glide(p, 215, 330, 700); await at(B + 2.8); await glide(p, 215, 420, 700);
-      await at(C + 0.4); await glideTo(p, noter(p, 'Sucre glace'), 500); await noter(p, 'Sucre glace').click(); await p.waitForTimeout(500);
-      const q = p.locator('input[inputmode="decimal"], input[type="number"]').first(); await at(C + 1.6); await glideTo(p, q, 500); await q.fill('230');
-      await at(C + 3.0); const ok2 = p.getByRole('button', { name: 'OK', exact: true }).first(); await glideTo(p, ok2, 500); await ok2.click(); await repos(p);
+      const okBtn = () => p.getByRole('button', { name: 'OK', exact: true }).first();
+      const g1 = p.getByRole('button', { name: 'Noter sur ce geste' }).first();
+      await at(A + 0.4); await glideTo(p, noter(p, 'Sucre glace'), 500); await noter(p, 'Sucre glace').click(); await p.waitForTimeout(500);
+      const note = p.getByPlaceholder(/Note \(ex/); await at(A + 1.3); await glideTo(p, note, 400); await note.pressSequentially('Trop sucré', { delay: 70 });
+      await at(A + 2.8); await glideTo(p, okBtn(), 400); await okBtn().click(); await repos(p);
+      await at(A + 4.2); await glideTo(p, g1, 500); await g1.click(); await p.waitForTimeout(500);
+      const n2 = p.getByPlaceholder('Note sur ce geste'); await at(A + 5.1); await glideTo(p, n2, 400); await n2.pressSequentially('Tamiser 2 fois', { delay: 70 });
+      await at(A + 6.6); await glideTo(p, okBtn(), 400); await okBtn().click(); await repos(p);
+      await at(B + 0.4); await glide(p, 215, 330, 700); await at(B + 2.4); await glide(p, 215, 560, 700);
+      await at(C + 0.3); await glideTo(p, noter(p, 'Sucre glace'), 400); await noter(p, 'Sucre glace').click(); await p.waitForTimeout(500);
+      const q = p.locator('input[inputmode="decimal"], input[type="number"]').first(); await at(C + 1.2); await glideTo(p, q, 400); await q.fill('230');
+      await at(C + 2.7); await glideTo(p, okBtn(), 400); await okBtn().click(); await repos(p);
       await at(LEN('PF')); } });
   await run('PH', { url: URL, prep: async p => { await vers(p, fin(p), 150); },
     act: async (p, { at }) => { const A = D('PH', 'q13'), B = D('PH', 'q14');
