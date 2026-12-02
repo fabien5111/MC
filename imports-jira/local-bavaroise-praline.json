@@ -1,0 +1,113 @@
+{
+  "ticket": "local-bavaroise-praline",
+  "recette": {
+    "titre": "Bavaroise praliné",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse lisse et aérienne, au goût intense de fruits secs grillés, bâtie sur une crème anglaise additionnée de praliné noisette ou amande. Elle sert de crème centrale d'un entremets ou d'une bûche, idéalement posée sur un croustillant praliné.",
+    "rendement": "1 cercle à entremet Ø 20 cm, 3,5 cm de hauteur — environ 700 g de bavaroise utilisable (778 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 3,5 cm de haut"
+      },
+      {
+        "nom": "Plaque"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Bavaroise praliné",
+        "page": null,
+        "temps_preparation_minutes": 40,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Lait entier",
+            "quantite": 200,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Praliné noisette",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "à 50 % de fruits secs"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine 10 minutes dans un grand volume d'eau très froide, puis l'essorer.",
+          "Blanchir les jaunes avec le sucre jusqu'à ce que le mélange éclaircisse.",
+          "Porter le lait à frémissement, le verser sur les jaunes en fouettant, puis remettre le tout dans la casserole.",
+          "Cuire à feu doux en remuant à la maryse jusqu'à 83 °C, la crème nappe la maryse.",
+          "Hors du feu, dissoudre la gélatine essorée, verser l'anglaise chaude sur le praliné et mixer jusqu'à obtenir une émulsion lisse.",
+          "Refroidir l'appareil à 28-30 °C, en remuant de temps en temps.",
+          "Monter la crème liquide en chantilly souple, puis l'incorporer délicatement à la maryse en deux fois.",
+          "Couler aussitôt dans le cercle posé sur un croustillant ou sur une plaque, et mettre 4 h au réfrigérateur ou 1 h 30 au congélateur."
+        ],
+        "conseils_etape": "Ne pas dépasser 83 °C à la cuisson de l'anglaise sous peine de coaguler les jaunes. Incorporer la crème montée à 28-30 °C : plus chaud, elle retombe ; plus froid, la gélatine prend en grumeaux. Le praliné apporte déjà du sucre, d'où seulement 40 g de sucre dans l'anglaise.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au frais sous film au contact, ou 1 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 3,5 cm de haut : ≈ 450 g de bavaroise, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 3,5 cm de haut (format de référence) : ≈ 700 g de bavaroise, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 3 cm de bavaroise sur un croustillant praliné feuilleté de 0,5 cm : ≈ 600 g de bavaroise, soit ×0,86 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 3,5 cm de haut : ≈ 1 010 g de bavaroise, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 3,5 cm de haut : ≈ 85 g par pièce, soit 8 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en enveloppe, remplie à plein : ≈ 245 g de bavaroise, soit ×0,35 de la recette ; réduire d'autant que l'insert occupe de volume.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, en enveloppe, remplie à plein : ≈ 480 g de bavaroise, soit ×0,69 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 3,5 cm de haut : ≈ 720 g de bavaroise, soit ×1,03 de la recette.",
+      "Variante — Praliné à 60 % de fruits secs, moins sucré : remonter le sucre de l'anglaise de 40 g à 55 g.",
+      "Variante — Goût plus marqué : passer à 180 g de praliné et réduire la crème liquide à 270 g, sans changer la masse totale.",
+      "Variante — Praliné amande : remplacer le praliné noisette à poids égal, au même taux de fruits secs."
+    ],
+    "conseils_conservation": "Prise : 4 h au réfrigérateur ou 1 h 30 au congélateur. Se conserve 3 jours au réfrigérateur sous film au contact, et 1 mois au congélateur. Décongeler 6 à 8 h au réfrigérateur, sans recongeler. À utiliser prise ou congelée pour un démoulage net, de préférence le jour du montage."
+  }
+}
