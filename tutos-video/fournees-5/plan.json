@@ -1,0 +1,92 @@
+{
+ "garde5": {
+  "longueur": 9.65,
+  "decalages": {
+   "q01": 0.3
+  }
+ },
+ "c1": {
+  "longueur": 3.22,
+  "decalages": {
+   "q02": 0.3
+  }
+ },
+ "OA": {
+  "longueur": 8.97,
+  "decalages": {
+   "q03": 0.3
+  }
+ },
+ "OB": {
+  "longueur": 6.49,
+  "decalages": {
+   "q04": 0.3
+  }
+ },
+ "OC": {
+  "longueur": 6.64,
+  "decalages": {
+   "q05": 0.3
+  }
+ },
+ "c2": {
+  "longueur": 3.22,
+  "decalages": {
+   "q06": 0.3
+  }
+ },
+ "OD": {
+  "longueur": 9.91,
+  "decalages": {
+   "q07": 0.3
+  }
+ },
+ "OE": {
+  "longueur": 7.41,
+  "decalages": {
+   "q08": 0.3
+  }
+ },
+ "OF": {
+  "longueur": 9.05,
+  "decalages": {
+   "q09": 0.3
+  }
+ },
+ "OG": {
+  "longueur": 6.29,
+  "decalages": {
+   "q10": 0.3
+  }
+ },
+ "c3": {
+  "longueur": 2.75,
+  "decalages": {
+   "q11": 0.3
+  }
+ },
+ "OH": {
+  "longueur": 6.37,
+  "decalages": {
+   "q12": 0.3
+  }
+ },
+ "OI": {
+  "longueur": 7.21,
+  "decalages": {
+   "q13": 0.3
+  }
+ },
+ "OJ": {
+  "longueur": 8.92,
+  "decalages": {
+   "q14": 0.3
+  }
+ },
+ "OK": {
+  "longueur": 6.07,
+  "decalages": {
+   "q15": 0.3
+  }
+ }
+}

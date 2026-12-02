@@ -44,3 +44,10 @@ Partie 5 sur 10 · **Organiser sa fournée** · Dans cette partie : changer le j
 
 - Jour, case « déjà réalisée » et cuisson conservée sont remis à l'état d'origine après chaque prise (fournée n° 234).
 - La liste de courses créée à la phrase 14 servira peut-être au tuto « listes de courses » ; sinon, la supprimer en fin de série.
+
+## Production (02/12/2026)
+
+- Texte supposé inchangé (aucun texte final reçu). Voix en 2 fichiers : phrases 1 à 7, puis 8 à 15 ; correspondance par les durées (q02, q06, q11 = annonces de chapitre), aucun segment parasite.
+- « Valider » des courses ouvre directement la liste créée (11 articles, sel et vanille décochés) : c'est le plan de la phrase 14.
+- `./reset.sh` (REST, compte de Julie) remet la fournée n° 234 dans son état d'origine (jour, « déjà réalisée », cases des lignes) et supprime la liste « Tarte au chocolat ». Fait après tournage.
+- Sources : `tutos-video/fournees-5/`, vidéo `tutos-video/videos/fournees-5-organiser.mp4` (1 min 45). Remontage : `tutos-video/produire.sh fournees-5`.
