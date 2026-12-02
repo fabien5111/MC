@@ -131,7 +131,9 @@ export default async function PublicProfilePage({ params, searchParams }: Params
               {/* Sur téléphone la photo est au-dessus du nom : il dispose de toute
                   la largeur et tient sur une ligne tant qu'il n'est pas très long. */}
               <div className="min-w-0 flex-1 md:pb-2">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {/* Nom puis réseaux + partage dessous, à toute largeur (bureau,
+                    tablette, téléphone) : même présentation partout. */}
+                <div className="flex flex-col items-start gap-y-3">
                   <h1 className="font-headline-lg text-primary text-titre-page break-words">{name}</h1>
                   <div className="flex flex-wrap items-center gap-2">
                     {links.map((l) => (

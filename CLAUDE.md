@@ -1155,7 +1155,7 @@ gestion Admin → Tutos vidéo (`/admin/tutos`, admin complet, `TutosManager`).
 ## Profil public d'un membre (JEP-420)
 
 `/u/[handle]` : variante B des maquettes du 01/12/2026. Bannière, puis photo (au-dessus du nom sous 768 px,
-`relative z-10` : la bannière, positionnée, la masquerait), **nom + réseaux + picto de partage sur une ligne**
+`relative z-10` : la bannière, positionnée, la masquerait), **nom, puis réseaux + picto de partage juste dessous, à toute largeur**
 (`PartageProfilButton`, rond comme les réseaux), stats sous le nom, présentation **justifiée**, puis sous le texte :
 **« Modifier le profil » en lien discret** pour le propriétaire, **« Suivre »** pour un visiteur. Bande « Dernières
 réalisations » (8 photos, `BandeRealisations`) puis onglets **Recettes / Réalisations** (`?onglet=realisations` ; l'onglet
