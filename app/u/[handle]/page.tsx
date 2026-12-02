@@ -24,6 +24,7 @@ import { FollowButton } from '@/components/profile/FollowButton';
 import { PartageProfilButton } from '@/components/profile/PartageProfilButton';
 import { PublicRecipeFilters } from '@/components/profile/PublicRecipeFilters';
 import { BandeRealisations, GaleriePublique } from '@/components/profile/GaleriePublique';
+import { BandeProprietaire } from '@/components/profile/BandeProprietaire';
 import { GalerieProprietaire } from '@/components/profile/GalerieProprietaire';
 import { ImpersonateButton } from '@/components/admin/ImpersonateButton';
 
@@ -75,7 +76,9 @@ export default async function PublicProfilePage({ params, searchParams }: Params
   const isOwnProfile = user?.id === profile.id;
   // Gestion de la galerie : le propriétaire seulement, et seulement sur l'onglet
   // qui la porte (lectures sous sa session, RLS propriétaire).
-  const gestion = isOwnProfile && reglages.onglet === 'realisations' ? await getGalerieProprietaire(profile.id) : null;
+  // La bande « Dernières réalisations » porte aussi ses gestes (ajout, retrait) :
+  // le propriétaire charge donc sa gestion sur les deux onglets.
+  const gestion = isOwnProfile ? await getGalerieProprietaire(profile.id) : null;
   // Bouton « Connecter en tant que » réservé à un admin regardant le profil
   // de quelqu'un d'autre — inutile de le calculer sur sa propre vitrine.
   const viewerIsAdmin = user && !isOwnProfile ? await isAdmin(user.id) : false;
@@ -202,17 +205,28 @@ export default async function PublicProfilePage({ params, searchParams }: Params
         </section>
 
         {/* ── Bande de réalisations (variante B) ──────────────────────── */}
-        {galerie.length > 0 && (
+        {(galerie.length > 0 || (gestion && gestion.portfolioDisponible)) && (
           <section className="mx-auto mt-10 max-w-[1200px] px-margin-mobile md:px-margin-desktop" aria-labelledby="bande-realisations">
             <div className="mb-3 flex flex-col items-start gap-1">
               <h2 id="bande-realisations" className="text-titre-section font-headline-md text-primary">
                 Dernières réalisations
               </h2>
-              <Link href={lienOnglet('realisations')} className="text-[13px] text-on-surface-variant underline underline-offset-4 hover:text-primary">
-                Tout voir ({galerie.length})
-              </Link>
+              {galerie.length > 0 && (
+                <Link href={lienOnglet('realisations')} className="text-[13px] text-on-surface-variant underline underline-offset-4 hover:text-primary">
+                  Tout voir ({galerie.length})
+                </Link>
+              )}
             </div>
-            <BandeRealisations photos={galerie.slice(0, BANDE_MAX)} />
+            {gestion && user ? (
+              <BandeProprietaire
+                userId={user.id}
+                portfolio={gestion.portfolio}
+                fournees={gestion.fournees}
+                portfolioDisponible={gestion.portfolioDisponible}
+              />
+            ) : (
+              <BandeRealisations photos={galerie.slice(0, BANDE_MAX)} />
+            )}
           </section>
         )}
 

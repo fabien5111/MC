@@ -1176,7 +1176,7 @@ n'existe que s'il y a une photo, sauf pour le propriétaire).
   2. **portfolio** — table `portfolio_photos` (photos sans fournée, **24 au plus pour toutes les formules**,
      `PORTFOLIO_MAX`, plafond tenu par trigger en base). Mêmes objets Swift `realisations/` que les photos de fournée.
   Le propriétaire gère tout dans l'onglet (`GalerieProprietaire` : ajout, légende, suppression, bascule « Visible sur mon
-  profil » par photo) ; le visiteur voit `GaleriePublique`. **Date de la fournée toujours affichée** sous une photo de fournée (« Fournée du 3 novembre 2026 ») ; **titre de la recette
+  profil » par photo) **et, pour les 8 dernières, directement dans la bande « Dernières réalisations »** (`BandeProprietaire` : tuile d'ajout au bout, corbeille sur une photo du portfolio, « Ne plus montrer » sur une photo de fournée — bascule `publiee` seule, jamais une suppression ; gestes communs dans `useGestionGalerie`, état remis à niveau quand les props changent ; le propriétaire charge sa gestion sur les deux onglets) ; le visiteur voit `GaleriePublique`. **Date de la fournée toujours affichée** sous une photo de fournée (« Fournée du 3 novembre 2026 ») ; **titre de la recette
   + lien vers sa fiche seulement si le LECTEUR peut la lire** (publique, partagée avec lui directement ou par un carnet
   partagé, ou la sienne). La RLS de `batches` étant réservée au propriétaire, un visiteur passe par la vue
   `galerie_fournees_publiques` (propriétaire `postgres`, donc hors RLS) qui n'expose que la photo, `recipe_id` et

@@ -8,28 +8,12 @@
 // Tout est tenu en état local (écriture sous la session, RLS propriétaire) :
 // aucune resynchronisation serveur bloquante, le profil public se met à jour
 // au prochain rendu.
-import { useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useDialog } from '@/components/Dialog';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
-import { useReadOnly, useWriteGuard } from '@/components/ImpersonationProvider';
+import { useGestionGalerie } from '@/components/profile/useGestionGalerie';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
 import { formatDate } from '@/lib/format';
 import { LEGENDE_MAX } from '@/lib/batch-photos';
-import {
-  PORTFOLIO_MAX,
-  compterPubliees,
-  messagePortfolioPlein,
-  ordreSuivantPortfolio,
-  placesPortfolio,
-  type GaleriePhoto,
-} from '@/lib/galerie-profil';
-import {
-  ajouterPhotoPortfolio,
-  modifierLegendePortfolio,
-  publierPhotoFournee,
-  supprimerPhotoPortfolio,
-} from '@/lib/galerie-profil-client';
+import { PORTFOLIO_MAX, compterPubliees, messagePortfolioPlein, type GaleriePhoto } from '@/lib/galerie-profil';
 
 const GRILLE = 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
 
@@ -46,77 +30,8 @@ export function GalerieProprietaire({
   publicationDisponible: boolean;
   portfolioDisponible: boolean;
 }) {
-  const router = useRouter();
-  const dialog = useDialog();
-  const writeGuard = useWriteGuard();
-  const lectureSeule = useReadOnly();
-  const [portfolio, setPortfolio] = useState(portfolioInitial);
-  const [fournees, setFournees] = useState(fourneesInitiales);
-  const [busy, setBusy] = useState(false);
-  const entree = useRef<HTMLInputElement>(null);
-
-  const places = placesPortfolio(portfolio.length);
-
-  async function ajouter(fichiers: FileList | null) {
-    if (!fichiers || fichiers.length === 0 || !writeGuard('Portfolio')) return;
-    const choisis = Array.from(fichiers);
-    const retenus = choisis.slice(0, places);
-    if (retenus.length < choisis.length) {
-      await dialog.alert(`${places} place${places > 1 ? 's' : ''} restante${places > 1 ? 's' : ''} : seules les ${retenus.length} première${retenus.length > 1 ? 's' : ''} photo${retenus.length > 1 ? 's' : ''} sont ajoutées.`);
-    }
-    setBusy(true);
-    const ajoutees: GaleriePhoto[] = [];
-    let ordre = ordreSuivantPortfolio(portfolio.map((p) => ({ order_index: p.ordre })));
-    try {
-      for (const file of retenus) {
-        // Une par une : le dépôt est lourd, et un échec ne doit pas perdre les précédentes.
-        ajoutees.push(await ajouterPhotoPortfolio({ file, userId, ordre: ordre++ }));
-      }
-    } catch (e) {
-      await dialog.alert(e instanceof Error ? e.message : 'La photo n’a pas pu être ajoutée.');
-    } finally {
-      if (ajoutees.length) setPortfolio((prev) => [...prev, ...ajoutees]);
-      setBusy(false);
-      if (entree.current) entree.current.value = '';
-      if (ajoutees.length) router.refresh();
-    }
-  }
-
-  async function supprimer(id: number) {
-    if (!writeGuard('Portfolio')) return;
-    if (!(await dialog.confirm('Supprimer cette photo de votre portfolio ?', { okLabel: 'Supprimer', focus: 'annuler' }))) return;
-    const erreur = await supprimerPhotoPortfolio(id);
-    if (erreur) {
-      await dialog.alert('La photo n’a pas pu être supprimée. Réessayez.');
-      return;
-    }
-    setPortfolio((prev) => prev.filter((p) => p.id !== id));
-    router.refresh();
-  }
-
-  async function legende(id: number, texte: string, ancienne: string | null) {
-    if (texte.trim() === (ancienne ?? '') || !writeGuard('Portfolio')) return;
-    const erreur = await modifierLegendePortfolio(id, texte);
-    if (erreur) {
-      await dialog.alert('La légende n’a pas pu être enregistrée.');
-      return;
-    }
-    setPortfolio((prev) => prev.map((p) => (p.id === id ? { ...p, legende: texte.trim() || null } : p)));
-  }
-
-  async function basculer(photo: GaleriePhoto) {
-    if (!writeGuard('Photo de fournée')) return;
-    const voulue = !photo.publiee;
-    // Optimiste, avec retour arrière en cas d'échec.
-    setFournees((prev) => prev.map((p) => (p.id === photo.id ? { ...p, publiee: voulue } : p)));
-    const erreur = await publierPhotoFournee(photo.id, voulue);
-    if (erreur) {
-      setFournees((prev) => prev.map((p) => (p.id === photo.id ? { ...p, publiee: !voulue } : p)));
-      await dialog.alert('Le choix n’a pas pu être enregistré. Réessayez.');
-      return;
-    }
-    router.refresh();
-  }
+  const { portfolio, fournees, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer } =
+    useGestionGalerie({ userId, portfolio: portfolioInitial, fournees: fourneesInitiales });
 
   const tuileAjout =
     !lectureSeule && places > 0 ? (

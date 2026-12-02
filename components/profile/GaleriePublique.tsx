@@ -12,7 +12,7 @@ import type { GaleriePhoto } from '@/lib/galerie-profil';
 
 const GRILLE = 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
 
-function Legende({ photo }: { photo: GaleriePhoto }) {
+export function Legende({ photo }: { photo: GaleriePhoto }) {
   if (!photo.legende && !photo.recette && !photo.dateFournee) return null;
   return (
     <div className="flex min-w-0 flex-col">
