@@ -1,0 +1,116 @@
+{
+  "ticket": "local-bavaroise-pistache",
+  "recette": {
+    "titre": "Bavaroise pistache",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Bavaroise onctueuse et fondante, parfumée à la pâte de pistache pure, à la couleur naturelle beige-vert sans aucun colorant. Elle forme le cœur d'un entremets ou d'un individuel et s'accorde très bien avec la griotte ou la framboise.",
+    "rendement": "1 cercle à entremet Ø 20 cm, 3 cm de hauteur — environ 730 g de bavaroise utilisable (813 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 3 cm de haut"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Plaque à pâtisserie"
+      },
+      {
+        "nom": "Rhodoïd",
+        "complement": "bande de 3 cm de haut"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Bavaroise pistache",
+        "page": null,
+        "temps_preparation_minutes": 40,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 2 jours au frais, filmée au contact, ou 1 mois au congélateur.",
+        "ingredients": [
+          {
+            "nom": "Lait entier",
+            "quantite": 250,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 75,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 8,
+            "unite": "g",
+            "commentaire": "à réhydrater dans l'eau froide"
+          },
+          {
+            "nom": "Pâte de pistache pure",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "100 % pistache, sans colorant ni sucre ajouté"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Réhydrater la gélatine dans un grand volume d'eau très froide pendant 10 minutes, puis l'essorer.",
+          "Porter le lait à frémissement dans la casserole.",
+          "Blanchir les jaunes avec le sucre au fouet, verser le lait chaud, puis remettre dans la casserole.",
+          "Cuire à la nappe à 83-85 °C en remuant sans cesse, en contrôlant avec le thermomètre.",
+          "Hors du feu, incorporer la gélatine essorée puis la pâte de pistache, et mixer au mixeur plongeant jusqu'à émulsion lisse.",
+          "Refroidir la crème anglaise à 28-30 °C en remuant de temps en temps.",
+          "Monter la crème liquide au batteur en chantilly souple, au bec d'oiseau mou, puis l'incorporer à la maryse en trois fois.",
+          "Couler aussitôt dans le cercle chemisé de rhodoïd, posé sur une plaque filmée, lisser et laisser prendre 4 heures au réfrigérateur (ou 2 heures au congélateur)."
+        ],
+        "conseils_etape": "Ne pas dépasser 85 °C à la cuisson, sous peine de faire coaguler les jaunes, et mixer la pâte de pistache dans la crème encore chaude pour bien émulsionner sa matière grasse. Incorporer la chantilly à 28-30 °C : plus chaude, elle retombe ; plus froide, la gélatine prend en grumeaux. La couleur obtenue est naturellement beige-vert doux : ne pas chercher à la raviver avec un colorant."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 20 cm, 3 cm de hauteur : ≈ 730 g de bavaroise, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 16 cm, 3 cm de hauteur : ≈ 465 g de bavaroise, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 3 cm de hauteur : ≈ 1 050 g de bavaroise, soit ×1,44 de la recette.",
+      "Utilisation — Entremets Ø 20 cm avec un insert Ø 16 cm de 1 cm de griotte ou de framboise (compotée, confit) : ≈ 575 g de bavaroise, soit ×0,79 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 3,5 cm de hauteur : ≈ 105 g par pièce, soit 6 pièces avec la recette entière (×0,14 par pièce).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en enveloppe (gouttière garnie entièrement, sans insert) : ≈ 300 g de bavaroise, soit ×0,41 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, en enveloppe (gouttière garnie entièrement, sans insert) : ≈ 585 g de bavaroise, soit ×0,80 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 2,5 cm de hauteur : ≈ 625 g de bavaroise, soit ×0,86 de la recette.",
+      "Variante — Pâte de pistache torréfiée ou 120 g de pâte pour un goût plus intense.",
+      "Variante — Ajouter 40 g de pistaches concassées dans la chantilly pour une texture croquante."
+    ],
+    "conseils_conservation": "Au réfrigérateur, 2 jours dans le cercle, filmée au contact. Au congélateur, 1 mois bien emballée, puis décongeler 6 à 8 heures au réfrigérateur. À utiliser après une prise complète (au moins 4 heures au froid positif), idéalement en montage le jour même ou la veille."
+  }
+}
