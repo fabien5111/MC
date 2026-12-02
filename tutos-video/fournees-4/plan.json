@@ -1,0 +1,88 @@
+{
+ "garde4": {
+  "longueur": 11.61,
+  "decalages": {
+   "q01": 0.3
+  }
+ },
+ "c1": {
+  "longueur": 2.76,
+  "decalages": {
+   "q02": 0.3
+  }
+ },
+ "RA": {
+  "longueur": 6.96,
+  "decalages": {
+   "q03": 0.3
+  }
+ },
+ "RB": {
+  "longueur": 9.23,
+  "decalages": {
+   "q04": 0.3
+  }
+ },
+ "RC": {
+  "longueur": 22.5,
+  "decalages": {
+   "q05": 0.3,
+   "q06": 12.912
+  }
+ },
+ "RD": {
+  "longueur": 18.1,
+  "decalages": {
+   "q07": 0.3
+  }
+ },
+ "RE": {
+  "longueur": 8.37,
+  "decalages": {
+   "q08": 0.3
+  }
+ },
+ "c2": {
+  "longueur": 2.83,
+  "decalages": {
+   "q09": 0.3
+  }
+ },
+ "RF": {
+  "longueur": 8.76,
+  "decalages": {
+   "q10": 0.3
+  }
+ },
+ "RG": {
+  "longueur": 7.57,
+  "decalages": {
+   "q11": 0.3
+  }
+ },
+ "RH": {
+  "longueur": 13.27,
+  "decalages": {
+   "q12": 0.3,
+   "q13": 5.227
+  }
+ },
+ "RI": {
+  "longueur": 7.22,
+  "decalages": {
+   "q14": 0.3
+  }
+ },
+ "RJ": {
+  "longueur": 6.55,
+  "decalages": {
+   "q15": 0.3
+  }
+ },
+ "RK": {
+  "longueur": 7.2,
+  "decalages": {
+   "q16": 0.3
+  }
+ }
+}

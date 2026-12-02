@@ -1,0 +1,5 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde4", "type": "garde", "kicker": "Partie 4 sur 10", "titre": "Les fournées", "sous_titre": "Remplacer par une recette", "points": ["Remplacer un ingrédient", "Remplacer une étape"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Remplacer un ingrédient" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Remplacer une étape" } ] }

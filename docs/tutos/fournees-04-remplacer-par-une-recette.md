@@ -50,3 +50,11 @@ Partie 4 sur 10 · **Remplacer par une recette** · Dans cette partie : remplace
 - La fenêtre de remplacement d'étape n'affiche que des jours à partir d'aujourd'hui : le jour proposé pour « Clarifier les blancs » (4 jours avant les coques) est ramené au premier jour disponible. La voix ne cite pas de date.
 - Les deux annulations demandent confirmation (« Annuler le remplacement de … ? »).
 - Fournée n° 232 à remettre dans son état d'origine après chaque prise (aucun remplacement actif).
+
+## Production (02/12/2026)
+
+- Texte final de l'utilisateur : phrases 5, 6 et 7 complétées (autre quantité pour garder de la pâte de pistache, position libre, ingrédients de la sous-recette ajoutés à la liste totale et aux courses), phrase 10 « avec une meringue italienne ». Voix en 2 fichiers : phrases 1 à 7, puis 8 à 16 ; correspondance par les durées (q02, q09 = annonces de chapitre), aucun segment parasite.
+- Les deux fenêtres ne trouvent les recettes de Fabien qu'avec « Toutes les recettes » cochée (cochée à l'écran pour l'ingrédient, hors caméra pour l'étape).
+- Remplacement d'étape : 100 coques → coefficient 0,91 (la recette en produit 110). L'étape « Pâte de pistache » s'insère après les coques (position par défaut).
+- `node chap.js reset` annule tout remplacement actif. Fournée n° 232 sans remplacement après tournage.
+- Sources : `tutos-video/fournees-4/`, vidéo `tutos-video/videos/fournees-4-remplacer.mp4` (2 min 19). Remontage : `tutos-video/produire.sh fournees-4`.
