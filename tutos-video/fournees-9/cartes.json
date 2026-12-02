@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde9", "type": "garde", "kicker": "Partie 9 sur 10", "titre": "Les fournées", "sous_titre": "Clôturer et donner son avis", "points": ["L'écran de fin de fournée", "Valider la fournée", "Donner votre avis"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "L'écran de fin de fournée" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Valider la fournée" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Donner votre avis" } ] }

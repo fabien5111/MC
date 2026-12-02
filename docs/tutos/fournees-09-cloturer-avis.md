@@ -86,3 +86,10 @@ Voilà : votre fournée est clôturée, et votre expérience profite à toute la
 - Phrase 3 : la barre « prête à être clôturée » n'a pas été vue (cases à cocher par REST pour la faire apparaître).
 - Phrase 11 : ouvrir une fournée terminée dans la partie 10 (« Fournées terminées ») nécessite que celle-ci reste terminée ; prévoir la « reprise » sur une copie ou la remettre en `terminee` ensuite.
 - Les parties 9 et 10 supposent une fournée de macarons terminée avec une photo de réalisation : la clôture sert de socle à la partie 10.
+
+## Production (02/12/2026)
+
+- Texte final de l'utilisateur : **17 phrases** (ajout, avant la dernière, de « Si vous ne donnez pas votre avis tout de suite, vous pourrez toujours revenir sur votre fournée cloturée… » ; phrase 7 complétée : photos visibles de vous seul « dans un premier temps », ajout possible au profil public). Voix en 2 fichiers (phrases 1 à 7, puis 8 à 17) ; correspondance par les durées (q02, q08, q12 = annonces de chapitre), aucun segment parasite.
+- Vue téléphone, fournée n° 232 : la barre « Fournée prête à être clôturée » est vue en mode Préparer (elle n'existe pas en mode Pâtisser sur téléphone). Enchaînement réel : écran de fin → photo de réalisation ajoutée (conservée) → « Fournée validée » + « Terminer la fournée » → « Reprendre cette fournée » (confirmation) → « Terminer et donner mon avis » → carte d'avis (note 2 étoiles et commentaire saisis, **non envoyés** : aucun avis déposé).
+- **État laissé après tournage** (point de départ de la partie 10) : fournée n° 232 **terminée et validée**, une photo de réalisation, notes d'étape « Coques un peu craquelées : baisser le four. », aucun avis. `tutos-video/fournees-9/reset.sh` la remet « en cours ».
+- Sources : `tutos-video/fournees-9/`, vidéo `tutos-video/videos/fournees-9-cloturer-avis.mp4`. Remontage : `tutos-video/produire.sh fournees-9`.
