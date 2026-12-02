@@ -89,3 +89,5 @@ Voilà : votre fournée garde la mémoire de chaque étape.
 - Plans en vue téléphone sur la fournée n° 232 : photo ajoutée par « Choisir dans la galerie » (fichier de démonstration), crayon et corbeille survolés, note « Tamisé deux fois » et quantité utilisée 230 g sur le sucre glace, bloc « Fin d'étape » (« Remplir maintenant ») avec commentaire et 15 g en trop. Le plan de la tarte (phrase 7) est un plan fixe, sans écriture.
 - Chaque prise est suivie de `tutos-video/fournees-8/reset.sh` (photos, notes, quantités et fin d'étape effacées) : fournée laissée dans son état d'origine.
 - Sources : `tutos-video/fournees-8/`, vidéo `tutos-video/videos/fournees-8-patisser-photos-commentaires.mp4` (1 min 40). Remontage : `tutos-video/produire.sh fournees-8`.
+
+- 02/12/2026 : **photo de démonstration remplacée** par une photo de macarons fournie par l'utilisateur (la précédente ne représentait pas des macarons) ; plans PC et PD refilmés, vidéo remontée. Pour ce tournage, la fournée n° 232 (alors terminée) a été rouverte le temps des prises puis remise « terminée et validée », les photos de réalisation des parties 9 et 10 étant conservées.
