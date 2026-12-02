@@ -88,14 +88,15 @@ async function reset() {
       await at(L + 1.0); await glideTo(p, q, 500); await q.click(); await p.keyboard.press('Control+A'); await p.keyboard.type('100', { delay: 180 });
       await at(L + 2.8); await glideTo(p, fen(p).getByText(/coefficient/i).first(), 500);
       for (const [t, dt] of [['Clarifier les blancs', 0.6], ['Tant pour tant', 2.4], ['Meringue italienne', 3.8], ['Macaronage et cuisson', 5.2]]) {
-        await at(M + dt); const e = fen(p).getByText(new RegExp('^\\d\\. ' + t)).first(); await centrer(p, e).catch(() => {}); await glideTo(p, e, 500).catch(() => {}); }
+        await at(M + dt); const e = fen(p).getByText(new RegExp('^\\d\\. ' + t)).first(); await centrer(p, e).catch(() => {}); await glideTo(p, e, 500).catch(() => {});
+        if (t === 'Clarifier les blancs') { await at(M + 1.4); await glideTo(p, fen(p).locator('select').nth(1), 500); } }
       await at(LEN('RH')); } });
   await run('RI', { url: URL, prep: async p => { await ouvrirEtape(p); await choisirItalienne(p); await qteEtape(p).fill('100'); await p.waitForTimeout(400); await centrer(p, inserer(p)); },
     act: async (p, { at }) => { const L = D('RI', 'q14');
       await at(L + 0.4); await glideTo(p, inserer(p), 600); await inserer(p).click();
       await fen(p).waitFor({ state: 'detached', timeout: 30000 }).catch(() => {}); await p.waitForLoadState('networkidle').catch(() => {}); await p.waitForTimeout(600);
       const st = p.locator('h2, h3', { hasText: 'Étapes' }).first(); await centrer(p, st, 'start'); await p.evaluate(() => window.scrollBy(0, -100)); await glide(p, 700, 400, 600);
-      await at(L + 3.0); await glide(p, 700, 800, 1200);
+      await at(L + 2.6); const anc = etapeTitre(p, 'Coques en meringue française').getByText('Coques en meringue française').first(); await centrer(p, anc).catch(() => {}); await glideTo(p, anc, 600).catch(() => {});
       await at(LEN('RI')); } });
   await run('RJ', { url: URL, prep: async p => { const a = p.locator(ANNULER).first(); await centrer(p, a); },
     act: async (p, { at }) => { const L = D('RJ', 'q15'); const a = p.locator(ANNULER).first();

@@ -58,3 +58,5 @@ Partie 4 sur 10 · **Remplacer par une recette** · Dans cette partie : remplace
 - Remplacement d'étape : 100 coques → coefficient 0,91 (la recette en produit 110). L'étape « Pâte de pistache » s'insère après les coques (position par défaut).
 - `node chap.js reset` annule tout remplacement actif. Fournée n° 232 sans remplacement après tournage.
 - Sources : `tutos-video/fournees-4/`, vidéo `tutos-video/videos/fournees-4-remplacer.mp4` (2 min 19). Remontage : `tutos-video/produire.sh fournees-4`.
+
+- 02/12/2026 : phrase 5 remplacée par un nouveau fichier de l'utilisateur. Plans du remplacement d'étape refilmés après le correctif du site [fabien5111/MC#510](https://github.com/fabien5111/MC/pull/510) (liste des jours bornée : « Clarifier les blancs » était proposé le jour de la dégustation) : il est désormais proposé le LUN. 30 NOV., avant les coques (VEN. 4 DÉC.) ; l'ancienne étape barrée « Remplacée — fabriquée à partir de… » est montrée.
