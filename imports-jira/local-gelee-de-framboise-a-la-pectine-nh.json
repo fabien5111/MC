@@ -1,0 +1,99 @@
+{
+  "ticket": "local-gelee-de-framboise-a-la-pectine-nh",
+  "recette": {
+    "titre": "Gelée de framboise à la pectine NH",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Gelée de fruits ferme, brillante et tranchante, au goût franc et acidulé de framboise. Elle se coule en fine couche de 5 à 8 mm pour servir d'insert ou de fond fruité dans un entremets, une bûche ou un individuel.",
+    "rendement": "1 cadre 30 x 30 cm, 5 mm d'épaisseur — environ 520 g de gelée utilisable (578 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Thermomètre sonde"
+      },
+      {
+        "nom": "Cadre",
+        "complement": "30 x 30 cm"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Gelée de framboise à la pectine NH",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 5 jours au frais sous film au contact, 3 mois au congélateur.",
+        "ingredients": [
+          {
+            "nom": "Purée de framboise",
+            "quantite": 380,
+            "unite": "g",
+            "commentaire": "à tiédir à 40 °C"
+          },
+          {
+            "nom": "Sucre semoule (avec la pectine)",
+            "quantite": 35,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 45,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 10,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Mélanger à sec la pectine NH et les 35 g de sucre pour bien la disperser.",
+          "Chauffer la purée de framboise seule jusqu'à 40 °C.",
+          "Verser le mélange pectine-sucre en pluie dans la purée tiède en fouettant, sans grumeaux.",
+          "Porter à ébullition en fouettant, puis ajouter le sucre restant et le sirop de glucose.",
+          "Reprendre l'ébullition et cuire 1 minute à gros bouillons en remuant.",
+          "Hors du feu, ajouter le jus de citron et mélanger.",
+          "Couler aussitôt la gelée dans le cadre filmé, en une couche régulière d'environ 5 mm, et filmer au contact.",
+          "Laisser prendre au moins 2 heures au réfrigérateur, ou congeler, avant de découper."
+        ],
+        "conseils_etape": "Disperser la pectine dans le sucre et l'ajouter à la purée seule, avant le reste du sucre et le glucose : trop de sucre dissous l'empêche de s'hydrater et fait des grumeaux. Une ébullition franche d'une minute est indispensable pour activer la pectine. La gélification se fait au refroidissement : ne pas juger la texture à chaud, et couler aussitôt la gelée bouillante avant qu'elle ne prenne."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert d'entremets rond Ø 16 cm, 6 mm d'épaisseur : ≈ 140 g de gelée, soit ×0,27 de la recette.",
+      "Utilisation — Insert d'entremets rond Ø 20 cm, 6 mm d'épaisseur : ≈ 220 g de gelée, soit ×0,42 de la recette.",
+      "Utilisation — Insert d'entremets rond Ø 24 cm, 6 mm d'épaisseur : ≈ 315 g de gelée, soit ×0,61 de la recette.",
+      "Utilisation — Individuels en cercles, 6 mm d'épaisseur : environ 19 inserts Ø 7 cm (≈ 27 g chacun) ou 14 inserts Ø 8 cm (≈ 35 g chacun) avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 5 cm sur 8 mm : ≈ 85 g de gelée, soit ×0,16 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 28 x 6 cm sur 8 mm : ≈ 155 g de gelée, soit ×0,30 de la recette.",
+      "Utilisation — Cadre carré 24 x 24 cm, 6 mm d'épaisseur : ≈ 400 g de gelée, soit ×0,77 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, 5 mm de gelée sur le fond : ≈ 30 g chacune, soit environ 17 tartelettes avec la recette entière.",
+      "Variante — Gélatine : sans pectine NH, chauffer purée, sucre et glucose à 80 °C, ajouter 10 g de gélatine en feuilles ramollie et essorée ; texture plus fondante, moins stable à la décongélation, couche d'au moins 8 mm.",
+      "Variante — Agar-agar : remplacer la pectine par 4 g d'agar-agar, bouillir 2 minutes ; gelée plus cassante, à mixer après prise pour la rendre onctueuse.",
+      "Variante — Framboise-passion : remplacer 100 g de purée de framboise par de la purée de fruit de la passion."
+    ],
+    "conseils_conservation": "Se conserve 5 jours au réfrigérateur sous film au contact, et jusqu'à 3 mois au congélateur. Décongeler au réfrigérateur sans la déplacer. Idéale utilisée encore ferme, juste sortie du froid ou du congélateur, pour couler ou poser dans un entremets."
+  }
+}
