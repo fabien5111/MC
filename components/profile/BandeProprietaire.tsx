@@ -8,6 +8,7 @@
 // (`useGestionGalerie`), qui garde la gestion complète.
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { Legende } from '@/components/profile/GaleriePublique';
+import { TuileAjoutPortfolio } from '@/components/profile/TuileAjoutPortfolio';
 import { useGestionGalerie } from '@/components/profile/useGestionGalerie';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
 import { LEGENDE_MAX } from '@/lib/batch-photos';
@@ -24,28 +25,15 @@ export function BandeProprietaire({
   fournees: GaleriePhoto[];
   portfolioDisponible: boolean;
 }) {
-  const { portfolio, fournees, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer } =
+  const { portfolio, fournees, busy, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer } =
     useGestionGalerie({ userId, portfolio: portfolioInitial, fournees: fourneesInitiales });
 
   // Ce que voit le public : le portfolio et les photos de fournée montrées.
   const photos = fusionnerGalerie(portfolio, fournees.filter((p) => p.publiee)).slice(0, BANDE_MAX);
 
   const tuileAjout =
-    portfolioDisponible && !lectureSeule && places > 0 ? (
-      <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-outline-variant text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-within:ring-2 focus-within:ring-primary">
-        <span className="material-symbols-outlined text-[32px]" aria-hidden>
-          add_photo_alternate
-        </span>
-        <span className="px-2 text-center font-label-md text-[12px]">Ajouter des photos</span>
-        <input
-          ref={entree}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          className="sr-only"
-          onChange={(e) => void ajouter(e.target.files)}
-        />
-      </label>
+    portfolioDisponible && !lectureSeule ? (
+      <TuileAjoutPortfolio places={places} onFichiers={(f) => void ajouter(f)} onMontrer={(ids) => void montrer(ids)} />
     ) : null;
 
   if (photos.length === 0 && !tuileAjout) return null;

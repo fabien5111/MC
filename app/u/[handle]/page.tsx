@@ -24,6 +24,9 @@ import { FollowButton } from '@/components/profile/FollowButton';
 import { PartageProfilButton } from '@/components/profile/PartageProfilButton';
 import { PublicRecipeFilters } from '@/components/profile/PublicRecipeFilters';
 import { BandeRealisations, GaleriePublique } from '@/components/profile/GaleriePublique';
+import { StockageEnLigneProvider } from '@/components/stockage/StockageEnLigneProvider';
+import { stockageEnLigne } from '@/lib/stockage-en-ligne-data';
+import { getEntitlements } from '@/lib/entitlements-data';
 import { BandeProprietaire } from '@/components/profile/BandeProprietaire';
 import { GalerieProprietaire } from '@/components/profile/GalerieProprietaire';
 import { ImpersonateButton } from '@/components/admin/ImpersonateButton';
@@ -79,6 +82,8 @@ export default async function PublicProfilePage({ params, searchParams }: Params
   // La bande « Dernières réalisations » porte aussi ses gestes (ajout, retrait) :
   // le propriétaire charge donc sa gestion sur les deux onglets.
   const gestion = isOwnProfile ? await getGalerieProprietaire(profile.id) : null;
+  // Nuage « Depuis… » de la tuile d'ajout : droit lu côté serveur, propriétaire seulement.
+  const stockage = isOwnProfile && user ? stockageEnLigne(await getEntitlements(user.id)) : null;
   // Bouton « Connecter en tant que » réservé à un admin regardant le profil
   // de quelqu'un d'autre — inutile de le calculer sur sa propre vitrine.
   const viewerIsAdmin = user && !isOwnProfile ? await isAdmin(user.id) : false;
@@ -217,13 +222,15 @@ export default async function PublicProfilePage({ params, searchParams }: Params
                 </Link>
               )}
             </div>
-            {gestion && user ? (
-              <BandeProprietaire
-                userId={user.id}
-                portfolio={gestion.portfolio}
-                fournees={gestion.fournees}
-                portfolioDisponible={gestion.portfolioDisponible}
-              />
+            {gestion && user && stockage ? (
+              <StockageEnLigneProvider valeur={stockage}>
+                <BandeProprietaire
+                  userId={user.id}
+                  portfolio={gestion.portfolio}
+                  fournees={gestion.fournees}
+                  portfolioDisponible={gestion.portfolioDisponible}
+                />
+              </StockageEnLigneProvider>
             ) : (
               <BandeRealisations photos={galerie.slice(0, BANDE_MAX)} />
             )}
@@ -277,14 +284,16 @@ export default async function PublicProfilePage({ params, searchParams }: Params
                 </p>
               )}
             </>
-          ) : gestion && user ? (
-            <GalerieProprietaire
-              userId={user.id}
-              portfolio={gestion.portfolio}
-              fournees={gestion.fournees}
-              publicationDisponible={gestion.publicationDisponible}
-              portfolioDisponible={gestion.portfolioDisponible}
-            />
+          ) : gestion && user && stockage ? (
+            <StockageEnLigneProvider valeur={stockage}>
+              <GalerieProprietaire
+                userId={user.id}
+                portfolio={gestion.portfolio}
+                fournees={gestion.fournees}
+                publicationDisponible={gestion.publicationDisponible}
+                portfolioDisponible={gestion.portfolioDisponible}
+              />
+            </StockageEnLigneProvider>
           ) : galerie.length > 0 ? (
             <GaleriePublique photos={galerie} />
           ) : (

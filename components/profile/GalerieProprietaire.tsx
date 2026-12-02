@@ -9,6 +9,7 @@
 // aucune resynchronisation serveur bloquante, le profil public se met à jour
 // au prochain rendu.
 import { LoadingOverlay } from '@/components/LoadingOverlay';
+import { TuileAjoutPortfolio } from '@/components/profile/TuileAjoutPortfolio';
 import { useGestionGalerie } from '@/components/profile/useGestionGalerie';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
 import { formatDate } from '@/lib/format';
@@ -30,25 +31,12 @@ export function GalerieProprietaire({
   publicationDisponible: boolean;
   portfolioDisponible: boolean;
 }) {
-  const { portfolio, fournees, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer } =
+  const { portfolio, fournees, busy, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer } =
     useGestionGalerie({ userId, portfolio: portfolioInitial, fournees: fourneesInitiales });
 
   const tuileAjout =
-    !lectureSeule && places > 0 ? (
-      <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-outline-variant text-on-surface-variant transition-colors hover:border-primary hover:text-primary focus-within:ring-2 focus-within:ring-primary">
-        <span className="material-symbols-outlined text-[32px]" aria-hidden>
-          add_photo_alternate
-        </span>
-        <span className="px-2 text-center font-label-md text-[12px]">Ajouter des photos</span>
-        <input
-          ref={entree}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          className="sr-only"
-          onChange={(e) => void ajouter(e.target.files)}
-        />
-      </label>
+    !lectureSeule ? (
+      <TuileAjoutPortfolio places={places} onFichiers={(f) => void ajouter(f)} onMontrer={(ids) => void montrer(ids)} />
     ) : null;
 
   return (

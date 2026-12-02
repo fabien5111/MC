@@ -41,7 +41,7 @@ export function useGestionGalerie({
 
   const places = placesPortfolio(portfolio.length);
 
-  async function ajouter(fichiers: FileList | null) {
+  async function ajouter(fichiers: FileList | File[] | null) {
     if (!fichiers || fichiers.length === 0 || !writeGuard('Portfolio')) return;
     const choisis = Array.from(fichiers);
     const retenus = choisis.slice(0, places);
@@ -103,5 +103,20 @@ export function useGestionGalerie({
     router.refresh();
   }
 
-  return { portfolio, fournees, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer };
+  /** Rend visibles sur le profil plusieurs photos de fournée d'un coup (nuage « Mes réalisations »). */
+  async function montrer(ids: number[]) {
+    if (!ids.length || !writeGuard('Photo de fournée')) return;
+    setFournees((prev) => prev.map((p) => (ids.includes(p.id) ? { ...p, publiee: true } : p)));
+    const echecs: number[] = [];
+    for (const id of ids) {
+      if (await publierPhotoFournee(id, true)) echecs.push(id);
+    }
+    if (echecs.length) {
+      setFournees((prev) => prev.map((p) => (echecs.includes(p.id) ? { ...p, publiee: false } : p)));
+      await dialog.alert('Certaines photos n’ont pas pu être montrées. Réessayez.');
+    }
+    router.refresh();
+  }
+
+  return { portfolio, fournees, busy, entree, places, lectureSeule, ajouter, supprimer, legende, basculer, montrer };
 }
