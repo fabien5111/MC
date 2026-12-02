@@ -51,3 +51,5 @@ Partie 5 sur 10 · **Organiser sa fournée** · Dans cette partie : changer le j
 - « Valider » des courses ouvre directement la liste créée (11 articles, sel et vanille décochés) : c'est le plan de la phrase 14.
 - `./reset.sh` (REST, compte de Julie) remet la fournée n° 234 dans son état d'origine (jour, « déjà réalisée », cases des lignes) et supprime la liste « Tarte au chocolat ». Fait après tournage.
 - Sources : `tutos-video/fournees-5/`, vidéo `tutos-video/videos/fournees-5-organiser.mp4` (1 min 45). Remontage : `tutos-video/produire.sh fournees-5`.
+
+- 02/12/2026 : **dates refilmées au format JJ/MM/AAAA** (le navigateur de tournage affichait les champs de date en MM/JJ/AAAA). `rec.js` et `connexion.js` lancent désormais Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'` et `timezoneId: 'Europe/Zurich'` ; tous les plans de la partie ont été refilmés et la vidéo remontée.

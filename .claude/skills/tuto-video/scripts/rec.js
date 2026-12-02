@@ -24,9 +24,9 @@ async function glide(p, x, y, ms = 700) {
 }
 async function glideTo(p, loc, ms = 700, dx = 0, dy = 0) { const b = await loc.boundingBox(); await glide(p, b.x + b.width/2 + dx, b.y + b.height/2 + dy, ms); }
 async function clip(name, { url, prep, act }) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--lang=fr-FR'], env: { ...process.env, LANG: 'fr_FR.UTF-8', LANGUAGE: 'fr_FR' } });
   const dir = `vid/${name}`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync('clips', { recursive: true });
-  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, storageState: process.env.TUTO_STATE || 'state.json', recordVideo: { dir, size: { width: 1920, height: 1080 } } });
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, locale: 'fr-FR', timezoneId: 'Europe/Zurich', storageState: process.env.TUTO_STATE || 'state.json', recordVideo: { dir, size: { width: 1920, height: 1080 } } });
   await ctx.addInitScript(CUR);
   const t0 = Date.now(); const p = await ctx.newPage();
   await p.goto(url, { waitUntil: 'networkidle' });

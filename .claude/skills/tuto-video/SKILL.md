@@ -18,6 +18,7 @@ ligne vient d'une erreur réellement commise.
   formule Plus). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
 - **Environnement** : `https://dev.jepatisse.com` (jamais `www`). Playwright + Chromium et `ffmpeg` sont déjà installés.
 - **Résolution** : 1920×1080, 25 images/s.
+- **Langue du navigateur de tournage : français, fuseau Europe/Zurich** (`rec.js` et `connexion.js` lancent Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'`, `timezoneId`). Sans cela, les champs de date natifs (`<input type=date>`) s'affichent en MM/JJ/AAAA, format américain, à l'écran de la vidéo. Le vérifier sur une image avant de filmer un plan qui montre une date (« 05/12/2026 », jamais « 12/05/2026 »). Un `p.fill('2026-12-05')` écrit toujours en AAAA-MM-JJ : seul l'affichage dépend de la langue.
 
 ## Cadre éditorial (décisions de l'utilisateur, à respecter)
 

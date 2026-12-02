@@ -61,3 +61,5 @@ Partie 1 sur 10 · **Lancer une fournée** · Dans cette partie : ouvrir le pann
 
 - Sources : `tutos-video/fournees-1/` (`chap.js`, `spec.json`, `cartes.json`, voix en FLAC, plans filmés). Vidéo : `tutos-video/videos/fournees-1-lancer.mp4` (1 min 57, jingle compris). Remontage : `tutos-video/produire.sh fournees-1`.
 - Fournée de tournage : **n° 232** (recréée le 02/12 : la n° 231 avait perdu les photos d'étape, la recette ayant été réenregistrée après son lancement) (50 macarons, dégustation le 05/12/2026, commentaire « Goûter du dimanche »), conservée pour les parties suivantes ; à supprimer en fin de série.
+
+- 02/12/2026 : **dates refilmées au format JJ/MM/AAAA** (le navigateur de tournage affichait les champs de date en MM/JJ/AAAA). `rec.js` et `connexion.js` lancent désormais Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'` et `timezoneId: 'Europe/Zurich'` ; tous les plans de la partie ont été refilmés et la vidéo remontée.

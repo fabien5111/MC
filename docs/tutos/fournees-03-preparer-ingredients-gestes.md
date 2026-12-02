@@ -98,3 +98,5 @@ Voilà : votre fournée suit votre façon de faire, sans rien changer à la rece
 - Les écritures montrent brièvement le voile de chargement (2 à 3 s) : laissé, c'est le temps réel.
 - `node chap.js reset` remet l'étape de la ganache dans son état d'origine entre deux prises. Fournée n° 234 laissée dans son état d'origine après tournage.
 - Sources : `tutos-video/fournees-3/`, vidéo `tutos-video/videos/fournees-3-ingredients-gestes.mp4` (1 min 58). Remontage : `tutos-video/produire.sh fournees-3`.
+
+- 02/12/2026 : **dates refilmées au format JJ/MM/AAAA** (le navigateur de tournage affichait les champs de date en MM/JJ/AAAA). `rec.js` et `connexion.js` lancent désormais Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'` et `timezoneId: 'Europe/Zurich'` ; tous les plans de la partie ont été refilmés et la vidéo remontée.

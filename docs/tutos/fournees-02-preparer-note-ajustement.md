@@ -93,3 +93,5 @@ Voilà : votre fournée est annotée, et ajustée à ce que vous avez réellemen
 - Changer l'ajustement ouvre une confirmation (« Les quantités seront multipliées par 1,44… »), puis le recalcul dure 6 à 9 s sous le voile : la prise s'arrête sur « Confirmer » et le résultat est filmé à part (PE2 : ×1,44, blancs 130 g ; PF2 : retour à ×1,56, sans voix).
 - Fournée n° 232 après tournage : note « Pour l'anniversaire de Chloé », note de l'étape 1 « Sortir les blancs 2 h avant », ajustement revenu à 50 macarons (×1,56).
 - Sources : `tutos-video/fournees-2/`, vidéo `tutos-video/videos/fournees-2-preparer.mp4` (1 min 45). Remontage : `tutos-video/produire.sh fournees-2`.
+
+- 02/12/2026 : **dates refilmées au format JJ/MM/AAAA** (le navigateur de tournage affichait les champs de date en MM/JJ/AAAA). `rec.js` et `connexion.js` lancent désormais Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'` et `timezoneId: 'Europe/Zurich'` ; tous les plans de la partie ont été refilmés et la vidéo remontée.
