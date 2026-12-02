@@ -105,3 +105,12 @@ Voilà : chaque fournée prépare la suivante, et votre recette s'améliore à c
 - **Quatrième point (relevé sur dev)** : « Mes fournées » n'apparaît que sous un emplacement libre ; l'étape 1 des macarons est pleine (8/8). On tourne donc sur l'étape 2 (ganache), avec une photo de réalisation rattachée à cette étape (fournée n° 232, déjà posée). La photo ajoutée n'est pas enregistrée : « Quitter » sans enregistrer rend l'éditeur intact.
 - La photo de la ganache (fournée n° 232, rattachée à l'étape 2) et celle des coques (étape 1) sont conservées pour cette prise ; à supprimer au nettoyage final.
 - Phrase 9 : le lien « Modifier cette étape » n'est offert qu'à l'auteur (Julie l'est pour les macarons).
+
+## Production (02/12/2026)
+
+- Texte final de l'utilisateur : **20 phrases**, voix en 2 fichiers (phrases 1 à 10, puis 11 à 20 : l'ordre des fichiers est déduit de leur heure d'export et des durées ; q02, q06, q11, q15 = annonces de chapitre), aucun segment parasite.
+- Tournage sur ordinateur, fournée n° 232 (terminée, validée, notée). **Les galeries « Mes réalisations » ne listent que les photos rattachées à la fournée, pas celles d'une étape** : la photo des coques est donc laissée « générale », et seule la photo de la ganache est rattachée à l'étape 2 (pour « Mes fournées » de l'éditeur).
+- « Mes fournées » n'est proposé que sous un emplacement libre : l'étape 1 des macarons compte déjà 8 photos, le plan est tourné sur l'étape 2. La photo choisie est ajoutée dans l'éditeur mais **jamais enregistrée** (enregistrer réécrirait les étapes de la recette).
+- « Refaire » a créé la fournée n° 235 pendant le tournage ; **supprimée après tournage**. Fournées restantes : n° 232 (terminée, validée), n° 234 (tarte, en cours), n° 186 (ancienne).
+- Le bloc « Mes fournées terminées » est déjà déplié si une fournée est validée ; `chap.js` ne clique donc que si le bloc est fermé.
+- Sources : `tutos-video/fournees-10/`, vidéo `tutos-video/videos/fournees-10-apres-la-fournee.mp4` (2 min 18). Remontage : `tutos-video/produire.sh fournees-10`.
