@@ -90,3 +90,11 @@ Voilà : votre fournée suit votre façon de faire, sans rien changer à la rece
 - Le formulaire d'ajout (nom, quantité, unité, commentaire, allergènes) : bouton de validation à relever.
 - Chaque écriture déclenche une resynchronisation (voile du fouet) : couper au montage si elle dépasse la phrase, comme en partie 2.
 - La case « Afficher le total » est mémorisée dans le navigateur : la décocher à la fin.
+
+## Production (02/12/2026)
+
+- Texte final de l'utilisateur (phrases 5 et 14 retouchées : « La liste totale des ingrédients et vos courses se mette à jour », « deux flèches permette de… » — coquilles d'accord sans effet sur la voix). Voix en 2 fichiers : phrases 1 à 8, puis 9 à 16 ; correspondance par les durées (q02, q07, q12 = annonces de chapitre), aucun segment parasite.
+- Libellés réels : crayon « Modifier la quantité ou le coefficient » (champs « Coefficient » / « ou quantité ajustée (g) », « OK »), corbeille « Supprimer (barrer) l'ingrédient », « Rétablir l'ingrédient », ajout retiré par « Retirer cet ajout », sous-étape ajoutée retirée par « Retirer cette sous-étape ajoutée », poignée « Glisser pour réordonner cette sous-étape ».
+- Les écritures montrent brièvement le voile de chargement (2 à 3 s) : laissé, c'est le temps réel.
+- `node chap.js reset` remet l'étape de la ganache dans son état d'origine entre deux prises. Fournée n° 234 laissée dans son état d'origine après tournage.
+- Sources : `tutos-video/fournees-3/`, vidéo `tutos-video/videos/fournees-3-ingredients-gestes.mp4` (1 min 58). Remontage : `tutos-video/produire.sh fournees-3`.

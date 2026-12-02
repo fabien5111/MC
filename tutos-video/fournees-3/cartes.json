@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde3", "type": "garde", "kicker": "Partie 3 sur 10", "titre": "Les fournées", "sous_titre": "Préparer : ingrédients et gestes", "points": ["Changer une quantité", "Remplacer un ingrédient", "Ajouter une sous-étape"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Changer une quantité" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Remplacer un ingrédient" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Ajouter une sous-étape" } ] }

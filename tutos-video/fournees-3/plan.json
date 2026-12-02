@@ -1,0 +1,93 @@
+{
+ "garde3": {
+  "longueur": 9.93,
+  "decalages": {
+   "q01": 0.3
+  }
+ },
+ "c1": {
+  "longueur": 2.86,
+  "decalages": {
+   "q02": 0.3
+  }
+ },
+ "IA": {
+  "longueur": 7.55,
+  "decalages": {
+   "q03": 0.3
+  }
+ },
+ "IB": {
+  "longueur": 16.4,
+  "decalages": {
+   "q04": 0.3,
+   "q05": 8.256
+  }
+ },
+ "IC": {
+  "longueur": 7.12,
+  "decalages": {
+   "q06": 0.3
+  }
+ },
+ "c2": {
+  "longueur": 2.78,
+  "decalages": {
+   "q07": 0.3
+  }
+ },
+ "ID": {
+  "longueur": 9.97,
+  "decalages": {
+   "q08": 0.3
+  }
+ },
+ "IE": {
+  "longueur": 9.94,
+  "decalages": {
+   "q09": 0.3
+  }
+ },
+ "IF": {
+  "longueur": 7.36,
+  "decalages": {
+   "q10": 0.3
+  }
+ },
+ "IG": {
+  "longueur": 7.27,
+  "decalages": {
+   "q11": 0.3
+  }
+ },
+ "c3": {
+  "longueur": 3.09,
+  "decalages": {
+   "q12": 0.3
+  }
+ },
+ "IH": {
+  "longueur": 9.05,
+  "decalages": {
+   "q13": 0.3
+  }
+ },
+ "II": {
+  "longueur": 7.63,
+  "decalages": {
+   "q14": 0.3
+  }
+ },
+ "IJ": {
+  "longueur": 5.74,
+  "decalages": {
+   "q15": 0.3
+  }
+ },
+ "IK": {
+  "longueur": 7.08,
+  "decalages": {
+   "q16": 0.3
+  }
+ }
+}
