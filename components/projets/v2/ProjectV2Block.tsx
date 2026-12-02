@@ -84,7 +84,8 @@ export function ProjectV2Block({
       )}
       {replie === undefined || !state.unlocked ? (
         <>
-          <div className="mb-4 flex items-center justify-between gap-3">
+          {/* Le « ? » se colle au titre (JEP-391), jamais au bord droit du bloc. */}
+          <div className="mb-4 flex items-center gap-3">
             <h2 className="font-headline-md text-primary text-titre-section">{titre}</h2>
             {aide}
           </div>

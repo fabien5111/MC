@@ -1177,7 +1177,21 @@ export function ProjectV2({
     };
   };
 
-  const bloc = (key: BlockKey, children: ReactNode, aide?: ReactNode, resume?: ReactNode) => (
+  // Blocs dont l'aide n'est pas passée par l'appelant : une clé par bloc, à
+  // côté du titre (cf. `lib/help-blocks.ts`).
+  const AIDE_PAR_BLOC: Partial<Record<BlockKey, string>> = {
+    identite: 'projet.dessert',
+    format: 'projet.format',
+    etapes: 'projet.etapes',
+    ingredients: 'projet.ingredients',
+    organisation: 'projet.organisation',
+    conseils: 'projet.conseils',
+    degustation: 'projet.degustation',
+  };
+  const bloc = (key: BlockKey, children: ReactNode, aideFournie?: ReactNode, resume?: ReactNode) => {
+    const cle = AIDE_PAR_BLOC[key];
+    const aide = aideFournie ?? (cle ? <HelpBlockSlot blockKey={cle} help={help} /> : undefined);
+    return (
     <ProjectV2Block
       key={key}
       id={`bloc-${key}`}
@@ -1204,7 +1218,8 @@ export function ProjectV2({
     >
       {children}
     </ProjectV2Block>
-  );
+    );
+  };
 
   // ── Sommaire (rail de gauche, comme sur la fiche recette) ─────────────
   // Tous les blocs y figurent, verrouillés compris : ils sont visibles dans la
@@ -1381,9 +1396,12 @@ export function ProjectV2({
         <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">
           Mode projet
         </p>
-        <h1 className="mb-3 font-headline-lg text-primary text-titre-page">
-          {project.title === 'Nouveau projet' ? 'Nouveau projet' : project.title}
-        </h1>
+        <div className="mb-3 flex items-center gap-3">
+          <h1 className="font-headline-lg text-primary text-titre-page">
+            {project.title === 'Nouveau projet' ? 'Nouveau projet' : project.title}
+          </h1>
+          <HelpBlockSlot blockKey="projet.nouveau" help={help} />
+        </div>
         <div className="flex flex-wrap items-center gap-3">
           <span className="bg-secondary px-3 py-1 font-label-md text-[10px] uppercase tracking-widest text-white">Brouillon</span>
           {etatAuto.etat === 'echec' ? (
@@ -1693,6 +1711,10 @@ export function ProjectV2({
                                 ingredientIds: (groupByOrder.get(st.order_index ?? -1)?.ingredients ?? []).map((it) => it.id),
                               }))}
                             />
+                            {/* Le clic sur le « ? » ne doit pas replier le volet. */}
+                            <span onClick={(e) => e.preventDefault()} className="ml-1 inline-flex align-middle normal-case tracking-normal">
+                              <HelpBlockSlot blockKey="projet.etapes_preparation" help={help} />
+                            </span>
                           </span>
                           <span className="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
                         </summary>
@@ -1825,7 +1847,7 @@ export function ProjectV2({
         {/* Second exemplaire du « Reste à faire », juste avant la validation :
             mêmes `todo`, même écriture, donc synchronisé avec celui du haut.
             Sans `id` : l'ancre `reste-a-faire` (sommaire) reste sur le premier. */}
-        <ProjectTodo ouvert={!replies.todo} items={todo} onToggle={(it) => void basculerVerif(it)} busy={busy || leaving} />
+        <ProjectTodo aide={<HelpBlockSlot blockKey="projet.reste_a_faire" help={help} />} ouvert={!replies.todo} items={todo} onToggle={(it) => void basculerVerif(it)} busy={busy || leaving} />
 
         {bloc(
           'validation',
