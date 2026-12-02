@@ -88,6 +88,8 @@ Le clip sort dans `clips/<nom>.mp4`, déjà coupé au bon instant grâce à l'é
 6. Contrôler chaque plan par une image (`ffmpeg -ss … -frames:v 1`) avant de continuer ; relancer le plan seul s'il est faux
    (un plan qui ne modifie rien se rejoue sans risque ; un plan qui modifie exige un état de départ propre).
 
+7. **Vue téléphone** : `clip(nom, { mobile: true, … })` filme un téléphone (430 × 932, tactile) et le pose au centre d'un fond crème 1920 × 1080 (filet bordeaux). Les gestes se font avec la souris (le curseur est affiché) ; utile pour une fonction qui n'existe que sous 1024 px (menu « ⋯ », feuilles). `Escape` ferme une feuille.
+
 ## Étape 5 — Pages de garde et écrans de chapitre
 
 `node scripts/cartes.js cartes.json cards` (polices et couleurs du site, visuel de l'utilisateur en fond). Le texte de la garde

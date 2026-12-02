@@ -1,0 +1,167 @@
+{
+ "sortie": "../videos/fournees-6-planning.mp4",
+ "jingle": "../assets/jingle.mp4",
+ "lead": 0.3,
+ "pause": 0.5,
+ "queue": 0.9,
+ "audio": {
+  "dossiers": [
+   "seg"
+  ]
+ },
+ "morceaux": [
+  {
+   "nom": "garde6",
+   "type": "carte",
+   "image": "cards/garde6.png",
+   "sequence": [
+    "q01"
+   ]
+  },
+  {
+   "nom": "c1",
+   "type": "carte",
+   "image": "cards/chap1.png",
+   "sequence": [
+    "q02"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "PA",
+   "type": "clip",
+   "fichier": "clips/PA.mp4",
+   "sequence": [
+    "q03",
+    "q04"
+   ],
+   "queue": 1.2
+  },
+  {
+   "nom": "PB",
+   "type": "clip",
+   "fichier": "clips/PB.mp4",
+   "sequence": [
+    "q05"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "PC",
+   "type": "clip",
+   "fichier": "clips/PC.mp4",
+   "sequence": [
+    "q06"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "PD",
+   "type": "clip",
+   "fichier": "clips/PD.mp4",
+   "sequence": [
+    "q07"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "PE",
+   "type": "clip",
+   "fichier": "clips/PE.mp4",
+   "sequence": [
+    "q08"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c2",
+   "type": "carte",
+   "image": "cards/chap2.png",
+   "sequence": [
+    "q09"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "PF",
+   "type": "clip",
+   "fichier": "clips/PF.mp4",
+   "sequence": [
+    "q10"
+   ],
+   "queue": 2.0
+  },
+  {
+   "nom": "PG",
+   "type": "clip",
+   "fichier": "clips/PG.mp4",
+   "sequence": [
+    "q11"
+   ],
+   "queue": 2.0
+  },
+  {
+   "nom": "PH",
+   "type": "clip",
+   "fichier": "clips/PH.mp4",
+   "sequence": [
+    "q12"
+   ],
+   "queue": 3.6
+  },
+  {
+   "nom": "PI",
+   "type": "clip",
+   "fichier": "clips/PI.mp4",
+   "sequence": [
+    "q13"
+   ],
+   "queue": 3.4
+  },
+  {
+   "nom": "c3",
+   "type": "carte",
+   "image": "cards/chap3.png",
+   "sequence": [
+    "q14"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "PJ",
+   "type": "clip",
+   "fichier": "clips/PJ.mp4",
+   "sequence": [
+    "q15"
+   ],
+   "queue": 2.5
+  },
+  {
+   "nom": "PK",
+   "type": "clip",
+   "fichier": "clips/PK.mp4",
+   "sequence": [
+    "q16"
+   ],
+   "queue": 2.5
+  },
+  {
+   "nom": "PL",
+   "type": "clip",
+   "fichier": "clips/PL.mp4",
+   "sequence": [
+    "q17"
+   ],
+   "queue": 2.0
+  },
+  {
+   "nom": "PM",
+   "type": "clip",
+   "fichier": "clips/PM.mp4",
+   "sequence": [
+    "q18"
+   ],
+   "queue": 2.0
+  }
+ ]
+}

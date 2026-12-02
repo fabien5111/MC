@@ -23,15 +23,18 @@ async function glide(p, x, y, ms = 700) {
   pos = { x, y };
 }
 async function glideTo(p, loc, ms = 700, dx = 0, dy = 0) { const b = await loc.boundingBox(); await glide(p, b.x + b.width/2 + dx, b.y + b.height/2 + dy, ms); }
-async function clip(name, { url, prep, act }) {
+async function clip(name, { url, prep, act, mobile }) {
   const browser = await chromium.launch({ args: ['--lang=fr-FR'], env: { ...process.env, LANG: 'fr_FR.UTF-8', LANGUAGE: 'fr_FR' } });
   const dir = `vid/${name}`; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync('clips', { recursive: true });
-  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, locale: 'fr-FR', timezoneId: 'Europe/Zurich', storageState: process.env.TUTO_STATE || 'state.json', recordVideo: { dir, size: { width: 1920, height: 1080 } } });
+  // mobile : téléphone 430 × 932 (tactile), filmé en 430 × 932 (pixels CSS, la vidéo n'est pas mise à l'échelle) puis posé au centre d'un fond 1920 × 1080 au montage de ce clip.
+  const ctx = await browser.newContext(mobile
+    ? { viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Europe/Zurich', storageState: process.env.TUTO_STATE || 'state.json', recordVideo: { dir, size: { width: 430, height: 932 } } }
+    : { viewport: { width: 1920, height: 1080 }, locale: 'fr-FR', timezoneId: 'Europe/Zurich', storageState: process.env.TUTO_STATE || 'state.json', recordVideo: { dir, size: { width: 1920, height: 1080 } } });
   await ctx.addInitScript(CUR);
   const t0 = Date.now(); const p = await ctx.newPage();
   await p.goto(url, { waitUntil: 'networkidle' });
   await p.getByRole('button', { name: 'Refuser' }).click({ timeout: 1500 }).catch(() => {});
-  pos = { x: 960, y: 540 }; await p.mouse.move(960, 540);
+  pos = mobile ? { x: 215, y: 466 } : { x: 960, y: 540 }; await p.mouse.move(pos.x, pos.y);
   if (prep) await prep(p);
   const ready = (Date.now() - t0) / 1000;
   await p.evaluate(() => { const f = document.createElement('div'); f.id='__flash'; f.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#ff00ff'; document.documentElement.appendChild(f); setTimeout(() => f.remove(), 120); });
@@ -46,7 +49,9 @@ async function clip(name, { url, prep, act }) {
   await ctx.close(); await browser.close();
   const v = await (async () => fs.readdirSync(dir).map(f => `${dir}/${f}`)[0])();
   const ft = flashTime(v); const ss = ft !== null ? ft + 0.14 : ready; console.log(name, 'éclair à', ft, 's (repli', ready.toFixed(2), ')');
-  execSync(`ffmpeg -y -loglevel error -i ${v} -ss ${ss.toFixed(2)} -t ${dur.toFixed(2)} -r 25 -c:v libx264 -pix_fmt yuv420p -an clips/${name}.mp4`);
+  // mobile : le téléphone (hauteur 1000) est centré sur le fond crème du montage, cerclé d'un filet bordeaux.
+  const vf = mobile ? '-vf "scale=-2:1000,drawbox=0:0:iw:ih:color=0x3d0a14:t=6,pad=1920:1080:(ow-iw)/2:40:color=0xfff8f7,setsar=1"' : '';
+  execSync(`ffmpeg -y -loglevel error -i ${v} -ss ${ss.toFixed(2)} -t ${dur.toFixed(2)} -r 25 ${vf} -c:v libx264 -pix_fmt yuv420p -an clips/${name}.mp4`);
   return { ready, dur };
 }
 module.exports = { clip, glide, glideTo, sleep };

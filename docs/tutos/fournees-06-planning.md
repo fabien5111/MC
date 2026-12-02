@@ -82,7 +82,7 @@ Voilà : le planning vous donne la vue d'ensemble de vos fournées, et un accès
 | 10 | Colonne Ven. 4 déc. | Glisser « 2. Ganache à la pistache » devant « 1. Coques… » |
 | 11 | Colonnes Sam. 5 / Dim. 6 | Glisser « 1. La Pâte Sucrée » dans « Sam. 5 déc. » (0/1 par colonne) |
 | 12 | Mêmes colonnes | Glisser la pâte sucrée sur « 2. La Ganache et Cuisson finale » (retour au 06/12) ; ganache replacée après les coques |
-| 13 | Planning | Plan fixe (le menu « ⋯ » n'existe pas à cette largeur) : curseur sur la poignée « drag_indicator » |
+| 13 | **Vue téléphone** (430 × 932, tactile, posée au centre d'un fond crème) | Tap sur « ⋯ » de « 1. Coques… » : feuille « Pâtisser cette étape / Préparer cette étape / Supprimer la fournée / Ordre dans la journée : Monter · Descendre » ; « Descendre » : la ganache passe devant ; la feuille se ferme |
 | 15 | Boutons d'une étape | Curseur sur « Préparer » ; clic : mode Préparer sur la fournée |
 | 16 | Titre d'une étape | Clic sur le titre : mode Pâtisser positionné sur l'étape |
 | 17 | Case d'une étape | Cocher « 1. Coques… » (0/2 → 1/2), puis décocher |
@@ -92,4 +92,13 @@ Voilà : le planning vous donne la vue d'ensemble de vos fournées, et un accès
 
 - **Le glisser-déposer des étapes est un droit de formule** (`reordonnancement_etapes`, sinon cadenas `LockedAction`) : à confirmer avec l'utilisateur et, si c'est une fonction payante, l'annoncer à l'écran et dans la voix.
 - Pas de déplacement d'un jour à l'autre au toucher (CLAUDE.md) : le changement de jour sur mobile passe par le mode Préparer (partie 5). La phrase 13 ne dit que « Monter / Descendre ».
+- Cadre téléphone : option `mobile: true` de `clip()` (`rec.js`).
 - Remise en état après chaque prise : `fournees-5/reset.sh` (jours des deux fournées, cases) ; l'ordre des étapes du jour se rétablit par glisser-déposer.
+
+## Production (02/12/2026)
+
+- Texte inchangé. Voix en 2 fichiers : phrases 1 à 8, puis 9 à 18 ; correspondance par les durées (q02, q09, q14 = annonces de chapitre), aucun segment parasite.
+- **Vue téléphone (phrase 13)** : `clip(nom, { mobile: true })` filme un téléphone (430 × 932, tactile, `pointer: coarse`) puis le pose, cerclé d'un filet bordeaux, au centre d'un fond crème 1920 × 1080. Option ajoutée à la compétence `tuto-video` (`rec.js`).
+- **Flèches « Jour suivant / précédent »** : grisées avec les données de tournage (tout tient sur 5 jours). La tarte est décalée au 09/12 hors caméra pour ce seul plan (`api()` dans `chap.js`), puis rétablie au 06/12.
+- `./reset.sh` remet l'ordre des étapes du jour, les jours, les cases et `date_debut` (posée en entrant en mode Pâtisser, plan PK). Les plans PF, PG, PI rétablissent eux-mêmes ce qu'ils modifient.
+- Sources : `tutos-video/fournees-6/`, vidéo `tutos-video/videos/fournees-6-planning.mp4` (2 min 15). Remontage : `tutos-video/produire.sh fournees-6`.
