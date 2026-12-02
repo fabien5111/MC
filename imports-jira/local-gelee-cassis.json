@@ -1,0 +1,95 @@
+{
+  "ticket": "local-gelee-cassis",
+  "recette": {
+    "titre": "Gelée de cassis",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Gelée de purée de cassis à la gélatine, ferme, brillante et franchement acidulée, qui se découpe net en couche fine. Elle sert d'insert fruité dans un entremets ou une bûche, pour casser la richesse d'une mousse ou d'une crème.",
+    "rendement": "1 cercle Ø 20 cm, 6 mm d'épaisseur — environ 195 g de gelée utilisable (210 g d'ingrédients, perte ≈ 8 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      },
+      {
+        "nom": "Film étirable"
+      },
+      {
+        "nom": "Feuille guitare"
+      },
+      {
+        "nom": "Plaque"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Gelée de cassis",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Purée de cassis",
+            "quantite": 135,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 5,
+            "unite": "g",
+            "commentaire": "200 bloom"
+          },
+          {
+            "nom": "Eau d'hydratation",
+            "quantite": 30,
+            "unite": "g",
+            "commentaire": "froide"
+          }
+        ],
+        "instructions": [
+          "Verser la gélatine en poudre dans l'eau froide, mélanger et laisser hydrater 10 minutes.",
+          "Filmer le fond du cercle, puis le poser sur une feuille guitare placée sur une plaque.",
+          "Mélanger la purée de cassis et le sucre semoule dans une casserole.",
+          "Chauffer à 60 °C en remuant à la maryse, sans laisser bouillir.",
+          "Hors du feu, ajouter la gélatine hydratée et mélanger jusqu'à dissolution complète.",
+          "Laisser tiédir jusqu'à 40 °C environ, sans attendre que la gelée épaississe.",
+          "Couler la gelée dans le cercle sur 6 mm d'épaisseur, puis tapoter la plaque pour niveler la surface.",
+          "Laisser prendre au minimum 2 h au réfrigérateur, ou 1 h au congélateur."
+        ],
+        "conseils_etape": "Ne jamais faire bouillir la purée une fois la gélatine ajoutée : elle perdrait son pouvoir gélifiant. Couler la gelée tiède (autour de 40 °C), avant qu'elle n'épaississe, pour une surface lisse et brillante. Bien tendre le film sous le cercle : une gelée liquide fuit sous un cercle simplement posé.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au frais sous film au contact, ou 1 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, insert de 6 mm : ≈ 125 g de gelée, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, insert de 6 mm : ≈ 195 g de gelée, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, insert de 6 mm : ≈ 280 g de gelée, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, insert de 6 mm : ≈ 25 g par pièce, soit 8 pièces avec la recette entière.",
+      "Utilisation — Individuels en cercles Ø 8 cm, insert de 6 mm : ≈ 30 g par pièce, soit 6 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 4 cm sur 6 mm : ≈ 45 g de gelée, soit ×0,23 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 28 x 5 cm sur 6 mm : ≈ 85 g de gelée, soit ×0,44 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, insert de 6 mm : ≈ 200 g de gelée, soit ×1,03 de la recette.",
+      "Variante — Remplacer la purée de cassis par de la purée de mûre, de framboise ou de groseille, au même poids.",
+      "Variante — Pour un cassis plus parfumé, remplacer 10 g de purée par 10 g de crème de cassis (liqueur), ajoutée hors du feu avec la gélatine."
+    ],
+    "conseils_conservation": "Se conserve 3 jours au réfrigérateur sous film au contact, et jusqu'à 1 mois au congélateur. Idéalement la couler en cercle et la congeler : elle se démoule net et s'insère encore surgelée dans l'entremets, où elle décongèle lentement au frais (6 à 8 h)."
+  }
+}
