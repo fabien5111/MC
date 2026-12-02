@@ -82,3 +82,10 @@ Voilà : votre fournée garde la mémoire de chaque étape.
 - Phrase 11 : la saisie de la quantité réelle est-elle disponible sur la ligne d'ingrédient en Pâtisser ? À confirmer sur l'écran.
 - Chaque modification montrée doit être annulée (photos supprimées, notes effacées, quantité obtenue vidée) ; sinon les parties 9 et 10 hériteraient de ces retours.
 - Les retours saisis sur la tarte (non-autrice) seront rappelés aux prochaines fournées : à supprimer après la prise.
+
+## Production (02/12/2026)
+
+- Texte final de l'utilisateur (coquilles « elles ne modifie jamais », « devient le vert » conservées dans la voix). Voix en 2 fichiers (phrases 1 à 7, puis 8 à 16) ; correspondance par les durées (q02, q08, q12 = annonces de chapitre), aucun segment parasite.
+- Plans en vue téléphone sur la fournée n° 232 : photo ajoutée par « Choisir dans la galerie » (fichier de démonstration), crayon et corbeille survolés, note « Tamisé deux fois » et quantité utilisée 230 g sur le sucre glace, bloc « Fin d'étape » (« Remplir maintenant ») avec commentaire et 15 g en trop. Le plan de la tarte (phrase 7) est un plan fixe, sans écriture.
+- Chaque prise est suivie de `tutos-video/fournees-8/reset.sh` (photos, notes, quantités et fin d'étape effacées) : fournée laissée dans son état d'origine.
+- Sources : `tutos-video/fournees-8/`, vidéo `tutos-video/videos/fournees-8-patisser-photos-commentaires.mp4` (1 min 40). Remontage : `tutos-video/produire.sh fournees-8`.
