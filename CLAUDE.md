@@ -1683,6 +1683,12 @@ directes :
     prête. Une nuit de repos recule donc l'étape d'un jour, toute seule. Ce jour
     proposé est figé dans `base_day_offset`, ce qui permet de le rétablir depuis
     la fiche comme pour n'importe quelle étape déplacée.
+    **La liste des jours inclut toujours le jour proposé** (`joursProposes`,
+    `lib/recipe-plan.ts`, testé, partagé par `IngredientExpandDialog` et
+    `StepExpandDialog`) : bornée aux jours déjà utilisés par la fournée, elle
+    omettait une étape à commencer plus tôt (blancs à clarifier 4 jours avant
+    les coques, J-5 dans une fournée qui s'arrête à J-1), et le sélecteur
+    retombait sur le jour de la dégustation (02/12/2026).
   L'intercalation utilise `computeInsertOrderIndexes` : `batch_steps.order_index`
   étant `numeric`, on calcule des valeurs intermédiaires plutôt que de
   renuméroter la fournée (ce qui invaliderait les positions retenues
