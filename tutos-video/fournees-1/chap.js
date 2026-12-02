@@ -71,11 +71,11 @@ const panneauRegle = async p => { await ouvrir(p); await date(p).fill(DATE); awa
   await run('LG', { url: FICHE, prep: async p => { await panneauRegle(p); await centrer(p, p.getByRole('button', { name: /Lancer et pâtisser/i })); },
     act: async (p, { at }) => { const L = D('LG', 'q15');
       await at(L + 0.6); await glideTo(p, p.getByRole('button', { name: /Lancer et pâtisser/i }), 700);
-      await at(L + 3.4); await p.goto(FOURNEE() + '?mode=preparer', { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
-      const pat = p.getByRole('button', { name: 'Pâtisser', exact: true }).or(p.getByRole('link', { name: 'Pâtisser', exact: true })).first();
+      await at(L + 3.4); await p.goto(FOURNEE() + '?mode=patisser', { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
+      const pat = p.getByText('Pâtisser', { exact: true }).filter({ visible: true }).first();
       const pre = p.getByRole('button', { name: 'Préparer', exact: true }).or(p.getByRole('link', { name: 'Préparer', exact: true })).first();
-      await at(L + 4.6); await glideTo(p, pre, 600);
-      await at(L + 5.8); await glideTo(p, pat, 600);
+      await at(L + 4.6); { const b = await pre.boundingBox(); await glide(p, b.x + b.width + 48, b.y + b.height / 2, 600); } // onglet « Pâtisser », juste à droite
+      await at(L + 6.2); await glideTo(p, pre, 600);
       await at(LEN('LG')); } });
   if (which === 'all' || which === 'LH') await run('LH', { url: FOURNEE() + '?mode=preparer', prep: async p => { await p.waitForTimeout(500); },
     act: async (p, { at }) => { const L = D('LH', 'q16');

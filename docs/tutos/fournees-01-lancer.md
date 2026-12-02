@@ -47,7 +47,7 @@ Partie 1 sur 10 · **Lancer une fournée** · Dans cette partie : ouvrir le pann
 | 12 | « + Ajouter un commentaire » | Clic, saisie « Goûter du dimanche » |
 | 13 | Écran « 3 — Lancer la fournée » | — |
 | 14 | Bouton « Lancer et préparer » | Curseur, clic mimé, puis ouverture de la fournée n° 231 (créée hors caméra : la création réelle dure plus de 8 s sous le voile) |
-| 15 | Bouton « Lancer et pâtisser », puis fournée | Curseur sur le bouton (pas de clic), puis onglets « Préparer » / « Pâtisser » de la fournée |
+| 15 | Bouton « Lancer et pâtisser », puis fournée en mode Pâtisser | Curseur sur le bouton (pas de clic), puis la fournée ouverte en mode Pâtisser, curseur sur l'onglet « Pâtisser » puis « Préparer » |
 | 16 | Fournée en mode Préparer | Plan fixe (+2 s) |
 
 ## À vérifier avant tournage
