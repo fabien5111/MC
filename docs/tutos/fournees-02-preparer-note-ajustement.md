@@ -86,3 +86,10 @@ Voilà : votre fournée est annotée, et ajustée à ce que vous avez réellemen
 - La note de la fournée (phrase 7) et la note d'étape (phrase 8) restent en place pour les parties suivantes (la note d'étape réapparaît en partie 7).
 - Liste déroulante native (type d'ajustement, ingrédient) : non filmée, sélection par `selectOption`.
 - Fournée de repérage n° 230 (créée le 01/12/2026 pour relever les libellés, date de dégustation = jour même) : **à supprimer avant le tournage de la partie 1**.
+
+## Production (02/12/2026)
+
+- Texte inchangé. Voix reçue en 2 fichiers : phrases 1 à 7, puis 8 à 15. Le premier fichier coupait la phrase 7 par un silence de 2,5 s avant « Pour l'anniversaire de Chloé » : les deux morceaux sont recollés avec une pause de 0,35 s (`seg/q07`). Correspondance déduite des durées (q02, q06, q09 = annonces de chapitre).
+- Changer l'ajustement ouvre une confirmation (« Les quantités seront multipliées par 1,44… »), puis le recalcul dure 6 à 9 s sous le voile : la prise s'arrête sur « Confirmer » et le résultat est filmé à part (PE2 : ×1,44, blancs 130 g ; PF2 : retour à ×1,56, sans voix).
+- Fournée n° 232 après tournage : note « Pour l'anniversaire de Chloé », note de l'étape 1 « Sortir les blancs 2 h avant », ajustement revenu à 50 macarons (×1,56).
+- Sources : `tutos-video/fournees-2/`, vidéo `tutos-video/videos/fournees-2-preparer.mp4` (1 min 45). Remontage : `tutos-video/produire.sh fournees-2`.
