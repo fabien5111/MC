@@ -86,3 +86,9 @@ Voilà : le mode Pâtisser vous accompagne de la première à la dernière étap
 - Cocher l'étape entière pose `done` sur tout (14 cases) ; décocher remet tout à vide (testé et rétabli le 02/12/2026).
 - Chaque coche écrit en base : prévoir les décochages pour laisser la fournée n° 232 vierge (`reset.sh` ne remet pas `done` des macarons).
 - Les gestes tactiles de la jauge et de la languette sont faits à la souris (curseur visible) ; seul le glissé passe par des événements tactiles.
+
+## Production (02/12/2026)
+
+- Texte final de l'utilisateur (vue téléphone, 16 phrases ; coquilles « vigilents » et « reste affichés » conservées dans la voix). Voix en 2 fichiers (phrases 1 à 8, puis 9 à 16), correspondance par les durées (q02, q09, q13 = annonces de chapitre).
+- Plans filmés en vue téléphone (430 × 932, cadre téléphone) sur la fournée n° 232. `tutos-video/fournees-7/reset.sh` décoche étapes, ingrédients et sous-étapes entre deux prises ; fournée laissée sans case cochée.
+- Sources : `tutos-video/fournees-7/`, vidéo `tutos-video/videos/fournees-7-patisser.mp4` (1 min 52). Remontage : `tutos-video/produire.sh fournees-7`.

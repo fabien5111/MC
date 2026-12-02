@@ -1,0 +1,18 @@
+{ "sortie": "../videos/fournees-7-patisser.mp4", "jingle": "../assets/jingle.mp4",
+  "lead": 0.3, "pause": 0.5, "queue": 0.9, "audio": { "dossiers": ["seg"] },
+  "morceaux": [
+    { "nom": "garde7", "type": "carte", "image": "cards/garde7.png", "sequence": ["q01"] },
+    { "nom": "c1", "type": "carte", "image": "cards/chap1.png", "sequence": ["q02"], "queue": 0.6 },
+    { "nom": "QA", "type": "clip", "fichier": "clips/QA.mp4", "sequence": ["q03"], "queue": 1.0 },
+    { "nom": "QB", "type": "clip", "fichier": "clips/QB.mp4", "sequence": ["q04"], "queue": 2.5 },
+    { "nom": "QC", "type": "clip", "fichier": "clips/QC.mp4", "sequence": ["q05"], "queue": 0.9 },
+    { "nom": "QD", "type": "clip", "fichier": "clips/QD.mp4", "sequence": ["q06"], "queue": 0.9 },
+    { "nom": "QE", "type": "clip", "fichier": "clips/QE.mp4", "sequence": ["q07", "q08"], "queue": 1.2 },
+    { "nom": "c2", "type": "carte", "image": "cards/chap2.png", "sequence": ["q09"], "queue": 0.6 },
+    { "nom": "QF", "type": "clip", "fichier": "clips/QF.mp4", "sequence": ["q10"], "queue": 1.5 },
+    { "nom": "QG", "type": "clip", "fichier": "clips/QG.mp4", "sequence": ["q11"], "queue": 1.5 },
+    { "nom": "QH", "type": "clip", "fichier": "clips/QH.mp4", "sequence": ["q12"], "queue": 3.0 },
+    { "nom": "c3", "type": "carte", "image": "cards/chap3.png", "sequence": ["q13"], "queue": 0.6 },
+    { "nom": "QI", "type": "clip", "fichier": "clips/QI.mp4", "sequence": ["q14"], "queue": 2.0 },
+    { "nom": "QJ", "type": "clip", "fichier": "clips/QJ.mp4", "sequence": ["q15"], "queue": 2.0 },
+    { "nom": "QK", "type": "clip", "fichier": "clips/QK.mp4", "sequence": ["q16"], "queue": 2.5 } ] }
