@@ -7,60 +7,27 @@
 
 Partie 1 sur 10 · **Lancer une fournée** · Dans cette partie : ouvrir le panneau · ajuster les quantités · lancer la fournée.
 
-## Texte de voix (une phrase par ligne, 2 s de silence entre elles) — 16 phrases
+## Texte de voix — version finale de l'utilisateur (02/12/2026), 16 phrases
+
+> Voix reçue en 2 fichiers : phrases 1 à 8, puis 9 à 16. Correspondance phrase ↔ segment déduite des durées
+> (q02, q06 et q13, les annonces de chapitre, sont les 3 segments les plus courts : 1,47 / 1,76 / 1,69 s).
 
 1. Dans cette partie, nous allons voir comment lancer une fournée depuis la fiche d'une recette : choisir la date, ajuster les quantités, puis entrer dans la fournée.
 2. Premier point : ouvrir le panneau.
 3. Sur la fiche de la recette, cliquez sur « Lancer une fournée », dans le menu de gauche ou avec l'icône calendrier sous le titre.
-4. Choisissez d'abord la date de dégustation : les étapes de la recette se répartiront sur les jours qui la précèdent.
+4. Choisissez d'abord la date de dégustation : les étapes de la recette se répartiront sur les jours qui la précède en fonction du planning défini dans la recette.
 5. Le cadre « Recette d'origine » rappelle ce que produit la recette : ici, 32 macarons, soit 64 coques.
 6. Deuxième point : ajuster les quantités.
 7. La liste « Type d'ajustement » propose 4 choix. Avec « Quantité à produire », vous indiquez combien vous voulez en faire.
-8. Nous voulons 100 coques : saisissez 50 macarons. La ligne « Calcul » affiche aussitôt le coefficient appliqué à toute la recette.
-9. Avec « D'après un ingrédient disponible », vous partez de la quantité que vous avez d'un ingrédient, et tout le reste suit.
+8. Nous voulons faire une fournée de 50 macarons  : saisissez 50. La ligne « Calcul » affiche aussitôt le coefficient appliqué à toute la recette.
+9. Avec « D'après un ingrédient disponible », vous partez de la quantité que vous avez d'un ingrédient, et toutes les quantités sont recalculéés.
 10. Avec « Coefficient saisi », vous indiquez directement le multiplicateur.
 11. Enfin, « Par IA » vous permet de décrire votre besoin avec vos mots. Il est réservé aux formules payantes, et chaque demande coûte 1 crédit IA.
-12. Vous pouvez aussi ajouter un commentaire, par exemple « Goûter du dimanche ».
+12. Vous pouvez aussi ajouter un commentaire pour vous retrouvez dans vos fournées, par exemple « Goûter du dimanche ».
 13. Troisième point : lancer la fournée.
-14. « Lancer et préparer » ouvre la fournée en mode Préparer : vous organisez les jours, les ingrédients et vos courses avant de cuisiner.
-15. « Lancer et pâtisser » vous emmène directement en cuisine, étape par étape.
-16. Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pour vous : si la recette change ensuite, votre fournée reste telle que vous l'avez lancée.
-
-### Version à coller dans ElevenLabs
-
-```
-Dans cette partie, nous allons voir comment lancer une fournée depuis la fiche d'une recette : choisir la date, ajuster les quantités, puis entrer dans la fournée.
-<break time="2.0s" />
-Premier point : ouvrir le panneau.
-<break time="2.0s" />
-Sur la fiche de la recette, cliquez sur « Lancer une fournée », dans le menu de gauche ou avec l'icône calendrier sous le titre.
-<break time="2.0s" />
-Choisissez d'abord la date de dégustation : les étapes de la recette se répartiront sur les jours qui la précèdent.
-<break time="2.0s" />
-Le cadre « Recette d'origine » rappelle ce que produit la recette : ici, 32 macarons, soit 64 coques.
-<break time="2.0s" />
-Deuxième point : ajuster les quantités.
-<break time="2.0s" />
-La liste « Type d'ajustement » propose 4 choix. Avec « Quantité à produire », vous indiquez combien vous voulez en faire.
-<break time="2.0s" />
-Nous voulons 100 coques : saisissez 50 macarons. La ligne « Calcul » affiche aussitôt le coefficient appliqué à toute la recette.
-<break time="2.0s" />
-Avec « D'après un ingrédient disponible », vous partez de la quantité que vous avez d'un ingrédient, et tout le reste suit.
-<break time="2.0s" />
-Avec « Coefficient saisi », vous indiquez directement le multiplicateur.
-<break time="2.0s" />
-Enfin, « Par IA » vous permet de décrire votre besoin avec vos mots. Il est réservé aux formules payantes, et chaque demande coûte 1 crédit IA.
-<break time="2.0s" />
-Vous pouvez aussi ajouter un commentaire, par exemple « Goûter du dimanche ».
-<break time="2.0s" />
-Troisième point : lancer la fournée.
-<break time="2.0s" />
-« Lancer et préparer » ouvre la fournée en mode Préparer : vous organisez les jours, les ingrédients et vos courses avant de cuisiner.
-<break time="2.0s" />
-« Lancer et pâtisser » vous emmène directement en cuisine, étape par étape.
-<break time="2.0s" />
-Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pour vous : si la recette change ensuite, votre fournée reste telle que vous l'avez lancée.
-```
+14. « Lancer et préparer » ouvre la fournée en mode Préparer : vous organisez le planning de réalisation, les ingrédients et vos courses avant de cuisiner.
+15. « Lancer et pâtisser » vous emmène directement en cuisine, étape par étape. Vous pourrez toujours basculer du mode préparer vers patisser et inversement quand votre fournée sera crée.
+16. Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pour vous : si la recette d'origine change, votre fournée reste telle que vous l'avez lancée.
 
 ## Plans (fiche des macarons, 1920 × 1080)
 
@@ -79,8 +46,8 @@ Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pou
 | 11 | Option « Par IA · 1 crédit IA » | Sélection ; zone de saisie et solde ; puis **retour sur « Quantité à produire » à 50** |
 | 12 | « + Ajouter un commentaire » | Clic, saisie « Goûter du dimanche » |
 | 13 | Écran « 3 — Lancer la fournée » | — |
-| 14 | Bouton « Lancer et préparer » | Curseur, clic : la fournée s'ouvre en mode Préparer (fournée conservée pour les parties suivantes) |
-| 15 | Fiche recette, bouton « Lancer et pâtisser » | Curseur seul (pas de clic : on ne crée pas de seconde fournée) |
+| 14 | Bouton « Lancer et préparer » | Curseur, clic mimé, puis ouverture de la fournée n° 231 (créée hors caméra : la création réelle dure plus de 8 s sous le voile) |
+| 15 | Bouton « Lancer et pâtisser », puis fournée | Curseur sur le bouton (pas de clic), puis onglets « Préparer » / « Pâtisser » de la fournée |
 | 16 | Fournée en mode Préparer | Plan fixe (+2 s) |
 
 ## À vérifier avant tournage
@@ -89,3 +56,8 @@ Voilà : votre fournée est lancée. C'est une copie de la recette, ajustée pou
 - La liste déroulante native n'apparaît pas dans la vidéo (piège connu) : sélection par `selectOption`, curseur posé sur la liste.
 - La fournée créée en phrase 14 sert aux parties 2, 4, 7 à 10 : ne pas la supprimer avant la fin de la série.
 - Le commentaire de la phrase 12 (« Goûter du dimanche », `batches.notes`) est distinct de la note personnelle de la partie 2 (« Pour l'anniversaire de Chloé », `user_note`).
+
+## Production (02/12/2026)
+
+- Sources : `tutos-video/fournees-1/` (`chap.js`, `spec.json`, `cartes.json`, voix en FLAC, plans filmés). Vidéo : `tutos-video/videos/fournees-1-lancer.mp4` (1 min 57, jingle compris). Remontage : `tutos-video/produire.sh fournees-1`.
+- Fournée de tournage : **n° 231** (50 macarons, dégustation le 05/12/2026, commentaire « Goûter du dimanche »), conservée pour les parties suivantes ; à supprimer en fin de série.

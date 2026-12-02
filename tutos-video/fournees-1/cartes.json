@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde1", "type": "garde", "kicker": "Partie 1 sur 10", "titre": "Les fournées", "sous_titre": "Lancer une fournée", "points": ["Ouvrir le panneau", "Ajuster les quantités", "Lancer la fournée"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Ouvrir le panneau" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Ajuster les quantités" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Lancer la fournée" } ] }
