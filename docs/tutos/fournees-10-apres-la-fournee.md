@@ -114,3 +114,5 @@ Voilà : chaque fournée prépare la suivante, et votre recette s'améliore à c
 - « Refaire » a créé la fournée n° 235 pendant le tournage ; **supprimée après tournage**. Fournées restantes : n° 232 (terminée, validée), n° 234 (tarte, en cours), n° 186 (ancienne).
 - Le bloc « Mes fournées terminées » est déjà déplié si une fournée est validée ; `chap.js` ne clique donc que si le bloc est fermé.
 - Sources : `tutos-video/fournees-10/`, vidéo `tutos-video/videos/fournees-10-apres-la-fournee.mp4` (2 min 18). Remontage : `tutos-video/produire.sh fournees-10`.
+
+- 02/12/2026 : **photo de réalisation remplacée** par une photo de macarons fournie par l'utilisateur ; plans SC, SG et SM refilmés. **Voix du point 2 (phrases 6 à 10) remplacée** par un nouveau fichier (chute de son en fin de phrase 10) : plans SD, SE, SF et SG refilmés sur les nouvelles durées, vidéo remontée (2 min 18).

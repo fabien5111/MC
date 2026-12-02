@@ -30,31 +30,31 @@
   }
  },
  "c2": {
-  "longueur": 2.54,
+  "longueur": 2.8,
   "decalages": {
    "q06": 0.3
   }
  },
  "SD": {
-  "longueur": 8.5,
+  "longueur": 8.67,
   "decalages": {
    "q07": 0.3
   }
  },
  "SE": {
-  "longueur": 6.95,
+  "longueur": 6.62,
   "decalages": {
    "q08": 0.3
   }
  },
  "SF": {
-  "longueur": 8.02,
+  "longueur": 7.19,
   "decalages": {
    "q09": 0.3
   }
  },
  "SG": {
-  "longueur": 7.55,
+  "longueur": 7.96,
   "decalages": {
    "q10": 0.3
   }

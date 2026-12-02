@@ -93,3 +93,5 @@ Voilà : votre fournée est clôturée, et votre expérience profite à toute la
 - Vue téléphone, fournée n° 232 : la barre « Fournée prête à être clôturée » est vue en mode Préparer (elle n'existe pas en mode Pâtisser sur téléphone). Enchaînement réel : écran de fin → photo de réalisation ajoutée (conservée) → « Fournée validée » + « Terminer la fournée » → « Reprendre cette fournée » (confirmation) → « Terminer et donner mon avis » → carte d'avis (note 2 étoiles et commentaire saisis, **non envoyés** : aucun avis déposé).
 - **État laissé après tournage** (point de départ de la partie 10) : fournée n° 232 **terminée et validée**, une photo de réalisation, notes d'étape « Coques un peu craquelées : baisser le four. », aucun avis. `tutos-video/fournees-9/reset.sh` la remet « en cours ».
 - Sources : `tutos-video/fournees-9/`, vidéo `tutos-video/videos/fournees-9-cloturer-avis.mp4`. Remontage : `tutos-video/produire.sh fournees-9`.
+
+- 02/12/2026 : **photo de réalisation remplacée** par une photo de macarons fournie par l'utilisateur (la photo de démonstration précédente ne représentait pas des macarons) ; plans RE, RF, RH et RJ refilmés, vidéo remontée.
