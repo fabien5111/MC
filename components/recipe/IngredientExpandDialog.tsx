@@ -36,6 +36,7 @@ import {
   materializeBatch,
   batchDayLabel,
   suggestedExpansionDay,
+  joursProposes,
   RECIPE_SOURCE_SELECT,
   type BatchFull,
   type BatchIngredientRow,
@@ -227,11 +228,10 @@ export function IngredientExpandDialog({
   // Jours proposés : ceux déjà utilisés par la fournée, plus deux
   // d'anticipation — une sous-recette demande souvent d'attaquer plus tôt que
   // la recette.
-  const dayOptions = useMemo(() => {
-    const used = batch.batch_steps.flatMap((s) => [Math.max(0, s.day_offset || 0), Math.max(0, s.base_day_offset ?? 0)]);
-    const max = Math.max(0, ...used) + 2;
-    return Array.from({ length: max + 1 }, (_, i) => i);
-  }, [batch.batch_steps]);
+  const dayOptions = useMemo(
+    () => joursProposes(batch.batch_steps, placements.map((p) => p.suggested)),
+    [batch.batch_steps, placements],
+  );
 
   const dayText = (offset: number) => (batch.planned_date ? batchDayLabel(offset, batch.planned_date) : dayLabel(offset));
 
