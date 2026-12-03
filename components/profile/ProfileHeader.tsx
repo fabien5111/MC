@@ -7,6 +7,7 @@
 import { AGE_AFFICHAGE_MIN, DEVISE_MAX, VILLE_MAX, erreurNaissance, nettoyerDevise, nettoyerVille } from '@/lib/profil-identite';
 import type { IdentiteProprietaire } from '@/lib/profil-identite-data';
 import { useEffect, useRef, useState } from 'react';
+import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImageSlot } from '@/components/ImageSlot';
@@ -350,6 +351,8 @@ function ProfileEditor({
   const [naissance, setNaissance] = useState(initialIdentite.naissance);
   const [busy, setBusy] = useState(false);
   const [enregistre, setEnregistre] = useState(false);
+  // Hauteur de la bio recalculée quand la largeur de la fenêtre change.
+  useAutoGrowOnResize();
   const IN = 'border border-outline-variant rounded px-3 py-2 font-body-md text-sm';
   const LBL = 'font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant';
 
@@ -588,11 +591,15 @@ function ProfileEditor({
           <label className="flex flex-col gap-1">
             <span className={LBL}>Bio</span>
             <textarea
+              ref={autoGrow}
               rows={3}
-              className={IN}
+              className={`${IN} resize-none overflow-hidden`}
               placeholder="Quelques mots sur vous…"
               value={bio}
-              onChange={(e) => setBio(e.target.value)}
+              onChange={(e) => {
+                setBio(e.target.value);
+                autoGrow(e.target);
+              }}
             />
           </label>
           {PROFILE_LINKS.map((l) => (
