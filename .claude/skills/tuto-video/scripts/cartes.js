@@ -10,13 +10,14 @@ const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const out = p
 const POLICES = path.resolve(__dirname, '../../../../app/fonts');
 const b64 = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(POLICES, f)).toString('base64');
 const FOND = spec.fond ? 'data:image/' + path.extname(spec.fond).slice(1) + ';base64,' + fs.readFileSync(spec.fond).toString('base64') : '';
+const V = spec.format === '9x16'; const [CW, CH] = V ? [1080, 1920] : [1920, 1080];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const css = `
 @font-face{font-family:PF;src:url(${b64('playfair-display-latin.woff2')});font-weight:400 900}
 @font-face{font-family:WS;src:url(${b64('work-sans-latin.woff2')});font-weight:100 900}
 @font-face{font-family:PA;src:url(${b64('parisienne-latin.woff2')})}
 *{box-sizing:border-box;margin:0}
-body{width:1920px;height:1080px;color:#300a12;font-family:WS,sans-serif;position:relative;overflow:hidden}
+body{width:${CW}px;height:${CH}px;color:#300a12;font-family:WS,sans-serif;position:relative;overflow:hidden}
 .garde{background:#f9dde0 url(${FOND}) center/cover no-repeat}.chap{background:#fff8f7}
 .t{position:absolute;left:110px;top:64px;width:980px}
 .kicker{font-size:26px;letter-spacing:.26em;text-transform:uppercase;color:#7b5056;margin-bottom:18px}
@@ -30,10 +31,12 @@ li:before{content:"";display:inline-block;width:16px;height:16px;border-radius:5
 .main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 160px}
 .num{font-family:PF;font-size:150px;color:#ffc6ce;line-height:1.25;margin-bottom:34px;-webkit-text-stroke:3px #4a1e26}
 .main .kicker{font-size:32px;margin-bottom:30px}.main h1{font-size:112px;max-width:1500px}.main .rule{width:140px;margin:46px auto 0;opacity:1;background:#ffc6ce}
-`;
+`+(V?`
+.garde{background-size:auto 1920px;background-position:23% 100%}.t{left:80px;top:150px;width:920px}h1{font-size:68px}h2{font-size:42px}ul{font-size:34px}.kicker{font-size:24px}.main{padding:0 90px}.main h1{font-size:92px;max-width:900px}.num{font-size:170px}.logo{left:60px}
+`:'');
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: 1920, height: 1080 } });
+  const br = await chromium.launch(); const p = await br.newPage({ viewport: { width: CW, height: CH } });
   for (const c of spec.cartes) {
     const html = c.type === 'garde'
       ? `<body class="garde"><div class="t"><div class="kicker">${esc(c.kicker)}</div><h1>${esc(c.titre)}</h1><div class="rule"></div><h2>${esc(c.sous_titre || '')}</h2><div class="dans">Dans cette partie</div><ul>${(c.points || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div></body>`
