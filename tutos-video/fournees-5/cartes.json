@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde5", "type": "garde", "kicker": "Partie 5 sur 10", "titre": "Les fournées", "sous_titre": "Organiser sa fournée", "points": ["Changer le jour d'une étape", "Une étape déjà réalisée", "Préparer ses courses"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Changer le jour d'une étape" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Une étape déjà réalisée" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Préparer ses courses" } ] }

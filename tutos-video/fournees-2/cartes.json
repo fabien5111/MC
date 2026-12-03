@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde2", "type": "garde", "kicker": "Partie 2 sur 10", "titre": "Les fournées", "sous_titre": "Préparer : notes et ajustement", "points": ["L'écran Préparer", "Vos notes", "Modifier l'ajustement"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "L'écran Préparer" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Vos notes" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Modifier l'ajustement" } ] }

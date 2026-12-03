@@ -1,0 +1,149 @@
+{
+ "sortie": "../videos/fournees-3-ingredients-gestes-vue1280.mp4",
+ "jingle": "../assets/jingle.mp4",
+ "lead": 0.3,
+ "pause": 0.5,
+ "queue": 0.9,
+ "audio": {
+  "dossiers": [
+   "seg"
+  ]
+ },
+ "morceaux": [
+  {
+   "nom": "garde3",
+   "type": "carte",
+   "image": "cards/garde3.png",
+   "sequence": [
+    "q01"
+   ]
+  },
+  {
+   "nom": "c1",
+   "type": "carte",
+   "image": "cards/chap1.png",
+   "sequence": [
+    "q02"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "IA",
+   "type": "clip",
+   "fichier": "clips_1280/IA.mp4",
+   "sequence": [
+    "q03"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "IB",
+   "type": "clip",
+   "fichier": "clips_1280/IB.mp4",
+   "sequence": [
+    "q04",
+    "q05"
+   ],
+   "queue": 1.8
+  },
+  {
+   "nom": "IC",
+   "type": "clip",
+   "fichier": "clips_1280/IC.mp4",
+   "sequence": [
+    "q06"
+   ],
+   "queue": 3.2
+  },
+  {
+   "nom": "c2",
+   "type": "carte",
+   "image": "cards/chap2.png",
+   "sequence": [
+    "q07"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "ID",
+   "type": "clip",
+   "fichier": "clips_1280/ID.mp4",
+   "sequence": [
+    "q08"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "IE",
+   "type": "clip",
+   "fichier": "clips_1280/IE.mp4",
+   "sequence": [
+    "q09"
+   ],
+   "queue": 1.8
+  },
+  {
+   "nom": "IF",
+   "type": "clip",
+   "fichier": "clips_1280/IF.mp4",
+   "sequence": [
+    "q10"
+   ],
+   "queue": 1.8
+  },
+  {
+   "nom": "IG",
+   "type": "clip",
+   "fichier": "clips_1280/IG.mp4",
+   "sequence": [
+    "q11"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c3",
+   "type": "carte",
+   "image": "cards/chap3.png",
+   "sequence": [
+    "q12"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "IH",
+   "type": "clip",
+   "fichier": "clips_1280/IH.mp4",
+   "sequence": [
+    "q13"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "II",
+   "type": "clip",
+   "fichier": "clips_1280/II.mp4",
+   "sequence": [
+    "q14"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "IJ",
+   "type": "clip",
+   "fichier": "clips_1280/IJ.mp4",
+   "sequence": [
+    "q15"
+   ],
+   "queue": 3.5
+  },
+  {
+   "nom": "IK",
+   "type": "clip",
+   "fichier": "clips_1280/IK.mp4",
+   "sequence": [
+    "q16"
+   ],
+   "queue": 2.0
+  }
+ ]
+}

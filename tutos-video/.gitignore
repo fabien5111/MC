@@ -7,3 +7,11 @@ partie-*/vid/
 partie-*/state.json
 partie-*/copie-id.txt
 partie-*/fournee-new.txt
+# Fichiers régénérables du montage (voir .claude/skills/tuto-video)
+fournees-*/seg/*.wav
+fournees-*/cards/
+fournees-*/pieces/
+fournees-*/principal_*
+fournees-*/clips_zoom/
+fournees-*/*.log
+fournees-*/clips_1280/

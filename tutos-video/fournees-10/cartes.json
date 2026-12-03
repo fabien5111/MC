@@ -1,0 +1,7 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde10", "type": "garde", "kicker": "Partie 10 sur 10", "titre": "Les fournées", "sous_titre": "Après la fournée", "points": ["Retrouver vos fournées", "Relire vos retours", "Refaire une fournée", "Illustrer votre recette"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Retrouver vos fournées" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Relire vos retours" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Refaire une fournée" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "Illustrer votre recette" } ] }

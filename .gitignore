@@ -17,3 +17,8 @@ next-env.d.ts
 # artefacts de test manuel du script Python de réconciliation (§ 7.8)
 __pycache__/
 *.pyc
+
+# Tutos vidéo : session du compte de démonstration et rushes bruts
+tutos-video/**/state.json
+tutos-video/**/vid/
+tutos-video/**/pieces/

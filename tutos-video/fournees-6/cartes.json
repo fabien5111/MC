@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Les fournées",
+  "cartes": [
+    { "nom": "garde6", "type": "garde", "kicker": "Partie 6 sur 10", "titre": "Les fournées", "sous_titre": "Le planning", "points": ["Voir ses fournées jour par jour", "Réorganiser ses journées", "Passer à l'action"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Voir ses fournées jour par jour" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Réorganiser ses journées" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Passer à l'action" } ] }
