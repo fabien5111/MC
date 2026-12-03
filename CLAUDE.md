@@ -3545,7 +3545,7 @@ pur et testé).
 
 | Rubrique | Route | Blocs |
 |---|---|---|
-| Profil | `/reglages/profil` | `ProfileHeader` |
+| Profil | `/reglages/profil` | `ProfileHeader` + formulaire de profil en ligne |
 | Connexion et sécurité | `/reglages/securite` | e-mail, mot de passe |
 | Forfait et crédits IA | `/reglages/forfait` | `UsageCard`, historique des crédits |
 | Notifications | `/reglages/notifications` | grille cloche / e-mail / téléphone |
@@ -3570,6 +3570,7 @@ pur et testé).
   (pied des e-mails `CHEMIN_PREFERENCES`, retour Stripe, notifications d'abonnement
   et de mot de passe) pointent directement vers la rubrique. Le gabarit GoTrue
   de changement d'adresse vise toujours `/reglages` (modèle externe).
+- **Le formulaire de profil est affiché dans la page** (`ProfileHeader`, prop `editeurEnLigne`, 03/12/2026) : pseudo, devise, ville, date de naissance, bio et liens sous l'en-tête, sans le bouton « Modifier le profil » ni la fenêtre (qui reste l'éditeur partout où la prop est absente). La bio et les icônes de liens de l'en-tête, redondantes, sont masquées ; le formulaire reste ouvert après l'enregistrement (« Profil enregistré. », pas d'« Annuler »). Masqué en lecture seule (« en tant que »). Mêmes règles qu'avant (`/api/pseudo/choisir`, délai de 60 jours).
 - **Recherche « Chercher un réglage »** (2 lettres minimum, casse et accents
   ignorés, `chercherReglages`) : un résultat mène à la rubrique ET au bloc
   (`#ancre`, `SettingsCard id`). **Tout bloc ajouté doit entrer dans

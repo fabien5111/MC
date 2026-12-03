@@ -38,6 +38,7 @@ export function ProfileHeader({
   followCounts,
   prochainChangementPseudo,
   identite,
+  editeurEnLigne = false,
 }: {
   userId: string;
   profile: Profile | null;
@@ -54,6 +55,11 @@ export function ProfileHeader({
   prochainChangementPseudo: string | null;
   // Devise, ville et date de naissance (facultatives), lues à part par le serveur.
   identite: IdentiteProprietaire;
+  // Réglages du compte : le formulaire de profil est affiché sous l'en-tête, à
+  // la place du bouton « Modifier le profil » et de la fenêtre qu'il ouvrait.
+  // La bio et les icônes de liens de l'en-tête, redondantes avec le formulaire,
+  // sont alors masquées.
+  editeurEnLigne?: boolean;
 }) {
   const router = useRouter();
   const dialog = useDialog();
@@ -162,7 +168,7 @@ export function ProfileHeader({
                 Administration
               </Link>
             )}
-            {!readOnly && (
+            {!readOnly && !editeurEnLigne && (
               <button
                 onClick={() => setEditorOpen(true)}
                 className="flex items-center gap-2 border border-primary text-primary px-6 py-3 rounded-lg font-label-md hover:bg-primary hover:text-white transition-all active:scale-95"
@@ -181,16 +187,18 @@ export function ProfileHeader({
           >
             Voir mon profil public →
           </Link>
-          <p
-            ref={bioRef}
-            className={`font-body-md text-on-surface-variant text-justify ${
-              bioExpanded ? '' : 'line-clamp-3'
-            }`}
-            style={{ clear: 'right' }}
-          >
-            {bio}
-          </p>
-          {showBioToggle && (
+          {!editeurEnLigne && (
+            <p
+              ref={bioRef}
+              className={`font-body-md text-on-surface-variant text-justify ${
+                bioExpanded ? '' : 'line-clamp-3'
+              }`}
+              style={{ clear: 'right' }}
+            >
+              {bio}
+            </p>
+          )}
+          {!editeurEnLigne && showBioToggle && (
             <button
               type="button"
               onClick={() => setBioExpanded((v) => !v)}
@@ -218,7 +226,7 @@ export function ProfileHeader({
             </span>
           </div>
         </div>
-        {shown.length > 0 && (
+        {!editeurEnLigne && shown.length > 0 && (
           <div className="flex gap-4">
             {shown.map((l) => (
               <a
@@ -242,8 +250,9 @@ export function ProfileHeader({
         )}
       </div>
 
-      {editorOpen && (
+      {(editorOpen || (editeurEnLigne && !readOnly)) && (
         <ProfileEditor
+          enLigne={editeurEnLigne}
           userId={userId}
           initialBio={bio}
           initialPseudo={profile?.full_name ?? ''}
@@ -317,6 +326,7 @@ function ProfileEditor({
   initialIdentite,
   onClose,
   onSaved,
+  enLigne = false,
 }: {
   userId: string;
   initialBio: string;
@@ -327,6 +337,9 @@ function ProfileEditor({
   initialIdentite: IdentiteProprietaire;
   onClose: () => void;
   onSaved: (bio: string, username: string, links: LinkValues) => void;
+  // Affiché dans la page (réglages) et non en fenêtre : pas de voile, pas
+  // d'« Annuler », et le formulaire reste ouvert après l'enregistrement.
+  enLigne?: boolean;
 }) {
   const dialog = useDialog();
   const [bio, setBio] = useState(initialBio);
@@ -336,6 +349,7 @@ function ProfileEditor({
   const [ville, setVille] = useState(initialIdentite.ville);
   const [naissance, setNaissance] = useState(initialIdentite.naissance);
   const [busy, setBusy] = useState(false);
+  const [enregistre, setEnregistre] = useState(false);
   const IN = 'border border-outline-variant rounded px-3 py-2 font-body-md text-sm';
   const LBL = 'font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant';
 
@@ -476,13 +490,15 @@ function ProfileEditor({
         return;
       }
     }
+    if (enLigne) {
+      setBusy(false);
+      setEnregistre(true);
+    }
     onSaved(bio.trim(), nouvelleAdresse, links);
   }
 
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-lg p-8 max-h-[90vh] overflow-y-auto">
+  const contenu = (
+    <>
         <h3 className="font-headline-md text-primary mb-6 text-titre-sous">Modifier le profil</h3>
         <div className="flex flex-col gap-5">
           <label className="flex flex-col gap-1">
@@ -601,14 +617,40 @@ function ProfileEditor({
           >
             {busy ? '…' : 'Enregistrer'}
           </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="border border-outline px-5 py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant"
-          >
-            Annuler
-          </button>
+          {enLigne ? (
+            enregistre && (
+              <span role="status" className="self-center font-body-md text-sm text-secondary">
+                Profil enregistré.
+              </span>
+            )
+          ) : (
+            <button
+              type="button"
+              onClick={onClose}
+              className="border border-outline px-5 py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant"
+            >
+              Annuler
+            </button>
+          )}
         </div>
+    </>
+  );
+
+  if (enLigne) {
+    return (
+      <div
+        className="mt-8 border-t border-outline-variant/30 px-8 pt-8 max-w-2xl"
+        onChange={() => setEnregistre(false)}
+      >
+        {contenu}
+      </div>
+    );
+  }
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-lg p-8 max-h-[90vh] overflow-y-auto">
+        {contenu}
       </div>
     </div>
   );

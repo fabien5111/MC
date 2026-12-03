@@ -44,6 +44,7 @@ export default async function ReglagesProfilPage({
         followCounts={followCounts}
         prochainChangementPseudo={echeancePseudo?.toISOString() ?? null}
         identite={identite}
+        editeurEnLigne
       />
     </>
   );
