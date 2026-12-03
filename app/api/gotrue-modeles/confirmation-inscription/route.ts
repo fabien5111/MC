@@ -10,6 +10,6 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const sig = await signatureEmail();
-  const html = modeleGoTrue('confirmation-inscription', { urlSite: siteUrl(), photoSignature: sig.photo, lienSignature: sig.lien });
+  const html = modeleGoTrue('confirmation-inscription', { urlSite: siteUrl(), photoSignature: sig.photo, lienSignature: sig.lien, reseaux: sig.reseaux, tutos: sig.tutos });
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }

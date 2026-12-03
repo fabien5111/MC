@@ -33,7 +33,8 @@
 import nodemailer from 'nodemailer';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { siteUrl } from '@/lib/site-url';
-import { CLE_LIEN_SIGNATURE, CLE_PHOTO_SIGNATURE, habillerEmail, lienSignatureValide, type PiedEmail } from '@/lib/email-gabarit';
+import { CLE_LIEN_SIGNATURE, CLE_PHOTO_SIGNATURE, habillerEmail, lienSignatureValide, type PiedEmail, type ReseauSignature } from '@/lib/email-gabarit';
+import { liensAffichables, type LienSocial } from '@/lib/social-links';
 
 export class MissingSmtpConfigError extends Error {
   constructor() {
@@ -77,13 +78,13 @@ export type EmailAEnvoyer = {
 // d'affilée). Une lecture impossible vaut « pas de photo » : jamais un e-mail
 // bloqué pour ça.
 const DUREE_CACHE_PHOTO_MS = 5 * 60_000;
-export type SignatureEmail = { photo: string | null; lien: string | null };
+export type SignatureEmail = { photo: string | null; lien: string | null; reseaux: ReseauSignature[]; tutos: boolean };
 const cachePhoto = globalThis as typeof globalThis & { __mcSignatureEmail?: SignatureEmail & { jusqua: number } };
 
 export async function signatureEmail(): Promise<SignatureEmail> {
   const c = cachePhoto.__mcSignatureEmail;
-  if (c && c.jusqua > Date.now()) return { photo: c.photo, lien: c.lien };
-  let signature: SignatureEmail = { photo: null, lien: null };
+  if (c && c.jusqua > Date.now()) return { photo: c.photo, lien: c.lien, reseaux: c.reseaux, tutos: c.tutos };
+  let signature: SignatureEmail = { photo: null, lien: null, reseaux: [], tutos: false };
   try {
     const { data } = await createAdminClient()
       .from('site_settings' as never)
@@ -94,9 +95,27 @@ export async function signatureEmail(): Promise<SignatureEmail> {
     signature = {
       photo: typeof photo === 'string' && /^https:\/\//.test(photo) ? photo : null,
       lien: lienSignatureValide(valeur(CLE_LIEN_SIGNATURE)),
+      reseaux: [],
+      tutos: false,
     };
+    // Réseaux sociaux (JEP-15) et tutos vidéo (JEP-439) : mêmes règles que le site
+    // (`liensAffichables`, vidéo `visible`). Chaque lecture est indépendante : une
+    // table absente ou en échec retire seulement son bloc de la signature.
+    const admin = createAdminClient();
+    try {
+      const { data: res } = await admin.from('social_links' as never).select('network, url, is_visible');
+      signature.reseaux = liensAffichables((res ?? []) as unknown as LienSocial[]);
+    } catch {
+      /* pas de réseaux */
+    }
+    try {
+      const { data: videos } = await admin.from('tutos' as never).select('id').eq('visible', true).limit(1);
+      signature.tutos = ((videos ?? []) as unknown[]).length > 0;
+    } catch {
+      /* pas d'encart tutos */
+    }
   } catch {
-    signature = { photo: null, lien: null };
+    signature = { photo: null, lien: null, reseaux: [], tutos: false };
   }
   cachePhoto.__mcSignatureEmail = { ...signature, jusqua: Date.now() + DUREE_CACHE_PHOTO_MS };
   return signature;
@@ -114,6 +133,8 @@ export async function sendEmail({ to, subject, text, html, pied, replyTo, header
     urlSite: siteUrl(),
     photoSignature: signature.photo,
     lienSignature: signature.lien,
+    reseaux: signature.reseaux,
+    tutos: signature.tutos,
   });
 
   const transport = nodemailer.createTransport({
