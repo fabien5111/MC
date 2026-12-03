@@ -28,7 +28,7 @@ export function FollowingCard({ userId, following }: { userId: string; following
   }
 
   return (
-    <SettingsCard icon="how_to_reg" title="Mes abonnements" count={items.length}>
+    <SettingsCard icon="how_to_reg" title="Mes abonnements" count={items.length} id="abonnements">
       <LoadingOverlay visible={busy} label="Mise à jour…" />
       {items.length === 0 ? (
         <p className="font-body-md text-sm text-on-surface-variant italic">Vous ne suivez encore aucun pâtissier.</p>

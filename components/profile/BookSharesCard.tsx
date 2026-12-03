@@ -31,7 +31,7 @@ export function BookSharesCard({ ownerId, given }: { ownerId: string; given: Boo
   }
 
   return (
-    <SettingsCard icon="menu_book" title="Partages de mon carnet" count={items.length}>
+    <SettingsCard icon="menu_book" title="Partages de mon carnet" count={items.length} id="partages-carnet">
       <LoadingOverlay visible={busy} label="Mise à jour…" />
       {items.length === 0 ? (
         <p className="font-body-md text-sm text-on-surface-variant italic">Votre carnet n&apos;est partagé avec personne.</p>

@@ -37,7 +37,7 @@ export async function POST() {
     const atteints = await envoyerPush(
       createAdminClient(),
       user.id,
-      composerMessagePush('Je pâtisse !', 'Les notifications arrivent bien sur cet appareil.', '/reglages#notifications'),
+      composerMessagePush('Je pâtisse !', 'Les notifications arrivent bien sur cet appareil.', '/reglages/notifications'),
       // Priorité haute : l'essai se fait le téléphone à la main, il ne doit pas
       // attendre la fenêtre de maintenance de l'économie d'énergie.
       { urgence: 'high' },

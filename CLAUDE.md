@@ -3538,10 +3538,49 @@ projet Supabase/Jira réel : **`docs/contact-jira.md`**.
 ## Réglages du compte
 
 `/reglages` (l'atelier — ce qu'on règle pour soi, distinct de la vitrine
-`/u/[handle]`) porte, sous `ProfileHeader` et `PasswordChangeCard` : trois
-blocs repliables (`SettingsCard`, replié par défaut, compte affiché dans
-l'en-tête), un par relation révocable côté propriétaire — jamais ouverts par
-défaut, pour ne pas payer le coût visuel d'un bloc vide à chaque visite.
+`/u/[handle]`) est découpé en **sept rubriques**, chacune sa route, avec un
+**menu latéral** (03/12/2026, sans ticket ; maquettes A + recherche C).
+Déclaration unique : `lib/reglages-rubriques.ts` (`RUBRIQUES`, `REGLAGES_INDEX`,
+pur et testé).
+
+| Rubrique | Route | Blocs |
+|---|---|---|
+| Profil | `/reglages/profil` | `ProfileHeader` |
+| Connexion et sécurité | `/reglages/securite` | e-mail, mot de passe |
+| Forfait et crédits IA | `/reglages/forfait` | `UsageCard`, historique des crédits |
+| Notifications | `/reglages/notifications` | grille cloche / e-mail / téléphone |
+| Partages et abonnements | `/reglages/partages` | suivis, partages de carnet, de recettes |
+| Mes demandes | `/reglages/demandes` | demandes de contact (fiche : `/reglages/mes-demandes/[reference]`) |
+| Mes données | `/reglages/donnees` | export, suppression du compte |
+
+- **Le layout (`app/reglages/layout.tsx`) ne lit rien** : en-tête, menu
+  (`ReglagesShell`, `MenuReglages`) et pied de page y sont posés une fois ;
+  chaque page garde son `requireUser` et ne lit **que ses propres données**
+  (la page unique en lisait onze). Le profil applicatif partagé par Profil et
+  Mes données vient de `chargerProfilReglages` (`lib/reglages-data.ts`).
+- **Dès 1 024 px** : menu latéral collant à gauche. **En dessous** : `/reglages`
+  est la liste des rubriques (titre + description), chaque rubrique ouverte
+  porte un lien « ‹ Réglages ». La liste est masquée sur grand écran et
+  `AllerALaRubrique` renvoie alors vers Profil (le serveur ne connaît pas la
+  largeur : un bref passage à vide est possible).
+- **Anciennes adresses** : un fragment n'atteint pas le serveur, donc
+  `/reglages#notifications` (e-mails déjà envoyés) est redirigé dans le
+  navigateur (`adresseDepuisAncienneAncre`) ; `?abonnement=confirme` est
+  redirigé par le serveur vers `/reglages/forfait`. Les liens émis par le code
+  (pied des e-mails `CHEMIN_PREFERENCES`, retour Stripe, notifications d'abonnement
+  et de mot de passe) pointent directement vers la rubrique. Le gabarit GoTrue
+  de changement d'adresse vise toujours `/reglages` (modèle externe).
+- **Recherche « Chercher un réglage »** (2 lettres minimum, casse et accents
+  ignorés, `chercherReglages`) : un résultat mène à la rubrique ET au bloc
+  (`#ancre`, `SettingsCard id`). **Tout bloc ajouté doit entrer dans
+  `REGLAGES_INDEX`** ; le test vérifie que chaque ancre existe dans
+  `components/profile`. Mots-clés (`mots`) pour les termes absents du libellé.
+- **`SettingsCard` est désormais ouvert par défaut** (la rubrique est déjà un
+  choix), toujours repliable ; il suit `hashchange` pour amener au bloc.
+- Pas de badge de compte dans le menu : cela coûterait une lecture par page.
+
+Chaque rubrique rend les blocs suivants, un par relation révocable côté
+propriétaire pour les partages :
 
 - **`FollowingCard`** (« Mes abonnements ») : pâtissiers suivis
   (`lib/follows.ts` `getFollowing`), retrait via `follows` delete.

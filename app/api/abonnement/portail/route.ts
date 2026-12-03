@@ -58,7 +58,7 @@ export async function POST(req: Request) {
     // à dédupliquer (elle ne fait qu'ouvrir une page), une clé fraîche par
     // clic est donc plus simple qu'une fenêtre à calibrer pour rien.
     idempotencyKey: crypto.randomUUID(),
-    corps: { customer: customerId, return_url: `${origine}/reglages` },
+    corps: { customer: customerId, return_url: `${origine}/reglages/forfait` },
   });
 
   if (!resultat.ok || !resultat.data.url) {

@@ -210,7 +210,7 @@ async function notifierEchecPaiement(objet: unknown): Promise<void> {
   await notifier(admin, {
     userId,
     evenement: 'PAYMENT_FAILED',
-    donnees: { titre: titre, detail: corps, lien: '/reglages' },
+    donnees: { titre: titre, detail: corps, lien: '/reglages/forfait' },
     emailPrecompose: profil?.email
       ? { sujet: titre, texte: emailEchecPaiement({ corps, urlSite: siteUrl(), urlPortail: urlConnexionPortail() }) }
       : undefined,
@@ -261,7 +261,7 @@ async function notifierAbonnementConfirme(
   await notifier(admin, {
     userId,
     evenement: 'SUBSCRIPTION_CONFIRMED',
-    donnees: { titre, detail: corps, lien: '/reglages' },
+    donnees: { titre, detail: corps, lien: '/reglages/forfait' },
     emailPrecompose: profil?.email
       ? { sujet, texte }
       : undefined,

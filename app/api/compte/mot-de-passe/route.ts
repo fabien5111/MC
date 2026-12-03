@@ -31,7 +31,7 @@ export async function POST() {
   await notifier(createAdminClient(), {
     userId: user.id,
     evenement: 'mot_de_passe_change',
-    donnees: { titre: 'Votre mot de passe a été modifié', detail: corps, lien: '/reglages' },
+    donnees: { titre: 'Votre mot de passe a été modifié', detail: corps, lien: '/reglages/securite' },
     cleDedoublonnage: `mot_de_passe:${user.id}:${heure}`,
     emailPrecompose: user.email
       ? {

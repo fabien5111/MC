@@ -75,7 +75,7 @@ async function envoyerConfirmationResiliation(
         detail: finPeriode
           ? `Votre abonnement ${planLabel} prendra fin le ${formatDate(finPeriode)}. Vous gardez vos droits jusque-là.`
           : `Votre abonnement ${planLabel} ne sera pas renouvelé.`,
-        lien: '/reglages',
+        lien: '/reglages/forfait',
       },
       emailPrecompose: email
         ? { sujet, texte, replyTo: process.env.EMAIL_REPLY_TO || undefined }

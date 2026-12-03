@@ -737,7 +737,7 @@ function BoutonPlan({
     // forfait », seul endroit qui connaît déjà l'abonnement en détail.
     if (plan.isDefault) {
       return (
-        <Link href="/reglages" className={`block whitespace-nowrap px-2 text-center ${clsSecondaire}`}>
+        <Link href="/reglages/forfait" className={`block whitespace-nowrap px-2 text-center ${clsSecondaire}`}>
           Annuler mon essai
         </Link>
       );

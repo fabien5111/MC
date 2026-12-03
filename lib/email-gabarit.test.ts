@@ -11,14 +11,14 @@ describe('habillerEmail', () => {
     const m = habillerEmail({ texte: 'Bonjour,\n\nCorps.', pied: 'preferences', urlSite: URL_SITE });
     expect(m.html).toContain('Je pâtisse !</a>');
     expect(m.html).toContain(SIGNATURE_EMAIL);
-    expect(m.html).toContain(`${URL_SITE}/reglages#notifications`);
+    expect(m.html).toContain(`${URL_SITE}/reglages/notifications`);
     expect(m.texte).toContain(SIGNATURE_EMAIL);
     expect(m.texte).toContain('Gérer mes préférences');
   });
   it('pied obligatoire : aucun lien de préférences', () => {
     const m = habillerEmail({ texte: 'Corps.', pied: 'obligatoire', urlSite: URL_SITE });
     expect(m.html).toContain('Message obligatoire');
-    expect(m.html).not.toContain('/reglages#notifications');
+    expect(m.html).not.toContain('/reglages/notifications');
   });
   it('photo de signature seulement si posée (JEP-378)', () => {
     const sans = habillerEmail({ texte: 'x', pied: 'interne', urlSite: URL_SITE });

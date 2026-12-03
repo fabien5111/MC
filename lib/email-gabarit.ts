@@ -22,7 +22,7 @@
 export type PiedEmail = 'preferences' | 'obligatoire' | 'interne';
 
 /** Où le membre règle ses e-mails : cible du lien du pied « préférences ». */
-export const CHEMIN_PREFERENCES = '/reglages#notifications';
+export const CHEMIN_PREFERENCES = '/reglages/notifications';
 
 export const SIGNATURE_EMAIL = 'L’équipe de Je pâtisse !';
 
