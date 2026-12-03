@@ -76,6 +76,20 @@ const CONTENUS: Record<ModeleGoTrue, { texte: string; html: (lien: string, o: Op
   },
 };
 
+/**
+ * Corps seul d'un modèle (sans en-tête, signature ni pied), avec un `lien`
+ * choisi par l'appelant à la place des variables Go de GoTrue : c'est ce que
+ * l'outil « Test e-mail » du back-office envoie, en passant par `sendEmail`
+ * (qui pose le gabarit). `texte` sert d'objet.
+ */
+export function corpsModeleGoTrue(
+  modele: ModeleGoTrue,
+  opts: { urlSite: string; lien: string; tutos?: boolean },
+): { objet: string; html: string } {
+  const c = CONTENUS[modele];
+  return { objet: c.texte, html: c.html(opts.lien, { urlSite: opts.urlSite, tutos: opts.tutos ?? false }) };
+}
+
 /** Page HTML complète du modèle, à servir telle quelle à GoTrue. */
 export function modeleGoTrue(
   modele: ModeleGoTrue,
