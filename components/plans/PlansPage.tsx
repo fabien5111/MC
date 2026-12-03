@@ -587,8 +587,11 @@ function FragmentSection({
   return (
     <>
       <tr className="bg-surface-container">
-        <td colSpan={plans.length + 1} className="p-3 font-label-md text-[14px] text-primary">
-          {section}
+        {/* Le tableau défile horizontalement sous 720 px : sans `sticky`, le titre de
+            rubrique défilait avec lui et n'en montrait plus que la fin. Le fond reste
+            sur toute la largeur ; le texte reste collé à gauche, dans la largeur visible. */}
+        <td colSpan={plans.length + 1} className="p-0 font-label-md text-[14px] text-primary">
+          <span className="sticky left-0 block w-[calc(100vw-2rem)] max-w-full p-3 sm:w-auto">{section}</span>
         </td>
       </tr>
       {[...features]
