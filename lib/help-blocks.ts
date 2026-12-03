@@ -163,6 +163,7 @@ export const HELP_BLOCKS: HelpBlockDef[] = [
   { key: 'importer.photos', title: 'Importer depuis des photos', page: 'importer', adminLabel: "Onglet « Photos », avant la zone de dépôt" },
   { key: 'courses.listes', title: 'Mes listes de courses', page: 'courses', adminLabel: "/en-cuisine, à côté du titre « Listes de courses »" },
   { key: 'courses.fusion', title: 'Comment les articles se regroupent', page: 'courses', adminLabel: "/courses/[id], en tête de la liste" },
+  { key: 'courses.a_racheter', title: 'La liste « À racheter »', page: 'courses', adminLabel: "/courses/[id] de la liste « À racheter », à côté du titre (remplace « Comment les articles se regroupent »)" },
   { key: 'courses.ajout', title: 'Ajouter un article à la main', page: 'courses', adminLabel: "Avant le formulaire d'ajout à la main" },
   { key: 'carnet.portees', title: "S'y retrouver dans son carnet", page: 'carnet', adminLabel: "/carnet, sous la ligne des portées" },
   { key: 'carnet.cap', title: 'Préparer son carnet CAP', page: 'carnet', adminLabel: "Portée « Carnet CAP », avant le bandeau d'information" },
