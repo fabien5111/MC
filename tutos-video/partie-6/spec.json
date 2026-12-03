@@ -1,0 +1,15 @@
+{ "sortie": "../videos/partie6-verifier.mp4", "jingle": "../assets/jingle.mp4",
+  "lead": 0.3, "pause": 0.5, "queue": 0.9, "audio": { "dossiers": ["seg"] },
+  "morceaux": [
+    { "nom": "garde6", "type": "carte", "image": "cards/garde6.png", "sequence": ["p01"] },
+    { "nom": "c1", "type": "carte", "image": "cards/chap1.png", "sequence": ["p02"], "queue": 0.6 },
+    { "nom": "Cplan", "type": "clip", "fichier": "clips/Cplan.mp4", "sequence": ["p03"], "queue": 1.5 },
+    { "nom": "c2", "type": "carte", "image": "cards/chap2.png", "sequence": ["p04"], "queue": 0.6 },
+    { "nom": "Cdiff", "type": "clip", "fichier": "clips/Cdiff.mp4", "sequence": ["p05", "p06", "p07"], "queue": 1.5 },
+    { "nom": "c3", "type": "carte", "image": "cards/chap3.png", "sequence": ["p08"], "queue": 0.6 },
+    { "nom": "Crecap", "type": "clip", "fichier": "clips/Crecap.mp4", "sequence": ["p09", "p10"], "queue": 1.5 },
+    { "nom": "Crename", "type": "clip", "fichier": "clips/Crename.mp4", "sequence": ["p11"], "queue": 2.0 },
+    { "nom": "Ctotal", "type": "clip", "fichier": "clips/Ctotal.mp4", "sequence": ["p12"], "queue": 2.0 },
+    { "nom": "c4", "type": "carte", "image": "cards/chap4.png", "sequence": ["p13"], "queue": 0.6 },
+    { "nom": "Csave", "type": "clip", "fichier": "clips/Csave.mp4", "sequence": ["p14"], "queue": 1.2 },
+    { "nom": "Cend", "type": "clip", "fichier": "clips/Cend.mp4", "sequence": ["p15"], "queue": 1.5 } ] }

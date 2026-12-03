@@ -1,0 +1,33 @@
+# Fichiers régénérés par produire.sh ou propres à une session
+partie-*/seg/*.wav
+partie-*/cards/
+partie-*/pieces/
+partie-*/principal_*.mp4
+partie-*/vid/
+partie-*/state.json
+partie-*/copie-id.txt
+partie-*/fournee-new.txt
+import-commun/state.json
+/sources/
+import-*/seg/
+import-*/voix.mp3
+import-*/state.json
+import-*/cards/
+import-*/pieces/
+import-*/principal_*.mp4
+import-*/vid/
+import-*/copie-id.txt
+import-*/voix*.mp3
+import-*/segA/
+import-*/segB/
+relecture-id.txt
+
+# Vidéos finales : produites par produire.sh / monter.py, livrées par téléchargement, jamais versionnées
+videos/
+
+# Versions avec zooms (voir .claude/skills/tuto-video, étape 6 bis) : régénérables
+partie-*/clips_zoom/
+import-*/clips_zoom/
+partie-*/montage-zoom.log
+import-*/montage-zoom.log
+partie-*/seg/*.wav

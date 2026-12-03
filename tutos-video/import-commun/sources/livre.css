@@ -1,0 +1,18 @@
+@font-face{font-family:Playfair;src:url('file:///home/user/MC/app/fonts/playfair-display-latin.woff2')}
+@font-face{font-family:WorkSans;src:url('file:///home/user/MC/app/fonts/work-sans-latin.woff2')}
+html,body{margin:0}
+.page{width:1240px;height:1754px;box-sizing:border-box;padding:110px 105px 90px;background:#fbf7ee;color:#2b2420;font-family:'FreeSerif','Liberation Serif',serif;font-size:27px;line-height:1.42;position:relative}
+.rubrique{font-family:WorkSans;letter-spacing:.32em;font-size:17px;text-transform:uppercase;color:#a0522d;border-bottom:1px solid #c9b8a0;padding-bottom:14px;margin-bottom:46px;display:flex;justify-content:space-between}
+h1{font-family:Playfair;font-weight:700;font-size:74px;line-height:1.05;margin:0 0 22px;color:#3a2a20}
+.chapo{font-style:italic;font-size:29px;color:#5a4a3e;margin:0 0 30px;max-width:900px}
+.infos{display:flex;gap:46px;font-family:WorkSans;font-size:18px;text-transform:uppercase;letter-spacing:.12em;color:#6b5a4c;border-top:1px solid #c9b8a0;border-bottom:1px solid #c9b8a0;padding:16px 0;margin-bottom:44px}
+.infos b{display:block;font-family:'FreeSerif',serif;text-transform:none;letter-spacing:0;font-size:26px;color:#2b2420;font-weight:normal}
+.cols{display:grid;grid-template-columns:340px 1fr;gap:60px}
+.ingr{background:#f1e9da;padding:30px 30px 20px;border-radius:4px;align-self:start}
+.ingr h3{font-family:WorkSans;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:#a0522d;margin:0 0 10px}
+.ingr ul{list-style:none;padding:0;margin:0 0 26px;font-size:24px;line-height:1.5}
+h2{font-family:Playfair;font-weight:700;font-size:38px;color:#7a2e2e;margin:0 0 14px}
+.methode p{margin:0 0 18px;text-align:justify;hyphens:auto}
+.num{font-family:Playfair;color:#a0522d;font-weight:700;margin-right:6px}
+.astuce{border-left:3px solid #a0522d;padding:6px 0 6px 22px;font-style:italic;color:#5a4a3e;margin:26px 0}
+.folio{position:absolute;bottom:55px;left:0;right:0;text-align:center;font-family:WorkSans;font-size:17px;letter-spacing:.2em;color:#8a7a6c}

@@ -1,0 +1,67 @@
+{
+ "garde5": {
+  "longueur": 11.22,
+  "decalages": {
+   "s01": 0.3
+  }
+ },
+ "c1": {
+  "longueur": 2.32,
+  "decalages": {
+   "s02": 0.3
+  }
+ },
+ "P1": {
+  "longueur": 33.12,
+  "decalages": {
+   "s03": 0.3,
+   "s04": 8.962,
+   "s05": 19.382,
+   "s06": 26.093
+  }
+ },
+ "c2": {
+  "longueur": 2.35,
+  "decalages": {
+   "s07": 0.3
+  }
+ },
+ "P2": {
+  "longueur": 11.94,
+  "decalages": {
+   "s08": 0.3
+  }
+ },
+ "c3": {
+  "longueur": 2.46,
+  "decalages": {
+   "s09": 0.3
+  }
+ },
+ "P3": {
+  "longueur": 14.29,
+  "decalages": {
+   "s10": 0.3,
+   "s11": 7.013
+  }
+ },
+ "c4": {
+  "longueur": 3.1,
+  "decalages": {
+   "s12": 0.3
+  }
+ },
+ "P4": {
+  "longueur": 16.78,
+  "decalages": {
+   "s13": 0.3,
+   "s14": 8.377
+  }
+ },
+ "P5": {
+  "longueur": 7.77,
+  "decalages": {
+   "s15": 0.3
+  }
+ }
+}

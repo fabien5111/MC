@@ -1,0 +1,7 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Création / modification d'une recette",
+  "cartes": [
+    { "nom": "garde3", "type": "garde", "kicker": "Partie 3 sur 8", "titre": "Création / modification d'une recette", "sous_titre": "Une étape bien écrite", "points": ["Le titre et les ingrédients", "La description et les sous-étapes", "Les temps et les ustensiles", "Les photos"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Le titre et les ingrédients" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "La description et les sous-étapes" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Les temps et les ustensiles" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "Les photos" } ] }

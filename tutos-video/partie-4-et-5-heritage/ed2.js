@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const c = await b.newContext({ viewport: { width: 1920, height: 1080 }, storageState: 'state.json' });
+  const p = await c.newPage();
+  await p.goto('https://dev.jepatisse.com/creer?id=087b7eb7-dc78-496f-ad20-052b89d8de18', { waitUntil: 'networkidle' });
+  await p.getByRole('button', { name: 'Refuser' }).click().catch(()=>{});
+  await p.waitForTimeout(1000);
+  await c.storageState({ path: 'state.json' });
+  await p.getByText('Tout replier').click().catch(()=>console.log('pas de Tout replier'));
+  await p.waitForTimeout(800);
+  const h = await p.locator('input[placeholder^="Titre de l\'étape"]').first();
+  await h.scrollIntoViewIfNeeded();
+  await p.screenshot({ path: 'ed-collapsed.png' });
+  const lab = await p.getByText(/À préparer le jour J/i).count();
+  console.log('champ jour visible (replié):', lab);
+  await p.getByText('Tout déplier').click().catch(()=>console.log('pas de Tout déplier'));
+  await p.waitForTimeout(800);
+  console.log('champ jour (déplié):', await p.getByText(/À préparer le jour J/i).count());
+  await p.getByText(/À préparer le jour J/i).first().scrollIntoViewIfNeeded();
+  await p.screenshot({ path: 'ed-open.png' });
+  await b.close();
+})();

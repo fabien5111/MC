@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+<defs><radialGradient id="bg" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="#f7f0e0"/><stop offset="1" stop-color="#dcc9a6"/></radialGradient>
+<radialGradient id="l" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff07a"/><stop offset=".7" stop-color="#f3c922"/><stop offset="1" stop-color="#d9a313"/></radialGradient>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fa43c"/><stop offset="1" stop-color="#3f7a24"/></linearGradient>
+<filter id="sh"><feDropShadow dx="8" dy="14" stdDeviation="10" flood-color="#5a3d1a" flood-opacity=".35"/></filter></defs>
+<rect width="900" height="560" fill="url(#bg)"/>
+<g filter="url(#sh)"><ellipse cx="330" cy="300" rx="190" ry="140" transform="rotate(-18 330 300)" fill="url(#l)"/><path d="M150,235 Q125,225 112,240 Q132,246 150,247 Z" fill="#d9a313"/><path d="M505,350 Q528,362 540,350 Q522,340 505,342 Z" fill="#d9a313"/>
+<ellipse cx="610" cy="330" rx="150" ry="118" transform="rotate(12 610 330)" fill="url(#l)"/><ellipse cx="610" cy="330" rx="108" ry="82" transform="rotate(12 610 330)" fill="#fff6a8" opacity=".9"/>
+<g stroke="#f3c922" stroke-width="5" opacity=".9"><line x1="610" y1="330" x2="610" y2="258"/><line x1="610" y1="330" x2="672" y2="292"/><line x1="610" y1="330" x2="680" y2="352"/><line x1="610" y1="330" x2="640" y2="402"/><line x1="610" y1="330" x2="572" y2="395"/><line x1="610" y1="330" x2="538" y2="354"/><line x1="610" y1="330" x2="548" y2="292"/></g>
+<path d="M700,160 Q780,110 840,160 Q790,215 715,200 Z" fill="url(#f)"/><path d="M705,185 Q775,160 830,160" stroke="#2f5d1a" stroke-width="3" fill="none"/></g></svg>
