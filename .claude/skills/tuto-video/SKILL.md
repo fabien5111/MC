@@ -17,7 +17,8 @@ ligne vient d'une erreur réellement commise.
 - **Compte de démonstration** : variables d'environnement `DEMO_EMAIL` / `DEMO_PASSWORD` (compte « Julie pâtisse »,
   formule Plus). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
 - **Environnement** : `https://dev.jepatisse.com` (jamais `www`). Playwright + Chromium et `ffmpeg` sont déjà installés.
-- **Résolution** : 1920×1080, 25 images/s.
+- **Résolution** : vidéo finale 1920×1080, 25 images/s. **Vue de tournage (décision du 03/12/2026, voir « Vue de tournage » ci-dessous) :
+  le site est filmé dans une fenêtre de 1280×720 rendue en 1920×1080** (échelle 1,5), pour que l'interface reste lisible sur un téléphone.
 - **Langue du navigateur de tournage : français, fuseau Europe/Zurich** (`rec.js` et `connexion.js` lancent Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'`, `timezoneId`). Sans cela, les champs de date natifs (`<input type=date>`) s'affichent en MM/JJ/AAAA, format américain, à l'écran de la vidéo. Le vérifier sur une image avant de filmer un plan qui montre une date (« 05/12/2026 », jamais « 12/05/2026 »). Un `p.fill('2026-12-05')` écrit toujours en AAAA-MM-JJ : seul l'affichage dépend de la langue.
 
 ## Cadre éditorial (décisions de l'utilisateur, à respecter)
@@ -71,6 +72,30 @@ mot d'ouverture, couper après le silence qui le suit (`silencedetect` sur les 2
 4. **Après chaque « Enregistrer en brouillon », attendre au moins 12 s** et relire les titres d'étapes : une page quittée en cours
    d'enregistrement fait perdre des étapes (la recette est supprimée puis réinsérée).
 5. Modifier les données de démo (ex. ajouter une étape) par script, puis **relire** le résultat avant de filmer.
+
+## Vue de tournage : fenêtre 1280×720 rendue en 1920×1080 (décision du 03/12/2026)
+
+Sur un fond 1920×1080, l'interface du site est petite : sur un téléphone (surtout tenu à la verticale), les champs, les quantités et les
+étiquettes deviennent difficiles à lire. Les tutoriels sont donc **filmés dans une fenêtre de 1280×720 pixels CSS, enregistrée en 1920×1080**
+(échelle 1,5) : tout est 1,5 fois plus grand, et net (rendu en haute définition, contrairement à un zoom ajouté au montage).
+Le fichier final reste en 1920×1080 : `monter.py`, `cartes.js`, le jingle et la voix ne changent pas.
+
+- **C'est `rec.js` qui s'en charge, par défaut** (variable `TUTO_VUE=1280x720` ; `TUTO_VUE=1920x1080` pour l'ancienne vue). Méthode testée : Chromium lancé
+  avec `--force-device-scale-factor=1.5 --window-size=1280,720` et un contexte `viewport: null`. **Ne pas utiliser** `viewport: {1280, 720}` +
+  `deviceScaleFactor: 1.5` de Playwright : l'enregistreur y place la page en 1280×720 dans le coin d'un fond gris, sans l'agrandir.
+- **Le site se comporte comme dans une vraie fenêtre de 1280 px** : ses points de rupture, ses largeurs maximales et ses panneaux (rail, sommaire,
+  colonnes de la fournée) sont ceux de 1280 px, pas ceux de 1920 px. **Relever les libellés et les positions à cette taille** (captures faites
+  avec `TUTO_VUE` par défaut), jamais sur une capture 1920 d'avant.
+- **Les pixels des scripts de tournage sont des pixels CSS de la fenêtre 1280×720**, pas de l'image finale : le centre est (640, 360), pas (960, 540).
+  `rec.js` exporte `vue` (`vue.w`, `vue.h`, `vue.cx`, `vue.cy`, `vue.echelle`) : écrire `glide(p, vue.cx, vue.cy)` plutôt que `glide(p, 960, 540)`, et
+  préférer `glideTo(p, locator)` aux coordonnées en dur. Les anciens scripts (calés sur 1920) restent valables avec `TUTO_VUE=1920x1080`.
+- **L'éclair de synchronisation y est délavé** (≈ 181,71,181 au lieu de 253,0,251) : `rec.js` le détecte désormais par sa teinte (magenta) et non par des
+  seuils fixes. Si un plan affiche « éclair à null », le montage retombe sur l'instant de repli et sera décalé : regarder l'image avant de continuer.
+- **Zoom (étape 6 bis)** : moins utile dans cette vue (l'interface est déjà 1,5 fois plus grande). S'il est produit, mettre `"echelle": 1.5` dans `zoom.json`
+  (le bandeau et le rail à écarter de la détection y sont 1,5 fois plus grands).
+- **Plans téléphone** (`mobile: true`) : inchangés.
+- Les tutoriels déjà publiés (séries « Création » et « Import ») ont été filmés en 1920×1080 : ils ne sont pas refilmés, mais un plan refilmé pour eux
+  doit l'être avec `TUTO_VUE=1920x1080`, sinon sa taille d'interface ne correspond plus aux autres plans de la même vidéo.
 
 ## Étape 4 — Filmer
 
