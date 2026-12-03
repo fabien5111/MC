@@ -99,3 +99,34 @@ describe('lien de la photo de signature', () => {
     expect(sansPhoto.html).not.toContain('https://x.fr');
   });
 });
+
+describe('signature : réseaux et tutos', () => {
+  const reseaux = [
+    { network: 'instagram' as const, url: 'https://www.instagram.com/jepatisse' },
+    { network: 'youtube' as const, url: 'https://www.youtube.com/@jepatisse' },
+  ];
+  it('ronds de réseaux et encart tutos placés avant la photo de signature', () => {
+    const m = habillerEmail({ texte: 'x', pied: 'interne', urlSite: URL_SITE, photoSignature: 'https://s/p.jpg', reseaux, tutos: true });
+    expect(m.html).toContain(`${URL_SITE}/email/instagram.png`);
+    expect(m.html).toContain('alt="YouTube"');
+    expect(m.html).toContain(`${URL_SITE}/aide`);
+    expect(m.html).not.toContain('pinterest.png');
+    expect(m.html.indexOf('Bien démarrer en vidéo')).toBeGreaterThan(m.html.indexOf(SIGNATURE_EMAIL));
+    expect(m.html.indexOf('instagram.png')).toBeLessThan(m.html.indexOf('<img src="https://s/p.jpg"'));
+    expect(m.texte).toContain('Bien démarrer en vidéo');
+    expect(m.texte).toContain('Instagram : https://www.instagram.com/jepatisse');
+  });
+  it('rien d’ajouté sans réseau ni tuto', () => {
+    const m = habillerEmail({ texte: 'x', pied: 'interne', urlSite: URL_SITE });
+    expect(m.html).not.toContain('/email/');
+    expect(m.html).not.toContain('Bien démarrer');
+  });
+  it('mail de confirmation : bouton centré, tutos cités seulement s’il y en a', () => {
+    const avec = modeleGoTrue('confirmation-inscription', { urlSite: URL_SITE, photoSignature: null, tutos: true });
+    expect(avec.match(/text-align:center/g)?.length).toBeGreaterThan(0);
+    expect(avec).toContain('Pour bien démarrer');
+    expect(avec.indexOf('Confirmer mon adresse e-mail')).toBeLessThan(avec.indexOf('Pour bien démarrer'));
+    const sans = modeleGoTrue('confirmation-inscription', { urlSite: URL_SITE, photoSignature: null });
+    expect(sans).not.toContain('Pour bien démarrer');
+  });
+});

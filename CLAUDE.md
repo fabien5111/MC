@@ -3364,6 +3364,7 @@ envoie l'e-mail tout de suite ou le met en file de récapitulatif.
   rien d'affiché. **Lien facultatif** (`site_settings.email_signature_link`,
   même écran) : un clic sur la photo ouvre cette adresse ; `https://` seulement
   (`lienSignatureValide`), revérifié à l'envoi. Vide : photo non cliquable.
+- **Signature : réseaux sociaux et tutos** (03/12/2026, sans ticket) : sous « L'équipe de Je pâtisse ! », un encart « Bien démarrer en vidéo » (lien `/aide`) puis les réseaux en **ronds** (`habillerEmail`, options `tutos` / `reseaux`). Lus par `signatureEmail` (cache 5 min) : `social_links` via `liensAffichables` (mêmes règles que l'en-tête, Admin → Réseaux sociaux) et au moins une ligne `tutos.visible` — sans tuto visible, pas d'encart (l'onglet n'existerait pas sur `/aide`), et chaque lecture en échec retire seulement son bloc. **Les ronds sont des PNG** servis par le site (`public/email/<réseau>.png`, 64 px affichés à 32) : Gmail et Outlook n'affichent pas le SVG ; `scripts/icones-email.mjs` les régénère depuis `lib/social-icons.ts` si un glyphe ou la couleur change. Le mail de confirmation d'inscription cite aussi les tutos dans son corps (`blocTutos`, `lib/gotrue-modeles.ts`), même condition. Le texte du bouton (`boutonEmail`) est centré.
 - **Passe quotidienne = un seul e-mail par membre** (JEP-375) : les rappels
   (étapes du jour, veille, invitation à l'avis, mise en avant) passent par
   `notifier` avec `regrouperEmail` — leur e-mail rejoint la file du

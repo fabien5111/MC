@@ -11,7 +11,7 @@
 // **Liens en `token_hash`, jamais `?code=`** : le lien est ouvert depuis un
 // client mail, souvent sur un autre appareil que celui de la demande, où le
 // flux PKCE échoue faute de son jeton local (cf. `app/auth/callback/route.ts`).
-import { boutonEmail, habillerEmail } from '@/lib/email-gabarit';
+import { boutonEmail, CHEMIN_TUTOS, echapperHtml, habillerEmail, type ReseauSignature } from '@/lib/email-gabarit';
 
 export type ModeleGoTrue = 'confirmation-inscription' | 'mot-de-passe-oublie' | 'changement-email';
 
@@ -32,13 +32,28 @@ export const LIENS_GOTRUE: Record<ModeleGoTrue, string> = {
   'changement-email': '{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email_change&next=/reglages',
 };
 
-const CONTENUS: Record<ModeleGoTrue, { texte: string; html: (lien: string) => string }> = {
+type OptionsContenu = { urlSite: string; tutos: boolean };
+
+/** Bloc « Pour bien démarrer » du mail de bienvenue — seulement s'il y a des tutos à montrer. */
+function blocTutos({ urlSite, tutos }: OptionsContenu): string {
+  if (!tutos) return '';
+  const url = `${urlSite}${CHEMIN_TUTOS}`;
+  return (
+    p(
+      '<strong>Pour bien démarrer</strong><br>Une fois connecté, nos tutos vidéo vous montrent comment créer une recette, ' +
+        "l’ajuster à votre moule et lancer votre première fournée. Comptez quelques minutes.",
+    ) + p(`<a href="${echapperHtml(url)}" style="color:#300a12;font-weight:600;">Voir les tutos de prise en main</a>`)
+  );
+}
+
+const CONTENUS: Record<ModeleGoTrue, { texte: string; html: (lien: string, o: OptionsContenu) => string }> = {
   'confirmation-inscription': {
     texte: 'Bienvenue sur Je pâtisse ! Confirmez votre adresse e-mail pour activer votre compte.',
-    html: (lien) =>
+    html: (lien, o) =>
       p('Bonjour,') +
       p('Bienvenue sur Je pâtisse ! Il reste une étape : confirmer votre adresse e-mail pour activer votre compte.') +
       boutonEmail(lien, 'Confirmer mon adresse e-mail') +
+      blocTutos(o) +
       p("Ce lien ne fonctionne qu'une seule fois, pendant une durée limitée ; il vous connecte directement à votre compte, depuis n'importe quel appareil.") +
       p("Si vous n'êtes pas à l'origine de cette inscription, ignorez simplement ce message."),
   },
@@ -64,16 +79,24 @@ const CONTENUS: Record<ModeleGoTrue, { texte: string; html: (lien: string) => st
 /** Page HTML complète du modèle, à servir telle quelle à GoTrue. */
 export function modeleGoTrue(
   modele: ModeleGoTrue,
-  opts: { urlSite: string; photoSignature: string | null; lienSignature?: string | null },
+  opts: {
+    urlSite: string;
+    photoSignature: string | null;
+    lienSignature?: string | null;
+    reseaux?: readonly ReseauSignature[];
+    tutos?: boolean;
+  },
 ): string {
   const c = CONTENUS[modele];
   return habillerEmail({
     texte: c.texte,
-    contenuHtml: c.html(LIENS_GOTRUE[modele]),
+    contenuHtml: c.html(LIENS_GOTRUE[modele], { urlSite: opts.urlSite, tutos: opts.tutos ?? false }),
     pied: 'obligatoire',
     urlSite: opts.urlSite,
     photoSignature: opts.photoSignature,
     lienSignature: opts.lienSignature,
+    reseaux: opts.reseaux,
+    tutos: opts.tutos,
   }).html;
 }
 

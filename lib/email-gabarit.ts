@@ -49,6 +49,8 @@ export function lienSignatureValide(brut: unknown): string | null {
   }
 }
 
+import { NOM_RESEAU, type ReseauSocial } from '@/lib/social-links';
+
 const COULEUR_MARQUE = '#300a12';
 const COULEUR_FOND = '#fff8f7';
 const COULEUR_TEXTE = '#2b1a1c';
@@ -72,7 +74,7 @@ export function boutonEmail(url: string, libelle: string): string {
   return (
     `<p style="margin:20px 0;"><a href="${echapperHtml(url)}" ` +
     `style="display:inline-block;background:${COULEUR_MARQUE};color:#ffffff;text-decoration:none;` +
-    `padding:12px 22px;border-radius:999px;font-weight:600;">${echapperHtml(libelle)}</a></p>`
+    `padding:12px 22px;border-radius:999px;font-weight:600;text-align:center;">${echapperHtml(libelle)}</a></p>`
   );
 }
 
@@ -104,6 +106,47 @@ function piedTexte(pied: PiedEmail, urlSite: string): string {
 
 export type EmailHabille = { html: string; texte: string };
 
+/** Réseau à afficher dans la signature (liste déjà filtrée : adresse non vide ET visible). */
+export type ReseauSignature = { network: ReseauSocial; url: string };
+
+/** Chemin de la page d'aide ; l'onglet « Tutos vidéo » y est l'onglet par défaut. */
+export const CHEMIN_TUTOS = '/aide';
+
+/**
+ * Icônes rondes des réseaux : des PNG servis par le site (`public/email/`), car
+ * Gmail et Outlook n'affichent pas le SVG. 64 px pour une icône affichée à 32 px
+ * (écrans denses). Le texte alternatif nomme le réseau : images bloquées, le
+ * lien reste lisible.
+ */
+function rondsReseaux(reseaux: readonly ReseauSignature[], urlSite: string): string {
+  if (!reseaux.length) return '';
+  const icones = reseaux
+    .map(
+      (r) =>
+        `<td style="padding:0 8px 0 0;"><a href="${echapperHtml(r.url)}" target="_blank" style="text-decoration:none;">` +
+        `<img src="${echapperHtml(`${urlSite}/email/${r.network}.png`)}" width="32" height="32" ` +
+        `alt="${echapperHtml(NOM_RESEAU[r.network])}" style="display:block;width:32px;height:32px;border:0;border-radius:50%;"></a></td>`,
+    )
+    .join('');
+  return (
+    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 0;"><tr>${icones}</tr></table>`
+  );
+}
+
+/** Encart « Bien démarrer en vidéo » : un tableau (pas de flex) pour Outlook. */
+function encartTutos(urlSite: string): string {
+  const url = `${urlSite}${CHEMIN_TUTOS}`;
+  return (
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" ` +
+    `style="margin:8px 0 0;background:${COULEUR_FOND};border:1px solid #efdfde;border-radius:10px;"><tr>` +
+    `<td width="72" style="padding:14px 0 14px 16px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr>` +
+    `<td align="center" style="width:64px;height:40px;background:${COULEUR_MARQUE};border-radius:8px;color:#ffffff;font-size:18px;line-height:40px;">&#9654;</td></tr></table></td>` +
+    `<td style="padding:14px 16px;font-size:15px;line-height:1.4;"><strong style="display:block;">Bien démarrer en vidéo</strong>` +
+    `<a href="${echapperHtml(url)}" style="color:${COULEUR_MARQUE};font-weight:600;">Voir les tutos de prise en main</a></td>` +
+    `</tr></table>`
+  );
+}
+
 /**
  * Habille un corps de message : en-tête de marque, corps, signature, photo de
  * signature (si une est posée), pied. `contenuHtml` absent : le texte brut est
@@ -117,6 +160,10 @@ export function habillerEmail(opts: {
   photoSignature?: string | null;
   /** Clic sur la photo : ouvre cette adresse (absent ou invalide : photo non cliquable). */
   lienSignature?: string | null;
+  /** Réseaux sociaux à afficher sous la signature (rien si vide ou absent). */
+  reseaux?: readonly ReseauSignature[];
+  /** Au moins un tuto vidéo visible : l'encart « Bien démarrer en vidéo » est ajouté. */
+  tutos?: boolean;
 }): EmailHabille {
   const texte = sansSignature(opts.texte);
   const corps = opts.contenuHtml ?? texteVersParagraphes(texte);
@@ -143,10 +190,20 @@ export function habillerEmail(opts: {
     `<a href="${echapperHtml(opts.urlSite)}" style="color:#ffffff;text-decoration:none;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;">Je pâtisse !</a>` +
     `</td></tr>` +
     `<tr><td style="padding:28px 32px 8px;">${corps}` +
-    `<p style="margin:20px 0 12px;">${echapperHtml(SIGNATURE_EMAIL)}</p></td></tr>` +
+    `<p style="margin:20px 0 12px;">${echapperHtml(SIGNATURE_EMAIL)}</p>` +
+    (opts.tutos ? encartTutos(opts.urlSite) : '') +
+    rondsReseaux(opts.reseaux ?? [], opts.urlSite) +
+    `</td></tr>` +
     blocPhoto +
     `<tr><td style="padding:16px 32px 24px;border-top:1px solid #efdfde;">${piedHtml(opts.pied, opts.urlSite)}</td></tr>` +
     `</table></td></tr></table></body></html>`;
-  const texteFinal = `${texte}\n\n${SIGNATURE_EMAIL}\n\n—\n${piedTexte(opts.pied, opts.urlSite)}`;
+  const lignesTexte = [
+    opts.tutos ? `Bien démarrer en vidéo : ${opts.urlSite}${CHEMIN_TUTOS}` : '',
+    ...(opts.reseaux ?? []).map((r) => `${NOM_RESEAU[r.network]} : ${r.url}`),
+  ].filter(Boolean);
+  const texteFinal =
+    `${texte}\n\n${SIGNATURE_EMAIL}\n` +
+    (lignesTexte.length ? `\n${lignesTexte.join('\n')}\n` : '') +
+    `\n—\n${piedTexte(opts.pied, opts.urlSite)}`;
   return { html, texte: texteFinal };
 }
