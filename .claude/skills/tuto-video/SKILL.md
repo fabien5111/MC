@@ -103,6 +103,33 @@ python3 .claude/skills/tuto-video/scripts/monter.py spec.json
 Cartes + plans, fondu rapide sur fond crème entre morceaux, voix posée phrase par phrase, jingle en fin. Le script affiche
 les instants de chaque phrase et avertit si un plan est plus court que prévu.
 
+## Étape 6 bis — Version avec zooms (décision du 03/12/2026)
+
+Sur un fond 1920 × 1080, les gestes d'un panneau étroit sont difficiles à lire. Après le montage de la version
+d'origine (qui reste **inchangée**), proposer une version « zoom » : `<nom>-zoom.mp4` à côté de l'original.
+
+```bash
+python3 .claude/skills/tuto-video/scripts/zoom.py tutos-video/<dossier_partie> --analyse   # cadrage retenu par plan, rien d'écrit
+python3 .claude/skills/tuto-video/scripts/zoom.py tutos-video/<dossier_partie>             # clips_zoom/ + spec_zoom.json
+python3 .claude/skills/tuto-video/scripts/monter.py tutos-video/<dossier_partie>/spec_zoom.json
+```
+(`monter.py` exige les `seg/*.wav` et les `cards/` : décoder les FLAC et relancer `cartes.js` s'ils manquent.)
+
+Règles, toutes appliquées par `zoom.py` :
+- **Zoom seulement quand l'action se concentre sur une partie de l'écran** (panneau, fenêtre, carte). Une action qui occupe
+  plus de 66 % de la largeur, un défilement de page, un changement de page : pas de zoom.
+- **Peu de changements** : un cadrage fixe par plan ; des plans consécutifs dont les zones tiennent dans un même cadrage
+  (≤ ×1,43) **partagent** ce cadrage ; un plan quasi immobile (résultat qui reste affiché) garde le cadrage du précédent.
+  Glissement doux de 1,2 s entre deux plans enchaînés de cadrage différent, jamais de saut. Jamais au-delà de ×1,6.
+- **Durée des plans inchangée** (image seule recadrée) : la voix reste calée sur les gestes.
+- Le script détecte la zone qui bouge (hors bandeau du site, rail de gauche, curseur) ; il **se trompe parfois** : regarder
+  `planche.sh` de chaque partie zoomée (début, milieu, fin des plans zoomés) et corriger par `zoom.json` dans le dossier :
+  `{ "ignorer": ["PB"], "zone": { "PC": [largeur, x, y] }, "tout_ignorer": false }` (largeur de la zone visible, coin haut-gauche).
+- **Plans téléphone** (`mobile: true`, cadre 430 px) : non zoomés (`"tout_ignorer": true`) — la hauteur du téléphone remplit déjà l'écran.
+- Nouvelle partie : prévoir dès le tournage que les gestes d'un même chapitre restent dans la même zone de la page
+  (même défilement) ; c'est ce qui permet un cadrage commun.
+- Livrer **les deux versions**, laisser l'utilisateur choisir ; le dire clairement (Claude ne peut pas visionner en continu).
+
 ## Étape 7 — Vérifier sans écouter
 
 `scripts/planche.sh video.mp4 t1 t2 …` → `planche.png`. Prendre les instants où la voix décrit un geste (début de la phrase,
