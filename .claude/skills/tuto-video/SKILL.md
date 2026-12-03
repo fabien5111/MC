@@ -6,18 +6,35 @@ description: Produire un tutoriel vidéo du site « Je pâtisse ! » — texte d
 # Produire un tutoriel vidéo du site
 
 Pipeline éprouvé sur les parties 4 et 5 de « Création / modification d'une recette » (novembre 2026).
-L'utilisateur **ne filme pas** : il fournit la voix (ElevenLabs), des visuels et un jingle ; Claude écrit
-le texte, filme les gestes sur dev, monte et livre. Lire `references/pieges.md` avant de filmer : chaque
-ligne vient d'une erreur réellement commise.
+L'utilisateur **ne filme pas** : il fournit la voix (ElevenLabs) ; Claude écrit le texte, filme les gestes sur dev, monte et livre.
+Lire `references/pieges.md` avant de filmer : chaque ligne vient d'une erreur réellement commise.
+
+**Source de vérité : cette skill du dépôt (`.claude/skills/tuto-video/`).** Une copie plus ancienne, sans scripts ni ressources, peut aussi être chargée
+depuis le compte (skill « synchronisée ») : elle est périmée (elle dit 1920×1080, ignore la vue de tournage 1280×720, le zoom, la page de garde et le jingle).
+Si seul `SKILL.md` est disponible et que `scripts/` manque, **ne pas improviser** : chercher la skill du dépôt (`git fetch`, branche qui la porte) ou le dire à l'utilisateur.
+
+## Ressources déjà dans la skill (ne pas les redemander à l'utilisateur)
+
+| Fichier | Rôle | Où l'utiliser |
+|---|---|---|
+| `assets/fond-garde.webp` | **Visuel de la page de garde** (fond, logo, 4 icônes, « jepatisse.com ») | `cartes.json` : `"fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp"` (chemin depuis `tutos-video/<dossier>/`) |
+| `assets/jingle.mp4` | **Jingle de fin** (≈ 5 s, 1920×1080, ajouté tel quel) | `spec.json` : `"jingle": "../../.claude/skills/tuto-video/assets/jingle.mp4"` |
+| `references/regles-voix-elevenlabs.md` | Règles du texte de voix (ElevenLabs) | Étape 1 |
+| `references/pieges.md`, `references/exemple-spec.json` | Pièges rencontrés, exemple de `spec.json` | Avant de filmer / pour écrire `spec.json` |
+| `references/exemple-script-voix.md` | Script complet d'une partie (texte de voix + plans + points à vérifier) : **modèle à suivre** | Étape 1 |
+
+(Les tutoriels déjà faits utilisent `tutos-video/assets/`, qui contient les mêmes deux fichiers.) Les écrans de chapitre sont générés par `cartes.js` sur ce même visuel.
+**Ne redemander le visuel ou le jingle à l'utilisateur que s'il annonce vouloir les changer.**
 
 ## Constantes
 
 - **Voix : Victoria (ElevenLabs), vitesse 1,15** ≈ 170 mots/minute. Durée estimée = mots / 170 min + pauses.
-- **Durée visée par partie : 60 à 90 s** (gabarit `TEMPLATE_tuto.md` : 90 s, dérogation 120 s possible).
+- **Durée visée par partie : 60 à 90 s** (90 s visées, dérogation à 120 s possible ; le gabarit `TEMPLATE_tuto.md` cité autrefois n'existe pas : prendre pour modèle `references/exemple-script-voix.md`).
 - **Compte de démonstration** : variables d'environnement `DEMO_EMAIL` / `DEMO_PASSWORD` (compte « Julie pâtisse »,
   formule Plus). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
 - **Environnement** : `https://dev.jepatisse.com` (jamais `www`). Playwright + Chromium et `ffmpeg` sont déjà installés.
-- **Résolution** : 1920×1080, 25 images/s.
+- **Résolution** : vidéo finale 1920×1080, 25 images/s. **Vue de tournage (décision du 03/12/2026, voir « Vue de tournage » ci-dessous) :
+  le site est filmé dans une fenêtre de 1280×720 rendue en 1920×1080** (échelle 1,5), pour que l'interface reste lisible sur un téléphone.
 - **Langue du navigateur de tournage : français, fuseau Europe/Zurich** (`rec.js` et `connexion.js` lancent Chromium avec `--lang=fr-FR`, `locale: 'fr-FR'`, `timezoneId`). Sans cela, les champs de date natifs (`<input type=date>`) s'affichent en MM/JJ/AAAA, format américain, à l'écran de la vidéo. Le vérifier sur une image avant de filmer un plan qui montre une date (« 05/12/2026 », jamais « 12/05/2026 »). Un `p.fill('2026-12-05')` écrit toujours en AAAA-MM-JJ : seul l'affichage dépend de la langue.
 
 ## Cadre éditorial (décisions de l'utilisateur, à respecter)
@@ -25,7 +42,7 @@ ligne vient d'une erreur réellement commise.
 1. **Série « Création / modification d'une recette », en parties numérotées** (« Partie N sur 8 »). Un tutoriel ne
    mélange pas deux sujets : le calendrier d'une étape (jour J, préparation à l'avance) et l'ajustement des
    quantités sont deux parties distinctes. On est dans la **saisie** d'une recette ; la planification n'en est que le résultat.
-2. **Page de garde** : le visuel fourni par l'utilisateur, grand titre « Création / modification d'une recette »,
+2. **Page de garde** : le visuel `assets/fond-garde.webp` (déjà dans la skill), grand titre « Création / modification d'une recette »,
    « Partie N sur 8 », titre de la partie et liste « Dans cette partie ». La voix dit l'ouverture pendant la garde.
 3. **Un écran titre par chapitre** (numéro + titre), la voix annonce le chapitre pendant l'écran. Les visuels des écrans
    de chapitre sont ceux de l'utilisateur quand il les fournit ; sinon ils sont provisoires (à dire).
@@ -33,7 +50,7 @@ ligne vient d'une erreur réellement commise.
 5. **Du temps sur les résultats** : +2 s de plan fixe sur ce que la fonction produit (carte, fiche, fournée).
 6. **Voix « formatrice »** : elle explique à voix posée (pourquoi, puis comment), au vouvoiement, sans commenter l'évident.
 7. **Jamais de « Bonjour »** en ouverture, **jamais de renvoi vers « la prochaine partie »** (les parties ne se regardent pas dans l'ordre).
-8. **Jingle de fin** fourni par l'utilisateur, ajouté tel quel après la conclusion.
+8. **Jingle de fin** `assets/jingle.mp4` (déjà dans la skill), ajouté tel quel après la conclusion.
 9. Ne pas répéter ce que dit déjà le bloc d'aide « ? » de l'écran : la vidéo le **montre**. Les textes des blocs sont dans
    Admin → Blocs d'aide (en base, illisibles par Claude : demander une capture ou un collage) ; clés dans `lib/help-blocks.ts`.
 10. Ne montrer que des fonctions **actives** (OneDrive, OneNote, Notion ne le sont pas) et signaler celles réservées aux formules Plus/Pro.
@@ -50,7 +67,7 @@ Un fichier = les phrases de la partie, **une par ligne, sans numéro ni identifi
 - Donner à l'utilisateur la **liste ordonnée** des phrases (chaque phrase = un segment, il générera un seul mp3).
 - Se baser sur ce que l'écran **affiche réellement** (libellés exacts, valeurs). Vérifier par une capture avant d'écrire.
   Les écrans changent : l'écran de lancement d'une fournée et l'éditeur ont été modifiés en cours de projet.
-- Garder le script (voix + plans) dans `docs/tutos/NN-nom.md` selon `TEMPLATE_tuto.md` ; règles dans `docs/tutos/regles-voix-elevenlabs.md`.
+- Garder le script (voix + plans) dans `docs/tutos/NN-nom.md` (modèle : `references/exemple-script-voix.md`) ; règles de voix dans `references/regles-voix-elevenlabs.md`.
 
 ## Étape 2 — Recevoir et couper l'audio
 
@@ -71,6 +88,30 @@ mot d'ouverture, couper après le silence qui le suit (`silencedetect` sur les 2
 4. **Après chaque « Enregistrer en brouillon », attendre au moins 12 s** et relire les titres d'étapes : une page quittée en cours
    d'enregistrement fait perdre des étapes (la recette est supprimée puis réinsérée).
 5. Modifier les données de démo (ex. ajouter une étape) par script, puis **relire** le résultat avant de filmer.
+
+## Vue de tournage : fenêtre 1280×720 rendue en 1920×1080 (décision du 03/12/2026)
+
+Sur un fond 1920×1080, l'interface du site est petite : sur un téléphone (surtout tenu à la verticale), les champs, les quantités et les
+étiquettes deviennent difficiles à lire. Les tutoriels sont donc **filmés dans une fenêtre de 1280×720 pixels CSS, enregistrée en 1920×1080**
+(échelle 1,5) : tout est 1,5 fois plus grand, et net (rendu en haute définition, contrairement à un zoom ajouté au montage).
+Le fichier final reste en 1920×1080 : `monter.py`, `cartes.js`, le jingle et la voix ne changent pas.
+
+- **C'est `rec.js` qui s'en charge, par défaut** (variable `TUTO_VUE=1280x720` ; `TUTO_VUE=1920x1080` pour l'ancienne vue). Méthode testée : Chromium lancé
+  avec `--force-device-scale-factor=1.5 --window-size=1280,720` et un contexte `viewport: null`. **Ne pas utiliser** `viewport: {1280, 720}` +
+  `deviceScaleFactor: 1.5` de Playwright : l'enregistreur y place la page en 1280×720 dans le coin d'un fond gris, sans l'agrandir.
+- **Le site se comporte comme dans une vraie fenêtre de 1280 px** : ses points de rupture, ses largeurs maximales et ses panneaux (rail, sommaire,
+  colonnes de la fournée) sont ceux de 1280 px, pas ceux de 1920 px. **Relever les libellés et les positions à cette taille** (captures faites
+  avec `TUTO_VUE` par défaut), jamais sur une capture 1920 d'avant.
+- **Les pixels des scripts de tournage sont des pixels CSS de la fenêtre 1280×720**, pas de l'image finale : le centre est (640, 360), pas (960, 540).
+  `rec.js` exporte `vue` (`vue.w`, `vue.h`, `vue.cx`, `vue.cy`, `vue.echelle`) : écrire `glide(p, vue.cx, vue.cy)` plutôt que `glide(p, 960, 540)`, et
+  préférer `glideTo(p, locator)` aux coordonnées en dur. Les anciens scripts (calés sur 1920) restent valables avec `TUTO_VUE=1920x1080`.
+- **L'éclair de synchronisation y est délavé** (≈ 181,71,181 au lieu de 253,0,251) : `rec.js` le détecte désormais par sa teinte (magenta) et non par des
+  seuils fixes. Si un plan affiche « éclair à null », le montage retombe sur l'instant de repli et sera décalé : regarder l'image avant de continuer.
+- **Zoom (étape 6 bis)** : moins utile dans cette vue (l'interface est déjà 1,5 fois plus grande). S'il est produit, mettre `"echelle": 1.5` dans `zoom.json`
+  (le bandeau et le rail à écarter de la détection y sont 1,5 fois plus grands).
+- **Plans téléphone** (`mobile: true`) : inchangés.
+- Les tutoriels déjà publiés (séries « Création » et « Import ») ont été filmés en 1920×1080 : ils ne sont pas refilmés, mais un plan refilmé pour eux
+  doit l'être avec `TUTO_VUE=1920x1080`, sinon sa taille d'interface ne correspond plus aux autres plans de la même vidéo.
 
 ## Étape 4 — Filmer
 

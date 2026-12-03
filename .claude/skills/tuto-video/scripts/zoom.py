@@ -9,6 +9,7 @@ Usage : python3 zoom.py <dossier_partie> [--analyse]
   - `--analyse` : affiche seulement le cadrage retenu par plan, sans rien écrire.
   - <dossier>/zoom.json (facultatif) : { "ignorer": ["PA"], "zone": { "PB": [largeur, x, y] }, "tout_ignorer": false }
     « zone » force un cadrage (largeur de la zone visible en pixels, coin haut-gauche x, y, sur 1920×1080).
+    « echelle » (défaut 1) : 1,5 pour un tutoriel filmé en vue 1280×720 (bandeau et rail 1,5 fois plus grands dans l'image).
 
 Règles de goût (demande de l'utilisateur, 03/12/2026) : zoom UNIQUEMENT quand l'action se concentre sur une partie
 de l'écran, jamais de changements fréquents :
@@ -29,6 +30,7 @@ CELL = 6
 PARTIE_MAX = 0.66            # au-delà : pas de zoom
 ZOOM_MAX = 1.6
 PETITE_ZONE = 12000          # px² : en dessous, l'écran est considéré immobile
+ECHELLE = 1.0                # rapport vidéo / fenêtre filmée (1,5 en vue 1280 × 720, voir zoom.json « echelle »)
 GROUPE_MAX = 1344            # largeur max d'un cadrage partagé par plusieurs plans (≈ ×1,43)
 MARGE = 60                   # px autour de la zone active (pleine définition)
 GLISSE = 1.2
@@ -51,13 +53,13 @@ def zone_active(clip):
     cnt = np.zeros((gy, gx), int)
     for i in range(1, len(f)):
         d = np.abs(f[i] - f[i - 1]) > 24
-        d[:22, :] = False                       # bandeau du site (≈ 90 px)
+        d[:round(22 * ECHELLE), :] = False      # bandeau du site (≈ 90 px, × échelle)
         cells = d[:gy * CELL, :gx * CELL].reshape(gy, CELL, gx, CELL).mean(axis=(1, 3))
         act = cells > 0.35                      # le curseur (≈ 8 px) ne remplit pas une cellule
         if act.mean() > 0.35:                   # changement de page / défilement : ignoré
             continue
         cnt += act
-    cnt[:, :200 // (CELL * 4)] = 0               # rail et sommaire de gauche (icônes, feuille qui s'ouvre)
+    cnt[:, :round(200 * ECHELLE) // (CELL * 4)] = 0   # rail et sommaire de gauche (icônes, feuille qui s'ouvre, × échelle)
     m = cnt >= 1
     p = np.pad(m, 1)
     voisins = sum(p[1 + dy:1 + dy + m.shape[0], 1 + dx:1 + dx + m.shape[1]].astype(int)
@@ -119,6 +121,8 @@ def main():
     seul = '--analyse' in sys.argv
     spec = json.load(open(f'{dossier}/spec.json'))
     cfg = json.load(open(f'{dossier}/zoom.json')) if os.path.exists(f'{dossier}/zoom.json') else {}
+    global ECHELLE
+    ECHELLE = float(cfg.get('echelle', 1))      # 1,5 pour un tutoriel filmé en vue 1280 × 720 (TUTO_VUE par défaut)
     ignorer = set(cfg.get('ignorer', []))
     zones, cadres, neutres = {}, {}, set()
     tous = [m for m in spec['morceaux'] if m['type'] == 'clip']
@@ -127,7 +131,7 @@ def main():
         n = m['nom']
         zones[n] = None if (cfg.get('tout_ignorer') or n in ignorer) else zone_active(f"{dossier}/{m['fichier']}")
         z = zones[n]
-        if z is not None and (z[2] - z[0]) * (z[3] - z[1]) < PETITE_ZONE:
+        if z is not None and (z[2] - z[0]) * (z[3] - z[1]) < PETITE_ZONE * ECHELLE ** 2:
             zones[n] = None
             neutres.add(n)                  # écran quasi immobile (résultat qui reste à l'écran) : garde le cadrage d'avant
         elif z is None and not (cfg.get('tout_ignorer') or n in ignorer):
