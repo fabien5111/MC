@@ -220,14 +220,16 @@ export default async function PublicProfilePage({ params, searchParams }: Params
               <div
                 className={
                   identite.devise && profile.bio
-                    ? 'mt-10 grid items-start gap-6 md:grid-cols-2 md:gap-12'
+                    ? 'mt-10 grid gap-6 md:grid-cols-2 md:items-stretch md:gap-12'
                     : 'mt-10'
                 }
               >
                 {identite.devise && (
-                  <p className="font-headline-md text-[24px] italic leading-snug text-primary md:text-[28px]">
-                    « {identite.devise} »
-                  </p>
+                  <div className="flex items-center justify-center text-center">
+                    <p className="font-headline-md text-[24px] italic leading-snug text-primary md:text-[28px]">
+                      « {identite.devise} »
+                    </p>
+                  </div>
                 )}
                 {profile.bio && (
                   <p className="text-justify text-[17px] leading-relaxed text-on-surface hyphens-auto" lang="fr">
