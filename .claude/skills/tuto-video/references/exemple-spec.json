@@ -1,0 +1,12 @@
+{
+  "sortie": "partie4-calendrier.mp4",
+  "jingle": "/chemin/vers/Jingle.mp4",
+  "lead": 0.3, "pause": 0.5, "queue": 0.9,
+  "audio": { "dossiers": ["seg"] },
+  "morceaux": [
+    { "nom": "garde",  "type": "carte", "image": "cards/garde4.png", "sequence": ["n01"], "queue": 0.9 },
+    { "nom": "chap1",  "type": "carte", "image": "cards/chap1.png",  "sequence": ["s02"], "queue": 0.6 },
+    { "nom": "plan1",  "type": "clip",  "fichier": "clips/plan1.mp4", "sequence": ["s03", "s04"] },
+    { "nom": "resultat", "type": "clip", "fichier": "clips/resultat.mp4", "sequence": [], "queue": 2.0 }
+  ]
+}
