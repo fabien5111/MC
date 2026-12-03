@@ -217,9 +217,18 @@ export function ChoixRemarque({ r }: { r: Remarque }) {
       title={infobulle}
       aria-label={infobulle}
       aria-pressed={epinglee}
-      className={`no-print not-italic inline-flex align-middle mr-1 p-0.5 rounded hover:bg-surface-container ${epinglee ? 'text-primary' : 'text-outline'}`}
+      className={`no-print not-italic inline-flex align-middle mr-1 p-0.5 rounded-full ${
+        epinglee ? 'text-primary bg-primary/10 hover:bg-primary/20' : 'text-outline hover:bg-surface-container'
+      }`}
     >
-      <span className={`material-symbols-outlined text-[16px]${epinglee ? '' : ' -rotate-45'}`}>push_pin</span>
+      {/* JEP-417 : épinglée = épingle PLEINE sur pastille ; désépinglée =
+          épingle BARRÉE, sans fond — l'ancienne variante (même épingle vide,
+          grisée et penchée) ne se distinguait pas à 16 px. */}
+      {epinglee ? (
+        <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>push_pin</span>
+      ) : (
+        <span className="material-symbols-outlined text-[16px]">keep_off</span>
+      )}
     </button>
   );
 }
@@ -231,8 +240,11 @@ export function ChoixRemarque({ r }: { r: Remarque }) {
 function RemarqueLigne({ r, sansDate = false, ajustement }: { r: Remarque; sansDate?: boolean; ajustement?: AjustementEcart }) {
   const v = useLecons();
   const d = !sansDate ? dateCourte(r.date) : null;
+  // JEP-417 : une remarque désépinglée reste affichée jusqu'au rechargement,
+  // atténuée pour qu'on voie d'un coup d'œil qu'elle ne reviendra plus.
+  const eteinte = !!v?.gestion && !v.epinglee(r);
   return (
-    <li className="flex flex-col">
+    <li className={`flex flex-col transition-opacity${eteinte ? ' opacity-60' : ''}`}>
       {(r.nature === 'sous_etape' || r.nature === 'ingredient') && (
         <span className="not-italic font-normal text-primary">
           {r.libelle}
@@ -533,17 +545,10 @@ function estEcartLePlusRecent(lecons: Lecons, r: Remarque): boolean {
   return !premier || premier.cle === r.cle;
 }
 
-function PropositionEcart({ r, ajustement }: { r: Remarque; ajustement: AjustementEcart }) {
-  // Un seul coefficient proposé par étape : celui de la fournée de référence (la
-  // plus récente, ou la fournée d'origine d'un « Refaire »). Les écarts plus
-  // anciens restent affichés, sans bouton — ils proposeraient des coefficients
-  // contradictoires.
-  const v = useLecons();
-  // Recette d'un autre : les retours sont des pense-bêtes, les quantités se
-  // corrigent à la main (arbitrage du 06/11/2026). Seul l'auteur, qui corrige
-  // sa recette, se voit proposer un coefficient.
-  if (v && !v.auteur) return null;
-  if (v && !estEcartLePlusRecent(v.lecons, r)) return null;
+// Calcul commun de la proposition d'une remarque : coefficient, lignes sans
+// conversion, et ce que montrent les messages. Partagé par `PropositionEcart`
+// (affichage) et `useEcartProposeEtape` (savoir si le geste est proposé).
+function evaluerProposition(r: Remarque, ajustement: AjustementEcart) {
   // Masse de l'écart et masse actuelle comptées de la même façon : par le
   // référentiel quand l'écran le connaît (un lait en ml entre dans la masse),
   // sinon par les seules lignes pesables.
@@ -555,8 +560,44 @@ function PropositionEcart({ r, ajustement }: { r: Remarque; ajustement: Ajusteme
   const coef = estime
     ? coefficientEcart({ ...r, masseFournee: estime.ref.grammes || null }, estime.cur.grammes, ajustement.facteurCourant)
     : coefficientEcart(r, masse.grammes, ajustement.facteurCourant);
-  if (coef == null) return null;
   const nonConvertis = estime ? Array.from(new Set([...estime.ref.nonConvertis, ...estime.cur.nonConvertis])) : [];
+  return { estime, masse, coef, nonConvertis };
+}
+
+// Le geste d'ajustement (bouton) est-il proposé pour cet écart ? Faux quand le
+// coefficient est inconnu, déjà pris en compte, non fiable (ligne sans
+// conversion) ou que l'écran refuse le geste (`indisponible`).
+function gesteProposable(r: Remarque, ajustement: AjustementEcart): boolean {
+  const { coef, nonConvertis } = evaluerProposition(r, ajustement);
+  if (coef == null) return false;
+  if (nonConvertis.length && Math.abs(coef - 1) >= 0.005) return false;
+  if (Math.abs(coef - 1) < 0.005) return false;
+  return !ajustement.indisponible;
+}
+
+// JEP-435 : l'éditeur masque son propre bouton « Ajuster les quantités » quand
+// une fournée propose déjà un ajustement (bouton sous « Retours de mes
+// fournées »), pour ne pas offrir deux portes vers le même panneau.
+export function useEcartProposeEtape(stepId: number, ajustement: AjustementEcart): boolean {
+  const v = useLecons();
+  if (!v || !v.auteur) return false;
+  const rs = (v.lecons.parEtape[stepId]?.remarques ?? []).filter((r) => r.nature === 'etape');
+  return rs.some((r) => r.ecartProduit && estEcartLePlusRecent(v.lecons, r) && gesteProposable(r, ajustement));
+}
+
+function PropositionEcart({ r, ajustement }: { r: Remarque; ajustement: AjustementEcart }) {
+  // Un seul coefficient proposé par étape : celui de la fournée de référence (la
+  // plus récente, ou la fournée d'origine d'un « Refaire »). Les écarts plus
+  // anciens restent affichés, sans bouton — ils proposeraient des coefficients
+  // contradictoires.
+  const v = useLecons();
+  // Recette d'un autre : les retours sont des pense-bêtes, les quantités se
+  // corrigent à la main (arbitrage du 06/11/2026). Seul l'auteur, qui corrige
+  // sa recette, se voit proposer un coefficient.
+  if (v && !v.auteur) return null;
+  if (v && !estEcartLePlusRecent(v.lecons, r)) return null;
+  const { estime, masse, coef, nonConvertis } = evaluerProposition(r, ajustement);
+  if (coef == null) return null;
   if (nonConvertis.length && Math.abs(coef - 1) >= 0.005) {
     return (
       <p className="not-italic text-[12px] text-on-surface-variant">
@@ -591,6 +632,36 @@ function PropositionEcart({ r, ajustement }: { r: Remarque; ajustement: Ajusteme
           {horsMasse > 1 ? 's' : ''} au même coefficient.
         </p>
       )}
+    </div>
+  );
+}
+
+// Mode projet, volet « Ajustement des quantités » d'une préparation : rappelle,
+// étape par étape, l'écart de « Quantité obtenue » du dernier essai et le
+// coefficient qu'il appelle, avec le même geste que sous l'étape. Ne retient
+// que l'écart le plus récent de chaque étape, et seulement s'il est épinglé ;
+// rien pour un non-auteur (ses retours sont des pense-bêtes).
+export function EcartsPreparation({ etapes }: { etapes: { id: number; titre: string; ajustement: AjustementEcart }[] }) {
+  const v = useLecons();
+  if (!v || !v.auteur) return null;
+  const lignes = etapes.flatMap((e) => {
+    const r = (v.lecons.parEtape[e.id]?.remarques ?? []).find((x) => x.nature === 'etape' && x.ecartProduit);
+    if (!r || (v.gestion && !v.epinglee(r))) return [];
+    return [{ e, r }];
+  });
+  if (!lignes.length) return null;
+  return (
+    <div className="no-print mb-3 flex flex-col gap-2 rounded-lg border-l-2 border-primary/50 bg-surface-container-low px-3 py-2 text-[12.5px] text-on-surface-variant">
+      <p className="font-label-md text-[12px] font-bold text-primary">Retours de mes fournées d’essai</p>
+      {lignes.map(({ e, r }) => (
+        <div key={e.id} className="flex flex-col gap-0.5">
+          <span>
+            <span className="font-semibold text-on-surface">{e.titre || 'Étape'}</span> : quantité obtenue {r.ecart}
+            {dateCourte(r.date) && <span className="text-[11px] text-outline"> · fournée du {dateCourte(r.date)}{coefFournee(r)}</span>}
+          </span>
+          <PropositionEcart r={r} ajustement={e.ajustement} />
+        </div>
+      ))}
     </div>
   );
 }

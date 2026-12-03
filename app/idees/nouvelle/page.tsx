@@ -35,7 +35,7 @@ export default async function NouvelleIdeePage() {
           Boîte à idées
         </Link>
         <div className="mb-2 flex items-center gap-3">
-          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Proposer une idée</h1>
+          <h1 className="font-headline-lg text-primary text-titre-page">Proposer une idée</h1>
           <HelpSlotClient blockKey="idees.nouvelle" blocks={helpBlocks} />
         </div>
         <p className="text-on-surface-variant mb-8">

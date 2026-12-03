@@ -16,7 +16,7 @@ import { callClaude, parseStrictJson, IMPORT_MODEL, REDACTION_CONSERVATION_MODEL
 import { buildRedaction, estChampConservation, jetonsMax, VERSION_INVITE_REDACTION } from '@/lib/ai/redaction';
 import { collecteurAppelsIa, enregistrerAppelsIa } from '@/lib/ai/usage-log';
 import { estRefusCredits, reserverCredits } from '@/lib/quota-route';
-import { COUT_REDACTION_CHAMP, coutCompletion } from '@/lib/credits-ia';
+import { coutChamp, coutCompletion } from '@/lib/credits-ia';
 import { refusSiCompteBloque } from '@/lib/moderation-route';
 import {
   champsVides,
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
   }
 
   const action = tout ? 'redaction_completion' : 'redaction_champ';
-  const cout = tout ? coutCompletion(cibles.length) : COUT_REDACTION_CHAMP;
+  const cout = tout ? coutCompletion(cibles.map((c) => c.champ)) : coutChamp(cibles[0].champ);
   const quota = await reserverCredits(user.id, action, cout, {
     detail: { champs: cibles.length, invite: VERSION_INVITE_REDACTION },
   });
@@ -86,8 +86,18 @@ export async function POST(req: Request) {
     ].filter((g) => g.cibles.length);
     const reponses = await Promise.allSettled(
       groupes.map(async (g) => {
-        const raw = await callClaude(apiKey, buildRedaction(recette, g.cibles), jetonsMax(g.cibles.length), 50_000, g.modele, undefined, undefined, sink);
-        return normaliserPropositions(parseStrictJson(raw.text), g.cibles);
+        // Le modèle fort réfléchit avant de répondre, et ces jetons comptent
+        // dans le plafond : sans marge, « Préparation à l'avance » seul (520)
+        // était coupé avant le JSON. Marge pour tout le groupe du modèle fort.
+        const avecCalcul = g.modele === REDACTION_CONSERVATION_MODEL;
+        const raw = await callClaude(apiKey, buildRedaction(recette, g.cibles), jetonsMax(g.cibles.length, avecCalcul), 50_000, g.modele, undefined, undefined, sink);
+        try {
+          return normaliserPropositions(parseStrictJson(raw.text), g.cibles);
+        } catch (e) {
+          // Réponse coupée ou hors format : le début du texte dit lequel des deux.
+          console.error(`recette/rediger : réponse illisible (${raw.usage.outputTokens} jetons) :`, raw.text.slice(0, 200));
+          throw e;
+        }
       }),
     );
     // Un groupe en échec n'annule pas l'autre : les crédits ne sont rendus

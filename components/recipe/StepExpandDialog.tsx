@@ -37,6 +37,7 @@ import {
   materializeBatch,
   batchDayLabel,
   suggestedExpansionDay,
+  joursProposes,
   RECIPE_SOURCE_SELECT,
   type BatchFull,
   type BatchStepRow,
@@ -172,11 +173,10 @@ export function StepExpandDialog({
   const batchOrders = useMemo(() => sortedBatchSteps.map((s) => s.order_index), [sortedBatchSteps]);
   const replacedIndex = sortedBatchSteps.findIndex((s) => s.id === step.id);
 
-  const dayOptions = useMemo(() => {
-    const used = batch.batch_steps.flatMap((s) => [Math.max(0, s.day_offset || 0), Math.max(0, s.base_day_offset ?? 0)]);
-    const max = Math.max(0, ...used) + 2;
-    return Array.from({ length: max + 1 }, (_, i) => i);
-  }, [batch.batch_steps]);
+  const dayOptions = useMemo(
+    () => joursProposes(batch.batch_steps, placements.map((p) => p.suggested)),
+    [batch.batch_steps, placements],
+  );
 
   const dayText = (offset: number) => (batch.planned_date ? batchDayLabel(offset, batch.planned_date) : dayLabel(offset));
 
@@ -417,7 +417,7 @@ export function StepExpandDialog({
       >
         <div className="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
           <div className="flex flex-col gap-1">
-            <h3 className="font-headline-md text-headline-md text-primary flex items-center gap-3">
+            <h3 className="font-headline-md text-primary flex items-center gap-3 text-titre-section">
               <span className="material-symbols-outlined">swap_horiz</span>
               Remplacer par une recette
             </h3>

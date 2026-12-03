@@ -37,7 +37,7 @@ export function FavoriteButton({ recipeId, initialFav }: { recipeId: string; ini
         return next
           ? // `upsert` + `ignoreDuplicates` plutôt qu'un `insert` nu : cette
             // même recette peut être servie par DEUX `FavoriteHeart`/`FavoriteButton`
-            // distincts sur une même page (ex. « Recette de la semaine » qui
+            // distincts sur une même page (ex. « Recette à la une » qui
             // retombe sur `recipes[0]`, déjà présente dans « Dernières
             // créations ») — le rejeu du favori au retour de connexion
             // (`useResumeIntent`) les déclenche alors tous les deux en même

@@ -35,7 +35,7 @@ export default async function BlogPage({
       <Header current="blog" />
       <main className="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop pb-32">
         <div className="pt-12 pb-9 max-w-[62ch]">
-          <h1 className="font-headline-lg text-[30px] md:text-[42px] font-bold leading-tight text-primary">
+          <h1 className="font-headline-lg text-primary text-titre-page">
             Le blog
           </h1>
           <p className="text-[15px] leading-relaxed text-on-surface-variant mt-4">

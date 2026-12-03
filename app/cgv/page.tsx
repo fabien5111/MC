@@ -32,7 +32,7 @@ export const metadata: Metadata = { title: 'Conditions générales de vente | Je
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="mb-10 scroll-mt-24">
-      <h2 className="font-headline-md text-[20px] text-primary mb-3">{title}</h2>
+      <h2 className="font-headline-md text-primary mb-3 text-titre-sous">{title}</h2>
       <div className="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant leading-relaxed">
         {children}
       </div>
@@ -67,7 +67,7 @@ export default async function CgvPage() {
     <>
       <Header />
       <main className="mx-auto mb-24 max-w-[760px] px-margin-mobile py-12 md:px-margin-desktop">
-        <h1 className="font-headline-lg text-headline-lg-mobile text-primary md:text-headline-lg mb-2">
+        <h1 className="font-headline-lg text-primary mb-2 text-titre-page">
           Conditions générales de vente
         </h1>
         <p className="mb-10 text-[13px] text-on-surface-variant">

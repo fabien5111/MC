@@ -119,7 +119,7 @@ export function SearchFiltersPanel({ refs }: { refs: FacetRefs }) {
         sheetClassName="h-[88%]"
       >
           <div className="flex items-center justify-between px-5 py-3 border-b border-outline-variant/60 shrink-0">
-            <h2 className="font-headline-md text-[19px] text-primary">
+            <h2 className="font-headline-md text-primary text-titre-sous">
               Filtres
               {draftCount > 0 && <CountBadge value={draftCount} className="ml-2" />}
             </h2>

@@ -66,7 +66,7 @@ export function EmailChangeCard({ email, hasPassword }: { email: string; hasPass
 
   if (!hasPassword) {
     return (
-      <SettingsCard icon="alternate_email" title="Adresse e-mail" count={0}>
+      <SettingsCard icon="alternate_email" title="Adresse e-mail" count={0} id="adresse-email">
         <p className="font-body-md text-body-md text-on-surface-variant">
           Votre compte est connecté via Google : l&apos;adresse e-mail est celle de votre compte Google, elle ne se
           change pas ici.
@@ -76,7 +76,7 @@ export function EmailChangeCard({ email, hasPassword }: { email: string; hasPass
   }
 
   return (
-    <SettingsCard icon="alternate_email" title="Adresse e-mail" count={0}>
+    <SettingsCard icon="alternate_email" title="Adresse e-mail" count={0} id="adresse-email">
       <LoadingOverlay visible={busy} label="Envoi de la demande de changement…" />
       <p className="font-body-md text-body-md text-on-surface-variant mb-6">
         Adresse actuelle : <span className="text-primary">{email}</span>

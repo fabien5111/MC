@@ -8,12 +8,12 @@
 import { HelpBlock } from './HelpBlock';
 import type { HelpBlocksState } from './useHelpBlocks';
 
-export function HelpBlockSlot({ blockKey, help, className }: { blockKey: string; help: HelpBlocksState; className?: string }) {
+export function HelpBlockSlot({ blockKey, help, className, auDessus }: { blockKey: string; help: HelpBlocksState; className?: string; auDessus?: boolean }) {
   const block = help.get(blockKey);
   if (!block) return null;
   return (
     <span className={`inline-flex shrink-0 ${className ?? ''}`}>
-      <HelpBlock block={block} />
+      <HelpBlock block={block} auDessus={auDessus} />
     </span>
   );
 }

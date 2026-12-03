@@ -11,7 +11,7 @@ import { SettingsCard } from '@/components/profile/SettingsCard';
 
 export function MesDemandesCard({ demandes }: { demandes: MaDemandeListe[] }) {
   return (
-    <SettingsCard icon="mark_email_read" title="Mes demandes de contact" count={demandes.length}>
+    <SettingsCard icon="mark_email_read" title="Mes demandes de contact" count={demandes.length} id="mes-demandes">
       {demandes.length === 0 ? (
         <p className="font-body-md text-sm text-on-surface-variant italic">Aucune demande envoyée depuis ce compte.</p>
       ) : (

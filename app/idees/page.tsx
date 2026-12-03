@@ -36,7 +36,7 @@ export default async function IdeesPage({
       <main className="max-w-[900px] mx-auto pb-24 px-margin-mobile md:px-margin-desktop">
         <section className="pt-12 pb-8 flex items-start justify-between gap-6 flex-wrap">
           <div>
-            <h1 className="font-headline-lg text-headline-lg text-primary">Boîte à idées</h1>
+            <h1 className="font-headline-lg text-primary text-titre-page">Boîte à idées</h1>
             <div className="h-1 w-12 bg-secondary mt-1 mb-4" />
             <p className="text-on-surface-variant max-w-xl">
               Proposez une fonctionnalité, votez pour celles qui comptent pour vous : c&apos;est ce qui
@@ -76,7 +76,7 @@ export default async function IdeesPage({
             <span className="material-symbols-outlined text-[56px] text-outline-variant mb-5 block">
               error_outline
             </span>
-            <h2 className="font-headline-md text-[22px] text-primary mb-2.5">
+            <h2 className="font-headline-md text-primary mb-2.5 text-titre-section">
               La liste n&apos;a pas pu être chargée
             </h2>
             <p className="text-[13.5px] text-on-surface-variant leading-relaxed">Réessayez dans un instant.</p>

@@ -13,11 +13,15 @@
 // ça ne réécrit pas l'historique — même raisonnement que la carte d'avis,
 // indépendant de `readOnly` et de `?lecture=1`. Seule l'impersonation en
 // lecture seule bloque (garde réelle : RLS `impersonation_ro_*`).
+//
+// Plafond et droits (JEP-422) : 8 photos PAR ÉTAPE et 8 photos de fin de
+// fournée (sans étape). Les photos d'étape sont réservées à l'auteur de la
+// recette (`photosEtapes`) : elles lui servent à illustrer ses étapes ensuite.
+// Sinon, seul le bloc « Photos de cette fournée » accepte des photos ; une photo
+// d'étape déposée avant cette règle y reste visible (et supprimable).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { useDialog } from '@/components/Dialog';
-import { DepuisStockage } from '@/components/stockage/DepuisStockage';
-import { BoutonColler } from '@/components/BoutonColler';
 import { useReadOnly, useWriteGuard } from '@/components/ImpersonationProvider';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
 import { ImageSlot } from '@/components/ImageSlot';
@@ -25,10 +29,13 @@ import { BoutonsOrdrePhoto } from '@/components/BoutonsOrdrePhoto';
 import { usePhotoDragReorder } from '@/lib/use-photo-drag-reorder';
 import { trackEvent } from '@/lib/analytics';
 import {
-  BATCH_PHOTOS_MAX,
+  FOURNEE_PHOTOS_MAX,
   LEGENDE_MAX,
+  maxPhotos,
+  messagePlein,
   PHOTO_LARGEUR,
   ordresApresEchange,
+  ordresApresInsertion,
   photosDeEtape,
   placesRestantes,
   prochainOrdre,
@@ -48,6 +55,8 @@ import {
 type Ctx = {
   photos: BatchPhoto[];
   bloque: boolean;
+  // Photos d'étape permises (auteur de la recette, JEP-422).
+  photosEtapes: boolean;
   ajouter: (files: File[], stepId: number | null) => Promise<void>;
   supprimer: (id: number) => Promise<void>;
   // Rend `true` quand la légende a été écrite (faux : inchangée, refusée ou en échec).
@@ -57,6 +66,7 @@ type Ctx = {
   remplacer: (id: number, dataUrl: string) => Promise<void>;
   // Échange la place de deux photos d'une même étape (glisser-déposer, flèches).
   echanger: (idA: number, idB: number) => Promise<void>;
+  inserer: (id: number, idCible: number, zone: 'avant' | 'apres') => Promise<void>;
 };
 
 const PhotosCtx = createContext<Ctx | null>(null);
@@ -70,11 +80,13 @@ export function PhotosFourneeProvider({
   batchId,
   userId,
   initiales,
+  photosEtapes,
   children,
 }: {
   batchId: number;
   userId: string;
   initiales: PhotosFourneeInitiales | null;
+  photosEtapes: boolean;
   children: ReactNode;
 }) {
   const dialog = useDialog();
@@ -87,11 +99,13 @@ export function PhotosFourneeProvider({
   courantes.current = photos;
 
   const ajouter = useCallback(
-    async (files: File[], stepId: number | null) => {
+    async (files: File[], demande: number | null) => {
       if (!writeGuard('Photo de réalisation')) return;
-      const places = placesRestantes(courantes.current);
+      // Sans droit aux photos d'étape, la photo rejoint la fournée.
+      const stepId = photosEtapes ? demande : null;
+      const places = placesRestantes(courantes.current, stepId);
       if (places <= 0) {
-        await dialog.alert(`${BATCH_PHOTOS_MAX} photos au plus par fournée : supprimez-en une pour en ajouter une autre.`);
+        await dialog.alert(messagePlein(stepId));
         return;
       }
       const lot = files.slice(0, places);
@@ -122,14 +136,16 @@ export function PhotosFourneeProvider({
         await dialog.alert(
           [
             ...new Set(erreurs),
-            ecartees ? `${ecartees} photo${ecartees > 1 ? 's' : ''} non ajoutée${ecartees > 1 ? 's' : ''} : ${BATCH_PHOTOS_MAX} au plus par fournée.` : '',
+            ecartees
+              ? `${ecartees} photo${ecartees > 1 ? 's' : ''} non ajoutée${ecartees > 1 ? 's' : ''} : ${maxPhotos(stepId)} au plus ${stepId == null ? 'pour la fournée' : 'par étape'}.`
+              : '',
           ]
             .filter(Boolean)
             .join('\n'),
         );
       }
     },
-    [batchId, userId, dialog, writeGuard],
+    [batchId, userId, dialog, writeGuard, photosEtapes],
   );
 
   const supprimer = useCallback(
@@ -169,6 +185,12 @@ export function PhotosFourneeProvider({
     async (id: number, stepId: number | null) => {
       if (!writeGuard('Photo de réalisation')) return;
       const avant = courantes.current;
+      if (stepId != null && !photosEtapes) return;
+      // L'emplacement d'arrivée a son propre plafond (la photo déplacée n'y compte pas).
+      if (placesRestantes(avant.filter((p) => p.id !== id), stepId) <= 0) {
+        await dialog.alert(messagePlein(stepId));
+        return;
+      }
       setPhotos(avant.map((p) => (p.id === id ? { ...p, batch_step_id: stepId } : p)));
       const erreur = await rattacherEtape(id, stepId);
       if (erreur) {
@@ -176,7 +198,7 @@ export function PhotosFourneeProvider({
         await dialog.alert('L’étape de la photo n’a pas pu être modifiée.');
       }
     },
-    [dialog, writeGuard],
+    [dialog, writeGuard, photosEtapes],
   );
 
   const remplacer = useCallback(
@@ -196,11 +218,12 @@ export function PhotosFourneeProvider({
     [dialog, writeGuard],
   );
 
-  const echanger = useCallback(
-    async (idA: number, idB: number) => {
+  // Écrit un nouvel ordre : état local d'abord, retour arrière si l'écriture échoue.
+  const appliquerOrdres = useCallback(
+    async (calcul: (avant: BatchPhoto[]) => { id: number; ordre: number }[]) => {
       if (!writeGuard('Photo de réalisation')) return;
       const avant = courantes.current;
-      const ordres = ordresApresEchange(avant, idA, idB);
+      const ordres = calcul(avant);
       if (!ordres.length) return;
       const parId = new Map(ordres.map((o) => [o.id, o.ordre]));
       setPhotos(avant.map((p) => (parId.has(p.id) ? { ...p, order_index: parId.get(p.id)! } : p)));
@@ -212,10 +235,19 @@ export function PhotosFourneeProvider({
     },
     [dialog, writeGuard],
   );
+  const echanger = useCallback(
+    (idA: number, idB: number) => appliquerOrdres((avant) => ordresApresEchange(avant, idA, idB)),
+    [appliquerOrdres],
+  );
+  // Insertion dans la gouttière entre deux photos (JEP-434).
+  const inserer = useCallback(
+    (id: number, idCible: number, zone: 'avant' | 'apres') => appliquerOrdres((avant) => ordresApresInsertion(avant, id, idCible, zone)),
+    [appliquerOrdres],
+  );
 
   const valeur = useMemo<Ctx>(
-    () => ({ photos, bloque, ajouter, supprimer, legender, rattacher, remplacer, echanger }),
-    [photos, bloque, ajouter, supprimer, legender, rattacher, remplacer, echanger],
+    () => ({ photos, bloque, photosEtapes, ajouter, supprimer, legender, rattacher, remplacer, echanger, inserer }),
+    [photos, bloque, photosEtapes, ajouter, supprimer, legender, rattacher, remplacer, echanger, inserer],
   );
 
   if (!initiales?.disponible) return <>{children}</>;
@@ -227,14 +259,8 @@ export function PhotosFourneeProvider({
   );
 }
 
-// ── Boutons d'ajout ───────────────────────────────────────────────────────
+// ── Ajout de photos ───────────────────────────────────────────────────────
 
-/**
- * « Ajouter des photos » : un seul bouton, plusieurs fichiers à la fois. Sur un
- * téléphone, le sélecteur du système propose l'appareil photo ou la photothèque ;
- * sur ordinateur, les fichiers du disque. En version compacte (sous une étape),
- * le bouton « Photo » ouvre directement l'appareil photo (`capture`).
- */
 // Appareil tactile (téléphone, tablette) : seul cas où « Prendre une photo »
 // (`capture`) a un sens — sur ordinateur, l'attribut est ignoré et le bouton
 // ouvrirait simplement les fichiers, comme « Choisir ».
@@ -255,6 +281,10 @@ function useTactile(): boolean {
  * le haut est passé sous l'en-tête du site ; à défaut la première visible.
  */
 function etapeAffichee(): number | null {
+  // Vue « une étape à la fois » (téléphone, tablette) : l'étape affichée est
+  // déclarée par la vue elle-même, le déroulé masqué n'a aucune hauteur.
+  const courante = Array.from(document.querySelectorAll<HTMLElement>('[data-etape-courante]')).find((el) => el.getBoundingClientRect().height > 0);
+  if (courante) return Number(courante.dataset.etapeCourante) || null;
   const cartes = Array.from(document.querySelectorAll<HTMLElement>('[id^="etape-"]')).filter((el) => /^etape-\d+$/.test(el.id));
   const seuil = 120;
   let choisie: HTMLElement | null = null;
@@ -280,11 +310,12 @@ export function usePrendrePhotoEtape(): (() => void) | null {
   const dialog = useDialog();
   if (!ctx || ctx.bloque || !tactile) return null;
   return () => {
-    if (placesRestantes(ctx.photos) <= 0) {
-      void dialog.alert(`${BATCH_PHOTOS_MAX} photos au plus par fournée : supprimez-en une pour en ajouter une autre.`);
+    // Sans droit aux photos d'étape, la photo rejoint la fournée.
+    const stepId = ctx.photosEtapes ? etapeAffichee() : null;
+    if (placesRestantes(ctx.photos, stepId) <= 0) {
+      void dialog.alert(messagePlein(stepId));
       return;
     }
-    const stepId = etapeAffichee();
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/*';
@@ -301,201 +332,137 @@ export function usePrendrePhotoEtape(): (() => void) | null {
   };
 }
 
-export function BoutonsPhoto({ stepId, compact = false }: { stepId: number | null; compact?: boolean }) {
+/**
+ * Tuile « ajouter des photos » (JEP-431) : le même emplacement que celui des
+ * photos d'une recette (`ImageSlot`) — dépôt, glisser-déposer, Ctrl+V, et en
+ * pastilles « Coller » et « Depuis… » (stockages en ligne + « Cet appareil »).
+ * Remplace l'ancienne rangée de boutons séparés. Plusieurs fichiers à la fois ;
+ * le plafond est tenu par `ajouter`.
+ *
+ * Sur appareil tactile, un appui sur la tuile déplie le choix « Prendre une
+ * photo » / « Choisir dans la galerie » au lieu d'ouvrir directement le
+ * sélecteur (l'attribut `capture` n'a de sens que là). L'interception se fait
+ * en phase de capture, et seulement pour un appui qui vient de la tuile
+ * elle-même (DOM) : les pastilles (boutons) et la fenêtre « Depuis… », portée
+ * dans `document.body` mais rattachée à cet arbre React, ne sont pas touchées.
+ */
+function TuileAjoutPhoto({
+  stepId,
+  ratio,
+}: {
+  stepId: number | null;
+  /** Rapport largeur / hauteur de la tuile (1 : étape ; 16/9 : bloc de la fournée). */
+  ratio: number;
+}) {
   const ctx = usePhotosFournee();
+  const tactile = useTactile();
+  const [choix, setChoix] = useState(false);
   const camera = useRef<HTMLInputElement>(null);
   const galerie = useRef<HTMLInputElement>(null);
-  const [choix, setChoix] = useState(false);
-  const tactile = useTactile();
   if (!ctx || ctx.bloque) return null;
-  const plein = placesRestantes(ctx.photos) <= 0;
+  // Sous une étape : réservé à l'auteur de la recette (JEP-422).
+  if (stepId != null && !ctx.photosEtapes) return null;
+  if (placesRestantes(ctx.photos, stepId) <= 0) return null;
+  const ajouterPlusieurs = (fichiers: File[]) => void ctx.ajouter(fichiers, stepId);
+  // Un seul fichier : l'emplacement vide le rend en data-URL (déjà compressée).
+  const ajouterUne = (dataUrl: string) => {
+    void fetch(dataUrl)
+      .then((r) => r.blob())
+      .then((blob) => ctx.ajouter([new File([blob], 'photo.jpg', { type: blob.type || 'image/jpeg' })], stepId));
+  };
   const surChoix = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
     e.target.value = '';
-    if (files.length) void ctx.ajouter(files, stepId);
+    if (files.length) ajouterPlusieurs(files);
   };
-  const titrePlein = plein ? `${BATCH_PHOTOS_MAX} photos au plus par fournée` : undefined;
   return (
-    <span className="no-print inline-flex flex-wrap items-center gap-2">
+    <div className="no-print">
       <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" onChange={surChoix} />
       <input ref={galerie} type="file" accept="image/*" multiple className="hidden" onChange={surChoix} />
-      {compact ? (
-        // Un clic sur « Photo » déplie le choix : appareil photo OU galerie
-        // (sur téléphone et tablette ; sur ordinateur, les deux ouvrent les
-        // fichiers du disque).
-        <>
+      <div
+        className="relative overflow-hidden border border-dashed border-outline-variant"
+        style={{ aspectRatio: ratio }}
+        onClickCapture={(e) => {
+          if (!tactile) return;
+          const cible = e.target as HTMLElement;
+          if (!e.currentTarget.contains(cible) || cible.closest('button') || cible.tagName === 'INPUT') return;
+          e.stopPropagation();
+          setChoix((v) => !v);
+        }}
+      >
+        <ImageSlot
+          src={null}
+          onChange={ajouterUne}
+          onFilesAdded={ajouterPlusieurs}
+          shape="rect"
+          maxWidth={PHOTO_LARGEUR}
+          aspectRatio={ratio}
+          placeholder="Ajouter des photos"
+          className="h-full w-full"
+        />
+      </div>
+      {tactile && choix && (
+        <div className="mt-2 flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => (tactile ? setChoix((v) => !v) : galerie.current?.click())}
-            disabled={plein}
-            aria-expanded={tactile ? choix : undefined}
-            title={titrePlein ?? 'Ajouter une photo à cette étape'}
-            aria-label="Ajouter une photo à cette étape"
-            className="inline-flex items-center gap-1 rounded-pill border border-outline-variant px-2.5 py-1 text-[12px] font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors disabled:opacity-50"
+            onClick={() => {
+              setChoix(false);
+              camera.current?.click();
+            }}
+            className="inline-flex items-center gap-1 rounded-pill bg-primary px-2.5 py-1 text-[12px] font-label-md text-on-primary hover:opacity-90"
           >
             <span className="material-symbols-outlined text-[16px]">photo_camera</span>
-            Photo
+            Prendre une photo
           </button>
-          {tactile && choix && !plein && (
-            <>
-              <button
-                type="button"
-                onClick={() => {
-                  setChoix(false);
-                  camera.current?.click();
-                }}
-                className="inline-flex items-center gap-1 rounded-pill bg-primary px-2.5 py-1 text-[12px] font-label-md text-on-primary hover:opacity-90"
-              >
-                <span className="material-symbols-outlined text-[16px]">photo_camera</span>
-                Prendre une photo
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setChoix(false);
-                  galerie.current?.click();
-                }}
-                className="inline-flex items-center gap-1 rounded-pill bg-primary px-2.5 py-1 text-[12px] font-label-md text-on-primary hover:opacity-90"
-              >
-                <span className="material-symbols-outlined text-[16px]">photo_library</span>
-                Choisir dans la galerie
-              </button>
-            </>
-          )}
-          {!plein && (
-            // Coller l'image copiée sous l'étape, comme dans le bloc général :
-            // visible seulement si une image est copiée (cf. BoutonColler).
-            <BoutonColler className="!px-2.5 !py-1 !text-[12px]" onFichiers={(fs) => void ctx.ajouter(fs, stepId)} />
-          )}
-        </>
-      ) : (
-        // Un seul bouton : sur un téléphone, le sélecteur du système propose
-        // lui-même l'appareil photo ou la photothèque ; sur ordinateur, les
-        // fichiers du disque. Plusieurs photos à la fois.
-        <button
-          type="button"
-          onClick={() => galerie.current?.click()}
-          disabled={plein}
-          title={titrePlein}
-          className="inline-flex items-center gap-1.5 rounded-pill bg-primary px-4 py-2 font-label-md text-label-md text-on-primary hover:opacity-90 transition-opacity disabled:opacity-50"
-        >
-          <span className="material-symbols-outlined text-[18px]">add_photo_alternate</span>
-          Ajouter des photos
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              setChoix(false);
+              galerie.current?.click();
+            }}
+            className="inline-flex items-center gap-1 rounded-pill bg-primary px-2.5 py-1 text-[12px] font-label-md text-on-primary hover:opacity-90"
+          >
+            <span className="material-symbols-outlined text-[16px]">photo_library</span>
+            Choisir dans la galerie
+          </button>
+        </div>
       )}
-      {!compact && !plein && (
-        // Coller l'image copiée (JEP-408) : ouvert à tous, visible seulement si
-        // une image est copiée.
-        <BoutonColler className="!px-4 !py-2" onFichiers={(fs) => void ctx.ajouter(fs, stepId)} />
-      )}
-      {!compact && !plein && (
-        // Stockage en ligne (JEP-408) : absent sans source configurée.
-        <DepuisStockage
-          usage="image"
-          max={placesRestantes(ctx.photos)}
-          variante="bouton"
-          className="!px-4 !py-2"
-          onFichiers={(fs) => void ctx.ajouter(fs, stepId)}
-        />
-      )}
-      {plein && (
-        <span role="status" className="flex items-center gap-1 text-[12px] text-on-surface-variant">
-          <span className="material-symbols-outlined text-[16px]">check_circle</span>
-          {BATCH_PHOTOS_MAX} photos maximum atteintes
-        </span>
-      )}
-    </span>
+    </div>
   );
 }
 
-// ── Sous chaque vignette : étape, légende, corbeille ──────────────────────
-
-function DetailPhoto({
-  photo,
-  etapes,
-  ctx,
-  avecEtape,
-}: {
-  photo: BatchPhoto;
-  etapes: { id: number; titre: string }[];
-  ctx: Ctx;
-  avecEtape: boolean;
-}) {
-  // Confirmation brève après l'enregistrement d'une légende (automatique, sans bouton).
-  const [enregistre, setEnregistre] = useState(false);
-  useEffect(() => {
-    if (!enregistre) return;
-    const t = setTimeout(() => setEnregistre(false), 2500);
-    return () => clearTimeout(t);
-  }, [enregistre]);
+/** Message affiché à la place de la tuile quand le plafond de photos est atteint. */
+function MessagePlein({ stepId }: { stepId: number | null }) {
+  const ctx = usePhotosFournee();
+  if (!ctx || ctx.bloque) return null;
+  if (stepId != null && !ctx.photosEtapes) return null;
+  if (placesRestantes(ctx.photos, stepId) > 0) return null;
   return (
-    <div className="no-print flex flex-col gap-1">
-      {avecEtape && etapes.length > 0 && (
-        <select
-          value={photo.batch_step_id ?? ''}
-          disabled={ctx.bloque}
-          onChange={(e) => void ctx.rattacher(photo.id, e.target.value ? Number(e.target.value) : null)}
-          aria-label="Étape de la photo"
-          className="w-full min-w-0 rounded border border-outline-variant bg-white px-1.5 py-1 text-[12px] text-on-surface-variant"
-        >
-          <option value="">Toute la fournée</option>
-          {etapes.map((s, i) => (
-            <option key={s.id} value={s.id}>
-              {`${i + 1}. ${s.titre || 'Étape'}`}
-            </option>
-          ))}
-        </select>
-      )}
-      <div className="flex items-start gap-1">
-        <input
-          type="text"
-          // Non contrôlé : la légende s'écrit à la sortie du champ. `key`
-          // remonte le champ si la valeur change ailleurs (échec rétabli).
-          key={photo.legende ?? ''}
-          defaultValue={photo.legende ?? ''}
-          maxLength={LEGENDE_MAX}
-          disabled={ctx.bloque}
-          placeholder="Légende (facultatif)"
-          onBlur={(e) => void ctx.legender(photo.id, e.target.value).then((ok) => ok && setEnregistre(true))}
-          className="w-full min-w-0 rounded border border-outline-variant bg-white px-1.5 py-1 text-[12px] text-on-surface"
-        />
-        {!ctx.bloque && (
-          <button
-            type="button"
-            onClick={() => void ctx.supprimer(photo.id)}
-            title="Supprimer cette photo"
-            aria-label="Supprimer cette photo"
-            className="shrink-0 rounded p-1 text-error hover:bg-error/10 transition-colors"
-          >
-            <span className="material-symbols-outlined text-[18px]">delete</span>
-          </button>
-        )}
-      </div>
-      {enregistre && (
-        <p role="status" className="flex items-center gap-1 text-[11px] text-green-700">
-          <span className="material-symbols-outlined text-[14px]">check</span>
-          Légende enregistrée
-        </p>
-      )}
-    </div>
+    <span role="status" className="no-print flex items-center gap-1 text-[12px] text-on-surface-variant">
+      <span className="material-symbols-outlined text-[16px]">check_circle</span>
+      {maxPhotos(stepId)} photos maximum atteintes{stepId == null ? ' pour la fournée' : ' pour cette étape'}
+    </span>
   );
 }
 
 // ── Bloc « Photos de cette fournée » ──────────────────────────────────────
 
 export function PhotosFourneeBloc({
-  etapes,
   misEnAvant = false,
 }: {
-  // Étapes de la fournée, dans l'ordre du déroulé : rattachement d'une photo.
-  etapes: { id: number; titre: string }[];
+  // Étapes de la fournée (inutilisées depuis JEP-422 : plus de choix d'étape
+  // ni de légende sous les photos du bloc) ; gardées pour les appelants.
+  etapes?: { id: number; titre: string }[];
   // Résumé d'une fournée close : bloc mis en avant (cadre, titre plus grand).
   misEnAvant?: boolean;
 }) {
   const ctx = usePhotosFournee();
   if (!ctx) return null;
-  const photos = trierPhotos(ctx.photos);
+  // Le bloc ne montre que le résultat de la fournée (JEP-426) : les photos
+  // d'étape ont leur plafond et leur grille sous chaque étape, jamais ici.
+  const photos = trierPhotos(ctx.photos.filter((p) => p.batch_step_id == null));
   if (ctx.bloque && photos.length === 0) return null;
+  const sansEtape = photos.length;
   return (
     <section
       id="sec-photos-fournee"
@@ -508,30 +475,58 @@ export function PhotosFourneeBloc({
           <span className="material-symbols-outlined text-[20px]">photo_library</span>
           Photos de cette fournée
           <span className="font-label-md text-[12px] text-on-surface-variant">
-            ({photos.length}/{BATCH_PHOTOS_MAX})
+            ({sansEtape}/{FOURNEE_PHOTOS_MAX})
           </span>
         </h3>
-        <BoutonsPhoto stepId={null} />
+        <MessagePlein stepId={null} />
       </div>
       <p className="mb-3 flex items-start gap-1.5 text-[12px] text-on-surface-variant">
         <span className="material-symbols-outlined text-[16px] shrink-0">lock</span>
         Visibles de vous seul.
       </p>
       <p className="mb-3 flex items-start gap-1.5 text-[12px] text-on-surface-variant">
+        <span className="material-symbols-outlined text-[16px] shrink-0">info</span>
+        {ctx.photosEtapes
+          ? `Jusqu’à ${FOURNEE_PHOTOS_MAX} photos pour la fournée, et 8 sous chaque étape : elles pourront illustrer les étapes de votre recette.`
+          : `Jusqu’à ${FOURNEE_PHOTOS_MAX} photos pour la fournée. Les photos d’étape sont réservées à l’auteur de la recette.`}
+      </p>
+      <p className="mb-3 flex items-start gap-1.5 text-[12px] text-on-surface-variant">
         <span className="material-symbols-outlined text-[16px] shrink-0">cloud_done</span>
         Les photos, légendes et étapes sont enregistrées automatiquement.
       </p>
-      {photos.length > 0 ? (
-        <StepPhotoGallery
-          photos={photos}
-          grille="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-          sousVignette={(i) => <DetailPhoto photo={photos[i]} etapes={etapes} ctx={ctx} avecEtape />}
-        />
-      ) : (
-        <p className="text-sm italic text-on-surface-variant">
+      {photos.length === 0 && !ctx.bloque && (
+        <p className="mb-3 text-sm italic text-on-surface-variant">
           Aucune photo pour l’instant : gardez une trace de votre réalisation, pour comparer vos essais.
         </p>
       )}
+      {photos.length > 0 || !ctx.bloque ? (
+        ctx.bloque ? (
+          // Lecture seule : galerie, clic = diaporama.
+          <StepPhotoGallery photos={photos} grille="grid-cols-2" />
+        ) : (
+          // 4 photos au plus, en 2 lignes de 2 tuiles paysage (16:9, comme dans
+          // « Mes réalisations ») — JEP-422. Même tuile que sous une étape :
+          // corbeille et crayon (recadrage, zoom, rotation) sur la photo.
+          <div className="grid grid-cols-2 gap-3">
+            {photos.map((p) => (
+              <div key={p.id} className="relative aspect-video overflow-hidden border border-dashed border-outline-variant">
+                <ImageSlot
+                  src={p.url}
+                  originalSrc={p.url}
+                  onChange={(url) => void ctx.remplacer(p.id, url)}
+                  onClear={() => void ctx.supprimer(p.id)}
+                  shape="rect"
+                  maxWidth={PHOTO_LARGEUR}
+                  aspectRatio={16 / 9}
+                  className="h-full w-full"
+                />
+              </div>
+            ))}
+            {/* Même tuile que sous une étape (JEP-431) : pastilles « Coller » et « Depuis… ». */}
+            <TuileAjoutPhoto stepId={null} ratio={16 / 9} />
+          </div>
+        )
+      ) : null}
     </section>
   );
 }
@@ -547,21 +542,20 @@ export function PhotosEtape({
 }) {
   const ctx = usePhotosFournee();
   // Glisser-déposer (souris) ; les flèches de chaque photo servent au doigt.
-  const reorder = usePhotoDragReorder((de, vers) => void ctx?.echanger(Number(de), Number(vers)));
-  if (!ctx) return null;
+  const reorder = usePhotoDragReorder(
+    (de, vers) => void ctx?.echanger(Number(de), Number(vers)),
+    (de, vers, zone) => void ctx?.inserer(Number(de), Number(vers), zone),
+  );
+  // Photos d'étape réservées à l'auteur de la recette (JEP-422) ; une photo
+  // d'étape plus ancienne reste visible dans le bloc « Photos de cette fournée ».
+  if (!ctx || !ctx.photosEtapes) return null;
   const photos = photosDeEtape(ctx.photos, stepId);
   if (ctx.bloque && photos.length === 0) return null;
   // Plusieurs fichiers choisis d'un coup (sélecteur, glisser-déposer, stockage
   // en ligne) : chacun devient une photo de l'étape, y compris depuis un
   // emplacement déjà rempli.
   const ajouterPlusieurs = (fichiers: File[]) => void ctx.ajouter(fichiers, stepId);
-  // Un seul fichier : l'emplacement vide le rend en data-URL (déjà compressée).
-  const ajouterUne = (dataUrl: string) => {
-    void fetch(dataUrl)
-      .then((r) => r.blob())
-      .then((blob) => ctx.ajouter([new File([blob], 'photo.jpg', { type: blob.type || 'image/jpeg' })], stepId));
-  };
-  const places = placesRestantes(ctx.photos);
+  const places = placesRestantes(ctx.photos, stepId);
   return (
     <div className={`no-print ${sansMarge ? '' : 'mt-3'} flex flex-col gap-2`}>
       {(photos.length > 0 || (!ctx.bloque && places > 0)) && (
@@ -572,7 +566,7 @@ export function PhotosEtape({
           {photos.map((p, k) => (
             <div
               key={p.id}
-              className={`relative aspect-square overflow-hidden border border-dashed ${
+              className={`relative aspect-square overflow-hidden border border-dashed ${reorder.classeDepot(String(p.id))} ${
                 reorder.overKey === String(p.id) ? 'border-primary ring-2 ring-primary' : 'border-outline-variant'
               } ${ctx.bloque ? '' : 'cursor-grab active:cursor-grabbing'}`}
               title={ctx.bloque ? undefined : 'Glisser pour réordonner'}
@@ -599,88 +593,39 @@ export function PhotosEtape({
               )}
             </div>
           ))}
-          {!ctx.bloque && places > 0 && (
-            <div key={`vide-${photos.length}`} className="relative aspect-square overflow-hidden border border-dashed border-outline-variant">
-              <ImageSlot
-                src={null}
-                onChange={ajouterUne}
-                onFilesAdded={ajouterPlusieurs}
-                shape="rect"
-                maxWidth={PHOTO_LARGEUR}
-                aspectRatio={1}
-                placeholder="Ajouter des photos"
-                className="h-full w-full"
-              />
-            </div>
-          )}
+          {!ctx.bloque && places > 0 && <TuileAjoutPhoto key={`vide-${photos.length}`} stepId={stepId} ratio={1} />}
         </div>
       )}
-      <div>
-        <BoutonsPhoto stepId={stepId} compact />
-      </div>
+      <MessagePlein stepId={stepId} />
     </div>
   );
 }
 
-// ── Passerelle vers l'avis ────────────────────────────────────────────────
+// ── Vignettes d'une étape (mode Pâtisser, une étape à la fois) ─────────────
 
 /**
- * Photos de la fournée proposées dans le formulaire d'avis. La photo choisie
- * reste à la même adresse (`realisations/`) ; la route d'avis vérifie qu'elle
- * appartient bien à une fournée du membre, et l'avis passe en modération
- * comme toute photo d'avis.
+ * Photos de l'étape (mode Pâtisser, une étape à la fois). Celles de la recette
+ * de base (relues en direct, jamais copiées) restent de petites vignettes : un
+ * clic ouvre le diaporama plein écran de `StepPhotoGallery`. Mes photos
+ * s'affichent d'emblée dans l'éditeur habituel (`PhotosEtape`, JEP-431) :
+ * recadrer, supprimer, réordonner et la tuile d'ajout avec ses pastilles
+ * « Coller » / « Depuis… » — plus de « Gérer mes photos » à déplier.
  */
-export function ChoixPhotoFournee({
-  dejaChoisies,
-  places,
-  onChoisir,
+export function PhotosEtapeVignettes({
+  stepId,
+  photosRecette = [],
 }: {
-  dejaChoisies: string[];
-  places: number;
-  onChoisir: (url: string) => void;
+  stepId: number;
+  photosRecette?: { url: string; ai_retouched?: boolean }[];
 }) {
   const ctx = usePhotosFournee();
-  const [ouvert, setOuvert] = useState(false);
-  if (!ctx || ctx.photos.length === 0) return null;
-  const photos = trierPhotos(ctx.photos);
+  const etapesPermises = !!ctx && ctx.photosEtapes;
+  const recette = photosRecette.map((p) => ({ url: p.url, ai_retouched: p.ai_retouched, legende: 'Photo de la recette' }));
+  if (!recette.length && !etapesPermises) return null;
   return (
-    <div>
-      <button
-        type="button"
-        onClick={() => setOuvert((o) => !o)}
-        className="inline-flex items-center gap-1.5 text-[13px] font-label-md text-primary underline underline-offset-2"
-      >
-        <span className="material-symbols-outlined text-[18px]">photo_library</span>
-        Choisir parmi les photos de cette fournée
-      </button>
-      {ouvert && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          {photos.map((p) => {
-            const choisie = dejaChoisies.includes(p.url);
-            return (
-              <button
-                key={p.id}
-                type="button"
-                disabled={choisie || places <= 0}
-                onClick={() => onChoisir(p.url)}
-                title={choisie ? 'Déjà dans votre avis' : places <= 0 ? 'Plus de place dans votre avis' : p.legende || 'Ajouter à mon avis'}
-                className={`relative h-[72px] w-[72px] overflow-hidden rounded border ${
-                  choisie ? 'border-primary ring-2 ring-primary' : 'border-outline-variant hover:border-primary'
-                } disabled:cursor-not-allowed`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- stockage objet */}
-                <img src={p.thumb_url || p.url} alt={p.legende ?? ''} className={`h-full w-full object-cover ${choisie ? 'opacity-60' : ''}`} />
-                {choisie && (
-                  <span className="material-symbols-outlined absolute inset-0 m-auto h-fit w-fit text-[22px] text-primary">check_circle</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      )}
-      <p className="mt-1 text-[11px] text-on-surface-variant">
-        La photo choisie deviendra visible sur la fiche recette une fois votre avis validé.
-      </p>
+    <div className="no-print flex flex-col gap-2">
+      {recette.length > 0 && <StepPhotoGallery photos={recette} grille="grid-cols-4 sm:grid-cols-6" />}
+      {etapesPermises && <PhotosEtape stepId={stepId} sansMarge />}
     </div>
   );
 }

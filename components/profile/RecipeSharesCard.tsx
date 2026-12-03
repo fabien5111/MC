@@ -47,7 +47,7 @@ export function RecipeSharesCard({ ownerId, given }: { ownerId: string; given: R
   }
 
   return (
-    <SettingsCard icon="receipt_long" title="Partages de mes recettes" count={items.length}>
+    <SettingsCard icon="receipt_long" title="Partages de mes recettes" count={items.length} id="partages-recettes">
       <LoadingOverlay visible={busy} label="Mise à jour…" />
       <p className="font-body-md text-[12px] text-on-surface-variant italic mb-4">
         Uniquement les partages accordés recette par recette — un membre avec qui votre carnet entier est partagé

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getCurrentUser } from '@/lib/auth';
-import { getBatches, getActiveBatches, getShoppingLists, getUnits } from '@/lib/profile';
+import { getBatches, getShoppingLists, getUnits } from '@/lib/profile';
 import { getIngredientConversions } from '@/lib/recipes';
 import { canAccess } from '@/lib/entitlements';
 import { getEntitlements } from '@/lib/entitlements-data';
@@ -34,10 +34,9 @@ export default async function EnCuisinePage() {
     );
   }
 
-  const [planning, batchesTerminees, activeBatches, shoppingLists, entitlements, conversions, units, realisations, helpBlocks] = await Promise.all([
+  const [planning, batchesTerminees, shoppingLists, entitlements, conversions, units, realisations, helpBlocks] = await Promise.all([
     getBatches(user.id, 'actives'),
     getBatches(user.id, 'terminees'),
-    getActiveBatches(user.id),
     getShoppingLists(user.id),
     getEntitlements(user.id),
     getIngredientConversions(),
@@ -64,14 +63,13 @@ export default async function EnCuisinePage() {
           {/* Une seule ligne dès 768 px : coupé en deux, le titre perd son rythme.
               Sous 768 px il passe à la ligne — sur une ligne il débordait de
               l'écran (et élargissait la barre basse). 26 px / 38 px. */}
-          <h1 className="font-headline-lg text-[26px] md:whitespace-nowrap font-bold leading-tight text-primary md:text-[38px]">
+          <h1 className="font-headline-lg md:whitespace-nowrap text-primary text-titre-page">
             À vos maryses, prêt(e)s&nbsp;? pâtissez&nbsp;!
           </h1>
         </div>
         <CuisineContent
           planning={planning}
           batchesTerminees={batchesTerminees}
-          activeBatches={activeBatches}
           shoppingLists={shoppingLists}
           droits={droits}
           conversions={conversions}

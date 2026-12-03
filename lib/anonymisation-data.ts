@@ -88,7 +88,12 @@ const TABLES_A_VIDER: [table: string, colonne: string][] = [
   // Photos de réalisation (JEP-382) : parties aussi en cascade avec les
   // fournées ; nommées pour qu'aucune ligne ne survive à une fournée orpheline.
   ['batch_photos', 'user_id'],
+  // Portfolio du profil public (JEP-420).
+  ['portfolio_photos', 'user_id'],
+  ['profile_naissance', 'user_id'],
   ['remarques_gardees', 'user_id'],
+  // Vidéos vues des tutos (JEP-439, lot 2).
+  ['tuto_vues', 'user_id'],
   ['shopping_lists', 'user_id'],
   ['shopping_items', 'user_id'],
   ['favorites', 'user_id'],
@@ -522,6 +527,20 @@ export async function anonymiserMembre(
       const echecs = await supprimerPhotos('photos', photosRealisationASupprimer(lignesRealisations, (avisConserves ?? []) as { photo_urls?: unknown }[]));
       if (echecs) avertissements.push(`jp-photos : ${echecs} photo(s) de réalisation non supprimée(s)`);
     }
+  }
+
+  // ── 5b ter. Portfolio du profil public (JEP-420) ──
+  // Mêmes objets `realisations/` que les photos de fournée, mais jamais repris
+  // par un avis : tout part avec le compte. Lu AVANT le ménage des tables.
+  const { data: portfolio, error: lecturePortfolio } = await db
+    .from('portfolio_photos')
+    .select('url, thumb_url')
+    .eq('user_id', p.membreId);
+  if (lecturePortfolio && !absente(lecturePortfolio)) noter('portfolio', lecturePortfolio);
+  const lignesPortfolio = (portfolio ?? []) as { url: string | null; thumb_url: string | null }[];
+  if (lignesPortfolio.length > 0) {
+    const echecs = await supprimerPhotos('photos', photosRealisationASupprimer(lignesPortfolio, []));
+    if (echecs) avertissements.push(`jp-photos : ${echecs} photo(s) de portfolio non supprimée(s)`);
   }
 
   // ── 5c. Tout le reste du membre ──────────────────────────

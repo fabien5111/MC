@@ -157,7 +157,7 @@ function OwnerShareButton({
             className="w-full max-w-lg my-8 bg-surface-container-low border border-outline-variant rounded-xl shadow-lg flex flex-col"
           >
             <div className="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
-              <h3 className="font-headline-md text-headline-md text-primary flex items-center gap-3">
+              <h3 className="font-headline-md text-primary flex items-center gap-3 text-titre-section">
                 <span className="material-symbols-outlined">share</span> Partager cette recette
               </h3>
               <button type="button" onClick={() => setOpen(false)} aria-label="Fermer" className="text-on-surface-variant hover:text-primary">

@@ -44,7 +44,7 @@ export default async function CarnetCapPage({ searchParams }: SearchParams) {
   if (!autorise) {
     contenu = (
       <div className="mx-auto max-w-[720px] px-margin-mobile py-16 text-center md:px-margin-desktop">
-        <h1 className="mb-3 font-headline-lg text-[26px] font-bold text-primary">Carnet CAP complet</h1>
+        <h1 className="mb-3 font-headline-lg text-primary text-titre-page">Carnet CAP complet</h1>
         <p className="mb-2 text-on-surface">
           Imprimer en une fois plusieurs recettes de votre carnet, avec sommaire, au format autorisé à l’examen du CAP
           Pâtissier est réservé à la formule Pro.
@@ -97,7 +97,7 @@ export default async function CarnetCapPage({ searchParams }: SearchParams) {
           </span>
           Mon carnet
         </Link>
-        <h1 className="mb-2 font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[32px]">Carnet CAP</h1>
+        <h1 className="mb-2 font-headline-lg text-primary text-titre-page">Carnet CAP</h1>
         <p className="mb-4 text-[14px] text-on-surface-variant">
           Choisissez les recettes à imprimer. Seuls leurs ingrédients et leurs quantités figureront sur les feuilles, comme
           l’exige l’examen du CAP Pâtissier.

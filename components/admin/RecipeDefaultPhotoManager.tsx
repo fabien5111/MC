@@ -73,7 +73,7 @@ export function RecipeDefaultPhotoManager({ initialUrl }: { initialUrl: string |
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 ambient-shadow">
       <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-headline-md text-xl text-primary">Photo par défaut des cartes recette</h3>
+        <h3 className="font-headline-md text-primary text-titre-sous">Photo par défaut des cartes recette</h3>
         <span className="text-xs font-label-md text-on-surface-variant">Ratio 4:3</span>
       </div>
       <ImageSlot

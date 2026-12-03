@@ -64,7 +64,7 @@ export function ImpersonationLinkPanel({ link, onClose }: { link: ImpersonationL
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
         <div className="bg-surface-bright border border-outline-variant rounded-xl w-full max-w-lg overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
-            <h3 className="font-headline-md text-lg font-semibold">Connexion en tant que {link.targetName}</h3>
+            <h3 className="font-headline-md text-titre-sous">Connexion en tant que {link.targetName}</h3>
             <button onClick={onClose} className="text-on-surface-variant hover:text-primary">
               <span className="material-symbols-outlined">close</span>
             </button>

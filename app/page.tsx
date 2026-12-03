@@ -169,7 +169,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
         {/* Reprendre là où j'en suis (membre) / présentation du produit
             (visiteur) — les deux occupent le même emplacement, jamais
             ensemble. Un membre sans session en cours n'a rien ici : la page
-            commence directement à la recette de la semaine. */}
+            commence directement par la recette à la une. */}
         {user ? (
           activeSessions.length > 0 && <SessionsCarousel sessions={activeSessions} />
         ) : (
@@ -180,7 +180,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
             programmée (repère visible des seuls administrateurs). */}
         <PartnerSlot slot="home_top" ads={ads} className="mb-16" />
 
-        {/* Recette de la semaine */}
+        {/* Recette à la une */}
         {featured && (
           <section className="mb-20">
             {/* Sur mobile, le libellé sort de la photo et se place au-dessus
@@ -188,7 +188,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
                 l'image sur une largeur d'écran étroite. */}
             <div className="rail:hidden mb-3">
               <span className="inline-block bg-primary text-on-primary px-4 py-1.5 font-label-md text-label-md rounded-full shadow-xl">
-                Recette de la Semaine
+                Recette à la une
               </span>
             </div>
             <div className="relative luxury-shadow rounded-xl overflow-hidden bg-surface-container-lowest border border-primary/5 p-3">
@@ -212,7 +212,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
                   </div>
                   <div className="absolute top-6 left-6 hidden rail:block">
                     <span className="bg-primary text-on-primary px-4 py-1.5 font-label-md text-label-md rounded-full shadow-xl">
-                      Recette de la Semaine
+                      Recette à la une
                     </span>
                   </div>
                   <FavoriteHeart
@@ -249,7 +249,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
                   <h1 className="font-headline-md text-headline-md text-primary mb-6 leading-tight">
                     {featured.title}
                   </h1>
-                  <p className="font-body-md text-on-surface-variant mb-8 leading-relaxed">
+                  <p className="font-body-md text-on-surface-variant mb-8 leading-relaxed text-justify hyphens-auto">
                     {featured.description || ''}
                   </p>
                   <div className="flex flex-wrap gap-8 mb-10">
@@ -333,7 +333,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
         {/* Recherche — redirige vers la page de résultats /recherche */}
         <section className="mb-16">
           <div className="bg-surface-container-high rounded-xl p-8 rail:py-16 flex flex-col items-center text-center">
-            <h2 className="font-headline-lg text-headline-lg text-primary mb-6">
+            <h2 className="font-headline-lg text-primary mb-6 text-titre-section">
               Que souhaitez-vous préparer aujourd&apos;hui ?
             </h2>
             <HomeSearch />
@@ -342,12 +342,12 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
 
         {/* Catégories */}
         <section className="mb-20">
-          <div className="flex justify-between items-end mb-10 border-b border-outline-variant/20 pb-4">
-            <div>
-              <h2 className="font-headline-lg text-headline-lg text-primary">Explorer par Catégorie</h2>
+          <div className="flex flex-wrap justify-between items-end gap-x-4 gap-y-3 mb-10 border-b border-outline-variant/20 pb-4">
+            <div className="w-full sm:w-auto sm:min-w-0">
+              <h2 className="font-headline-lg text-primary text-titre-section">Explorer par Catégorie</h2>
               <div className="h-1 w-12 bg-secondary mt-1" />
             </div>
-            <Link href="/recherche" className="font-label-md text-label-md text-secondary hover:text-primary transition-colors">
+            <Link href="/recherche" className="ml-auto font-label-md text-label-md text-secondary hover:text-primary transition-colors">
               Voir tout
             </Link>
           </div>

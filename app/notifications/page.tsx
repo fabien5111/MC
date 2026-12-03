@@ -41,7 +41,7 @@ export default async function NotificationsPage({
 
       <main className="max-w-[900px] mx-auto pb-24 px-margin-mobile md:px-margin-desktop">
         <section className="pt-12 pb-8">
-          <h1 className="font-headline-lg text-headline-lg text-primary">Notifications</h1>
+          <h1 className="font-headline-lg text-primary text-titre-page">Notifications</h1>
           <div className="h-1 w-12 bg-secondary mt-1 mb-4" />
           <p className="text-on-surface-variant max-w-xl">
             Les nouveautés depuis votre dernière visite sont en gras.

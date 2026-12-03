@@ -4,7 +4,10 @@
 // (data-URL dans profiles), nom, bio repliable, éditeur de profil (bio + liens),
 // liens réseaux, bouton admin. Uploads/enregistrements via le client Supabase
 // navigateur ; router.refresh() propage l'avatar au Header serveur.
+import { AGE_AFFICHAGE_MIN, DEVISE_MAX, VILLE_MAX, erreurNaissance, nettoyerDevise, nettoyerVille } from '@/lib/profil-identite';
+import type { IdentiteProprietaire } from '@/lib/profil-identite-data';
 import { useEffect, useRef, useState } from 'react';
+import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ImageSlot } from '@/components/ImageSlot';
@@ -35,6 +38,8 @@ export function ProfileHeader({
   isAdmin,
   followCounts,
   prochainChangementPseudo,
+  identite,
+  editeurEnLigne = false,
 }: {
   userId: string;
   profile: Profile | null;
@@ -49,6 +54,13 @@ export function ProfileHeader({
   // si le membre peut changer dès maintenant — calculée par le serveur
   // (lib/pseudo.ts `prochainChangementPseudo`), jamais ici.
   prochainChangementPseudo: string | null;
+  // Devise, ville et date de naissance (facultatives), lues à part par le serveur.
+  identite: IdentiteProprietaire;
+  // Réglages du compte : le formulaire de profil est affiché sous l'en-tête, à
+  // la place du bouton « Modifier le profil » et de la fenêtre qu'il ouvrait.
+  // La bio et les icônes de liens de l'en-tête, redondantes avec le formulaire,
+  // sont alors masquées.
+  editeurEnLigne?: boolean;
 }) {
   const router = useRouter();
   const dialog = useDialog();
@@ -157,7 +169,7 @@ export function ProfileHeader({
                 Administration
               </Link>
             )}
-            {!readOnly && (
+            {!readOnly && !editeurEnLigne && (
               <button
                 onClick={() => setEditorOpen(true)}
                 className="flex items-center gap-2 border border-primary text-primary px-6 py-3 rounded-lg font-label-md hover:bg-primary hover:text-white transition-all active:scale-95"
@@ -167,7 +179,7 @@ export function ProfileHeader({
             )}
             <ShareProfileButton />
           </div>
-          <h1 className="font-headline-lg text-headline-lg text-primary text-center md:text-left">
+          <h1 className="font-headline-lg text-primary text-center md:text-left text-titre-page">
             {name}
           </h1>
           <Link
@@ -176,16 +188,18 @@ export function ProfileHeader({
           >
             Voir mon profil public →
           </Link>
-          <p
-            ref={bioRef}
-            className={`font-body-md text-on-surface-variant text-justify ${
-              bioExpanded ? '' : 'line-clamp-3'
-            }`}
-            style={{ clear: 'right' }}
-          >
-            {bio}
-          </p>
-          {showBioToggle && (
+          {!editeurEnLigne && (
+            <p
+              ref={bioRef}
+              className={`font-body-md text-on-surface-variant text-justify ${
+                bioExpanded ? '' : 'line-clamp-3'
+              }`}
+              style={{ clear: 'right' }}
+            >
+              {bio}
+            </p>
+          )}
+          {!editeurEnLigne && showBioToggle && (
             <button
               type="button"
               onClick={() => setBioExpanded((v) => !v)}
@@ -213,7 +227,7 @@ export function ProfileHeader({
             </span>
           </div>
         </div>
-        {shown.length > 0 && (
+        {!editeurEnLigne && shown.length > 0 && (
           <div className="flex gap-4">
             {shown.map((l) => (
               <a
@@ -237,14 +251,16 @@ export function ProfileHeader({
         )}
       </div>
 
-      {editorOpen && (
+      {(editorOpen || (editeurEnLigne && !readOnly)) && (
         <ProfileEditor
+          enLigne={editeurEnLigne}
           userId={userId}
           initialBio={bio}
           initialPseudo={profile?.full_name ?? ''}
           initialUsername={username}
           prochainChangement={prochainChangementPseudo}
           initialLinks={links}
+          initialIdentite={identite}
           onClose={() => setEditorOpen(false)}
           onSaved={(newBio, newUsername, newLinks) => {
             setBio(newBio);
@@ -308,8 +324,10 @@ function ProfileEditor({
   initialUsername,
   prochainChangement,
   initialLinks,
+  initialIdentite,
   onClose,
   onSaved,
+  enLigne = false,
 }: {
   userId: string;
   initialBio: string;
@@ -317,14 +335,24 @@ function ProfileEditor({
   initialUsername: string;
   prochainChangement: string | null;
   initialLinks: LinkValues;
+  initialIdentite: IdentiteProprietaire;
   onClose: () => void;
   onSaved: (bio: string, username: string, links: LinkValues) => void;
+  // Affiché dans la page (réglages) et non en fenêtre : pas de voile, pas
+  // d'« Annuler », et le formulaire reste ouvert après l'enregistrement.
+  enLigne?: boolean;
 }) {
   const dialog = useDialog();
   const [bio, setBio] = useState(initialBio);
   const [pseudo, setPseudo] = useState(initialPseudo);
   const [links, setLinks] = useState<LinkValues>(initialLinks);
+  const [devise, setDevise] = useState(initialIdentite.devise);
+  const [ville, setVille] = useState(initialIdentite.ville);
+  const [naissance, setNaissance] = useState(initialIdentite.naissance);
   const [busy, setBusy] = useState(false);
+  const [enregistre, setEnregistre] = useState(false);
+  // Hauteur de la bio recalculée quand la largeur de la fenêtre change.
+  useAutoGrowOnResize();
   const IN = 'border border-outline-variant rounded px-3 py-2 font-body-md text-sm';
   const LBL = 'font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant';
 
@@ -398,6 +426,11 @@ function ProfileEditor({
       dialog.alert(pseudoCheckMessage || 'Ce pseudo est déjà pris.');
       return;
     }
+    const erreurDate = erreurNaissance(naissance);
+    if (erreurDate) {
+      dialog.alert(erreurDate);
+      return;
+    }
     setBusy(true);
 
     // Le pseudo d'abord : un refus (pris, non autorisé, délai) interrompt tout,
@@ -434,21 +467,42 @@ function ProfileEditor({
       tiktok_url: clean('tiktok_url'),
       pinterest_url: clean('pinterest_url'),
     };
+    // Devise et ville : colonnes posées par migration, donc écrites seulement si
+    // elles changent (avant la migration, le reste s'enregistre quand même).
+    const deviseNette = nettoyerDevise(devise);
+    const villeNette = nettoyerVille(ville);
+    const identite: Record<string, string | null> = {};
+    if (deviseNette !== nettoyerDevise(initialIdentite.devise)) identite.devise = deviseNette;
+    if (villeNette !== nettoyerVille(initialIdentite.ville)) identite.ville = villeNette;
     const supabase = createClient();
-    const { error } = await supabase.from('profiles').upsert(payload);
+    const { error } = await supabase.from('profiles').upsert({ ...payload, ...identite });
     if (error) {
       dialog.alert('Erreur lors de l’enregistrement : ' + error.message);
       setBusy(false);
       return;
     }
+    // Date de naissance : table privée (lecture propriétaire seul), jamais `profiles`.
+    if (naissance !== initialIdentite.naissance) {
+      const prive = supabase as unknown as { from: (t: string) => any };
+      const { error: errNaissance } = naissance
+        ? await prive.from('profile_naissance').upsert({ user_id: userId, naissance })
+        : await prive.from('profile_naissance').delete().eq('user_id', userId);
+      if (errNaissance) {
+        dialog.alert('La date de naissance n’a pas pu être enregistrée : ' + errNaissance.message);
+        setBusy(false);
+        return;
+      }
+    }
+    if (enLigne) {
+      setBusy(false);
+      setEnregistre(true);
+    }
     onSaved(bio.trim(), nouvelleAdresse, links);
   }
 
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-lg p-8 max-h-[90vh] overflow-y-auto">
-        <h3 className="font-headline-md text-primary mb-6">Modifier le profil</h3>
+  const contenu = (
+    <>
+        <h3 className="font-headline-md text-primary mb-6 text-titre-sous">Modifier le profil</h3>
         <div className="flex flex-col gap-5">
           <label className="flex flex-col gap-1">
             <span className={LBL}>Pseudo</span>
@@ -499,13 +553,53 @@ function ProfileEditor({
             )}
           </label>
           <label className="flex flex-col gap-1">
+            <span className={LBL}>Devise (facultatif)</span>
+            <input
+              type="text"
+              className={IN}
+              placeholder="Le beurre, c'est la vie"
+              maxLength={DEVISE_MAX}
+              value={devise}
+              onChange={(e) => setDevise(e.target.value)}
+            />
+            <span className="font-body-md text-xs text-on-surface-variant">Affichée à côté de votre bio.</span>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={LBL}>Ville (facultatif)</span>
+            <input
+              type="text"
+              className={IN}
+              placeholder="Reims"
+              autoComplete="address-level2"
+              maxLength={VILLE_MAX}
+              value={ville}
+              onChange={(e) => setVille(e.target.value)}
+            />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={LBL}>Date de naissance (facultatif)</span>
+            <input
+              type="date"
+              className={IN}
+              value={naissance}
+              onChange={(e) => setNaissance(e.target.value)}
+            />
+            <span className="font-body-md text-xs text-on-surface-variant">
+              Seul votre âge est affiché, à partir de {AGE_AFFICHAGE_MIN} ans, jamais la date. Elle reste privée.
+            </span>
+          </label>
+          <label className="flex flex-col gap-1">
             <span className={LBL}>Bio</span>
             <textarea
+              ref={autoGrow}
               rows={3}
-              className={IN}
+              className={`${IN} resize-none overflow-hidden`}
               placeholder="Quelques mots sur vous…"
               value={bio}
-              onChange={(e) => setBio(e.target.value)}
+              onChange={(e) => {
+                setBio(e.target.value);
+                autoGrow(e.target);
+              }}
             />
           </label>
           {PROFILE_LINKS.map((l) => (
@@ -530,14 +624,40 @@ function ProfileEditor({
           >
             {busy ? '…' : 'Enregistrer'}
           </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="border border-outline px-5 py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant"
-          >
-            Annuler
-          </button>
+          {enLigne ? (
+            enregistre && (
+              <span role="status" className="self-center font-body-md text-sm text-secondary">
+                Profil enregistré.
+              </span>
+            )
+          ) : (
+            <button
+              type="button"
+              onClick={onClose}
+              className="border border-outline px-5 py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant"
+            >
+              Annuler
+            </button>
+          )}
         </div>
+    </>
+  );
+
+  if (enLigne) {
+    return (
+      <div
+        className="mt-8 border-t border-outline-variant/30 px-8 pt-8 max-w-2xl"
+        onChange={() => setEnregistre(false)}
+      >
+        {contenu}
+      </div>
+    );
+  }
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-lg p-8 max-h-[90vh] overflow-y-auto">
+        {contenu}
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ export function MoldsManager({ molds, moldTypes }: { molds: Mold[]; moldTypes: M
     <>
       <header className="h-20 border-b border-outline-variant bg-surface-bright flex items-center justify-between px-margin-desktop sticky top-0 z-10">
         <div>
-          <h2 className="text-xl font-headline-md font-semibold text-on-surface">Gestion des Moules</h2>
+          <h2 className="font-headline-md text-on-surface text-titre-sous">Gestion des Moules</h2>
           <div className="flex items-center gap-2 text-xs text-on-surface-variant mt-0.5">
             <Link href="/admin" className="hover:text-primary transition-colors">Admin</Link>
             <span className="material-symbols-outlined text-[10px]">chevron_right</span>
@@ -82,7 +82,7 @@ export function MoldsManager({ molds, moldTypes }: { molds: Mold[]; moldTypes: M
 
         <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
           <div className="p-6 border-b border-outline-variant flex items-center justify-between gap-4">
-            <h3 className="font-headline-md text-lg font-semibold">
+            <h3 className="font-headline-md text-titre-sous">
               Moules <span className="text-on-surface-variant text-sm font-normal">({filtered.length})</span>
             </h3>
             <div className="relative max-w-xs w-full">
@@ -222,7 +222,7 @@ function MoldForm({
       <div className="fixed inset-0 bg-black/30 z-40 animate-fade-in" onClick={onClose} />
       <aside className="fixed top-0 right-0 h-full w-full max-w-md bg-surface-bright border-l border-outline-variant z-50 flex flex-col animate-slide-in-right">
         <div className="flex items-center justify-between px-8 py-6 border-b border-outline-variant">
-          <h3 className="font-headline-md text-xl font-semibold">
+          <h3 className="font-headline-md text-titre-sous">
             {mold ? 'Modifier le moule' : 'Ajouter un moule'}
           </h3>
           <button onClick={onClose} className="text-on-surface-variant hover:text-primary transition-colors">

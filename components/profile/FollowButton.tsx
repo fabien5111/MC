@@ -14,12 +14,16 @@ export function FollowButton({
   profileId,
   currentUserId,
   initialFollowing,
+  abonnes,
 }: {
   profileId: string;
   // `null` : visiteur non connecté — le clic renvoie vers la connexion plutôt
   // que d'écrire.
   currentUserId: string | null;
   initialFollowing: boolean;
+  // Nombre d'abonnés du profil, affiché dans le bouton (« Suivre · 132 abonnés »).
+  // Ajusté d'un cran à l'optimiste tant que le rendu serveur n'est pas revenu.
+  abonnes: number;
 }) {
   const router = useRouter();
   const [following, setFollowing] = useState(initialFollowing);
@@ -47,6 +51,9 @@ export function FollowButton({
     router.refresh(); // compteur d'abonnés, fil des abonnements
   }
 
+  const affiches = abonnes + (following === initialFollowing ? 0 : following ? 1 : -1);
+  const compteur = affiches > 0 ? ` · ${affiches} abonné${affiches > 1 ? 's' : ''}` : '';
+
   // Propre profil : pas de bouton (on ne se suit pas soi-même).
   if (currentUserId === profileId) return null;
 
@@ -58,12 +65,13 @@ export function FollowButton({
       aria-pressed={following}
       className={
         following
-          ? 'flex items-center gap-2 whitespace-nowrap rounded-pill border border-primary px-6 py-2.5 font-label-md text-[13px] text-primary transition-all hover:bg-error hover:text-white hover:border-error disabled:opacity-60'
-          : 'flex items-center gap-2 whitespace-nowrap rounded-pill bg-primary px-6 py-2.5 font-label-md text-[13px] text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:opacity-60'
+          ? 'flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-pill border border-primary px-3 py-3 font-label-md text-[13px] text-primary transition-all hover:bg-error hover:text-white hover:border-error disabled:opacity-60'
+          : 'flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-pill bg-primary px-3 py-3 font-label-md text-[13px] text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:opacity-60'
       }
     >
       <span className="material-symbols-outlined text-[18px]">{following ? 'how_to_reg' : 'person_add'}</span>
       {following ? 'Abonné' : 'Suivre'}
+      {compteur}
     </button>
   );
 }

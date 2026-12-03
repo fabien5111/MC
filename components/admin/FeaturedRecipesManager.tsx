@@ -1,7 +1,7 @@
 'use client';
 
-// Gestion de la recette mise en avant sur l'accueil (« Recette de la
-// Semaine ») : programmation de plages de dates, une recette à la fois.
+// Gestion de la recette mise en avant sur l'accueil (« Recette à la
+// une ») : programmation de plages de dates, une recette à la fois.
 // Le chevauchement est bloqué ici côté formulaire (retour immédiat) et par
 // une contrainte d'exclusion en base (cf. migration SQL) qui protège contre
 // deux sessions admin concurrentes.
@@ -52,7 +52,7 @@ export function FeaturedRecipesManager({ items }: { items: FeaturedRecipeRow[] }
       <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
         <div className="p-6 border-b border-outline-variant flex items-center justify-between gap-4">
           <div>
-            <h3 className="font-headline-md text-lg font-semibold">Plages de mise en avant</h3>
+            <h3 className="font-headline-md text-titre-sous">Plages de mise en avant</h3>
             <p className="text-xs text-on-surface-variant mt-0.5">
               Une seule recette « à la une » à la fois — les plages ne peuvent pas se chevaucher.
             </p>
@@ -242,7 +242,7 @@ function FeaturedForm({
       <div className="fixed inset-0 bg-black/30 z-40" onClick={onClose} />
       <aside className="fixed top-0 right-0 h-full w-full max-w-md bg-surface-bright border-l border-outline-variant z-50 flex flex-col">
         <div className="flex items-center justify-between px-8 py-6 border-b border-outline-variant">
-          <h3 className="font-headline-md text-xl font-semibold">{entry ? 'Modifier la programmation' : 'Programmer une recette'}</h3>
+          <h3 className="font-headline-md text-titre-sous">{entry ? 'Modifier la programmation' : 'Programmer une recette'}</h3>
           <button onClick={onClose} className="text-on-surface-variant hover:text-primary">
             <span className="material-symbols-outlined">close</span>
           </button>

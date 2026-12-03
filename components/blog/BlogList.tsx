@@ -134,7 +134,7 @@ export function BlogList({
                   </span>
                 )}
               </div>
-              <h2 className="font-headline-lg font-bold text-[26px] md:text-[34px] leading-tight text-primary group-hover:text-secondary transition-colors">
+              <h2 className="font-headline-lg text-primary group-hover:text-secondary transition-colors text-titre-section">
                 {featured.title}
               </h2>
               {featured.excerpt && (

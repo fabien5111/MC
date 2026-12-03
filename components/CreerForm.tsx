@@ -17,7 +17,9 @@ import { useSeuilsArrondi } from '@/components/SeuilsArrondiProvider';
 import { saisieIngredient } from '@/lib/saisie-ingredient';
 import { LeconsProvider, PorteeEdition, RetoursAuteur, RetoursEtape, RetoursIngredient, RetoursSousEtape } from '@/components/batch/DerniereFois';
 import type { DonneesRemarques } from '@/lib/batch-lecons-data';
-import { arrondiQuantite, libelleEcartProduit, nombre, type DecisionRemarque, type Remarque } from '@/lib/batch-lecons';
+import { arrondiQuantite, lignesOrigine, nombre, type DecisionRemarque, type Remarque } from '@/lib/batch-lecons';
+import { AjusteurQuantitesEtape, type DemandeAjusteur, type PorteeAjustement } from '@/components/recipe/AjusteurQuantitesEtape';
+import type { AjustementEcart } from '@/components/batch/DerniereFois';
 import { fmtNum } from '@/lib/recipe-plan';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -29,7 +31,7 @@ import { estDataUrlImage } from '@/lib/storage';
 import { ImageSlot } from '@/components/ImageSlot';
 import { SourceFourneesProvider } from '@/components/recipe/PhotosDeMesFournees';
 import { DureeInput } from '@/components/DureeInput';
-import { swapAt } from '@/lib/photo-reorder';
+import { destinationInsertion, moveAt, swapAt } from '@/lib/photo-reorder';
 import { usePhotoDragReorder } from '@/lib/use-photo-drag-reorder';
 import { HelpBlockSlot } from '@/components/help/HelpBlockSlot';
 import { useHelpBlocks } from '@/components/help/useHelpBlocks';
@@ -48,6 +50,7 @@ import {
   ajouterNoteAvance,
   ajouterTexte,
   champsVides,
+  complementPossible,
   coutCompletion,
   ligneIngredient,
   minutes,
@@ -67,6 +70,8 @@ import { revalidateReference } from '@/lib/revalidate-reference';
 import { translateQuotaError } from '@/lib/quota-message-client';
 import { connexionHref } from '@/lib/nav';
 import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 import { PictoAvance } from '@/components/recipe/PictoAvance';
 import { allergeneDeReference, estIngredientConnu, ingredientsConnus } from '@/lib/ingredient-ref-lookup';
 
@@ -662,6 +667,12 @@ export function CreerForm({
     const piFrom = Number(piFromRaw);
     const piTo = Number(piToRaw);
     setSteps((s) => s.map((st, k) => (k === si ? { ...st, photos: swapAt(st.photos, piFrom, piTo) } : st)));
+  }, (from, to, zone) => {
+    // Insertion dans la gouttière (JEP-434), au sein d'une même étape.
+    const [siFrom, piFrom] = from.split(':').map(Number);
+    const [siTo, piTo] = to.split(':').map(Number);
+    if (siFrom !== siTo) return;
+    setSteps((s) => s.map((st, k) => (k === siFrom ? { ...st, photos: moveAt(st.photos, piFrom, destinationInsertion(piFrom, piTo, zone)) } : st)));
   });
   const addStep = () => setSteps((s) => [...s, emptyStep()]);
   const insertStepBefore = (i: number) => setSteps((s) => [...s.slice(0, i), emptyStep(), ...s.slice(i)]);
@@ -738,6 +749,8 @@ export function CreerForm({
 
   // ── Sous-étapes : bascule texte libre ⇄ liste éditable ──
   const [dragSub, setDragSub] = useState<{ si: number; idx: number } | null>(null);
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
   // « Éclater en sous-étapes » : découpe la description en lignes éditables et
   // passe la description en mode liste (le texte libre est vidé).
   const splitToSubsteps = (si: number) =>
@@ -1303,42 +1316,129 @@ export function CreerForm({
   // des « étapes courantes » (id = rang + 1 ; ingrédient = (rang + 1) × 1000 +
   // rang dans l'étape), appariés par `source_step_id` puis par titre.
   const idEtapeRetours = (si: number) => si + 1;
-  // Quantité obtenue en fournée (« 50 g en trop ») : le coefficient calculé
-  // par `RetoursEtape` est appliqué aux quantités chiffrées de l'étape, dans
-  // le formulaire seulement — rien n'est écrit avant « Enregistrer ». Les
-  // quantités non chiffrées (« 1 pincée ») restent telles quelles.
-  const ajusterEtape = async (si: number, coef: number, r: Remarque) => {
+  // « Ajuster les quantités » sans fournée (JEP-435) : le panneau de chaque
+  // étape (`AjusteurQuantitesEtape`) réécrit les quantités du formulaire —
+  // rien n'est écrit avant « Enregistrer ». Le bouton « Ajuster les
+  // ingrédients de cette étape » des retours de fournée n'applique plus rien
+  // lui-même : il ouvre ce panneau, sur « Quantité obtenue », prérempli.
+  const [demandesAjust, setDemandesAjust] = useState<Record<string, DemandeAjusteur>>({});
+  // Dernier ajustement appliqué (annulable) : pour chaque étape touchée, les
+  // quantités avant / après de chaque ligne modifiée.
+  const [ajustDernier, setAjustDernier] = useState<{
+    cleEtape: string;
+    coef: number;
+    portee: PorteeAjustement;
+    lignes: Record<string, Record<string, { avant: string; apres: string }>>;
+  } | null>(null);
+
+  const lignesMasseDe = (st: StepState) =>
+    st.ings
+      .filter((g) => g.name.trim())
+      .map((g) => {
+        const q = parseFloat(String(g.qty).replace(',', '.'));
+        return { name: g.name, quantity: isFinite(q) ? q : null, unit: g.unit || null, ref_id: resolveIngredientRefId(g.name, ingredientRefIds) };
+      });
+  const estimerMasse = (ls: Parameters<NonNullable<AjustementEcart['estimerMasse']>>[0]) => {
+    // Masse par le référentiel, comme en fournée : l'écart porte sur le total
+    // de l'étape, lait en ml compris.
+    const e = estimateWeightGrams(ls, conversions, units, ingredientDensities);
+    return { grammes: e.grams, nonConvertis: e.unconverted.map((u) => u.name) };
+  };
+
+  // Bouton des retours de fournée : ouvre le panneau de l'étape. La valeur
+  // préremplie est l'écart qui redonne EXACTEMENT le coefficient du bouton
+  // (l'écart de la fournée est exprimé pour SA quantité, ×1,56 par exemple).
+  const ouvrirAjusteur = (si: number, coef: number, r: Remarque) => {
     const st = steps[si];
     if (!st) return;
-    const chiffrees = st.ings.filter((g) => nombre(g.qty) != null).length;
-    if (!chiffrees) return;
-    const ok = await dialog.confirm(
-      `Fournée : ${libelleEcartProduit(r.ecartProduit) ?? 'écart'}.\n\nMultiplier les ${chiffrees} quantité${chiffrees > 1 ? 's' : ''} de cette étape par ${fmtNum(coef)} ? La modification n’est enregistrée qu’avec la recette.`,
-      { okLabel: 'Ajuster', cancelLabel: 'Annuler' },
-    );
-    if (!ok) return;
+    const m = estimerMasse(lignesMasseDe(st)).grammes;
+    const equivalent = Math.round(Math.abs(m * (1 - coef)) * 100) / 100;
+    const trop = coef < 1;
+    const origine = r.ecart ?? 'écart';
+    const note = `Fournée${r.date ? ` du ${new Date(r.date).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })}` : ''} : ${origine}${r.facteur && r.facteur !== 1 ? ` (coef ×${fmtNum(r.facteur)})` : ''}. Pour cette recette à ×1 : ${fmtNum(equivalent)} g ${trop ? 'en trop' : 'manquants'}.`;
+    setDemandesAjust((d) => ({
+      ...d,
+      [st.key]: { n: (d[st.key]?.n ?? 0) + 1, mode: 'ecart', sens: trop ? 'trop' : 'manque', valeur: fmtNum(equivalent), note },
+    }));
+  };
+  const ajustementDe = (si: number, st: StepState): AjustementEcart => ({
+    lignes: st.ings.map((g) => ({ quantity: g.qty, unit: g.unit })),
+    libelle: 'Ajuster les ingrédients de cette étape',
+    lignesMasse: lignesMasseDe(st),
+    estimerMasse,
+    onAjuster: (coef, r) => ouvrirAjusteur(si, coef, r),
+  });
+
+  const appliquerAjustement = (si: number, coef: number, portee: PorteeAjustement) => {
+    const cible = steps[si];
+    if (!cible) return;
+    const lignes: Record<string, Record<string, { avant: string; apres: string }>> = {};
+    const nouvelles = steps.map((x, k) => {
+      if (portee === 'etape' && k !== si) return x;
+      const modifs: Record<string, { avant: string; apres: string }> = {};
+      const ings = x.ings.map((g) => {
+        const q = nombre(g.qty);
+        if (q == null) return g;
+        const apres = fmtNum(arrondiQuantite(q * coef, g.unit, seuils));
+        if (apres === g.qty) return g;
+        modifs[g.key] = { avant: g.qty, apres };
+        return { ...g, qty: apres };
+      });
+      if (Object.keys(modifs).length) lignes[x.key] = modifs;
+      return { ...x, ings };
+    });
+    setSteps(nouvelles);
+    setAjustDernier({ cleEtape: cible.key, coef, portee, lignes });
+  };
+  // Annuler : seules les lignes encore à la valeur appliquée reviennent (une
+  // quantité retouchée à la main depuis n'est pas écrasée).
+  const annulerAjustement = () => {
+    const d = ajustDernier;
+    if (!d) return;
     setSteps((s) =>
-      s.map((x, k) =>
-        k !== si
-          ? x
-          : {
-              ...x,
-              ings: x.ings.map((g) => {
-                const q = nombre(g.qty);
-                return q == null ? g : { ...g, qty: fmtNum(arrondiQuantite(q * coef, g.unit, seuils)) };
-              }),
-            },
-      ),
+      s.map((x) => {
+        const l = d.lignes[x.key];
+        if (!l) return x;
+        return { ...x, ings: x.ings.map((g) => (l[g.key] && g.qty === l[g.key].apres ? { ...g, qty: l[g.key].avant } : g)) };
+      }),
     );
+    setAjustDernier(null);
   };
   const idIngredientRetours = (si: number, ii: number) => (si + 1) * 1000 + ii;
+  // Ce que chaque étape enregistrée contenait à l'ouverture (JEP-435) : sous-
+  // étapes et ingrédients. Les retours de fournée se posent sous la ligne
+  // d'ORIGINE à laquelle la ligne courante est rattachée, pas sous son texte
+  // courant — sinon ils disparaissaient dès qu'on retouchait la ligne. Pris une
+  // fois, au premier rendu ; une étape ou une ligne ajoutée n'a pas d'origine.
+  const origineRetours = useRef<Map<string, { sous: string[]; ings: { name: string; unit: string }[] }> | null>(null);
+  if (origineRetours.current === null) {
+    origineRetours.current = new Map(
+      steps
+        .filter((st) => st.srcId != null)
+        .map((st) => [st.key, { sous: st.subSteps ?? [], ings: st.ings.map((g) => ({ name: g.name, unit: g.unit })) }] as const),
+    );
+  }
+  const cleIng = (g: { name: string; unit: string }) => `${g.name}|${g.unit}`;
+  // Texte d'origine d'une sous-étape courante (le sien, si elle n'en a pas).
+  const texteOrigineSousEtape = (st: StepState, idx: number): string => {
+    const courantes = st.subSteps ?? [];
+    return lignesOrigine(courantes, origineRetours.current?.get(st.key)?.sous ?? [])[idx] ?? courantes[idx] ?? '';
+  };
+  // Nom et unité d'origine d'un ingrédient courant (les siens, sans origine).
+  const ingredientsOrigine = (st: StepState): { name: string; unit: string }[] => {
+    const orig = origineRetours.current?.get(st.key)?.ings ?? [];
+    const lien = lignesOrigine(st.ings.map(cleIng), orig.map(cleIng));
+    const parCle = new Map(orig.map((g) => [cleIng(g), g] as const));
+    return st.ings.map((g, i) => parCle.get(lien[i]) ?? { name: g.name, unit: g.unit });
+  };
   const signatureRetours = steps.map((st) => `${st.srcId ?? ''}|${st.title}|${st.ings.map((g) => `${g.name}/${g.unit}`).join(',')}`).join('§');
   const { courantesRetours, ingredientsRetours } = useMemo(
     () => ({
       courantesRetours: steps.map((st, si) => ({ id: idEtapeRetours(si), source_step_id: st.srcId ?? null, title: st.title, order_index: si })),
-      ingredientsRetours: steps.flatMap((st, si) =>
-        st.ings.map((g, ii) => ({ id: idIngredientRetours(si, ii), batch_step_id: idEtapeRetours(si), name: g.name, unit: g.unit })),
-      ),
+      ingredientsRetours: steps.flatMap((st, si) => {
+        const origines = ingredientsOrigine(st);
+        return st.ings.map((_, ii) => ({ id: idIngredientRetours(si, ii), batch_step_id: idEtapeRetours(si), name: origines[ii].name, unit: origines[ii].unit }));
+      }),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [signatureRetours],
@@ -1350,6 +1450,10 @@ export function CreerForm({
     titre: title.trim(),
     description: description.trim(),
     rendement: qtyAmount ? `${qtyAmount} ${qtyUnit === 'unite' ? 'unité(s)' : qtyUnit}` : '',
+    // Complément sur les quantités (JEP-438) : seulement pour un rendement en poids ou en volume.
+    complement: yieldNotes.trim(),
+    rendementQte: measure === 'units' ? qtyAmount.trim() : '',
+    rendementUnite: measure === 'units' ? qtyUnit : '',
     etapes: steps.map((st) => ({
       titre: st.title.trim(),
       texte: (st.subSteps ? st.subSteps.filter((x) => x.trim()).join('\n') : st.description).trim(),
@@ -1362,6 +1466,7 @@ export function CreerForm({
     conseils: tips.trim(),
     degustation: servingAdvice.trim(),
   };
+  const complementIAPossible = complementPossible(recetteIA);
   const completionIA = redactionIA ? champsVides(recetteIA) : null;
   const [completionOuverte, setCompletionOuverte] = useState(false);
 
@@ -1372,6 +1477,7 @@ export function CreerForm({
       if (p.champ === 'description') setDescription((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'conseils') setTips((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'degustation') setServingAdvice((v) => ajouterTexte(v, p.texte));
+      else if (p.champ === 'complement' && p.possible !== false) setYieldNotes((v) => ajouterTexte(v, p.texte));
     }
     const parEtape = ps.filter((p) => p.etape != null);
     if (parEtape.length) {
@@ -1397,7 +1503,7 @@ export function CreerForm({
         {
           id: 'completer-ia',
           icon: 'auto_awesome',
-          label: libelleCompletion(completionIA ? { nbChamps: completionIA.cibles.length, cout: coutCompletion(completionIA.cibles.length) } : null),
+          label: libelleCompletion(completionIA ? { nbChamps: completionIA.cibles.length, cout: coutCompletion(completionIA.cibles.map((c) => c.champ)) } : null),
           variant: 'outline' as const,
           onClick: () => setCompletionOuverte(true),
           disabled: busy || leaving,
@@ -1487,7 +1593,7 @@ export function CreerForm({
 
       <div className="mb-12 flex items-end justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-2">
+          <h1 className="font-display-lg text-primary mb-2 text-titre-page">
             {editingId ? 'Modifier la recette' : 'Créer une nouvelle recette'}
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant">L&apos;excellence de la pâtisserie, rédigée par vos soins.</p>
@@ -1561,7 +1667,7 @@ export function CreerForm({
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="editorial-input font-headline-lg text-headline-lg text-primary w-full"
+              className="editorial-input font-headline-lg text-titre-page text-primary w-full"
               placeholder="Le Saint-Honoré Traditionnel"
               type="text"
             />
@@ -1913,10 +2019,16 @@ export function CreerForm({
               </div>
             )}
 
+            <ZoneRedaction cible={{ champ: 'complement' }} valeur={yieldNotes} onAppliquer={setYieldNotes}>
+              {(boutonIA, panneauIA) => (
             <div className="mt-6">
-              <label className="font-label-md text-label-md text-outline uppercase mb-2 block">
-                Complément d&apos;informations sur les quantités
-              </label>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <label className="font-label-md text-label-md text-outline uppercase block">
+                  Complément d&apos;informations sur les quantités
+                </label>
+                {/* JEP-438 : proposé seulement pour un rendement en poids ou en volume. */}
+                {complementIAPossible && boutonIA}
+              </div>
               <textarea
                 ref={autoGrow}
                 value={yieldNotes}
@@ -1928,14 +2040,17 @@ export function CreerForm({
                 placeholder="Précisions utiles à un ajustement des quantités par IA (ex : le moule est rempli aux 3/4, prévoir une marge de fonçage…)"
                 rows={3}
               />
+              {complementIAPossible && panneauIA}
             </div>
+              )}
+            </ZoneRedaction>
           </div>
         </section>
 
         {/* Ustensiles */}
         <section id="sec-ustensiles" className="scroll-mt-28 space-y-8">
           <div className="flex items-center justify-between gap-3 border-b border-primary pb-4">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Ustensiles nécessaires</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Ustensiles nécessaires</h2>
             <HelpBlockSlot blockKey="creer.ustensiles" help={help} />
           </div>
           <ul className="space-y-4">
@@ -2052,7 +2167,7 @@ export function CreerForm({
                 >
                   drag_indicator
                 </span>
-                <span className="font-display-lg text-headline-lg text-primary">{String(si + 1).padStart(2, '0')}</span>
+                <span className="font-display-lg text-[28px] leading-[36px] md:text-headline-lg text-primary">{String(si + 1).padStart(2, '0')}</span>
                 <button type="button" onClick={() => insertStepBefore(si)} title="Insérer une étape avant celle-ci" className="p-1 text-secondary hover:opacity-70 shrink-0 md:order-2">
                   <span className="material-symbols-outlined">add_row_above</span>
                 </button>
@@ -2086,26 +2201,7 @@ export function CreerForm({
 
               {!st.collapsed && (
                 <div className="space-y-8 mt-8">
-                  <RetoursEtape
-                    stepId={idEtapeRetours(si)}
-                    ajustement={{
-                      lignes: st.ings.map((g) => ({ quantity: g.qty, unit: g.unit })),
-                      libelle: 'Ajuster les ingrédients de cette étape',
-                      // Masse par le référentiel, comme en fournée : l'écart porte
-                      // sur le total de l'étape, lait en ml compris.
-                      lignesMasse: st.ings
-                        .filter((g) => g.name.trim())
-                        .map((g) => {
-                          const q = parseFloat(String(g.qty).replace(',', '.'));
-                          return { name: g.name, quantity: isFinite(q) ? q : null, unit: g.unit || null, ref_id: resolveIngredientRefId(g.name, ingredientRefIds) };
-                        }),
-                      estimerMasse: (ls) => {
-                        const e = estimateWeightGrams(ls, conversions, units, ingredientDensities);
-                        return { grammes: e.grams, nonConvertis: e.unconverted.map((u) => u.name) };
-                      },
-                      onAjuster: (coef, r) => void ajusterEtape(si, coef, r),
-                    }}
-                  />
+                  <RetoursEtape stepId={idEtapeRetours(si)} ajustement={ajustementDe(si, st)} />
                   <div className="border-b border-outline-variant/60 pb-4 flex flex-wrap items-center gap-3">
                     <label className="font-label-md text-label-md text-outline uppercase">Ajustement des quantités de cette étape</label>
                     <select
@@ -2233,6 +2329,21 @@ export function CreerForm({
                   </>
                   )}
                   </ZoneRedaction>
+
+                  <AjusteurQuantitesEtape
+                    lignes={st.ings.map((g) => ({ name: g.name, qty: g.qty, unit: g.unit }))}
+                    lignesMasse={lignesMasseDe(st)}
+                    estimerMasse={estimerMasse}
+                    seuils={seuils}
+                    totalEtapes={steps.length}
+                    totalLignes={steps.reduce((n, x) => n + x.ings.filter((g) => nombre(g.qty) != null).length, 0)}
+                    stepId={idEtapeRetours(si)}
+                    ajustement={ajustementDe(si, st)}
+                    demande={demandesAjust[st.key] ?? null}
+                    dernier={ajustDernier && ajustDernier.cleEtape === st.key ? { coef: ajustDernier.coef, portee: ajustDernier.portee } : null}
+                    onAppliquer={(coef, portee) => appliquerAjustement(si, coef, portee)}
+                    onAnnuler={annulerAjustement}
+                  />
 
                   <div className="flex flex-col">
                     {/* En-tête « INGRÉDIENTS » (+ miroirs quantité/unité,
@@ -2536,6 +2647,13 @@ export function CreerForm({
                               setDragSub(null);
                             }}
                           >
+                            {tactile ? (
+                              <FlechesSousEtape
+                                index={idx}
+                                total={st.subSteps?.length ?? 0}
+                                onDeplacer={(d) => moveSubstep(si, idx, idx + d)}
+                              />
+                            ) : (
                             <span
                               className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                               title="Glisser pour déplacer"
@@ -2548,6 +2666,7 @@ export function CreerForm({
                             >
                               drag_indicator
                             </span>
+                            )}
                             <textarea
                               ref={autoGrow}
                               value={t}
@@ -2581,7 +2700,7 @@ export function CreerForm({
                               <span className="material-symbols-outlined text-[18px]">delete</span>
                             </button>
                           </div>
-                          <RetoursSousEtape stepId={idEtapeRetours(si)} texte={t} />
+                          <RetoursSousEtape stepId={idEtapeRetours(si)} texte={texteOrigineSousEtape(st, idx)} />
                           </Fragment>
                         ))}
                         <div className="flex flex-wrap items-center gap-6">
@@ -2679,7 +2798,7 @@ export function CreerForm({
                     {st.photos.map((p, pi) => {
                       const photoKey = `${si}:${pi}`;
                       return (
-                        <div key={pi} className="space-y-1.5" {...stepPhotoReorder.dropProps(photoKey)}>
+                        <div key={pi} className={`space-y-1.5 ${stepPhotoReorder.classeDepot(photoKey)}`} {...stepPhotoReorder.dropProps(photoKey)}>
                           <div
                             className={`relative aspect-square border border-dashed overflow-hidden ${
                               stepPhotoReorder.overKey === photoKey ? 'border-primary ring-2 ring-primary' : 'border-outline-variant'
@@ -2788,7 +2907,7 @@ export function CreerForm({
           {(boutonIA, panneauIA) => (
         <section id="sec-conseils" className="scroll-mt-28 space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-primary pb-4">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Conseils et astuces de la recette</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Conseils et astuces de la recette</h2>
             {boutonIA}
           </div>
           <textarea
@@ -2812,7 +2931,7 @@ export function CreerForm({
           {(boutonIA, panneauIA) => (
         <section className="space-y-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-primary pb-4">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Conseils de dégustation et de conservation</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Conseils de dégustation et de conservation</h2>
             {boutonIA}
           </div>
           <textarea
@@ -2835,7 +2954,7 @@ export function CreerForm({
         <section id="sec-planning" className="scroll-mt-28 space-y-8">
           <div className="flex items-center justify-between gap-3 border-b border-primary pb-4">
             <div className="flex flex-col gap-1 md:flex-row md:items-end md:gap-6">
-              <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Planning de préparation</h2>
+              <h2 className="font-headline-lg text-primary text-titre-section">Planning de préparation</h2>
               <span className="text-sm text-on-surface-variant italic">Organisation visuelle des étapes</span>
             </div>
             <HelpBlockSlot blockKey="creer.verification" help={help} />
@@ -2869,7 +2988,7 @@ export function CreerForm({
         {/* Difficulté & temps globaux */}
         <section id="sec-difficulte" className="scroll-mt-28 space-y-8">
           <div className="flex flex-col gap-1 border-b border-primary pb-4 md:flex-row md:items-end md:justify-between md:gap-0">
-            <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Difficulté &amp; temps</h2>
+            <h2 className="font-headline-lg text-primary text-titre-section">Difficulté &amp; temps</h2>
             <span className="text-sm text-on-surface-variant italic">Le temps saisi manuellement prime ; vide, la somme des étapes est utilisée</span>
           </div>
 
@@ -2975,7 +3094,7 @@ export function CreerForm({
         <section id="sec-ingredients" className="scroll-mt-28 space-y-8">
           <div className="flex items-center justify-between gap-3 border-b border-primary pb-4">
             <div className="flex flex-col gap-1 md:flex-row md:items-end md:gap-6">
-              <h2 className="font-headline-lg text-[20px] leading-[28px] font-semibold md:text-headline-lg text-primary">Récapitulatif des ingrédients</h2>
+              <h2 className="font-headline-lg text-primary text-titre-section">Récapitulatif des ingrédients</h2>
               <span className="text-sm text-on-surface-variant italic">Généré automatiquement depuis les étapes</span>
             </div>
             <HelpBlockSlot blockKey="creer.ingredients_recap" help={help} />
@@ -3030,7 +3149,7 @@ export function CreerForm({
               <div className="absolute inset-0 bg-black/30" onClick={() => setAllergenPopup(null)} />
               <div className="relative w-full max-w-sm bg-surface-bright border border-outline-variant rounded-xl shadow-xl p-6">
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-headline-md text-lg font-semibold text-primary">Allergènes</h3>
+                  <h3 className="font-headline-md text-primary text-titre-sous">Allergènes</h3>
                   <button type="button" onClick={() => setAllergenPopup(null)} className="text-on-surface-variant hover:text-primary">
                     <span className="material-symbols-outlined">close</span>
                   </button>

@@ -2,9 +2,9 @@
 
 // Bloc repliable des réglages du compte — même habillage que
 // `PasswordChangeCard` (bg-surface-container-lowest border border-outline-variant),
-// replié par défaut avec le compte visible dans l'en-tête : ouvrir un bloc
-// pour découvrir qu'il est vide serait plus frustrant qu'un compte à zéro
-// affiché d'emblée.
+// **ouvert par défaut** depuis le menu latéral des réglages : la rubrique est
+// déjà un choix du membre, un second clic pour voir son contenu n'apportait
+// rien. Il reste repliable, avec le compte visible dans l'en-tête.
 import { useEffect, useState } from 'react';
 
 export function SettingsCard({
@@ -17,17 +17,25 @@ export function SettingsCard({
   icon: string;
   title: string;
   count: number;
-  /** Ancre : un lien `/reglages#<id>` ouvre le bloc et y amène (lien des e-mails de notification). */
+  /** Ancre : un lien `/reglages/<rubrique>#<id>` ouvre le bloc et y amène (lien des e-mails de notification). */
   id?: string;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
+  // Un lien `/reglages/<rubrique>#<id>` (menu de recherche, e-mails) amène au
+  // bloc, y compris quand on est déjà sur la rubrique (`hashchange`).
   useEffect(() => {
-    if (!id || window.location.hash !== `#${id}`) return;
-    setOpen(true);
-    // Le contenu n'est monté qu'à l'ouverture : attendre le rendu avant de défiler.
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+    if (!id) return;
+    const aller = () => {
+      if (window.location.hash !== `#${id}`) return;
+      setOpen(true);
+      // Le contenu n'est monté qu'à l'ouverture : attendre le rendu avant de défiler.
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+    };
+    aller();
+    window.addEventListener('hashchange', aller);
+    return () => window.removeEventListener('hashchange', aller);
   }, [id]);
 
   return (

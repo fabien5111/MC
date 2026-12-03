@@ -38,7 +38,7 @@ export function InvitationScreen({ destination }: { destination: InvitationDesti
         <p className="mb-4 font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline">
           {c.kicker}
         </p>
-        <h1 className="mb-5 font-headline-lg text-[32px] font-bold leading-tight text-primary md:text-[42px]">
+        <h1 className="mb-5 font-headline-lg text-primary text-titre-page">
           {c.title}
         </h1>
         <p className="mb-8 text-[16px] leading-relaxed text-on-surface-variant">{c.lead}</p>
@@ -222,7 +222,7 @@ function CuisinePeek() {
 
       <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h3 className="mb-5 flex items-center gap-2 border-b border-outline-variant pb-3 font-headline-md text-[22px] font-bold text-primary">
+          <h3 className="mb-5 flex items-center gap-2 border-b border-outline-variant pb-3 font-headline-md text-primary text-titre-section">
             <PlanningIcon size={22} discFill={DISC.surface} /> Planning
           </h3>
           <div className="space-y-3">
@@ -242,7 +242,7 @@ function CuisinePeek() {
           </div>
         </div>
         <div className="lg:col-span-5">
-          <h3 className="mb-5 flex items-center gap-2 border-b border-outline-variant pb-3 font-headline-md text-[22px] font-bold text-primary">
+          <h3 className="mb-5 flex items-center gap-2 border-b border-outline-variant pb-3 font-headline-md text-primary text-titre-section">
             <span className="material-symbols-outlined">shopping_bag</span> Listes de courses
           </h3>
           <div className="space-y-3">

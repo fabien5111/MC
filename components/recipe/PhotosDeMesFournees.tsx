@@ -9,7 +9,7 @@
 // recette (lecture sous RLS) ; la recette doit déjà être enregistrée.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { photosDesFournees, type PhotoDeFournee } from '@/lib/batch-photos-client';
+import { photosDeMesRealisations, photosDesFournees, type PhotoDeFournee } from '@/lib/batch-photos-client';
 
 // Ce que l'emplacement de photo doit savoir pour proposer « Mes fournées » :
 // la recette, l'étape, les places encore libres et ce qu'on fait des adresses
@@ -22,6 +22,16 @@ export type SourceFournees = {
   /** Emplacements encore libres sur l'étape. */
   places: number;
   onChoisir: (urls: string[]) => void;
+  /** Limite la liste aux photos de cette fournée (formulaire d'avis). */
+  batchId?: number;
+  /**
+   * `realisations` (profil public, JEP-420) : toutes mes réalisations pas encore
+   * montrées sur le profil, sans recette ni étape. Le choix est rendu par
+   * `onChoisirPhotos` (les photos elles-mêmes, pour les rendre visibles) et non
+   * par adresses : rien n'est copié.
+   */
+  mode?: 'realisations';
+  onChoisirPhotos?: (photos: PhotoDeFournee[]) => void;
 };
 
 const Contexte = createContext<SourceFournees | null>(null);
@@ -35,15 +45,16 @@ export function useSourceFournees(): SourceFournees | null {
 }
 
 export function FenetrePhotosFournees({ source, onClose }: { source: SourceFournees; onClose: () => void }) {
-  const { recipeId, stepId, titreEtape, places, onChoisir } = source;
+  const { recipeId, stepId, titreEtape, places, onChoisir, batchId, mode, onChoisirPhotos } = source;
+  const realisations = mode === 'realisations';
   const [photos, setPhotos] = useState<PhotoDeFournee[] | null>(null);
   const [toutes, setToutes] = useState(false);
   const [choisies, setChoisies] = useState<number[]>([]);
 
   useEffect(() => {
-    if (!recipeId) return;
+    if (!recipeId && !realisations) return;
     let actif = true;
-    photosDesFournees(recipeId, stepId, titreEtape)
+    (realisations ? photosDeMesRealisations() : photosDesFournees(recipeId as string, stepId, titreEtape, batchId))
       .then((p) => actif && setPhotos(p))
       .catch(() => actif && setPhotos([]));
     return () => {
@@ -58,14 +69,16 @@ export function FenetrePhotosFournees({ source, onClose }: { source: SourceFourn
   const bascule = (id: number) =>
     setChoisies((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < places ? [...c, id] : c));
   const valider = () => {
-    const urls = (photos ?? []).filter((p) => choisies.includes(p.id)).map((p) => p.url);
+    const retenues = (photos ?? []).filter((p) => choisies.includes(p.id));
     onClose();
-    if (urls.length) onChoisir(urls);
+    if (!retenues.length) return;
+    if (realisations && onChoisirPhotos) onChoisirPhotos(retenues);
+    else onChoisir(retenues.map((p) => p.url));
   };
 
   return createPortal(
           <div
-            className="fixed inset-0 z-[105] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
+            className="fixed inset-0 z-[120] flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4"
             onClick={(e) => {
               // Le portail propage ses clics à l'emplacement de photo, qui ouvrirait
               // sinon le sélecteur de fichiers de l'appareil.
@@ -73,9 +86,9 @@ export function FenetrePhotosFournees({ source, onClose }: { source: SourceFourn
               if (e.target === e.currentTarget) onClose();
             }}
           >
-            <div role="dialog" aria-modal="true" aria-label="Photos de mes fournées" className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
+            <div role="dialog" aria-modal="true" aria-label={realisations ? 'Mes réalisations' : 'Photos de mes fournées'} className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
               <div className="flex items-center justify-between gap-3 border-b border-outline-variant px-5 py-3">
-                <h3 className="font-headline-md text-[18px] text-primary">Photos de mes fournées</h3>
+                <h3 className="font-headline-md text-primary text-titre-sous">{realisations ? 'Mes réalisations' : 'Photos de mes fournées'}</h3>
                 <button type="button" onClick={onClose} aria-label="Fermer" className="rounded p-1 text-on-surface-variant hover:bg-surface-container">
                   <span className="material-symbols-outlined">close</span>
                 </button>
@@ -85,14 +98,18 @@ export function FenetrePhotosFournees({ source, onClose }: { source: SourceFourn
                   <p className="text-sm text-on-surface-variant">Chargement…</p>
                 ) : photos.length === 0 ? (
                   <p className="text-sm italic text-on-surface-variant">
-                    Aucune photo de réalisation pour l’instant : elles s’ajoutent depuis vos fournées de cette recette.
+                    {realisations
+                      ? 'Toutes vos photos de réalisation sont déjà visibles sur votre profil (ou vous n’en avez pas encore).'
+                      : 'Aucune photo de réalisation pour l’instant : elles s’ajoutent depuis vos fournées de cette recette.'}
                   </p>
                 ) : (
                   <>
                     <p className="mb-3 text-[13px] text-on-surface-variant">
-                      {toutes || correspondantes.length === 0
-                        ? 'Toutes les photos de vos fournées de cette recette.'
-                        : 'Photos prises sur l’étape correspondante de vos fournées.'}{' '}
+                      {realisations
+                        ? 'Vos photos de réalisation pas encore montrées sur votre profil. Celles que vous choisissez deviennent visibles ; elles restent aussi dans leur fournée.'
+                        : toutes || correspondantes.length === 0
+                          ? 'Toutes les photos de vos fournées de cette recette.'
+                          : 'Photos prises sur l’étape correspondante de vos fournées.'}{' '}
                       Choisissez jusqu’à {places} photo{places > 1 ? 's' : ''}.
                     </p>
                     {correspondantes.length > 0 && correspondantes.length < photos.length && (

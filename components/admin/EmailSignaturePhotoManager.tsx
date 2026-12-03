@@ -113,7 +113,7 @@ export function EmailSignaturePhotoManager({ initialUrl, initialLien }: { initia
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 ambient-shadow">
       <div className="flex items-baseline justify-between mb-4">
-        <h3 className="font-headline-md text-xl text-primary">Signature des e-mails</h3>
+        <h3 className="font-headline-md text-primary text-titre-sous">Signature des e-mails</h3>
         <span className="text-xs font-label-md text-on-surface-variant">
           {PHOTO_SIGNATURE_LARGEUR} × {PHOTO_SIGNATURE_HAUTEUR} px
         </span>

@@ -21,7 +21,7 @@
 // que je fais aujourd'hui, toutes fournées confondues ? » — la vue par
 // fournée reste à un clic.
 import { libelleAjustement } from '@/lib/batch-ai';
-import { isProjectDraft, titreAvecProjet } from '@/lib/projects';
+import { estFourneeEssai, isProjectDraft, titreAvecProjet } from '@/lib/projects';
 import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -37,7 +37,7 @@ import { PlanningDayView } from '@/components/profile/PlanningDayView';
 import { PlanningIcon, DISC } from '@/components/PlanningIcon';
 import { ArchivedShoppingLists } from '@/components/cuisine/ArchivedShoppingLists';
 import { BATCH_FULL_SELECT, BATCH_STATUS_LBL, TERMINEES_PAGE_SIZE, fmtNum, type BatchFull } from '@/lib/recipe-plan';
-import type { BatchListRow, ShoppingListSummary, ActiveBatchRow } from '@/lib/profile';
+import type { BatchListRow, ShoppingListSummary } from '@/lib/profile';
 import { translateQuotaError } from '@/lib/quota-message-client';
 import type { ConversionRef, UnitRef } from '@/lib/ingredient-conversions';
 import { useRefaireFournee } from '@/components/batch/RefaireFournee';
@@ -45,6 +45,7 @@ import { LockedAction } from '@/components/LockedAction';
 import { findMergeTarget } from '@/lib/shopping-merge';
 import { NOM_A_RACHETER, estListeARacheter, rangerListes } from '@/lib/a-racheter';
 import { RecipeToc, type TocAction, type TocSections } from '@/components/recipe/RecipeToc';
+import { useTactile } from '@/lib/use-tactile';
 
 type PlanningView = 'jours' | 'recettes';
 
@@ -58,7 +59,6 @@ function coefficientTexte(factor: number | string | null | undefined): string {
 export function CuisineContent({
   planning,
   batchesTerminees,
-  activeBatches,
   shoppingLists,
   droits,
   conversions,
@@ -72,7 +72,6 @@ export function CuisineContent({
   // repli d'affichage, pour rester un vrai second sort plutôt qu'une case
   // oubliée du planning actif.
   batchesTerminees: BatchListRow[];
-  activeBatches: ActiveBatchRow[];
   shoppingLists: ShoppingListSummary[];
   // Droits d'abonnement (§4) : fusion de listes de courses, réordonnancement
   // des étapes dans le planning du jour.
@@ -181,6 +180,11 @@ export function CuisineContent({
   // La vue par jour est la vue par défaut (décision produit) : c'est elle
   // qui rend le planning actionnable sans ouvrir chaque fournée une à une.
   const [planningView, setPlanningView] = useState<PlanningView>('jours');
+  // Vue « Par jour » à la souris, dès 1024 px : la vue semaine du planning
+  // prend toute la largeur et les courses passent dessous. Ailleurs (« Par
+  // fournée », appareil tactile), planning et courses restent côte à côte.
+  const tactile = useTactile();
+  const semainePleineLargeur = planningView === 'jours' && !tactile;
 
   // La vue du planning reste tracée dans le hash : sans ça, un retour arrière
   // du navigateur depuis une fournée ne rétablit jamais la vue choisie.
@@ -306,9 +310,6 @@ export function CuisineContent({
   const aDesArchives = terminees.length > 0 || archivedShoppingLists.length > 0;
   const sommaire: TocSections = {
     before: [
-      ...(activeBatches.length > 0
-        ? [{ id: 'sec-en-cours', label: `Fournées en cours (${activeBatches.length})`, icon: 'local_fire_department', level: 1 as const }]
-        : []),
       { id: 'sec-fournees', label: `Mes fournées (${planningList.length})`, icon: 'event', level: 1 },
       // Les deux vues de « Mes fournées » : l'entrée bascule la vue (`ouvrirSection`)
       // puis défile vers l'ancre posée en tête de la section.
@@ -359,20 +360,15 @@ export function CuisineContent({
       role: 'principale',
       onClick: creerListeVide,
     },
-    // Fournées en cours de cuisson ; à défaut (aucune ne tourne), la liste « Par
-    // fournée » des fournées planifiées.
+    // La liste « Par fournée » des fournées planifiées.
     {
       id: 'voir-en-cours',
       icon: 'local_fire_department',
       label: 'Voir mes fournées en cours',
       variant: 'outline',
       onClick: () => {
-        if (activeBatches.length > 0) {
-          allerA('sec-en-cours');
-        } else {
-          switchPlanningView('recettes');
-          allerA('sec-fournees');
-        }
+        switchPlanningView('recettes');
+        allerA('sec-fournees');
       },
     },
     // Le planning = la vue « Par jour » (étapes cochables, toutes fournées confondues).
@@ -436,44 +432,18 @@ export function CuisineContent({
         }
       />
 
-      {/* ── Fournées en cours de cuisson ──────────────────────────────────
-          Plusieurs peuvent tourner en même temps (un levain sur trois jours
-          pendant qu'un entremets se monte). Quand aucune ne tourne, la section
-          disparaît entièrement et le planning remonte : pas de bloc vide. */}
-      {activeBatches.length > 0 && (
-        <section id="sec-en-cours" className="mt-10 scroll-mt-28">
-          <div className="mb-4 flex items-center gap-2.5">
-            <h2 className="font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline">
-              Fournées en cours
-            </h2>
-            <span className="flex items-center gap-1.5 rounded-pill bg-primary px-2 py-0.5 font-label-md text-[10.5px] text-on-primary">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-pill bg-white opacity-70 motion-reduce:hidden" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-pill bg-white" />
-              </span>
-              {activeBatches.length}
-            </span>
-          </div>
-          <div className="space-y-4">
-            {activeBatches.map((x) => (
-              <ActiveBatchCard key={x.id} batch={x} />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* ── Mes fournées + Listes de courses ─────────────────────────────
           Côte à côte au bureau (grille 12 colonnes, 7/5), empilées sur
           mobile : la liste de courses ne vit jamais sur un autre écran,
           elle naît de ce qui est planifié juste à côté. */}
       <div className="mt-12 lg:grid lg:grid-cols-12 lg:gap-x-16">
       {/* ── Mes fournées ──────────────────────────────────────────────── */}
-      <section id="sec-fournees" className="scroll-mt-28 lg:col-span-7">
+      <section id="sec-fournees" className={`scroll-mt-28 ${semainePleineLargeur ? 'lg:col-span-12' : 'lg:col-span-7'}`}>
         {/* Ancres des deux vues (entrées du sommaire) : même position, le clic bascule la vue. */}
         <span id="sec-vue-jours" className="block scroll-mt-28" />
         <span id="sec-vue-recettes" className="block scroll-mt-28" />
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="flex items-center gap-3 font-headline-md text-primary">
+          <h2 className="flex items-center gap-3 font-headline-md text-primary text-titre-section">
             <PlanningIcon size={24} discFill={DISC.surface} /> Mes fournées
           </h2>
           {planningList.length > 0 && (
@@ -522,7 +492,7 @@ export function CuisineContent({
               return (
                 <div key={p.id} className="flex items-start gap-4 rounded-lg border border-outline-variant bg-white p-4 transition-colors hover:bg-surface-container">
                   <Link href={`/fournee/${p.id}`} className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded bg-surface-container-high">
-                    <VignetteFournee recette={p.recipes} />
+                    <VignetteFournee recette={p.recipes} fournee={p} />
                   </Link>
                   {/* Colonne de droite : titre au niveau du haut de la photo, infos
                       serrées, gestes dessous — la carte ne dépasse guère la photo. */}
@@ -584,9 +554,9 @@ export function CuisineContent({
       </section>
 
       {/* ── Listes de courses ──────────────────────────────────────────── */}
-      <section id="sec-courses" className="mt-14 scroll-mt-28 lg:col-span-5 lg:mt-0">
+      <section id="sec-courses" className={`mt-14 scroll-mt-28 ${semainePleineLargeur ? 'lg:col-span-12' : 'lg:col-span-5 lg:mt-0'}`}>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-3 font-headline-md text-primary">
+          <h2 className="flex items-center gap-3 font-headline-md text-primary text-titre-section">
             <span className="material-symbols-outlined">shopping_bag</span> Listes de courses
             <HelpSlotClient blockKey="courses.listes" blocks={helpBlocks} />
           </h2>
@@ -602,7 +572,9 @@ export function CuisineContent({
         {aRacheter && <ARacheterCard liste={aRacheter} />}
         {proposerARacheter && <ARacheterVide existe={!!listeSysteme} onClick={ouvrirARacheter} />}
         {activeShoppingLists.length > 0 ? (
-          <div className="space-y-4">
+          // Pleine largeur (vue semaine au-dessus) : listes en grille plutôt
+          // qu'en bandes étirées sur tout l'écran.
+          <div className={semainePleineLargeur ? 'space-y-4 lg:grid lg:grid-cols-3 lg:gap-4 lg:space-y-0' : 'space-y-4'}>
             {activeShoppingLists.map((l) => {
               const items = l.shopping_list_items || [];
               const done = items.filter((i) => i.checked).length;
@@ -691,7 +663,7 @@ export function CuisineContent({
           les ouvre (`ouvrirSection`). */}
       {aDesArchives && (
         <section id="sec-archives" className="mt-14 scroll-mt-28 border-t border-outline-variant/60 pt-8">
-          <h2 className="mb-6 flex items-center gap-3 font-headline-md text-primary">
+          <h2 className="mb-6 flex items-center gap-3 font-headline-md text-primary text-titre-section">
             <span className="material-symbols-outlined">inventory_2</span> Archives
           </h2>
           <div className="space-y-8">
@@ -710,7 +682,7 @@ export function CuisineContent({
                     return (
                       <div key={p.id} className="flex items-start gap-4 rounded-lg border border-outline-variant bg-white p-4 opacity-80 transition-opacity hover:opacity-100">
                         <Link href={`/fournee/${p.id}?lecture=1&mode=preparer`} className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded bg-surface-container-high">
-                          <VignetteFournee recette={p.recipes} />
+                          <VignetteFournee recette={p.recipes} fournee={p} />
                         </Link>
                         <div className="min-w-0 flex-1">
                           <Link href={`/fournee/${p.id}?lecture=1&mode=preparer`} className="block">
@@ -792,12 +764,16 @@ export function CuisineContent({
 // pas de photo, et pastille « Essai » posée sur la photo quand il en a une.
 function VignetteFournee({
   recette,
+  fournee,
   compacte = false,
 }: {
   recette: { hero_thumb_url: string | null; kind?: string | null; project_stage?: string | null } | null;
+  // Fournée lue : sa marque `essai_projet` (JEP-430) garde la pastille sur un
+  // essai resté hors de la recette après la validation du projet.
+  fournee?: object;
   compacte?: boolean;
 }) {
-  const essai = isProjectDraft(recette);
+  const essai = fournee ? estFourneeEssai(fournee, isProjectDraft(recette)) : isProjectDraft(recette);
   return (
     <>
       {recette?.hero_thumb_url ? (
@@ -819,55 +795,6 @@ function VignetteFournee({
         </span>
       )}
     </>
-  );
-}
-
-// Carte de fournée en cours de cuisson. L'avancement est dit en étapes —
-// « Étape 2 sur 5 · Crème Chiboust » — et non en décompte (« dans 12 min ») :
-// le modèle ne porte aucun ancrage horaire par étape, un décompte serait une
-// estimation déguisée en horloge. Il viendra quand les étapes auront une heure.
-function ActiveBatchCard({ batch }: { batch: ActiveBatchRow }) {
-  const { done, total, currentTitle } = batch.progress;
-  const etape = total > 0 ? `Étape ${Math.min(done + 1, total)} sur ${total}` : null;
-
-  return (
-    <div className="flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-5 md:flex-row md:items-center">
-      {/* Sur mobile, la vignette se réduit à une pastille : sur un téléphone
-          tenu au-dessus d'un plan de travail, c'est l'avancement qui sert,
-          pas l'illustration. */}
-      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-container md:h-20 md:w-20">
-        <VignetteFournee recette={batch.recipes} compacte />
-      </div>
-
-      <div className="min-w-0 flex-1">
-        <p className="font-headline-md text-lg leading-tight text-primary">{titreAvecProjet(batch.recipe_title || 'Fournée', batch.recipes)}</p>
-        <p className="mt-0.5 font-body-md text-[13px] text-on-surface-variant">
-          {[etape, currentTitle].filter(Boolean).join(' · ') || 'Fournée en cours'}
-        </p>
-        {total > 0 && (
-          <div className="mt-3 flex gap-1" role="img" aria-label={`${done} étape${done > 1 ? 's' : ''} sur ${total} terminée${done > 1 ? 's' : ''}`}>
-            {Array.from({ length: total }, (_, i) => (
-              <span key={i} className={`h-1.5 flex-1 rounded-pill ${i < done ? 'bg-primary' : 'bg-surface-container-highest'}`} />
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="flex w-full shrink-0 gap-2 md:w-auto">
-        <Link
-          href={`/fournee/${batch.id}?mode=preparer`}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-pill border border-primary px-4 py-2.5 font-label-md text-label-md text-primary transition-all hover:bg-primary/5 active:scale-95 md:flex-none"
-        >
-          <span className="material-symbols-outlined text-[18px]">tune</span> Préparer
-        </Link>
-        <Link
-          href={`/fournee/${batch.id}?mode=patisser`}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-pill bg-primary px-4 py-2.5 font-label-md text-label-md text-on-primary transition-all hover:shadow-lg active:scale-95 md:flex-none"
-        >
-          <span className="material-symbols-outlined text-[18px]">skillet</span> Pâtisser
-        </Link>
-      </div>
-    </div>
   );
 }
 

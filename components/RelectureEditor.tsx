@@ -26,6 +26,7 @@ import {
   ajouterNoteAvance,
   ajouterTexte,
   champsVides,
+  complementPossible,
   coutCompletion,
   ligneIngredient,
   minutes,
@@ -42,7 +43,7 @@ import { IngredientsRecapList } from '@/components/IngredientsRecapList';
 import { useDialog } from '@/components/Dialog';
 import { revalidateReference } from '@/lib/revalidate-reference';
 import { translateQuotaError } from '@/lib/quota-message-client';
-import { moveAt, swapAt } from '@/lib/photo-reorder';
+import { destinationInsertion, moveAt, swapAt } from '@/lib/photo-reorder';
 import { usePhotoDragReorder } from '@/lib/use-photo-drag-reorder';
 import { BoutonsOrdrePhoto } from '@/components/BoutonsOrdrePhoto';
 import { resizeFilesToDataUrls } from '@/lib/images';
@@ -50,6 +51,8 @@ import { demanderVignettes, televerserImage } from '@/lib/storage-client';
 import { connexionHref } from '@/lib/nav';
 import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
 import { PictoAvance } from '@/components/recipe/PictoAvance';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 import { allergeneDeReference, estIngredientConnu, ingredientsConnus } from '@/lib/ingredient-ref-lookup';
 
 type MeasureType = 'units' | 'mold' | 'dimensions';
@@ -221,7 +224,8 @@ function initSp(sp: any, refAllergens: Record<string, string>): SpState {
         key: nextKey(),
         imported: imported ? ligatureOeuf(imported) : null,
         nom,
-        qte: g.quantite ?? '',
+        // L'IA peut rendre un nombre : on garde toujours une chaîne.
+        qte: g.quantite == null ? '' : String(g.quantite),
         unite: g.unite || '',
         note,
         // Allergène pré-rempli depuis le référentiel si l'ingrédient y figure.
@@ -464,6 +468,8 @@ export function RelectureEditor({
   const [dragSp, setDragSp] = useState<number | null>(null);
   // Sous-étape en cours de glisser-déposer (étape + index), null si aucune.
   const [dragEtape, setDragEtape] = useState<{ si: number; ei: number } | null>(null);
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
 
   const alertes = Array.isArray(importRow.alertes) ? (importRow.alertes as string[]) : [];
   const STATUT_LBL: Record<string, [string, string]> = {
@@ -674,6 +680,12 @@ export function RelectureEditor({
     const [siTo, piTo] = to.split(':').map(Number);
     if (siFrom !== siTo) return;
     setSps((prev) => prev.map((sp, k) => (k === siFrom ? { ...sp, photos: swapAt(sp.photos, piFrom, piTo) } : sp)));
+  }, (from, to, zone) => {
+    // Insertion dans la gouttière (JEP-434), au sein d'une même étape.
+    const [siFrom, piFrom] = from.split(':').map(Number);
+    const [siTo, piTo] = to.split(':').map(Number);
+    if (siFrom !== siTo) return;
+    setSps((prev) => prev.map((sp, k) => (k === siFrom ? { ...sp, photos: moveAt(sp.photos, piFrom, destinationInsertion(piFrom, piTo, zone)) } : sp)));
   });
   const deplacerPhoto = (si: number, pi: number, delta: -1 | 1) =>
     setSps((prev) => prev.map((sp, k) => (k === si ? { ...sp, photos: swapAt(sp.photos, pi, pi + delta) } : sp)));
@@ -1306,10 +1318,14 @@ export function RelectureEditor({
     titre: titre.trim(),
     description: description.trim(),
     rendement: rendementLabel.trim(),
+    // Complément sur les quantités (JEP-438) : seulement pour un rendement en poids ou en volume.
+    complement: yieldNotes.trim(),
+    rendementQte: measure === 'units' ? qtyAmount.trim() : '',
+    rendementUnite: measure === 'units' ? qtyUnit : '',
     etapes: sps.map((sp) => ({
       titre: sp.nom.trim(),
       texte: sp.etapes.map((e) => e.texte.trim()).filter(Boolean).join('\n'),
-      ingredients: sp.ings.map((i) => ligneIngredient({ name: i.nom, qty: i.qte, unit: i.unite, comment: i.note })).filter(Boolean),
+      ingredients: sp.ings.map((i) => ligneIngredient({ name: i.nom, qty: String(i.qte ?? ''), unit: i.unite, comment: i.note })).filter(Boolean),
       temps: texteTemps({ prep: minutes(sp.prep), cook: minutes(sp.cuisson), wait: minutes(sp.attente), temp: minutes(sp.temp) }),
       conseils: sp.tips.trim(),
       avance: sp.avance,
@@ -1318,6 +1334,7 @@ export function RelectureEditor({
     conseils: notes.trim(),
     degustation: servingAdvice.trim(),
   };
+  const complementIAPossible = complementPossible(recetteIA);
   const completionIA = redactionIA ? champsVides(recetteIA) : null;
   const [completionOuverte, setCompletionOuverte] = useState(false);
 
@@ -1326,6 +1343,7 @@ export function RelectureEditor({
       if (p.champ === 'description') setDescription((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'conseils') setNotes((v) => ajouterTexte(v, p.texte));
       else if (p.champ === 'degustation') setServingAdvice((v) => ajouterTexte(v, p.texte));
+      else if (p.champ === 'complement' && p.possible !== false) setYieldNotes((v) => ajouterTexte(v, p.texte));
     }
     const parEtape = ps.filter((p) => p.etape != null);
     if (parEtape.length) {
@@ -1377,7 +1395,7 @@ export function RelectureEditor({
                 {
                   id: 'completer-ia',
                   icon: 'auto_awesome',
-                  label: libelleCompletion(completionIA ? { nbChamps: completionIA.cibles.length, cout: coutCompletion(completionIA.cibles.length) } : null),
+                  label: libelleCompletion(completionIA ? { nbChamps: completionIA.cibles.length, cout: coutCompletion(completionIA.cibles.map((c) => c.champ)) } : null),
                   variant: 'outline' as const,
                   onClick: () => setCompletionOuverte(true),
                   disabled: busy || leaving,
@@ -1392,7 +1410,7 @@ export function RelectureEditor({
       />
 
       <div className="flex items-baseline justify-between flex-wrap gap-4 mb-2">
-        <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+        <h1 className="font-headline-lg text-primary text-titre-page">
           Relecture de l&apos;import
         </h1>
         <span className={`font-label-md text-[11px] px-2.5 py-0.5 rounded-full text-white ${stCls}`}>{stLbl}</span>
@@ -1439,7 +1457,7 @@ export function RelectureEditor({
       {/* Infos générales */}
       <section id="sec-infos" className="scroll-mt-28 bg-surface-container-low border border-outline-variant rounded-xl p-6 mb-8">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Informations générales</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Informations générales</h2>
           <HelpBlockSlot blockKey="relecture.intro" help={help} />
         </div>
         <div className="grid grid-cols-1 gap-4">
@@ -1678,8 +1696,14 @@ export function RelectureEditor({
               />
             )}
 
-            <label className="flex flex-col gap-1 mt-4">
-              <span className="text-xs text-on-surface-variant">Complément d&apos;informations sur les quantités</span>
+            <ZoneRedaction cible={{ champ: 'complement' }} valeur={yieldNotes} onAppliquer={setYieldNotes}>
+              {(boutonIA, panneauIA) => (
+            <div className="flex flex-col gap-1 mt-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-on-surface-variant">Complément d&apos;informations sur les quantités</span>
+                {/* JEP-438 : proposé seulement pour un rendement en poids ou en volume. */}
+                {complementIAPossible && boutonIA}
+              </div>
               <textarea
                 ref={autoGrow}
                 value={yieldNotes}
@@ -1691,7 +1715,10 @@ export function RelectureEditor({
                 className={`${champ} text-sm resize-none overflow-hidden`}
                 placeholder="Précisions utiles à un ajustement des quantités par IA (ex : le moule est rempli aux 3/4, prévoir une marge de fonçage…)"
               />
-            </label>
+              {complementIAPossible && panneauIA}
+            </div>
+              )}
+            </ZoneRedaction>
               </div>
             </div>
           </div>
@@ -1732,7 +1759,7 @@ export function RelectureEditor({
       {/* Ustensiles (liste unique de la recette, regroupée depuis les étapes importées) */}
       <section id="sec-ustensiles" className="scroll-mt-28 bg-surface-container-low border border-outline-variant rounded-xl p-6 mb-8">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Ustensiles</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Ustensiles</h2>
           <HelpBlockSlot blockKey="relecture.ustensiles" help={help} />
         </div>
         <div className="flex flex-col mb-2">
@@ -1952,21 +1979,6 @@ export function RelectureEditor({
                   <span className="text-xs text-on-surface-variant">j</span>
                 </span>
               </label>
-              <label
-                className="flex flex-col items-center text-center gap-1 cursor-pointer"
-                title="L'étape peut être préparée à l'avance"
-              >
-                <span className="font-label-md text-[9px] uppercase tracking-widest text-on-surface-variant">À l&apos;avance</span>
-                <span className="flex items-center gap-1 h-[2.125rem]">
-                  <input
-                    type="checkbox"
-                    checked={sp.avance}
-                    onChange={(e) => patchSp(si, { avance: e.target.checked })}
-                    className="w-4 h-4 accent-primary"
-                  />
-                  <span className="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
-                </span>
-              </label>
               <ZoneRedaction
                 cible={{ champ: 'avance_etape', etape: si }}
                 valeur={sp.avance ? sp.avanceNote : ''}
@@ -1974,8 +1986,23 @@ export function RelectureEditor({
               >
               {(boutonIA, panneauIA) => (
               <>
-              <span className="self-end pb-0.5">{boutonIA}</span>
-              <HelpBlockSlot blockKey="relecture.jour_et_avance" help={help} className="ml-auto self-center" />
+              {/* Case et bouton IA sur une même ligne, comme dans /creer : en
+                  dernière colonne des temps, le bouton passait seul à la ligne,
+                  loin de la case qu'il concerne. */}
+              <div className="basis-full flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-3 cursor-pointer w-fit">
+                  <input
+                    type="checkbox"
+                    checked={sp.avance}
+                    onChange={(e) => patchSp(si, { avance: e.target.checked })}
+                    className="w-4 h-4 accent-primary"
+                  />
+                  <span className="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
+                  <span className="font-label-md text-label-md text-outline">PEUT ÊTRE PRÉPARÉE À L&apos;AVANCE</span>
+                </label>
+                {boutonIA}
+                <HelpBlockSlot blockKey="relecture.jour_et_avance" help={help} className="ml-auto" />
+              </div>
               {sp.avance && (
                 <div className="basis-full flex flex-col gap-1">
                   <textarea
@@ -2200,6 +2227,13 @@ export function RelectureEditor({
                       dragEtape?.si === si && dragEtape.ei === ei ? 'opacity-50' : ''
                     }`}
                   >
+                    {tactile ? (
+                      <FlechesSousEtape
+                        index={ei}
+                        total={sp.etapes.length}
+                        onDeplacer={(d) => moveEtape(si, ei, ei + d)}
+                      />
+                    ) : (
                     <span
                       className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                       title="Glisser pour déplacer la sous-étape"
@@ -2212,6 +2246,7 @@ export function RelectureEditor({
                     >
                       drag_indicator
                     </span>
+                    )}
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-x-6 gap-y-1 items-start flex-1">
                       <div className="text-sm text-on-surface-variant lg:pt-2">
                         {e.imported ? e.imported : <span className="italic opacity-60">ajoutée</span>}
@@ -2246,7 +2281,7 @@ export function RelectureEditor({
                 {sp.photos.map((p, pi) => {
                   const cle = `${si}:${pi}`;
                   return (
-                  <div key={pi} className="space-y-1.5" {...stepPhotoReorder.dropProps(cle)}>
+                  <div key={pi} className={`space-y-1.5 ${stepPhotoReorder.classeDepot(cle)}`} {...stepPhotoReorder.dropProps(cle)}>
                     <div
                       className={`relative aspect-square border border-dashed overflow-hidden rounded-lg ${
                         stepPhotoReorder.overKey === cle ? 'border-primary ring-2 ring-primary' : 'border-outline-variant'
@@ -2349,7 +2384,7 @@ export function RelectureEditor({
       {(boutonIA, panneauIA) => (
       <section id="sec-conseils" className="scroll-mt-28 mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Conseils et astuces de la recette</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Conseils et astuces de la recette</h2>
           {boutonIA}
         </div>
         <textarea
@@ -2373,7 +2408,7 @@ export function RelectureEditor({
       {(boutonIA, panneauIA) => (
       <section className="mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Conseils de dégustation et de conservation</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Conseils de dégustation et de conservation</h2>
           {boutonIA}
         </div>
         <textarea
@@ -2394,7 +2429,7 @@ export function RelectureEditor({
 
       {/* Récap global */}
       <section id="sec-indications" className="scroll-mt-28 mt-12 bg-primary text-white rounded-xl p-6 md:p-8">
-        <h2 className="font-headline-md text-[22px] mb-5 flex items-center gap-3">
+        <h2 className="font-headline-md mb-5 flex items-center gap-3 text-titre-section">
           <span className="material-symbols-outlined">insights</span>Indications globales de la recette
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -2421,7 +2456,7 @@ export function RelectureEditor({
           (CreerForm). */}
       <section id="sec-planning" className="scroll-mt-28 mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Planning de préparation</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Planning de préparation</h2>
           <HelpBlockSlot blockKey="relecture.verification" help={help} />
         </div>
         <div className="bg-surface-container-high p-gutter rounded">
@@ -2455,7 +2490,7 @@ export function RelectureEditor({
           ici) — même principe que dans l'éditeur de recette (CreerForm). */}
       <section id="sec-ingredients" className="scroll-mt-28 mt-12 bg-surface-container-low border border-outline-variant rounded-xl p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="font-headline-md text-[22px] text-primary">Récapitulatif des ingrédients</h2>
+          <h2 className="font-headline-md text-primary text-titre-section">Récapitulatif des ingrédients</h2>
           <HelpBlockSlot blockKey="relecture.ingredients_recap" help={help} />
         </div>
         {ingredientsRecap.length === 0 ? (
@@ -2517,7 +2552,7 @@ export function RelectureEditor({
               <div className="absolute inset-0 bg-black/30" onClick={() => setAllergenPopup(null)} />
               <div className="relative w-full max-w-sm bg-surface-bright border border-outline-variant rounded-xl shadow-xl p-6">
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-headline-md text-lg font-semibold text-primary">Allergènes</h3>
+                  <h3 className="font-headline-md text-primary text-titre-sous">Allergènes</h3>
                   <button type="button" onClick={() => setAllergenPopup(null)} className="text-on-surface-variant hover:text-primary">
                     <span className="material-symbols-outlined">close</span>
                   </button>

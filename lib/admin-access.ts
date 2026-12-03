@@ -43,4 +43,5 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: '/admin/recettes', label: 'Recettes', icon: 'menu_book', manager: true },
   { href: '/admin/reseaux', label: 'Réseaux sociaux', icon: 'share' },
   { href: '/admin/test-email', label: 'Test e-mail', icon: 'forward_to_inbox' },
+  { href: '/admin/tutos', label: 'Tutos vidéo', icon: 'smart_display' },
 ];

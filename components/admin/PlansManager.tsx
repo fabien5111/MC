@@ -297,7 +297,7 @@ export function PlansManager({ grid, trialDays }: { grid: AdminGrid; trialDays: 
           s'empileraient (cf. CLAUDE.md « Spinner »). */}
       <LoadingOverlay visible={busy || essaiBusy || !!prixStripeBusy} label={essaiBusy || prixStripeBusy ? 'Enregistrement…' : 'Publication…'} />
       <div className="mb-2 flex items-center justify-between">
-        <h1 className="font-display text-3xl text-primary">Plans d’abonnement</h1>
+        <h1 className="font-display text-primary text-titre-page">Plans d’abonnement</h1>
         <Link
           href="/admin/abonnements/tableau-de-bord"
           className="flex items-center gap-2 rounded bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary transition-all hover:opacity-90"

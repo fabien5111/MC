@@ -334,10 +334,11 @@ export function ShoppingItems({
       </nav>
 
       <div className="flex items-baseline justify-between flex-wrap gap-4 mb-8 border-b border-outline-variant pb-4">
-        <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary flex items-center gap-3">
+        <h1 className="font-headline-lg text-primary flex items-center gap-3 text-titre-page">
           <span className="material-symbols-outlined text-[32px]">shopping_bag</span>
           <span>{listName}</span>
-          <HelpBlockSlot blockKey="courses.fusion" help={help} />
+          {/* « À racheter » a son propre bloc : ni quantités, ni conversions, ni fusion. */}
+          <HelpBlockSlot blockKey={aRacheter ? 'courses.a_racheter' : 'courses.fusion'} help={help} />
         </h1>
         <div className="flex items-center gap-4">
           <span className="font-label-md text-label-md text-on-surface-variant">
@@ -436,7 +437,8 @@ export function ShoppingItems({
         <div className="mt-8 max-w-2xl">
           <div className="mb-2 flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
             Ajouter un article
-            <HelpBlockSlot blockKey="courses.ajout" help={help} />
+            {/* Consigne des listes ordinaires (unité obligatoire) : sans objet ici. */}
+            {!aRacheter && <HelpBlockSlot blockKey="courses.ajout" help={help} />}
           </div>
           <AddItemRow units={units} uniteFacultative={aRacheter} onAdd={addItem} onCancel={() => setAdding(false)} />
         </div>

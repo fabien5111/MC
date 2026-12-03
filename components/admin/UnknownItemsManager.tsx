@@ -123,7 +123,7 @@ function Section({
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
       <div className="p-6 border-b border-outline-variant">
-        <h3 className="font-headline-md text-lg font-semibold">
+        <h3 className="font-headline-md text-titre-sous">
           {title} <span className="text-on-surface-variant font-normal text-sm">({items.length})</span>
         </h3>
         <p className="text-xs text-on-surface-variant mt-0.5">{desc}</p>
@@ -206,7 +206,7 @@ function AddIngredientPanel({
       <div className="fixed inset-0 bg-black/30 z-40" onClick={onClose} />
       <aside className="fixed top-0 right-0 h-full w-full max-w-md bg-surface-bright border-l border-outline-variant z-50 flex flex-col">
         <div className="flex items-center justify-between px-8 py-6 border-b border-outline-variant">
-          <h3 className="font-headline-md text-xl font-semibold">Ajouter un ingrédient</h3>
+          <h3 className="font-headline-md text-titre-sous">Ajouter un ingrédient</h3>
           <button onClick={onClose} className="text-on-surface-variant hover:text-primary">
             <span className="material-symbols-outlined">close</span>
           </button>
@@ -287,7 +287,7 @@ function AddUtensilPanel({ item, onClose }: { item: UnknownItem; onClose: () => 
       <div className="fixed inset-0 bg-black/30 z-40" onClick={onClose} />
       <aside className="fixed top-0 right-0 h-full w-full max-w-md bg-surface-bright border-l border-outline-variant z-50 flex flex-col">
         <div className="flex items-center justify-between px-8 py-6 border-b border-outline-variant">
-          <h3 className="font-headline-md text-xl font-semibold">Ajouter un ustensile</h3>
+          <h3 className="font-headline-md text-titre-sous">Ajouter un ustensile</h3>
           <button onClick={onClose} className="text-on-surface-variant hover:text-primary">
             <span className="material-symbols-outlined">close</span>
           </button>
@@ -332,7 +332,7 @@ function VolumeDensitySection({ items }: { items: UnknownItem[] }) {
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
       <div className="p-6 border-b border-outline-variant">
-        <h3 className="font-headline-md text-lg font-semibold">
+        <h3 className="font-headline-md text-titre-sous">
           Ingrédients en volume sans masse volumique{' '}
           <span className="text-on-surface-variant font-normal text-sm">({items.length})</span>
         </h3>
@@ -391,7 +391,7 @@ function RefDuplicatesSection({ groups, onKeep }: { groups: IngredientRefOption[
   return (
     <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
       <div className="p-6 border-b border-outline-variant">
-        <h3 className="font-headline-md text-lg font-semibold">
+        <h3 className="font-headline-md text-titre-sous">
           Doublons du référentiel <span className="text-on-surface-variant font-normal text-sm">({groups.length})</span>
         </h3>
         <p className="text-xs text-on-surface-variant mt-0.5">
@@ -440,7 +440,7 @@ function IgnoredSection({ items, onRestore }: { items: IgnoredRef[]; onRestore: 
         className="w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low transition-colors"
       >
         <div>
-          <h3 className="font-headline-md text-lg font-semibold">
+          <h3 className="font-headline-md text-titre-sous">
             Exclus <span className="text-on-surface-variant font-normal text-sm">({items.length})</span>
           </h3>
           <p className="text-xs text-on-surface-variant mt-0.5">Noms écartés du rattachement — à réintégrer si l&apos;exclusion était une erreur.</p>

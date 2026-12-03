@@ -30,7 +30,7 @@ import {
   ajouterTexte,
   champsVides,
   cleCible,
-  COUT_REDACTION_CHAMP,
+  coutChamp,
   coutCompletion,
   libelleCible,
   LONGUEUR_MAX,
@@ -42,8 +42,14 @@ import {
 export const MESSAGE_VERROU_REDACTION =
   "La rédaction des descriptions et des conseils par l'IA n'est pas incluse dans votre formule.";
 const AVERTISSEMENT = "Proposition générée par IA : elle peut contenir des erreurs. Relisez-la avant de l'ajouter.";
+const AVERTISSEMENT_QUANTITES =
+  'Vérifiez les quantités : le calcul est indicatif et dépend de vos moules et de votre façon de travailler.';
 const AVERTISSEMENT_CONSERVATION =
   'Vérifiez les durées de conservation : elles dépendent de vos ingrédients et de votre matériel.';
+
+/** « Rien à ajouter » : réponse de l'IA pour une préparation à l'avance ou un complément sans objet. */
+const sansObjet = (p: { champ: string; possible?: boolean }): boolean =>
+  (p.champ === 'avance_etape' || p.champ === 'complement') && p.possible === false;
 
 type Contexte = {
   acces: boolean;
@@ -181,7 +187,8 @@ export function ZoneRedaction({
   }
 
   const avance = cible.champ === 'avance_etape';
-  const suffisant = soldeSuffisant(ctx.credits, COUT_REDACTION_CHAMP);
+  const complement = cible.champ === 'complement';
+  const suffisant = soldeSuffisant(ctx.credits, coutChamp(cible.champ));
 
   async function proposer(e: MouseEvent<HTMLButtonElement>) {
     // Dans un <summary> : ne pas basculer le volet, mais l'ouvrir s'il est fermé.
@@ -225,7 +232,7 @@ export function ZoneRedaction({
       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
         auto_awesome
       </span>
-      {libelle} · {libelleCredits(COUT_REDACTION_CHAMP)} IA
+      {libelle} · {libelleCredits(coutChamp(cible.champ))} IA
     </button>
   );
 
@@ -237,10 +244,11 @@ export function ZoneRedaction({
         </span>
         Proposition de l&apos;IA
       </p>
-      {avance && proposition.possible === false ? (
+      {sansObjet(proposition) ? (
         <p className="text-body-md text-on-surface">
-          Selon l&apos;IA, cette étape ne se prête pas à une préparation à l&apos;avance (appareil à utiliser
-          aussitôt).
+          {complement
+            ? "Selon l'IA, il n'y a rien de pertinent à ajouter ici : cette recette n'est pas une préparation de base réutilisable, ou ses quantités ne permettent pas d'estimer ses usages."
+            : "Selon l'IA, cette étape ne se prête pas à une préparation à l'avance (appareil à utiliser aussitôt)."}
         </p>
       ) : (
         <textarea
@@ -255,6 +263,7 @@ export function ZoneRedaction({
       <p className="text-[12px] italic text-on-surface-variant">
         {AVERTISSEMENT}
         {(avance || cible.champ === 'degustation') && ` ${AVERTISSEMENT_CONSERVATION}`}
+        {complement && ` ${AVERTISSEMENT_QUANTITES}`}
       </p>
       {avance && proposition.possible !== false && aDeja && (
         <p className="text-[12px] text-on-surface-variant">
@@ -263,9 +272,9 @@ export function ZoneRedaction({
       )}
       <div className="flex flex-wrap justify-end gap-2">
         <button type="button" onClick={fermer} className="rounded-full px-4 py-1.5 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container">
-          {avance && proposition.possible === false ? 'Fermer' : 'Annuler'}
+          {sansObjet(proposition) ? 'Fermer' : 'Annuler'}
         </button>
-        {!(avance && proposition.possible === false) && (
+        {!sansObjet(proposition) && (
           <>
             {aDeja && (
               <button
@@ -333,14 +342,14 @@ export function FenetreCompletion({
 
   const recette = ctx.lire();
   const { cibles, etapesIgnorees } = champsVides(recette);
-  const cout = coutCompletion(cibles.length);
+  const cout = coutCompletion(cibles.map((c) => c.champ));
   const suffisant = soldeSuffisant(ctx.credits, cout);
 
   async function lancer() {
     if (!ctx) return;
     const res = await ctx.demander({ tout: true });
     if (!res) return;
-    setLignes(res.map((p) => ({ ...p, coche: !(p.champ === 'avance_etape' && p.possible === false) })));
+    setLignes(res.map((p) => ({ ...p, coche: !sansObjet(p) })));
   }
 
   function valider() {
@@ -351,8 +360,9 @@ export function FenetreCompletion({
   }
 
   const titreEtape = (i?: number) => (i == null ? undefined : recette.etapes[i]?.titre || undefined);
-  const utiles = lignes?.filter((l) => !(l.champ === 'avance_etape' && l.possible === false)) ?? [];
+  const utiles = lignes?.filter((l) => !sansObjet(l)) ?? [];
   const sansAvance = lignes?.filter((l) => l.champ === 'avance_etape' && l.possible === false) ?? [];
+  const sansComplement = lignes?.some((l) => l.champ === 'complement' && l.possible === false) ?? false;
   const nbCoches = utiles.filter((l) => l.coche && l.texte.trim()).length;
 
   return createPortal(
@@ -364,7 +374,7 @@ export function FenetreCompletion({
         className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-surface p-5 md:p-6 shadow-xl flex flex-col gap-4"
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 className="font-headline-md text-[22px] text-primary flex items-center gap-2">
+          <h2 className="font-headline-md text-primary flex items-center gap-2 text-titre-section">
             <span className="material-symbols-outlined" aria-hidden="true">
               auto_awesome
             </span>
@@ -411,7 +421,7 @@ export function FenetreCompletion({
                 </p>
               )}
               <p className="text-[13px] text-on-surface-variant">
-                Coût : <strong>{libelleCredits(cout)} IA</strong> (1 crédit par tranche de 3 champs). {texteSolde(ctx.credits)}
+                Coût : <strong>{libelleCredits(cout)} IA</strong> (1 crédit par champ rédigé par le modèle rapide, 2 par champ de conservation ou de quantités). {texteSolde(ctx.credits)}
               </p>
               <div className="flex flex-wrap justify-end gap-2">
                 <button type="button" onClick={fermer} className="rounded-full px-5 py-2 font-label-md text-label-md text-on-surface-variant hover:bg-surface-container">
@@ -433,6 +443,7 @@ export function FenetreCompletion({
           <>
             <p className="text-[13px] italic text-on-surface-variant">
               {AVERTISSEMENT} {AVERTISSEMENT_CONSERVATION}
+              {lignes.some((l) => l.champ === 'complement') && ` ${AVERTISSEMENT_QUANTITES}`}
             </p>
             <ul className="flex flex-col gap-3">
               {utiles.map((l) => {
@@ -462,6 +473,11 @@ export function FenetreCompletion({
                 );
               })}
             </ul>
+            {sansComplement && (
+              <p className="text-[13px] text-on-surface-variant">
+                Selon l&apos;IA, rien de pertinent à ajouter au complément d&apos;informations sur les quantités.
+              </p>
+            )}
             {sansAvance.length > 0 && (
               <p className="text-[13px] text-on-surface-variant">
                 {sansAvance.length} étape{sansAvance.length > 1 ? 's ne se prêtent' : ' ne se prête'} pas à une préparation à

@@ -126,7 +126,7 @@ export default async function RecherchePage({
             <div className="flex items-center gap-3">
               {/* Sous 640 px, 22 px : « Résultats de recherche » tient sur une ligne
                   à côté du picto d'aide, même sur un écran de 320 px. */}
-              <h1 className="font-headline-lg text-[22px] leading-tight sm:text-headline-lg text-primary">
+              <h1 className="font-headline-lg text-primary text-titre-page">
                 {soleCategory ? `Catégorie : ${soleCategory}` : 'Résultats de recherche'}
               </h1>
               {/* Aide (JEP-373) : à côté du titre, visible aussi sur mobile, où les
@@ -152,7 +152,7 @@ export default async function RecherchePage({
                         <span className="material-symbols-outlined text-[56px] text-outline-variant mb-5 block">
                           error_outline
                         </span>
-                        <h2 className="font-headline-md text-[22px] text-primary mb-2.5">
+                        <h2 className="font-headline-md text-primary mb-2.5 text-titre-section">
                           La recherche n&apos;a pas pu aboutir
                         </h2>
                         <p className="text-[13.5px] text-on-surface-variant leading-relaxed">
@@ -241,7 +241,7 @@ export default async function RecherchePage({
                   recherche formulée) tant qu'il n'y a rien à annoncer. */}
               {criteria.includeAuthors && (result.authors.length > 0 || hasAnySearch(criteria)) && (
                 <section className="mt-12">
-                  <h2 className="font-headline-md text-[19px] text-primary mb-5">
+                  <h2 className="font-headline-md text-primary mb-5 text-titre-sous">
                     Pâtissiers
                     {result.authorTotal > 0 && (
                       <span className="ml-2 text-[14px] font-normal text-on-surface-variant">

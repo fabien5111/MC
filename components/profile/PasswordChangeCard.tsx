@@ -74,7 +74,7 @@ export function PasswordChangeCard({ email, hasPassword }: { email: string; hasP
 
   if (!hasPassword) {
     return (
-      <SettingsCard icon="lock" title="Mot de passe" count={0}>
+      <SettingsCard icon="lock" title="Mot de passe" count={0} id="mot-de-passe">
         <p className="font-body-md text-body-md text-on-surface-variant">
           Votre compte est connecté via Google : le mot de passe est géré par Google, pas par Je pâtisse !.
         </p>
@@ -83,7 +83,7 @@ export function PasswordChangeCard({ email, hasPassword }: { email: string; hasP
   }
 
   return (
-    <SettingsCard icon="lock" title="Mot de passe" count={0}>
+    <SettingsCard icon="lock" title="Mot de passe" count={0} id="mot-de-passe">
       <LoadingOverlay visible={busy} label="Mise à jour du mot de passe…" />
       <form onSubmit={submit} className="space-y-6 max-w-md">
         <div className="space-y-1">

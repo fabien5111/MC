@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { requireUser } from '@/lib/auth';
 import { requireWritableSession } from '@/lib/impersonation';
 import { canAccess } from '@/lib/entitlements';
-import { getEntitlements, checkQuota } from '@/lib/entitlements-data';
-import { CLE_CREDITS_IA } from '@/lib/credits-ia';
+import { getEntitlements } from '@/lib/entitlements-data';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileNav } from '@/components/MobileNav';
 import { NewProjectStart } from '@/components/projets/NewProjectStart';
+import { HelpSlotClient } from '@/components/help/HelpSlotClient';
+import { getVisibleHelpBlocks } from '@/lib/help';
 
 export const metadata: Metadata = { title: 'Nouveau projet | Je pâtisse !' };
 export const dynamic = 'force-dynamic';
@@ -23,21 +24,20 @@ export default async function NouveauProjetPage() {
   // session « en tant que » en lecture seule n'y entre pas.
   await requireWritableSession();
 
-  const droits = await getEntitlements(user.id);
+  const [droits, helpBlocks] = await Promise.all([getEntitlements(user.id), getVisibleHelpBlocks('projet', user.id)]);
   const peutProjet = canAccess(droits, 'mode_projet');
-  const peutGenererIA = peutProjet && canAccess(droits, 'mode_projet_ia_mensuel');
-  const quotaProjetIA = peutGenererIA ? await checkQuota(user.id, CLE_CREDITS_IA) : null;
 
   return (
     <>
       <Header />
       <main className="mx-auto mb-24 max-w-[900px] px-margin-mobile py-12 md:px-margin-desktop">
         <p className="font-label-md text-label-md uppercase tracking-widest text-secondary">Mode projet</p>
-        <h1 className="mb-8 font-headline-lg text-[26px] font-bold leading-tight text-primary md:text-[34px]">
-          Nouveau projet
-        </h1>
+        <div className="mb-8 flex items-center gap-3">
+          <h1 className="font-headline-lg text-primary text-titre-page">Nouveau projet</h1>
+          <HelpSlotClient blockKey="projet.nouveau" blocks={helpBlocks} />
+        </div>
         {peutProjet ? (
-          <NewProjectStart peutGenererIA={peutGenererIA} quotaProjetIA={quotaProjetIA} />
+          <NewProjectStart />
         ) : (
           // La route /api/projet refuserait de toute façon (`verifierAcces`) :
           // on le dit avant la saisie plutôt qu'après.

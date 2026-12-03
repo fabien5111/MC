@@ -18,7 +18,7 @@ const ACTION_LABELS: Record<string, string> = {
 export function SubscriptionDashboard({ data }: { data: Data }) {
   return (
     <div className="space-y-10">
-      <h1 className="font-display text-3xl text-primary">Tableau de bord des abonnements</h1>
+      <h1 className="font-display text-primary text-titre-page">Tableau de bord des abonnements</h1>
 
       <section>
         <h2 className="mb-3 font-label-md text-[15px] text-primary">Répartition des membres par plan</h2>

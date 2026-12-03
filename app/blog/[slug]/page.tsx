@@ -159,7 +159,7 @@ export default async function ArticlePage({
               {categoryName}
             </p>
           )}
-          <h1 className="font-headline-lg font-bold text-[32px] md:text-[46px] leading-[1.12] text-primary text-pretty">
+          <h1 className="font-headline-lg text-primary text-pretty text-titre-page">
             {article.title}
           </h1>
           {article.excerpt && (

@@ -431,7 +431,7 @@ export function PlansPage({
           }}
         />
       )}
-      <h1 className="mb-2 text-center font-display text-3xl text-primary md:text-4xl">Nos formules</h1>
+      <h1 className="mb-2 text-center font-display text-primary text-titre-page">Nos formules</h1>
       {
         // Un visiteur non connecté ignore encore s'il a déjà consommé son
         // essai (trialConsumed vaut toujours faux dans ce cas) : la phrase
@@ -587,8 +587,11 @@ function FragmentSection({
   return (
     <>
       <tr className="bg-surface-container">
-        <td colSpan={plans.length + 1} className="p-3 font-label-md text-[14px] text-primary">
-          {section}
+        {/* Le tableau défile horizontalement sous 720 px : sans `sticky`, le titre de
+            rubrique défilait avec lui et n'en montrait plus que la fin. Le fond reste
+            sur toute la largeur ; le texte reste collé à gauche, dans la largeur visible. */}
+        <td colSpan={plans.length + 1} className="p-0 font-label-md text-[14px] text-primary">
+          <span className="sticky left-0 block w-[calc(100vw-2rem)] max-w-full p-3 sm:w-auto">{section}</span>
         </td>
       </tr>
       {[...features]
@@ -734,7 +737,7 @@ function BoutonPlan({
     // forfait », seul endroit qui connaît déjà l'abonnement en détail.
     if (plan.isDefault) {
       return (
-        <Link href="/reglages" className={`block whitespace-nowrap px-2 text-center ${clsSecondaire}`}>
+        <Link href="/reglages/forfait" className={`block whitespace-nowrap px-2 text-center ${clsSecondaire}`}>
           Annuler mon essai
         </Link>
       );

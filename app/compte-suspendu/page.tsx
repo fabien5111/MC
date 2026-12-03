@@ -42,7 +42,7 @@ export default async function CompteSuspenduPage() {
     <AuthShell>
       <div className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest p-6 space-y-4 text-center">
         <span className="material-symbols-outlined text-4xl text-error">block</span>
-        <h1 className="font-headline-md text-2xl text-primary">{suspendu ? 'Compte suspendu' : 'Compte désactivé'}</h1>
+        <h1 className="font-headline-md text-primary text-titre-page">{suspendu ? 'Compte suspendu' : 'Compte désactivé'}</h1>
         <p className="text-sm text-on-surface-variant">
           {suspendu
             ? etat.jusquAu

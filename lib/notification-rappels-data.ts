@@ -7,7 +7,7 @@
 //  - une étape de fournée est à commencer aujourd'hui (jour J − n) ;
 //  - la veille du jour J ;
 //  - l'invitation à donner son avis, le lendemain d'une fournée terminée sans avis ;
-//  - une de ses recettes devient « Recette de la semaine » (début de plage).
+//  - une de ses recettes devient « Recette à la une » (début de plage).
 //
 // **Un seul e-mail par membre et par passe (JEP-375)** : chaque rappel est
 // passé avec `regrouperEmail`, son e-mail rejoint la file du récapitulatif

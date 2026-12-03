@@ -119,7 +119,7 @@ export async function POST(req: Request) {
         },
       },
       metadata: { user_id: user.id },
-      success_url: `${origine}/reglages?abonnement=confirme`,
+      success_url: `${origine}/reglages/forfait?abonnement=confirme`,
       cancel_url: `${origine}/plans`,
     },
   });

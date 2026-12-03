@@ -159,6 +159,18 @@ le service managé.
   masquages sont sans effet). Contenu : Admin → Blocs d'aide ; lecture par le
   cache des référentiels, aucune requête par rendu.
   **Éléments répétés (étapes de `/creer`, de la relecture, du mode Préparer)** : le picto est posé sur **chaque** étape (plus de `=== 0`), même rendu que partout ailleurs.
+- **Titres : trois classes, jamais une taille propre** (JEP-428, `tailwind.config.ts`).
+  `text-titre-page` (32 px sur téléphone, 40 px dès 1 024 px, fluide entre les
+  deux par `clamp()`), `text-titre-section` (28 px partout) et `text-titre-sous`
+  (20 px : sous-section, titre de fenêtre) portent taille, interlignage et
+  graisse. Un `<h1>`, `<h2>` ou `<h3>` ne reçoit ni `text-[Npx]`, ni
+  `text-xl`, ni `font-bold` / `leading-*` : c'est ce qui rend les titres
+  homogènes d'un écran à l'autre (ils faisaient 53 tailles différentes, et dix
+  titres d'accueil, de profil ou de pages simples restaient à 40 px sur
+  téléphone). Hors échelle, volontairement : titres de cartes de recette
+  (`text-xl`), étiquettes en capitales (`label-md`), titres de fenêtre
+  `headline-sm`, cartes d'aperçu de partage, carnet CAP imprimé.
+
 - **Polices** : Playfair Display / Work Sans / Parisienne sont servies par
   `next/font/local` (`app/fonts.ts`), fichiers `.woff2` versionnés dans
   `app/fonts/` (sous-ensemble `latin` des polices variables de Google Fonts),
@@ -1072,7 +1084,7 @@ actions (Lancer une fournée, Éditer, Dupliquer…) n'arrivant qu'en dessous.
   `RecipeToc` monté dans `CuisineContent`, avec **`bascule="lg"`** — languette et
   panneau gauche sous **1024 px** (seuil de la grille fournées | courses), rail
   au-dessus (`.recipe-toc[data-bp='lg']`, `globals.css`). Entrées à compteur :
-  Fournées en cours, Mes fournées, Listes de courses, Archives (Fournées
+  Mes fournées, Listes de courses, Archives (Fournées
   terminées, Listes terminées), Mes réalisations ; une section absente n'a pas
   d'entrée, et une entrée qui vise un volet replié l'ouvre (`ouvrirSection`).
   Sous « Mes fournées », deux entrées de niveau 2 (« Mon planning (par jour) », « Par fournée ») basculent la vue (`ouvrirSection`) puis défilent vers les ancres `sec-vue-jours` / `sec-vue-recettes`. Les archives sont regroupées dans une section `#sec-archives` pleine largeur
@@ -1080,7 +1092,7 @@ actions (Lancer une fournée, Éditer, Dupliquer…) n'arrivant qu'en dessous.
   « Nouvelle liste de courses » (principale — **liste vide nommée à la main**,
   insérée sous la session avec `user_id` passé par la page, plafond tenu par la
   base, puis ouverture de `/courses/<id>`), « Voir mes fournées en cours »
-  (défile vers `#sec-en-cours`, à défaut bascule sur « Par fournée »), « Voir mon
+  (bascule sur « Par fournée »), « Voir mon
   planning de fournées » (bascule sur la vue « Par jour » puis défile vers
   `#sec-fournees`) et « Ouvrir « À racheter » » si la
   liste existe ; un bouton « Nouvelle liste » double l'action en tête de la
@@ -1092,6 +1104,7 @@ actions (Lancer une fournée, Éditer, Dupliquer…) n'arrivant qu'en dessous.
   d'actions dessous, **toujours visible** (Préparer / Pâtisser, Refaire,
   Supprimer ; « Fournée validée » à gauche et pastille de statut à droite, après les gestes, pour une fournée close) — au survol
   seul, elle était introuvable au doigt.
+- **« Mon planning (par jour) » d'En cuisine** (`PlanningDayView`, 24/11/2026, sans ticket) : liste compacte. En-tête de jour **collant** sous l'en-tête du site (date + compteur « faites / total », sans étiquette « Aujourd'hui » ni « En retard ») ; aucun ancêtre ne doit porter d'`overflow` (il couperait le `sticky`). Étapes **consécutives** d'une même fournée sous un seul rappel de la recette (`grouperConsecutifs`, `lib/planning-jour.ts`, pur et testé) — jamais un regroupement global : l'ordre de la journée (`day_order_index`) peut alterner entre fournées, l'en-tête réapparaît alors. Rappel = pastille de couleur (`couleursParRang` : 8 teintes franches lisibles par les daltoniens, attribuées par rang d'apparition dans le planning entier — les 8 premières fournées sont toujours distinctes, ce que l'ancienne couleur tirée de l'id ne garantissait pas ; affichage seul, une couleur peut changer quand une fournée plus ancienne quitte le planning ; filtres sans effet sur les couleurs), picto `construction` pour un projet en cours (`PlanningDayItem.projet`, à la place du préfixe « [Projet] »), lien vers le haut de la fournée en Préparer. Ligne d'étape : case dans 44 px, titre + temps en une ligne (`tempsEtape`), toucher la ligne = mode Pâtisser sur l'étape ; étape faite estompée, plus barrée. **Sous 1024 px**, picto « ⋯ » → feuille d'actions (`BottomSheet`, `breakpoint="lg"`) : Pâtisser, Préparer, puis **Monter / Descendre dans la journée** (droit `reordonnancement_etapes`, sinon `LockedAction`) — seul moyen de réordonner au doigt, le glisser-déposer HTML5 ne fonctionnant pas au toucher (poignée masquée sur `pointer: coarse`). **Dès 1024 px à la souris**, pictos libellés Préparer / Pâtisser à la place du « ⋯ » ; une **tablette tactile en paysage** (≥ 1024 px, `pointer: coarse`) garde le « ⋯ » et sa feuille (`BottomSheet breakpoint="aucun"`, feuille disponible à toute largeur), seule porte vers Monter / Descendre sans souris. **Filtres par fournée** (toutes largeurs, dès 2 fournées) : une pastille par fournée (couleur, avancement « terminées / total », clic = masquer / afficher ses étapes), jamais mémorisés ; le réordonnancement porte toujours sur la journée ENTIÈRE (`moveStep` désigne les étapes par identifiant, étapes masquées comprises). **Vue semaine dès 1024 px à la souris** (rendue avec la liste, basculée par CSS ; un appareil tactile garde la liste) : `nbColonnes` jours CALENDAIRES consécutifs à partir du premier jour affiché, **jours vides compris** (colonne en pointillés « Rien de prévu », même gabarit que les autres : grille toujours pleine, aucune date sautée ; `joursConsecutifs`, calendrier local, testé aux changements d'heure), journées terminées estompées à leur place ; « ‹ › » avancent d'un jour calendaire, bornés au premier et au dernier jour qui portent une étape, nombre de colonnes déduit de la largeur RÉELLE de la vue (`colonnesSemaine`, `ResizeObserver` : jamais une colonne sous 260 px, 2 à 5 colonnes) ; **la vue semaine sort du conteneur de 1 200 px de la page** (centrée sur la fenêtre, `min(1600px, 100vw − 160px)`, 80 px laissés de chaque côté pour le sommaire fixe), filtres compris — environ 4 colonnes à 1 280 px, 5 dès 1 600 px de large, cartes à liseré de couleur (**une étape terminée prend le fond de la colonne**, `bg-surface-container-lowest`, pour que les étapes à faire ressortent), glisser-déposer dans la journée. **Glisser-déposer** (souris, `dragRef` + `setData` pour Firefox, état visuel différé d'un tick : Chrome annule un glisser dont le DOM change pendant `dragstart`) : déposer sur une carte la place devant elle, déposer sur une colonne de jour (vide comprise) la place en fin de journée. **Autre jour** : `moveStepToDay` écrit `batch_steps.day_offset` seul (`decalageVersDate`, jamais après la dégustation ; `base_day_offset` intact, « rétablir » reste possible) et renumérote la journée d'arrivée (`ordreApresDepot`) ; refusé sur une fournée close. Pas de déplacement d'un jour à l'autre au toucher. **Supprimer la fournée** (27/11/2026, sans ticket) : picto `delete` en haut à droite de chaque carte de la vue semaine, et bouton « Supprimer la fournée » dans la feuille « ⋯ » de la liste (`supprimerFournee`, même écriture que `delPlan` d'En cuisine). Il n'existe pas de suppression d'étape isolée : la confirmation (focus sur « Annuler ») annonce que TOUTES les étapes de la fournée seront supprimées. **Premier jour affiché** (`premierJourAffiche`, pur et testé) : le premier jour qui porte une étape non terminée s'il est passé ou aujourd'hui ; sinon aujourd'hui (à défaut le jour planifié suivant) ; tout dans le passé : le dernier jour. Flèches « ‹ › » d'un jour (le passé reste consultable) et « Jour en cours » (retour à la règle). Date du jour lue dans le navigateur (`dateIsoLocale`). En vue « Par jour » à la souris, `CuisineContent` passe le planning en pleine largeur et les courses dessous (listes en grille de 3) ; en « Par fournée » ou au toucher, 7/12 + 5/12 comme avant.
 - **Masquage par `globals.css`, pas par une classe Tailwind** (`rail:hidden`) :
   les règles de la languette et de la pastille sont déclarées après
   `@tailwind utilities`, à spécificité égale leur `display: flex` l'emporterait.
@@ -1099,6 +1112,82 @@ actions (Lancer une fournée, Éditer, Dupliquer…) n'arrivant qu'en dessous.
 - `BottomSheet` garde une seule mécanique (voile, verrou de défilement, piège à
   focus, Échap, `inert`) pour les deux orientations ; le panneau gauche ajoute
   un en-tête avec titre et croix (`title`, défaut `label`).
+
+## Tutos vidéo de la page Aide (JEP-439, lot 1)
+
+`/aide` (titre « Aide & Tutos ») a deux onglets : « Aide » (les blocs d'aide,
+inchangés, `/aide?onglet=aide`) et « Tutos vidéo » (**onglet par défaut**, `/aide` ;
+l'onglet vit dans l'adresse). Un ancien lien `/aide#<page>` arrive donc sur les tutos :
+les liens vers un thème d'aide doivent porter `?onglet=aide`. Sections **repliées par
+défaut**, vidéos **en liste** (vignette à gauche, titre à droite), une pastille de
+section ouvre la section choisie. **L'onglet n'est
+proposé que s'il y a au moins une vidéo visible** : tables absentes (migration
+pas jouée) ou vides, la page reste celle d'avant. Logique pure et testée :
+`lib/tutos.ts` ; lecture en cache des référentiels (`getTutoSectionsReference`,
+`getTutosReference`, accès non typé) ; affichage `components/help/TutosSections.tsx` ;
+gestion Admin → Tutos vidéo (`/admin/tutos`, admin complet, `TutosManager`).
+
+- **On enregistre l'identifiant YouTube, jamais l'adresse saisie** (`idYoutube`).
+  Titre et auteur sont copiés à l'enregistrement par `POST /api/admin/tutos/youtube`
+  (oEmbed public, sans clé) ; l'adresse interrogée est **reconstruite** côté
+  serveur (jamais celle du client : SSRF). Miniature déduite de l'identifiant
+  (`i.ytimg.com/vi/<id>/mqdefault.jpg`), rien n'est stocké ni redéposé sur Swift.
+  `tutos.title` (facultatif) prime sur `youtube_title` (`titreAffiche`).
+- **Durée facultative** : seulement si `YOUTUBE_API_KEY` (YouTube Data API v3,
+  lecture publique) est posée sur le nœud ; sinon la colonne reste vide, rien ne casse.
+- **Lecteur au clic seulement** (`youtube-nocookie.com`, fenêtre `z-[120]`) :
+  YouTube n'est contacté qu'à l'ouverture. La page Confidentialité devra le dire.
+- **Vidéo vue / en cours (lot 2), membres connectés seulement** : table `tuto_vues`
+  (`user_id`, `tuto_id`, `progress`, `position_seconds`, `seen`), écrite par le
+  navigateur sous la session (RLS propriétaire, + `impersonation_ro_*` et
+  `blocked_user_*`), lue par la page sous la session (`getVuesDuMembre`, `null` =
+  visiteur ou table absente : aucun badge, aucune écriture). La progression est lue
+  dans le lecteur par l'API JS de YouTube (chargée à la première ouverture du
+  lecteur) : écrite toutes les 15 s en lecture, à la pause, à la fin et à la
+  fermeture. **Vue dès 90 %** (`SEUIL_VUE`) ; jamais de recul sur la part la plus
+  avancée (`progressionApres`, pur et testé) ; une vidéo vue repart du début, une
+  vidéo en cours reprend à sa position. « Marquer comme vue / non vue » dans le
+  lecteur couvre la vidéo regardée hors du site. Aucun suivi en session « en tant
+  que » en lecture seule. YouTube ne donne aucun historique : seul ce qui est lu
+  DANS le lecteur du site compte. Dans `TABLES_A_VIDER` et l'export
+  (`tutos_video_vus`).
+
+## Profil public d'un membre (JEP-420)
+
+`/u/[handle]` : mise en page « vitrine éditoriale » (variante A des maquettes du 03/12/2026, qui remplace la variante B du 01/12). **Le nom n'est jamais sur la bannière** : bannière haute (180 px sur téléphone, 260 dès 768 px, 360 dès 1 024 px), seule la photo (176 px, 112 sur téléphone) la chevauche (`relative z-10`, la bannière, positionnée, la masquerait). Dès 768 px, grille à deux colonnes : **photo puis « Suivre » dessous** à gauche (« Modifier le profil » en lien discret pour le propriétaire, bouton « Connecter en tant que » de l'admin), **nom, « Membre depuis… », réseaux + picto de partage** (`PartageProfilButton`) à droite, sous la bannière ; sur téléphone tout est centré, dans l'ordre photo, nom, réseaux, « Suivre » pleine largeur. **Bouton « Suivre · N abonnés »** (`FollowButton`, prop `abonnes`, compteur ajusté d'un cran à l'optimiste ; sans abonné, « Suivre » seul ; abonné : « Abonné · N abonnés », contour). **Bandeau de chiffres** : Recettes, Abonnés, Réalisations et Note moyenne (4 cases, 2 × 2 sur téléphone ; **3 cases si aucune note**), filets fins par fond + `gap-px`. **Bio** justifiée, pleine largeur plafonnée (`max-w-3xl`) : la maquette montrait une citation en italique, **abandonnée** (aucun champ ne la porte : la créer demanderait une colonne sur `profiles`), de même que « Pâtissier amateur · Reims ». **« Dernières réalisations » en mosaïque** (`GRILLE_MOSAIQUE`, `cellulePremiere`, `components/profile/GaleriePublique.tsx` ; 2 colonnes sur téléphone, 4 dès 640 px) : la première photo, la plus récente, occupe 2 colonnes et 2 lignes (`classeCellule` de `StepPhotoGallery`, classes posées sur la CELLULE, pas sur la vignette) ; même grille pour le visiteur et pour le propriétaire (`BandeProprietaire`, ajout, retrait et déplacement inchangés — le glisser-déposer marche sur la grille comme sur l'ancienne bande), lien « Voir les N réalisations → » à droite du titre. Puis onglets **Recettes / Réalisations** soulignés, en Playfair (`?onglet=realisations` ; l'onglet n'existe que s'il y a une photo, sauf pour le propriétaire).
+
+- **Devise, ville, âge (facultatifs, 03/12/2026)** : champs de « Modifier le profil » (`ProfileEditor`). Devise (≤ 120) en citation italique : avec une bio, **deux colonnes** (devise centrée verticalement et horizontalement à gauche, bio à droite dès 768 px, empilées sur téléphone) ; sans devise, la bio occupe toute la largeur, ville puis âge sur la ligne sous le nom (« Reims · 34 ans · Membre depuis… », `ligneIdentite`). **On saisit une date de naissance, on n'affiche que l'âge** (révolu, `ageDepuis`), **seulement à partir de 18 ans** (`AGE_AFFICHAGE_MIN`) ; saisie refusée sous 15 ans (`AGE_SAISIE_MIN`, comme l'attestation d'âge). Logique pure et testée : `lib/profil-identite.ts` ; lectures best-effort `lib/profil-identite-data.ts`. `devise` et `ville` sont des colonnes de `profiles` **lues à part** (jamais dans `PROFILE_COLUMNS` ni dans le `select` de `getPublicProfile`, comme `pseudo_changed_at`) et écrites seulement si elles changent. **La date de naissance vit dans la table privée `profile_naissance`** (`user_id` clé, `naissance` date ; lecture/écriture propriétaire seul par RLS + `impersonation_ro_*` + `blocked_user_*`) : une colonne de `profiles` serait lisible de tous par PostgREST. Le profil public la lit avec la clé service_role et ne transmet que l'âge. Dans `TABLES_A_VIDER` et dans l'export (rubrique `date_de_naissance`). Pas de modération IA de la devise (best-effort à envisager). Migration par `psql` (nœud 216075) avant le déploiement ; absente, rien ne casse.
+- **Filtres des recettes** (`PublicRecipeFilters`, `lib/profil-params.ts` pur et testé) : recherche (3 caractères
+  minimum, sans accents : `withNormColumn` sur `title_norm`), difficulté, **note minimale** (3, 4, 4,5 ; une
+  recette sans avis disparaît dès qu'un seuil est choisi), tri (récentes, mieux notées, alphabétique). **L'URL est le
+  seul état** (`parseProfilParams` / `profilParamsToQuery`, aucun défaut écrit). Barre de réglages dès 1 024 px ; en
+  dessous, languette + panneau gauche de `BottomSheet`, **brouillon local appliqué par « Afficher les résultats »**,
+  comme le carnet. Saisie du texte en silence (debounce 400 ms, sans voile). **Les pastilles de catégories (tags) ne sont plus affichées** (01/12/2026 : une trentaine de tags noyaient la barre) ;
+  `?cat=` reste lu et appliqué par `getPublicProfileRecipes`, mais plus aucun écran ne le pose. Difficultés listées : celles
+  des recettes publiées du membre seulement. **Pas de filtre de statut ni de temps total** : un profil ne montre que du
+  publié, et le temps total demande la logique SQL d'`effectiveTimes`.
+- **Galerie = deux sources, une grille** (`lib/galerie-profil.ts`, pur et testé ; lectures `lib/galerie-profil-data.ts`) :
+  1. **photos de fournée que le membre choisit de montrer** — `batch_photos.publiee` (booléen, **faux par défaut** : tout
+     reste privé tant que le membre ne l'a pas décidé). Seul le résultat de la fournée (sans étape) est proposé ;
+  2. **portfolio** — table `portfolio_photos` (photos sans fournée, **24 au plus pour toutes les formules**,
+     `PORTFOLIO_MAX`, plafond tenu par trigger en base). Mêmes objets Swift `realisations/` que les photos de fournée.
+  Le propriétaire gère tout dans l'onglet (`GalerieProprietaire` : ajout, légende, suppression, bascule « Visible sur mon
+  profil » par photo) **et, pour les 8 dernières, directement dans la bande « Dernières réalisations »** (`BandeProprietaire` : tuile d'ajout au bout, corbeille sur une photo du portfolio, « Ne plus montrer » sur une photo de fournée — bascule `publiee` seule, jamais une suppression ; gestes communs dans `useGestionGalerie`, état remis à niveau quand les props changent ; le propriétaire charge sa gestion sur les deux onglets). **La tuile d'ajout est celle des photos de recette** (`TuileAjoutPortfolio` : `ImageSlot` vide, dépôt, glisser-déposer, Ctrl+V, « Coller », nuage « Depuis… » sous un `StockageEnLigneProvider` posé par la page pour le propriétaire seulement) ; **l'entrée « Mes réalisations » du nuage** (`SourceFournees.mode = 'realisations'`, `photosDeMesRealisations`) liste mes photos de fournée pas encore montrées, et **choisir revient à les rendre visibles** (`publiee = true`, `montrer` de `useGestionGalerie`), jamais à les copier dans le portfolio — elles ne comptent donc pas dans les 24. **Ordre de la galerie** (`ordre_profil`, entier facultatif sur `portfolio_photos` ET `batch_photos`, posé par `psql` avec la vue `galerie_fournees_publiques` qui l'expose en dernière colonne) : une photo jamais rangée (`null`) passe en tête, la plus récente d'abord ; celles que le membre a placées suivent par rang (`fusionnerGalerie`). Le propriétaire déplace les photos de la bande par **glisser-déposer** (`usePhotoDragReorder` : centre = échange, bords = insertion, comme les photos d'étape) et, au doigt, par les flèches `BoutonsOrdrePhoto` ; chaque déplacement renumérote la liste VISIBLE entière (`changementsOrdre` : seules les lignes qui changent sont écrites, état local d'abord, retour arrière si l'écriture échoue). Montrer à nouveau une photo de fournée remet son rang à `null` (retour en tête). **Colonne absente : rien ne casse**, les lectures retombent sans elle et le déplacement est masqué (`ordreDisponible`). Le déplacement n'est offert que dans la bande, pas dans l'onglet Réalisations (qui liste le portfolio et les fournées à part) ; le visiteur voit `GaleriePublique`. **Date de la fournée toujours affichée** sous une photo de fournée (« Fournée du 3 novembre 2026 ») ; **titre de la recette
+  + lien vers sa fiche seulement si le LECTEUR peut la lire** (publique, partagée avec lui directement ou par un carnet
+  partagé, ou la sienne). La RLS de `batches` étant réservée au propriétaire, un visiteur passe par la vue
+  `galerie_fournees_publiques` (propriétaire `postgres`, donc hors RLS) qui n'expose que la photo, `recipe_id` et
+  `planned_date` des photos `publiee`, sans titre ; `titresLisibles` relit ensuite `recipes` **sans aucun filtre, sous la
+  session du visiteur** : c'est la RLS des recettes qui décide, une recette privée ne rend rien (ni titre, ni lien, ni
+  message). L'identifiant d'une recette privée est donc visible dans la vue, jamais son contenu. Vue absente : repli sur
+  `batch_photos`, photo et légende seules. Photos du portfolio : légende seule, sans date. **Jamais de lien vers une fournée** (privée).
+- **Migration à jouer AVANT le déploiement** (DDL par `psql`, nœud 216075) : colonne `publiee`, table `portfolio_photos`
+  et leurs policies (lecture publique, motif `blocked_user_*` / `impersonation_ro_*`). Avant elle, rien ne casse :
+  `getGaleriePublique` ignore les tables absentes, `getGalerieProprietaire` retombe sans `publiee` et masque le choix des
+  photos de fournée.
+- **`reconcilier_stockage.py` lit `portfolio_photos`** (table obligatoire : sans elle le script s'arrête avant toute
+  suppression). RGPD : `portfolio_photos` dans `TABLES_A_VIDER`, suppression des objets Swift à l'anonymisation, rubrique
+  `portfolio` de l'export. **Retirer une photo du profil ne rend pas secrète une adresse déjà communiquée** (dit dans
+  `/confidentialite`).
 
 ## Recherche textuelle sans accents
 
@@ -1429,6 +1518,8 @@ directes :
   à la main (DDL par `psql`, nœud 216075), absente des types générés, lue par
   le `select('*')` de `BATCH_FULL_SELECT` — sans elle la fournée se crée quand
   même, sans détail. Les fournées antérieures n'ont que le coefficient.
+- **Panneau « Lancer une fournée » (JEP-436, 29/11/2026, `BatchWidget`)** : le type d'ajustement se choisit dans une **liste déroulante native** (`selecteurType`, plus de boutons radio en ligne, qui passaient à la ligne sur téléphone) ; l'option IA reste listée sans le droit (« non inclus dans votre formule » → lien `/plans`, `iaNonInclus`) et est désactivée crédits épuisés. **Replié par défaut** : le rendement d'origine (une ligne, le complément d'informations dessous), le résumé « Calcul ×coef → résultat » (`compute(true)`, appel silencieux, sans alerte, recalculé à chaque rendu) et l'explication de l'IA (le coefficient proposé reste visible). Commentaire derrière « + Ajouter un commentaire ». Une seule colonne à toute largeur : pas de colonne latérale (illisible avec beaucoup de formats). **Deux boutons de même largeur, toujours affichés** : « Lancer et préparer » (`?mode=preparer`) et « Lancer et pâtisser » (`?mode=patisser`) — **plus de confirmation à la création** ; elle ne reste qu'en modification quand l'ajustement change (quantités retouchées réinitialisées). Les retours de fournées n'y sont plus.
+- **Le coefficient se saisit toujours à la main** (27/11/2026, `BatchWidget`) : option « Coefficient saisi » dans les modes « unités » et « moule » (les recettes en dimensions libres avaient déjà leur champ), ouverte à toutes les formules, **sans droit ni crédit IA**. Libellé `Coefficient : ×N` (`adjust_label`), reconnu à la reprise en édition ; événement GA `ajuster_recette` avec `mode: 'coefficient'`. État propre (`coefSaisi`), jamais mêlé à `aiCoef`.
 - **L'ajustement d'une fournée se modifie après coup** (« Modifier
   l'ajustement », bloc « Quantité produite » du mode Préparer, fournée non
   close) : le panneau de lancement (`BatchWidget`) rouvert en édition, avec une
@@ -1629,6 +1720,12 @@ directes :
     prête. Une nuit de repos recule donc l'étape d'un jour, toute seule. Ce jour
     proposé est figé dans `base_day_offset`, ce qui permet de le rétablir depuis
     la fiche comme pour n'importe quelle étape déplacée.
+    **La liste des jours inclut toujours le jour proposé** (`joursProposes`,
+    `lib/recipe-plan.ts`, testé, partagé par `IngredientExpandDialog` et
+    `StepExpandDialog`) : bornée aux jours déjà utilisés par la fournée, elle
+    omettait une étape à commencer plus tôt (blancs à clarifier 4 jours avant
+    les coques, J-5 dans une fournée qui s'arrête à J-1), et le sélecteur
+    retombait sur le jour de la dégustation (02/12/2026).
   L'intercalation utilise `computeInsertOrderIndexes` : `batch_steps.order_index`
   étant `numeric`, on calcule des valeurs intermédiaires plutôt que de
   renuméroter la fournée (ce qui invaliderait les positions retenues
@@ -1764,11 +1861,9 @@ ses fournées précédentes d'une recette. Plan gratuit, sans IA. Logique pure :
   silence. Ingrédients : `ingredientKey` + unité. Remarques de plusieurs
   fournées sous une même étape : la plus récente d'abord, la date rappelée pour
   les anciennes.
-- **Où** (`LeconsProvider` + contexte) : en tête du panneau « Lancer une
-  fournée », sous le picto d'aide, **le même bloc « Retours de mes
-  fournées » que sur la fiche** (`RetoursAuteur`, `BatchWidget`, prop
-  `derniereFois`, jamais en modification d'un ajustement ; le lien « Modifier
-  cette étape » n'y est offert qu'à l'auteur) ; en tête de la fournée, dans les deux modes, **le même bloc « Retours de mes
+- **Où** (`LeconsProvider` + contexte) : **plus dans le panneau « Lancer une
+  fournée »** (retirés par JEP-436 : ils n'entrent dans aucun calcul et sont
+  déjà sur la fiche, juste au-dessus) ; en tête de la fournée, dans les deux modes, **le même bloc « Retours de mes
   fournées »** (`RetoursAuteur`, `ancrePrefixe`, avec un lien « Aller à l'étape » vers
   l'ancre `#etape-<id>` de la page au lieu de « Modifier cette étape » : les étapes
   d'une fournée ne sont pas celles de la recette) ; **sous la date de chaque étape** (intitulé « Retours de mes fournées »), en
@@ -1785,8 +1880,7 @@ ses fournées précédentes d'une recette. Plan gratuit, sans IA. Logique pure :
   `libelleCoefficient`, `FourneeReference.facteur` = `batches.factor`). Lecture
   seule, épingles comprises ; `StepState.srcId` (id d'étape en base à l'ouverture)
   sert de `source_step_id`, les étapes ajoutées dans l'éditeur ne s'apparient que
-  par titre. Une sous-étape retouchée depuis ne s'apparie plus : sa remarque reste
-  dans le bloc. L'épingle est aussi dans le **résumé** d'une fournée close (`SummaryPanel`,
+  par titre. Une sous-étape ou un ingrédient retouché **pendant l'édition** garde son retour sous lui (JEP-435) : `CreerForm` retient ce que chaque étape enregistrée contenait à l'ouverture (`origineRetours`) et cherche le retour avec le texte / nom + unité d'ORIGINE de la ligne (`lignesOrigine`, `apparier`) — comme la fenêtre « Modifier cette préparation » du mode projet. Une ligne ajoutée n'a pas de retour. Une ligne déjà retouchée à l'ouverture (recette modifiée depuis la fournée) ne s'apparie pas : sa remarque reste dans le bloc. L'épingle est aussi dans le **résumé** d'une fournée close (`SummaryPanel`,
   `ChoixRemarque`) : on y trie à chaud ce que la fournée suivante affichera, et
   on y rétablit une remarque écartée. `no-print` partout.
 - **En fournée, les retours se posent sous la ligne qu'ils concernent** (Préparer et Pâtisser, tout membre, auteur ou non) : `RetoursSousEtape` sous chaque sous-étape, `RetoursIngredient` sous chaque ingrédient (`BatchStepDonePanel`, `BatchIngredientsEditor`, `StepCookCard`), comme dans `/creer` ; le bloc sous la date de l'étape (`DerniereFoisEtape`) ne garde que le commentaire de l'étape. Une remarque qui ne s'apparie à aucune ligne affichée reste dans le bloc de tête (`RetoursAuteur`).
@@ -1816,7 +1910,7 @@ final de l'**écran de fin de fournée** (`components/batch/EcranFinFournee.tsx`
 Avant, la dernière case ouvrait aussitôt « Terminer la fournée ? » puis le bilan,
 la validation et l'avis — sans laisser le temps de noter la dernière étape.
 
-- **Barre « Fournée prête à être clôturée »** (`BatchView`, `pretACloturer` : fournée
+- **Barre « Fournée prête à être clôturée »** (masquée sous 1024 px en mode Pâtisser, où le bouton de la dernière étape la remplace — cf. « Mode Pâtisser « une étape à la fois » ») (`BatchView`, `pretACloturer` : fournée
   en cours, non verrouillée, toutes les étapes cochées) : posée en bas, au-dessus de la
   barre de navigation mobile (`--mobile-nav-h`, `z-[46]`), dans les deux modes. Elle
   n'ouvre rien d'elle-même ; son bouton « Clôturer » ouvre l'écran. Décocher une étape
@@ -1849,6 +1943,107 @@ la validation et l'avis — sans laisser le temps de noter la dernière étape.
   ont disparu ; `ValidationFournee` ne sert plus que la case « Fournée validée » du
   résumé d'une fournée close.
 
+## Mode Pâtisser « une étape à la fois » (téléphone, tablette et bureau, 24/11/2026)
+
+Sous **1024 px**, le mode Pâtisser n'affiche plus le déroulé mais **une étape à
+la fois** (`components/batch/PatisserFocus.tsx`, logique pure et testée :
+`lib/patisser-focus.ts`). Le déroulé (`PatisserBody` / `StepCookCard`) reste
+celui de l'**impression** seule (`hidden print:flex`) ; la vue une étape sert
+téléphone, tablette et ordinateur (`print:hidden`). Maquettes : artefact « Pâtisser sur
+mobile » (piste A retenue).
+
+- **Mêmes règles de coche, un seul code** : `gestesEtape`
+  (`components/batch/gestes-etape.ts`) porte auto-coche, réouverture d'une étape
+  en décochant une ligne, verrouillage — partagé avec `StepCookCard`. Ne pas
+  recoder ces règles dans l'une des deux vues.
+- **Jauge** : un segment par étape, groupés par jour ; **vert = terminée**
+  (`etapeTerminee` : même sens que la case du titre), **marron = il reste
+  quelque chose à faire** ; l'étape affichée est entourée, un segment y mène.
+- **Boutons du bas = navigation seule** (« ← Précédente » / « Suivante → »),
+  barre fixe posée sur la barre basse du site **à sa hauteur MESURÉE** (`navH`,
+  `.mobile-nav-bar` + `ResizeObserver`) : `--mobile-nav-h` (72 px) n'est qu'une
+  estimation, que les polices agrandies ou l'encoche dépassent — la barre passait
+  alors en partie dessous (retour du 24/11/2026). Une étape se termine par la case de son
+  titre ou par l'auto-coche. **Dernière étape** : « Clôturer la fournée » ouvre
+  l'écran de fin (vert si tout est terminé) ; fournée close : « Voir le
+  résumé ». La barre « Fournée prête à être clôturée » est donc masquée sous
+  1024 px en mode Pâtisser (`max-lg:hidden`).
+- **Changer d'étape remonte en haut de la page** (JEP-425, à toute largeur, `window.scrollTo`), jamais à l'ouverture (le lien `#etape-<id>` garde sa position). **Sous 1024 px, glisser du doigt sur l'étape** : vers la gauche = suivante, vers la droite = précédente ; geste franchement horizontal seulement (≥ 60 px, deux fois plus large que haut), ignoré dans un champ de saisie, une sélection de texte, un élément `[data-sans-glisse]` et hors de la carte dans le DOM (diaporama des photos, feuilles et confirmations sont portés dans `document.body` mais remontent leurs évènements par l'arbre React : d'où le test `contains`).
+- **Étape affichée** posée une fois à l'ouverture (`etapeInitiale` : `#etape-<id>`,
+  sinon la première à faire) puis seulement par le membre — terminer une étape
+  ne change jamais d'étape sous le doigt. Le sommaire (jours) affiche la
+  première étape à faire du jour (`etapeDuJalon`).
+- **En tête, ce qui sert à réaliser l'étape** : « Ma note » **et** les retours
+  de mes fournées dans un seul bloc, **réduit à sa première ligne**
+  (`components/ReplieUneLigne.tsx`, « … Tout afficher », bouton seulement si le
+  contenu dépasse) ; même repli pour « Conseils & astuces ». Exception assumée à « une note n'est jamais repliée » : elle
+  reste visible, sa première ligne en tête d'étape. Retours de sous-étape et
+  d'ingrédient : même repli sous leur ligne. Puis les photos (`PhotosEtapeVignettes`) :
+  photos d'étape de la **recette de base** (relues en direct) en **vignettes**, un clic
+  ouvre le diaporama de `StepPhotoGallery` (qui gagne le glissement du doigt) ; puis
+  les miennes, d'emblée dans l'éditeur habituel (`PhotosEtape`, JEP-431).
+- **Commentaires de ligne conservés** : picto note sur chaque ingrédient
+  (quantité utilisée, note, « À racheter ») et chaque sous-étape ; une note
+  enregistrée s'affiche en vert sous la ligne (même doctrine que le déroulé).
+- **« Fin d'étape »** en bas : commentaire de l'étape et quantité obtenue.
+  Pendant l'étape : cadre en pointillés réduit à son titre, une phrase et le lien
+  « Remplir maintenant » (déplié aussi dès qu'un constat existe) ; **vert** et
+  déplié une fois l'étape terminée.
+- **Ajouter une photo** : tuile d'ajout de `PhotosEtape` (JEP-431, pastilles « Coller » /
+  « Depuis… ») ; sur appareil tactile un appui propose « Prendre une photo » /
+  « Choisir dans la galerie », sur ordinateur elle ouvre les fichiers.
+  « Prendre une photo » (menu Actions) vise l'étape affichée
+  (`data-etape-courante`, `etapeAffichee`).
+- **Étape qui vient d'être terminée → défilement vers « Fin d'étape »**
+  (case du titre OU auto-coche par le dernier geste : **exception voulue** à « l'auto-coche
+  ne fait pas défiler », le constat est la suite logique ; jamais à l'ouverture d'une étape
+  déjà terminée). Aucune pastille de rappel sur « Suivante » / « Clôturer » (retirée le 24/11/2026).
+- **Version bureau (lot 3, ≥ 1024 px)** : la même vue (`PatisserFocus`) est la **seule** vue de
+  l'ordinateur, en deux zones — liste verticale des étapes à gauche (groupées par jour, rond
+  vert = terminée, marron = reste à faire, étape affichée cernée, collée sous l'en-tête) et
+  étape à droite en **une seule colonne, pleine largeur** : note, photos, conseils,
+  ingrédients, gestes, puis « Fin d'étape », puis Précédente / Suivante / Clôturer (posés sous
+  l'étape, plus fixes). Une colonne à droite pour « Fin d'étape » (essayée le 24/11/2026)
+  rétrécissait les textes et laissait un vide avant les boutons : abandonnée. Pas de
+  défilement automatique vers « Fin d'étape » sur bureau. **Le déroulé complet
+  (`PatisserBody`) ne sert plus qu'à l'impression** (`hidden print:flex`) : le lien « Voir
+  tout le déroulé » a été retiré (25/11/2026). Mêmes règles de coche (`gestesEtape`).
+  Géométrie non vérifiée visuellement.
+
+## Sous-étapes : flèches au doigt (01/12/2026, sans ticket)
+
+Le glisser-déposer HTML5 ne fonctionnant pas au toucher, **sur appareil tactile** (`useTactile`, `pointer: coarse`) la poignée `drag_indicator` d'une sous-étape est remplacée par deux flèches empilées « Monter / Descendre » (`components/FlechesSousEtape.tsx`, grisées en bout de liste), qui appellent la même fonction de déplacement que le glisser-déposer. À la souris, la poignée reste. Quatre écrans : `/creer` (`CreerForm`), relecture d'import (`RelectureEditor`), « Modifier cette préparation » du mode projet (`StepEditorCard`) et mode Préparer d'une fournée (`BatchStepDonePanel`, masqué sur une fournée close comme la poignée). Un nouvel écran à sous-étapes réordonnables doit faire de même.
+
+## Ajuster les quantités d'une étape, sans fournée (JEP-435)
+
+Dans `/creer`, l'auteur corrige les quantités d'une étape en disant ce qu'il a
+obtenu, ce qu'il vise ou un coefficient — sans lancer de fournée. Logique pure et
+testée : `lib/ajustement-etape.ts` ; écran : `components/recipe/AjusteurQuantitesEtape.tsx`
+(panneau déplié dans la carte dès 768 px, `BottomSheet` en dessous), posé juste
+au-dessus de la liste « INGRÉDIENTS » de chaque étape.
+
+- **Trois saisies** : « Quantité obtenue » (en trop / manquants, en g), « Poids visé »,
+  « Coefficient ». Écart et poids passent par la **masse de l'étape par le référentiel**
+  (`estimateWeightGrams`, comme en fournée, lait en ml compris) ; une ligne sans
+  conversion rend le calcul non fiable et **désactive « Appliquer »** (le mode
+  coefficient reste libre). Coefficient arrondi à 3 décimales, quantités par
+  `arrondiQuantite` (seuils `units.round_from`) ; une quantité non chiffrée reste telle quelle.
+- **Rien n'est écrit avant « Enregistrer »** : « Appliquer » réécrit les quantités du
+  formulaire (`appliquerAjustement`, `CreerForm`). « Annuler l'ajustement » rétablit les
+  lignes encore à la valeur appliquée — une ligne retouchée à la main depuis n'est pas écrasée.
+- **Portée** : « Cette étape » (défaut) ou « Toute la recette » (le coefficient calculé sur
+  l'étape est appliqué à toutes les étapes). Le choix n'apparaît que s'il y a plus d'une étape.
+- **Retour de fournée** : le bouton « Ajuster les ingrédients de cette étape (×N) » de
+  `RetoursEtape` n'applique plus rien (plus de confirmation) : il **ouvre ce panneau** sur
+  « Quantité obtenue », prérempli avec l'écart qui redonne exactement le coefficient du bouton
+  (l'écart d'une fournée à ×1,56 est exprimé pour SA quantité ; la note du panneau dit les deux).
+  Quand un tel bouton est proposé (`useEcartProposeEtape`, `DerniereFois.tsx`, même calcul que
+  `PropositionEcart` via `evaluerProposition`), le bouton « Ajuster les quantités » se masque :
+  une seule porte. Le mode projet et la fournée gardent le comportement de `PropositionEcart`.
+- **Hors périmètre** : mode projet (`StepEditorCard`, qui a son propre coefficient par
+  préparation) et relecture d'import. Pas de quantité d'origine en italique : la base ne
+  porte pas `base_quantity` pour une recette ordinaire.
+
 ## Photos de réalisation d'une fournée (JEP-382)
 
 Journal photo **privé** par fournée, puis galeries « Mes réalisations ». Logique
@@ -1859,7 +2054,7 @@ pure : `lib/batch-photos.ts` (testée) ; lecture : `lib/batch-photos-data.ts` ;
 
 - **Table `batch_photos`** (`batch_id` en cascade, `batch_step_id` en `set null`,
   `user_id` dénormalisé, `url` / `thumb_url`, `legende` ≤ 200, `order_index`).
-  Au plus **8 photos** par fournée (`BATCH_PHOTOS_MAX`, trigger en base — porté de 6 à 8 le 18/11/2026 : le trigger doit être relevé par `psql`, nœud 216075, sans quoi la 7ᵉ photo est refusée par la base). RLS :
+  Au plus **8 photos par étape et 4 « de la fournée »** (JEP-422, 27/11/2026 ; sans étape, ajoutées en fin de fournée, en 2 lignes de 2 tuiles paysage 16:9 — le plafond de 4 est tenu par l'interface seulement, le trigger de la base admet 8) — `BATCH_PHOTOS_MAX` / `FOURNEE_PHOTOS_MAX` / `maxPhotos(stepId)`, `placesRestantes(photos, stepId)`, trigger `batch_photos_plafond` en base par couple (fournée, étape), qui remplace l'ancien plafond de 8 par fournée (à poser par `psql`, nœud 216075, AVANT le déploiement : sinon la base refuse la 9ᵉ photo de la fournée, toutes étapes confondues). Déplacer une photo vers une étape pleine est refusé. **Photos d'étape réservées à l'auteur de la recette** (`photosEtapesPermises`, prop `photosEtapes` de `PhotosFourneeProvider` : elles lui servent ensuite à illustrer ses étapes, cf. « Mes fournées » du nuage) ; projet en cours compris (le membre en est l'auteur). Recette d'un autre, supprimée ou illisible : ni bouton « Photo » ni grille sous les étapes, sélecteur d'étape masqué, « Prendre une photo » du menu Actions dépose dans la fournée ; une photo d'étape plus ancienne se gère sous son étape. **Le bloc « Photos de cette fournée » et « Mes réalisations » ne montrent QUE les photos sans étape** (JEP-426 : le résultat de la fournée, jamais les photos de travail ; filtre `batch_step_id` nul dans `PhotosFourneeBloc` et `getRealisations`). Garde côté application seulement (RLS du propriétaire inchangée). Le bouton « Depuis… » (stockage en ligne) est aussi sous chaque étape et dans la vue « une étape à la fois », ordinateur compris. **Bloc « Photos de cette fournée »** (JEP-422) : tuiles `ImageSlot` paysage 16:9 (comme « Mes réalisations ») — corbeille et crayon (recadrage, zoom, rotation, `remplacer`) en superposition —, 2 colonnes (4 photos = 2 lignes) ; **plus de légende ni de choix d'étape sous les photos** ; lecture seule : galerie `StepPhotoGallery`. L'écran de fin de fournée passe à `max-w-4xl`. RLS :
   `batch_photos_proprietaire` (`owns_plan`) + `impersonation_ro_*` + `blocked_user_*`.
   Écrite par le navigateur sous la session (état optimiste du fournisseur, sans
   resynchronisation serveur). **Table absente** (migration pas jouée) : ni bloc, ni
@@ -1872,10 +2067,22 @@ pure : `lib/batch-photos.ts` (testée) ; lecture : `lib/batch-photos-data.ts` ;
   Supprimer une photo n'efface pas l'objet : la réconciliation du stockage
   (`reconcilier_stockage.py`, qui lit `batch_photos` — table **obligatoire**, son
   absence arrête le script avant toute suppression) reprend les orphelins.
-- **Ajout** : un seul bouton « Ajouter des photos » (plusieurs fichiers ; sur
+- **Ajout = la tuile des photos de recette** (JEP-431, `TuileAjoutPhoto`) : un
+  `ImageSlot` vide pointillé (dépôt, glisser-déposer, Ctrl+V, plusieurs fichiers) avec
+  en pastilles « Coller » et « Depuis… », partout où l'on ajoute (bloc « Photos de cette
+  fournée » en 16:9, sous chaque étape en carré, y compris dans la vue « une étape à la
+  fois » où mes photos sont d'emblée dans l'éditeur `PhotosEtape` — plus de « Gérer mes
+  photos » / « Terminé » ; seules les photos de la recette de base restent en vignettes
+  cliquables). Plus de rangée de boutons séparés (`BoutonsPhoto` supprimé) ; le message
+  « N photos maximum atteintes » remplace la tuile quand le plafond est atteint. Sur
+  appareil tactile, un appui sur la tuile déplie « Prendre une photo » / « Choisir dans
+  la galerie » (interception en capture, DOM seulement : pastilles et fenêtre « Depuis… »
+  portée non concernées). La fenêtre « Depuis… » propose en tête **« Cet appareil »**
+  (fichier du disque, ouvert à toutes les formules, photos et PDF, pas le texte). Ancien
+  mode, pour mémoire : un seul bouton « Ajouter des photos » (plusieurs fichiers ; sur
   téléphone, le sélecteur du système propose appareil photo ou photothèque) dans le
-  bloc « Photos de cette fournée » (sous le déroulé
-  d'une fournée en cours ; en bas du résumé, mis en avant, sur une fournée close),
+  bloc « Photos de cette fournée » (dans l'écran de fin de
+  fournée, 24/11/2026 — plus sous le déroulé ; en bas du résumé, mis en avant, sur une fournée close),
   bouton « Photo » sur chaque étape (Préparer, et Pâtisser hors du volet replié) :
   **sur appareil tactile seulement** (`useTactile`, `pointer: coarse`), un clic
   déplie le choix « Prendre une photo » (`capture`) / « Choisir dans la galerie »
@@ -1902,8 +2109,7 @@ pure : `lib/batch-photos.ts` (testée) ; lecture : `lib/batch-photos-data.ts` ;
   l'avis) ; seule l'impersonation lecture seule bloque. Légende et étape modifiables
   sous chaque vignette, corbeille + confirmation. « Refaire » ne copie pas les
   photos. Événement GA `ajouter_photo_realisation` après le dépôt réussi.
-- **Passerelle vers l'avis** (`BatchReview`, « Choisir parmi les photos de cette
-  fournée ») : la photo garde son adresse `realisations/` ; `validateReview` ne
+- **Passerelle vers l'avis** (`BatchReview`, JEP-422 : le lien « Choisir parmi les photos de cette fournée » a disparu, remplacé par le nuage « Depuis… » → « Mes fournées » des emplacements de photo de l'avis, `SourceFourneesProvider` avec `batchId` : seules les photos de CETTE fournée sont proposées) : la photo garde son adresse `realisations/` ; `validateReview` ne
   l'admet que si l'appelant l'a vérifiée (`realisationsAutorisees`) et la route
   d'avis la relit dans `batch_photos` du MÊME membre, sur la racine de NOTRE
   stockage (`batch_photos.url` est écrite par le navigateur : un hôte externe y
@@ -1976,6 +2182,10 @@ adaptateurs du navigateur : `components/stockage/sources/`.
   code + PKCE échangé par le navigateur (application « monopage », sans secret).
   Les scripts des sélecteurs sont chargés **à l'ouverture de la fenêtre « Depuis… »**,
   pour que le clic ouvre la fenêtre du fournisseur sans attente.
+- **Les fenêtres « Depuis… » et « Mes fournées » sont en `z-[120]`** (JEP-426) :
+  l'écran de fin de fournée est en `z-[110]` et le bouton nuage y est monté. En
+  `z-[105]`, la fenêtre s'ouvrait DERRIÈRE lui — le clic semblait ne rien faire.
+  Toute fenêtre ouvrable depuis un écran modal doit se placer au-dessus de lui.
 - **Passages par le serveur, et eux seuls** (`/api/stockage/en-ligne/*`, garde
   `membreStockage` : connecté, `refusSiCompteBloque`, refus en lecture seule, droit
   revérifié) :
@@ -2114,6 +2324,18 @@ fournées d'essai, puis figer le tout en une recette du carnet. **Seul le
 socle de données est en place** — le parcours guidé, les quantités, les
 essais et la validation arrivent par lots successifs.
 
+- **Lancement : une seule question, l'intention (30/11/2026, sans ticket).**
+  `/projets/nouveau` ne propose plus de choisir entre « IA » et « manuel » :
+  un champ d'intention (5 caractères au moins), « Créer le projet », aucun
+  appel IA ni crédit débité à ce stade. **L'IA se sollicite ensuite, depuis le
+  bloc « Structure »** de `/projets/[id]` : bouton « Proposer avec l'IA » (puis
+  « Redemander une proposition »), coût et solde affichés, verrou / grisé comme
+  avant (`proposerIA`, `ProjectV2`). Il n'est plus dans le bloc Intention.
+  **Un format déjà saisi n'est jamais réécrit** : l'écran l'envoie à
+  `/api/projet/structure` (`formatConnu`, bornée à `FORMAT_CONNU_MAX`), l'invite
+  le donne comme contrainte et seules les préparations « À résoudre » sont
+  remplacées ; sans format, la proposition le pose comme avant. Bloc d'aide
+  `projet.structure` à relire (Admin → Blocs d'aide).
 - **Le projet n'est créé qu'au passage à l'étape 2** (JEP-254). Le bouton
   « Créer un projet » du menu « Créer » du carnet (`CreateMenuButton` : menu
   déroulant dès 768 px, feuille remontante en dessous) est un simple lien vers `/projets/nouveau`, qui
@@ -2355,6 +2577,7 @@ essais et la validation arrivent par lots successifs.
   tente : revalider après un retour en brouillon remplace l'assemblage
   précédent (repéré par `component_id is null`) plutôt que d'en empiler un
   second.
+- **Fournées envoyées dans la recette à la validation** (JEP-430). Un essai porte la marque **`batches.essai_projet`** (booléen, défaut `false`, posé par `psql`, nœud 216075, lu par `select('*')`, jamais nommé) : posée au lancement (`ProjectTrials`) et recopiée par « Refaire ». « Valider le projet » ouvre `ChoixFourneesValidation` (cases pré-cochées : essais jugés « Validée », `selectionInitialeEssais`) ; `validateProject(…, fourneesRetenues)` lève la marque des fournées choisies, qui deviennent des fournées classiques. **Les essais ne sont plus sur la fiche recette** : ni bloc `ProjectTrials`, ni « Mes fournées terminées » (`getRecipeCompletedBatches`), ni retours (`getRemarques`, option `essais`, vraie sur la page projet et sur une fournée d'essai), ni « Mes réalisations de cette recette ». Ils restent sur **la page du projet validé** (`/projets/[id]`, `ProjetValidePage` : résumé + essais, lecture seule), atteinte par « Voir le projet et ses essais » (`ProjectMarking`) ; En cuisine garde leur pastille « Essai ». **Le projet validé reste dans la portée « Projets »** du carnet (`isProjectValidated` : `ready` ou `dissolved`), étiqueté « Projet validé », tout en restant une recette de « Mes recettes ». Règle unique : `estFourneeEssai` (`lib/projects.ts`, testée) — colonne absente, une fournée d'un projet en cours vaut essai et toute autre fournée vaut fournée ordinaire (ancien comportement).
 - **Réversibilité** (§8.5, `ProjectMarking`) : repasser en brouillon
   (`project_stage: 'ready' → 'wizard'`) est possible tant que la recette n'est
   pas `status = 'published'`. Un projet **dissous**, lui, n'a plus de bouton :
@@ -2367,11 +2590,7 @@ essais et la validation arrivent par lots successifs.
   application. Un lien vers une recette source supprimée ou dépubliée reste
   affiché en texte (le nom de l'auteur ne disparaît jamais), `sourceRecipeId`
   devenant `null` par la FK `ON DELETE SET NULL`.
-- **Essais après validation** (§7.5) : `ProjectTrials` est réutilisé tel quel
-  sur la fiche recette (propriétaire uniquement), avec `canLaunch={false}` —
-  lancer une fournée y passe déjà par le geste normal de la fiche
-  (`BatchWidget`) ; en proposer un second aurait fait deux portes d'entrée
-  pour le même geste. Seuls l'historique et la comparaison restent affichés.
+- **Essais après validation** (§7.5) : plus sur la fiche recette depuis JEP-430 — sur la page du projet validé (`/projets/[id]`), `ProjectTrials` avec `canLaunch={false}` (lancer une fournée passe par le geste normal de la fiche, `BatchWidget`).
 - **`duplicate_recipe` recopie les composants** et la correspondance ancien →
   nouveau composant sur les étapes : un duplicata est une vraie variante du
   projet. Sans ça, dupliquer puis publier effaçait les crédits.
@@ -2401,7 +2620,7 @@ l'éditeur, entre lesquels s'intercalent les blocs « Atelier projet »
 - **Intention repliée : le texte saisi reste visible** (15/11/2026, sans ticket) : `ProjectV2Block` accepte une prop `resume`, affichée seulement quand le volet est replié (`group-open:hidden`, pur CSS) avec un picto `edit` qui ouvre le `<details>` (`d.open = true`, la valeur `open` côté React ne change pas, rien ne se referme au re-rendu). **Le rappel vit DANS le `<summary>`** (JEP-403) : un `<details>` fermé n'affiche que son `<summary>`, placé en frère il restait invisible ; un bouton dans un `<summary>` ne le fait pas basculer, d'où l'ouverture à la main. **Le picto précède le texte**, qui a la taille du picto (20 px, `leading-7`). Seul le bloc « Votre intention » la fournit (`project.intent`, 4 lignes au plus, texte entier en infobulle) ; c'est le texte **enregistré**, pas une saisie en cours.
 - **Blocs verrouillés : un lien vers ce qui les débloque** (15/11/2026, sans ticket) : « Étapes », « Liste complète des ingrédients », « Ustensiles, difficulté et temps » et « Conseils et source » portent, sous « Disponible dès qu’une préparation a sa recette. », un lien « Choisir une recette → » (`lienVerrou` de `ProjectV2Block`) qui défile (`allerA`) jusqu'à la carte (`prep-<id>-recette`, posée sur le `<li>` de `ProjectStructureList`, nom de la préparation en haut) de la première préparation « À résoudre », à défaut jusqu'à `bloc-structure`. Il défile seulement : choisir la recette reste un clic du membre. Aucun lien tant que « Structure » est lui-même verrouillé ; « Structure » et « Validation » gardent leur simple phrase.
 - **Ajustement des quantités dans chaque préparation** : plus de bloc « Ajustement des quantités » en v2. Le bloc « Étapes » ouvre sur `DessertVise` (rappel du dessert visé), puis chaque préparation résolue porte un volet replié « Ajustement des quantités · ×coef » qui rend `QuantitiesStep` avec `componentId` (une seule carte, sans intro ni nom ; le calcul connaît toujours les autres préparations). Un seul coefficient par préparation, comme en base (`recipe_project_components.scale_factor`) — jamais par étape.
-- **Le coefficient d'une préparation ignore « aucun »** (10/11/2026, `coefPreparation`, `lib/projects.ts`) : dans un projet, le coefficient est un choix explicite du pâtissier pour adapter la recette de base à SON dessert ; il s'applique donc à toutes les lignes, quel que soit le mode d'ajustement copié de la recette source. Auparavant `scalingCoef` rendait ×1 pour « aucun » : le coefficient s'enregistrait dans l'en-tête sans changer aucune quantité. Le mode ne sert plus qu'à départager surface et volume d'une proposition d'après le format, et garde son sens pour les fournées futures de la recette validée (`scalingCoef` inchangé). **Mode affiché et modifiable sous le titre de chaque étape** (`selecteurAjustement`, `ProjectV2`, prop `ajustement` de `RecipeStep`) : même libellé et mêmes choix que l'éditeur de recette (« Ajustement des quantités de cette étape », `SCALING_OPTIONS`), écrit sur le groupe d'ingrédients de l'étape (`ingredient_groups.scaling_mode`) ; pas de sélecteur pour une étape sans ingrédient, et plus de rappel dans le volet « Ajustement des quantités » (il prêtait à confusion). Une ligne sans quantité d'origine prend sa quantité affichée comme base (`baseDeLigne`) au lieu d'être ignorée. L'IA ne reçoit plus « ne doit pas être ajustée » pour « aucun ».
+- **Le coefficient d'une préparation ignore « aucun »** (10/11/2026, `coefPreparation`, `lib/projects.ts`) : dans un projet, le coefficient est un choix explicite du pâtissier pour adapter la recette de base à SON dessert ; il s'applique donc à toutes les lignes, quel que soit le mode d'ajustement copié de la recette source. Auparavant `scalingCoef` rendait ×1 pour « aucun » : le coefficient s'enregistrait dans l'en-tête sans changer aucune quantité. Le mode ne sert plus qu'à départager surface et volume d'une proposition d'après le format, et garde son sens pour les fournées futures de la recette validée (`scalingCoef` inchangé). **Mode affiché et modifiable en tête du bloc « Ingrédients de l'étape »** (JEP-432 : il était sous le titre, parmi les gestes ; `selecteurAjustement`, `ProjectV2`, prop `ajustement` de `RecipeStep`) : même libellé et mêmes choix que l'éditeur de recette (« Ajustement des quantités de cette étape », `SCALING_OPTIONS`), écrit sur le groupe d'ingrédients de l'étape (`ingredient_groups.scaling_mode`) ; pas de sélecteur pour une étape sans ingrédient, et plus de rappel dans le volet « Ajustement des quantités » (il prêtait à confusion). Une ligne sans quantité d'origine prend sa quantité affichée comme base (`baseDeLigne`) au lieu d'être ignorée. L'IA ne reçoit plus « ne doit pas être ajustée » pour « aucun ».
 - **Recherche d'une recette de base : cinq portées cochables, les mêmes qu'au remplacement d'un ingrédient** (`PICKER_SCOPES`, `lib/projects.ts`) : Mes recettes (non brouillons), Mes brouillons, Mes favoris, Mes abonnements, Toutes les recettes. Défauts : remplacement d'ingrédient = recettes + brouillons + favoris ; mode projet = les cinq cases cochées à l'ouverture, « toutes » comprise (JEP-359). Le mode projet interroge **une portée à la fois**, dans l'ordre carnet → brouillons → favoris → abonnements → toutes : la première qui trouve la recette décide du crédit (`PICKER_SCOPE_KIND` : recettes et brouillons = `own`, « toutes » = `community`, libellé « Communauté »). `source_kind = 'community'` suppose qu'aucun CHECK de la base ne l'interdise.
 - **Aperçu d'une recette avant de la choisir** (`ComponentResolver`, mode `apercu`) : l'œil (`visibility`) de chaque résultat ouvre, dans la même fenêtre, ce que la copie écrirait (`planComponentCopy`, rendu par `RecipeStep`, sans photos — la copie ne les lit pas), sous un bandeau `sticky bottom-0` (jamais `fixed` : le conteneur défilant a un `backdrop-blur`, qui devient le repère du `fixed` et le fait défiler avec le contenu) « Annuler » (retour à la liste, recherche et cases conservées — la croix de l'en-tête fait la même chose pendant un aperçu, `fermerApercu`) / « Sélectionner » (même geste que « Ajouter », mêmes crédits). Remplace l'ancien lien vers un nouvel onglet. Le remplacement d'un ingrédient (`IngredientExpandDialog`) garde son lien d'origine.
 - **Recherche d'une recette : indicateur local, étiquettes statut + note** (`ComponentResolver` et `IngredientExpandDialog`). Pendant une recherche, la zone des résultats s'atténue sous le fouet (`components/SearchResultsBusy.tsx`, délai 120 ms) — jamais le plein écran, qui cacherait le champ en cours de frappe ; c'est la seule exception au « jamais d'indicateur local » du spinner. Chaque ligne porte la pastille de statut (Brouillon / Publiée / En attente / Refusée / Privée) et la note `4.5/5 (12)`, absente sans avis (`components/recipe/PickerStatusBadge.tsx`, partagé par les deux fenêtres).
@@ -2412,6 +2631,7 @@ l'éditeur, entre lesquels s'intercalent les blocs « Atelier projet »
 - **Changer le format ne recalcule jamais les quantités — il le signale.** Un recalcul automatique écraserait les lignes modifiées à la main, les coefficients fixés par l'IA et les modes d'ajustement par étape. Chaque « Appliquer » d'un ajustement pose donc sur sa préparation l'**empreinte du format** pour lequel il a été calculé (`recipe_project_components.scale_format_key`, `projectFormatKey`, `lib/projects.ts` : type, moule, dimensions, nombre, parts). `quantitiesStale` compare au format enregistré : différent = « à recalculer » (volet « Ajustement des quantités » et encadré de `QuantitiesStep`, liste dans « Essais et validation », confirmation à « Valider »). **Sans empreinte** (ajustement antérieur à la colonne, ou migration pas jouée) on ne marque rien — se taire plutôt qu'alerter à tort — mais le message qui suit l'enregistrement du format (`signalerQuantites`) compte quand même les préparations dont le coefficient diffère de ×1. L'empreinte s'écrit **à part** de l'ajustement, en ignorant l'échec : colonne absente, l'ajustement réussit quand même, et la lecture (`select('*')`) ne casse pas. Cas à connaître : sans ce garde-fou, la recette validée annonce « pour le format X » alors que ses quantités sont celles d'un autre — une fournée dans un autre moule se calcule alors à partir du format déclaré et se trompe sans le dire. **Un coefficient réappliqué sans refaire « Proposer » perd la distinction surface / volume** (`moldCoefs` n'est pas stocké) : toujours enchaîner « Proposer » puis « Appliquer ».
 - **« Proposer d'après le format » refuse de comparer du poids à des parts** (`scaleIncompatibility`, `uniteMasseVolume`, `lib/projects.ts`) : une recette dont le rendement est en g / kg / ml / l, face à un format en parts ou en moule, donnait un rapport absurde (630 g → 8 parts = ×0,01), écrit ensuite dans les quantités. Aucun coefficient n'est proposé, le champ n'est pas rempli, et l'alerte explique et renvoie vers « Ajuster avec l'IA » ou la saisie. Le bouton ne peut pas être grisé d'avance : la recette source n'est lue qu'au clic. **Seules les unités connues de masse ou de volume sont refusées** ; une unité vide ou inattendue garde le rapport direct, faute de pouvoir trancher. Moule contre moule inchangé.
 - **Crédits d'« Ajuster avec l'IA » restants, à côté du bouton** (`QuantitiesStep`, prop `quotaAjustementIA`) : « Il vous reste 90 crédits IA ce mois-ci » (JEP-405 : une dotation commune à l'import, à l'ajustement et au mode projet — plus de compteur par fonction), lu par les deux pages du mode projet (`checkQuota(…, CLE_CREDITS_IA)`, affichage seulement, seulement si le droit existe). Le bouton annonce son coût (« · 1 crédit IA ») et se grise quand le solde ne le couvre pas (même infobulle que `BatchWidget`) ; la garde réelle reste `reserverCredits` dans `/api/scale-recipe`. La page ne relit le quota qu'à son rendu : le décompte monte localement après chaque ajustement réussi (`iaConsommes`, remis à zéro quand le serveur rend un `usage` à jour). Lecture absente ou en échec : rien d'affiché, bouton actif. Mise en page : rangée 1 = les deux boutons + ce texte ; rangée 2 dessous = PERTE (%) et COEFFICIENT (libellés `w-24`, champs `w-24`, donc alignés) + « Appliquer ».
+- **Écarts d'essai rappelés dans le volet d'ajustement** (`EcartsPreparation`, `DerniereFois.tsx`, prop `ecarts` de `QuantitiesStep`) : au-dessus de la justification, un encadré « Retours de mes fournées d'essai » liste, par étape de la préparation, la « Quantité obtenue » du dernier essai (épinglée seulement, auteur seulement) avec le coefficient qu'elle appelle. Le bouton « Reprendre ce coefficient » **n'applique rien** : il reporte dans le champ COEFFICIENT la valeur cumulée (coefficient de la préparation × coefficient de l'écart, `saisirCoefficient`, perte remise à 0 %) ; le membre relit, ajuste, puis clique lui-même sur « Appliquer » (choix des lignes manuelles compris). Masse non convertible : coefficient seulement indiqué, sans bouton.
 - **Dessert visé et commentaires dans le volet d'ajustement** : `QuantitiesStep` rappelle, sur une ligne en tête du volet d'UNE préparation (`componentId` fourni), le dessert visé (nom, format, parts) — les coefficients en dépendent et la carte complète (`DessertVise`) est loin au-dessus. Les lignes d'ingrédients affichent leur commentaire (`ProjectLine.comment`, lu dans `ingredients.comment`) en italique après le nom : c'est ce qui distingue deux lignes du même ingrédient.
 - **Volet d'ajustement : justification au ras du coefficient, rendement d'origine en lignes.** Le cadre qui explique le calcul (`prop?.reason || c.scaleReason`) est posé juste au-dessus de la rangée PERTE / COEFFICIENT / « Appliquer » qu'il commente, non plus en tête du volet. Le rendement de la recette d'origine (`sourceYield`) est découpé par `lignesRendement` (`lib/projects.ts`) : une phrase par ligne, « Perte de réalisation » à part ; affichage seul, la valeur stockée n'est pas touchée.
 - **Lignes du volet d'ajustement : origine, coefficient, « manuel »** (JEP-403, `QuantitiesStep`). En-têtes « Origine » (calé à droite) et « Ce dessert » (centré sur le champ seul) ; chiffres des champs calés à droite (`tabular-nums`). **Origine toujours affichée**, plus pâle quand elle égale la quantité actuelle (×1) : la base enregistrée, sinon la quantité elle-même tant que la ligne n'a pas été retouchée. **Pastille de coefficient par ligne, calculée à l'affichage** (quantité ÷ origine), jamais stockée. **Pastille « manuel »** (rose du site, `secondary-container`, champ à liseré `secondary`) sur une ligne retouchée à la main.
@@ -2431,10 +2651,11 @@ l'éditeur, entre lesquels s'intercalent les blocs « Atelier projet »
 - **Icônes du sommaire du projet** (`BLOCS`, champ `icon`) : Intention = `target`, Essais et validation = `science`, Structure garde `construction` (le picto « Atelier projet »). Le champ s'appelle `icon` et non `icone` : `scripts/material-symbols.mjs` ne lit que `icon:` pour ajouter un nom à la police.
 - **Le sommaire ouvre le volet « Étapes » avant de défiler** (`onNavigateToStep` de `RecipeToc`, branché dans `ProjectV2`) : les étapes d'une préparation vivent dans un `<details>` qui se replie dès qu'elles sont relues ; sans le rouvrir d'abord, la cible n'avait aucune position et le défilement se calait sur la préparation suivante. Le volet reste ouvert ensuite.
 - **Volets repliés au chargement quand le travail est fait** (`repliesInitiaux`, `ProjectV2`, mêmes règles que `ouvertAuChargement` : calculé UNE fois au premier rendu, gardé dans un `useRef`, jamais recalculé — la valeur de `open` ne bouge plus, donc rien ne se referme sous le doigt) : **« Reste à faire »** (les deux exemplaires) se replie sur sa seule ligne de jauge quand tous les points sont faits ; **« Votre intention »** quand elle est écrite ; **« Structure »** quand le projet a des préparations et que toutes ont leur recette choisie. Un bloc repliable (`ProjectV2Block`, prop `replie`, seulement s'il est ouvert au sens `unlocked`) garde son titre en en-tête de `<details>` ; `allerA` (« Reste à faire ») rouvre le bloc ou la préparation qui porte l'ancre. **« Reste à faire » se replie aussi en direct** : au moment où le dernier point passe à « fait » (transition détectée dans `ProjectTodo`, volet piloté par `open` + `onToggle`), jamais à chaque rendu — le membre qui le rouvre garde la main. Intention et Structure ne se replient qu'au chargement. **« Liste complète des ingrédients » et « Ustensiles, difficulté et temps » sont toujours repliés au chargement** (consultation : on les ouvre à la demande ; l'éditeur d'ustensiles reste monté, donc le registre d'enregistrement fonctionne replié). **Le sommaire de gauche rouvre un bloc replié avant de défiler** (`onNavigateToSection` de `RecipeToc`, appelé pour toute entrée qui n'est pas une étape) ; sans lui, un clic sur « Ingrédients » ne montrait que le titre.
+- **Temps de chaque étape, modifiables sous la somme** (JEP-427, `TempsDesEtapes`, `RecipeDetailEditors.tsx`, prop `tempsEtapes` d'`OrganisationEditor`) : une ligne par étape groupées par préparation puis « Assemblage » ; préparation et cuisson en minutes, repos par `DureeInput` (min ou h), total et sous-totaux recalculés à la frappe ; le titre mène à l'étape (`allerA`). Section `temps_etapes` du registre (enregistrement automatique), qui n'écrit que les étapes modifiées (`recipe_steps.prep_time` / `cook_time` / `wait_time`) ; remonté quand la base change (clé = id + temps). **Figé pendant que « Modifier cette préparation » est ouverte** (`tempsVerrouilles`) : les deux éditeurs s'écraseraient. Changer un temps fait passer « Étapes relues » à « à refaire » (l'empreinte des étapes porte les temps).
 - **Temps : la somme des étapes affichée, la correction à la main reste possible** (`OrganisationEditor`, `stepTimeSums`, `lib/recipe-view.ts`). Une ligne « Somme des temps des étapes » (préparation, cuisson, repos, total) en lecture seule, comme dans `/creer` ; les champs saisis portent cette somme en placeholder. **Vide = suit les étapes, saisi = la valeur prime** — jamais de pré-remplissage, qui figerait le total au premier enregistrement. Une valeur différente de la somme porte « corrigé à la main · revenir à N min » (un clic vide le champ). Même règle que `effectiveTimes` sur la fiche.
 - **Lancer un essai avec des points ouverts : avertir, ne jamais bloquer** (`ProjectTrials`, prop `pointsRestants`, `pointsRestants(todo)` dans `lib/projects.ts`). À CHAQUE lancement d'une fournée d'essai, s'il reste des points du « Reste à faire » (constatés ou à cocher), une confirmation les liste (6 au plus, puis « et N autre(s) ») avant de lancer — « Lancer quand même » / annuler. Pas de bouton grisé : l'essai sert précisément à vérifier ce qui n'est pas validé. La confirmation n'est **jamais mémorisée** pour la session (un oubli ne doit pas passer au deuxième essai). Elle remplace, sans la doubler, l'ancienne alerte « composants non résolus » (ces préparations figurent déjà parmi les points, leur conséquence est ajoutée au texte) ; la fiche recette passe sans `pointsRestants` et garde l'alerte d'origine. Ne concerne ni la fournée d'une recette validée (`BatchWidget`), ni « Valider le projet ». **La fenêtre est large et le focus d'ouverture est sur « Annuler »** : options facultatives de `useDialog().confirm` (`largeur: 'large'` → `max-w-xl` au lieu de `max-w-sm`, `focus: 'annuler'` → Entrée annule). Par défaut rien ne change pour les autres confirmations du site (étroites, focus sur la confirmation) ; ne les activer que pour une action qu'un Entrée distrait ne doit pas lancer, ou un message à lignes longues.
 - **Clic sur le voile d'une fenêtre = croix** (JEP-403, `useVoile`, `lib/use-voile.ts`) : le clic doit commencer ET finir sur le voile (une sélection de texte relâchée au-dehors ne ferme rien) et est ignoré pendant le voile de chargement. Branché sur `ComponentResolver` (aperçu : retour à la liste ; édition : même chemin que « Annuler », confirmation si le brouillon a changé), `IngredientExpandDialog`, `StepExpandDialog` et `ExtractStepsDialog` (même logique, écrite à la main). Les confirmations destructrices (`components/Dialog.tsx`) ne se ferment **pas** au clic extérieur : elles gardent une sortie explicite.
-- **« Retirer la recette »** (`retirerRecette`, `useProjectComponents`) : à côté de « Modifier cette préparation » (blocs Structure et Étapes), confirme puis `resetComponent` (`lib/projects-write.ts`) — contenu effacé, source oubliée, préparation « À résoudre » ; même geste que « Réinitialiser » de la fenêtre de résolution.
+- **« Retirer la recette »** (`retirerRecette`, `useProjectComponents`) : à côté de « Modifier cette préparation » (blocs Structure et Étapes), confirme puis `resetComponent` (`lib/projects-write.ts`) — contenu effacé, source oubliée, préparation « À résoudre » ; même geste que « Réinitialiser » de la fenêtre de résolution. **Corbeille rouge dans l'en-tête de chaque préparation du bloc « Étapes »** (`removeComponent`, même geste et même confirmation que la corbeille du bloc « Structure ») : elle supprime la préparation elle-même (étapes, ingrédients, crédits), là où « Retirer la recette » la laisse « À résoudre ».
 - **Ustensiles d'une préparation copiée** : la copie d'une recette existante (`ComponentResolver.attacher`) lit ses `recipe_utensils` et `attachComponentUtensils` (`lib/projects-write.ts`) les mémorise sur la préparation (`recipe_project_components.utensils`, jsonb — la source ne les rattache à aucune étape, ils ne sont donc jamais portés par une étape), puis ajoute à la liste globale `recipe_utensils` ceux qui manquent (`utensilsToAdd`, `lib/projects.ts` : même `ref_id` ou même nom normalisé par `ingredientKey`). **Rien n'est jamais retiré** de la liste globale (retirer ou remplacer une préparation laisse ses ustensiles, à nettoyer dans le bloc « Ustensiles »). Colonne absente (migration pas jouée) : la liste globale est complétée quand même. L'éditeur « Ustensiles » de la v2 est remonté (`key`) quand la liste en base change et garde le `ref_id` des lignes inchangées.
 - **`recipe_projects.wizard_step` n'est plus ni écrit ni lu** (colonne de l'ancien
   parcours en onglets, morte comme `followers_count`). L'état d'un bloc (ouvert / grisé avec
@@ -2461,7 +2682,7 @@ l'éditeur, entre lesquels s'intercalent les blocs « Atelier projet »
 - **Ajustement d'après un poids visé** (JEP-403, `proposerPoids`, `QuantitiesStep`) : coefficient = poids visé ÷ masse de la recette d'origine (quantités de base, `estimerMasse`), perte ajoutée comme aux autres propositions ; ingrédients sans conversion nommés dans la justification.
 - **Temps en heures** (JEP-403, `OrganisationEditor`) : « 962 min (16h02) » sur la ligne de somme et dans « revenir à », « soit 16h02 » sous un temps saisi ≥ 60 min.
 - **Picto « modifier » sur chaque étape d'une préparation** (`RecipeStep`, prop facultative `action` ; `etape()` de `ProjectV2`) : il appelle `ouvrirComposant(c, true)`, le même panneau que « Modifier cette préparation » — qui édite **toute la préparation**, pas l'étape cliquée, d'où l'infobulle qui le dit. Valable pour une préparation copiée comme pour une préparation IA ou saisie. Pas de picto sur l'étape d'assemblage (aucune préparation). Sans la prop, la fiche recette rend l'étape comme avant.
-- **Le crayon « modifier » reste à portée de lecture** (JEP-403, `ProjectV2`, `RecipeStep`). **Bandeau collant** : l'en-tête du volet « Étapes » de chaque préparation (le `<summary>` de `prep-<id>-etapes`) est `sticky` sous l'en-tête du site (`top: var(--site-header-h, 72px)`, `z-30`, sous l'en-tête `z-50`), avec le **nom de la préparation** et un crayon ; il ne colle que tant que le volet est ouvert et que la préparation est à l'écran (son parent est le `<details>`). Aucun ancêtre ne doit porter d'`overflow` (un `overflow` coupe le `sticky`) ; les ancres d'étape décalent leur défilement de `scroll-mt-40` (en-tête + bandeau). Le bouton du `<summary>` fait `preventDefault` + `stopPropagation` : sans cela il replierait le volet. **Crayon par ligne** (`RecipeStep`, prop `crayon(zone)`) : sur chaque sous-étape (ou la description), les conseils et les ingrédients ; absent, la fiche recette est inchangée. Tous passent par `modifierPreparation(c, rang)` : le **rang** de l'étape retient l'étape où l'on était (bandeau : `rangEnVue`, la dernière étape dont le haut est passé sous le bandeau). Il sert deux fois : `ComponentResolver` (prop `rangInitial`, ignoré à 0) **ouvre l'éditeur défilé jusqu'à la carte de cette étape** (`projet-etape-<rang>`), puis, à l'enregistrement, la page revient sur la même étape (`retourEtape`). La précision s'arrête à l'étape : la fenêtre n'ouvre pas sur la ligne exacte. **Axe commun, en DÉBUT de ligne** (19/11/2026, remplace l'axe de droite) : tous les crayons (32 px) précèdent le texte qu'ils modifient — bandeau collant, titre d'étape (`action` de `RecipeStep`, à gauche du titre), en-têtes « Ingrédients de l'étape » et « Conseils » (crayon, puis libellé, chevron à droite), sous-étapes (crayon, tiret, texte). Ils sont tous calés sur le bord gauche du contenu, là où commencent les quantités (`ml-1` sur les lignes sans cadre et sur le bandeau, dont le padding passe à `md:px-6` comme celui des étapes ; `pl-1` au lieu de `p-4` dans les en-têtes de volet, pour que le crayon sorte de la marge du cadre). Géométrie non vérifiée visuellement : à ajuster à l'aperçu si l'alignement dérive.
+- **Le crayon « modifier » reste à portée de lecture** (JEP-403, `ProjectV2`, `RecipeStep`). **Bandeau collant** : l'en-tête du volet « Étapes » de chaque préparation (le `<summary>` de `prep-<id>-etapes`) est `sticky` sous l'en-tête du site (`top: var(--site-header-h, 72px)`, `z-30`, sous l'en-tête `z-50`), avec le **nom de la préparation** et un crayon ; il ne colle que tant que le volet est ouvert et que la préparation est à l'écran (son parent est le `<details>`). Aucun ancêtre ne doit porter d'`overflow` (un `overflow` coupe le `sticky`) ; les ancres d'étape décalent leur défilement de `scroll-mt-40` (en-tête + bandeau). Le bouton du `<summary>` fait `preventDefault` + `stopPropagation` : sans cela il replierait le volet. **Crayon par ligne** (`RecipeStep`, prop `crayon(zone)`) : sur chaque sous-étape (ou la description), les conseils et les ingrédients ; absent, la fiche recette est inchangée. Tous passent par `modifierPreparation(c, rang)` : le **rang** de l'étape retient l'étape où l'on était (bandeau : `rangEnVue`, la dernière étape dont le haut est passé sous le bandeau). Il sert deux fois : `ComponentResolver` (prop `rangInitial`, ignoré à 0) **ouvre l'éditeur défilé jusqu'à la carte de cette étape** (`projet-etape-<rang>`), puis, à l'enregistrement, la page revient sur la même étape (`retourEtape`). **Puis sur la ligne cliquée** (JEP-424) : `ligneInitiale` (`sous-<k>`, `description`, `ing-0` pour le crayon des ingrédients, `conseil`) vise le repère `data-cible` du champ dans `StepEditorCard`, qui reçoit le focus, curseur en fin de texte (volets rouverts). Repère introuvable (étape passée en description, par exemple) : la carte seule. **Axe commun, en DÉBUT de ligne** (19/11/2026, remplace l'axe de droite) : tous les crayons (32 px) précèdent le texte qu'ils modifient — bandeau collant, titre d'étape (`action` de `RecipeStep`, à gauche du titre), en-têtes « Ingrédients de l'étape » et « Conseils » (crayon, puis libellé, chevron à droite), sous-étapes (crayon, tiret, texte). Ils sont tous calés sur le bord gauche du contenu, là où commencent les quantités (`ml-1` sur les lignes sans cadre et sur le bandeau, dont le padding passe à `md:px-6` comme celui des étapes ; `pl-1` au lieu de `p-4` dans les en-têtes de volet, pour que le crayon sorte de la marge du cadre). Géométrie non vérifiée visuellement : à ajuster à l'aperçu si l'alignement dérive.
 - **Étapes : la présentation de la fiche recette, pas une variante.** Le bloc « Étapes » rend chaque étape par `components/recipe/RecipeStep.tsx`, le même composant que `app/recette/[id]` (titre numéroté, pastilles de temps, ingrédients de l'étape, photos, sous-étapes, conseils) ; ne pas recoder une seconde présentation. L'édition d'une préparation (`ComponentResolver`) utilise `StepEditorCard`, calquée sur l'éditeur `/creer`.
 - **Texte des étapes en 16 px** (`text-body-md`) : sous-étapes et description, dans `RecipeStep` (fiche recette, mode projet v2) dans les sous-étapes de `BatchStepDonePanel` (fournée, Préparer) et, en mode Pâtisser, dans `StepCookCard` (ingrédients, sous-étapes, description, « Ma note », conseils — 14 px auparavant ; les étiquettes de 11-12 px et le « prévu » restent petits). `font-body-lg` n'est qu'une famille de police, sans effet sur la taille.
 - **Composants : un seul code pour les deux versions** —
@@ -2482,6 +2703,7 @@ l'éditeur, entre lesquels s'intercalent les blocs « Atelier projet »
   « Quantités »).
 - **L'édition d'une préparation reproduit la carte d'étape de `/creer`** (`StepEditorCard`, JEP-254) : poignée de déplacement, « insérer avant », replier / déplier (+ « Tout replier / Tout déplier »), suppression seulement s'il reste plus d'une étape, sélecteur « Ajustement des quantités de cette étape » (mode du groupe d'ingrédients), colonnes INGRÉDIENTS / UNITÉ / ALLERGÈNES, allergènes en pastilles du référentiel (max 3, fenêtre portée dans `document.body` : le conteneur flouté piégerait un `fixed`) pré-remplis au choix d'un ingrédient du référentiel (`referenceAllergenes`, repli : texte libre), Tab sur la dernière ligne pour en ouvrir une, sous-étapes réordonnables, description sur 8 lignes. **Deux copies à garder alignées** : une évolution de la carte de `CreerForm` se reporte ici. La fenêtre passe à 1 200 px en mode édition (960 px ailleurs) et la ligne d'ingrédient bascule sur une seule ligne à `min-[1232px]` (largeur d'écran à laquelle la fenêtre atteint 1 200 px) au lieu de `xl` : pas de plugin `@container` installé, d'où ce seuil en largeur d'écran. En grand écran, colonnes alignées sur l'en-tête : nom (reste), quantité, unité, allergènes (largeur fixe `w-56`), commentaire (**champ d'une seule ligne**, `<input>` et non la zone extensible de `/creer`, 12 rem au moins), corbeille. Le panneau « Ce qu'il faut corriger dans la proposition » (IA) est **en haut** de l'éditeur, au-dessus de la première étape. Absents volontairement : lien vidéo, glisser-déposer de photos entre emplacements, repères d'ingrédient inconnu et ajout au référentiel (réservés à l'admin de `/creer`). Le mode d'ajustement de la préparation (étape 3) est appliqué aux étapes à la création du brouillon (copie, IA, saisie) ; à l'enregistrement, celui de l'étape prime, celui de la préparation sert de repli.
 - **Équivalent en grammes sous la quantité, dans « Modifier cette préparation »** (11/11/2026, sans ticket) : `poidsEquivalentTexte` (`lib/ingredient-conversions.ts`, pur et testé) affiche « ≈ 104 g » sous le champ quantité d'une ligne en unité de comptage (`StepEditorCard`, prop `poidsEquivalent`, branchée par `ComponentResolver` avec `conversions` / `unitRefs` de `ProjectV2`). Uniquement par la table de conversions de l'ingrédient — rien sans référence, sans conversion ou pour une ligne déjà en g / kg. Positionné hors flux (pas d'effet sur l'alignement des colonnes). La vue des étapes, la fiche recette, la fournée (liste totale, mode Pâtisser, Préparer), les courses et le récapitulatif affichent le même équivalent (`ingredientConversionText`) **sous** la quantité, en `block` (plus entre parenthèses, en ligne), pour homogénéiser les unités partout.
+- **Titres du bas de page = ceux de la fiche recette** (JEP-429) : « Conseils et astuces de la recette » (conseils + source, lien, vidéo) et « Conseils de dégustation et de conservation » (bloc `degustation`, ajouté à `PROJECT_V2_BLOCKS`). Une instance de `ConseilsEditor` par bloc (`partie`), chacune avec sa section au registre et n'écrivant QUE ses colonnes — sinon l'une réécrirait l'autre avec sa valeur d'ouverture.
 - **Éléments de recette écrits section par section**
   (`components/projets/v2/RecipeDetailEditors.tsx`), mêmes colonnes et tables
   que `CreerForm`, jamais par son enregistrement global (qui effacerait les
@@ -3142,6 +3364,8 @@ envoie l'e-mail tout de suite ou le met en file de récapitulatif.
   rien d'affiché. **Lien facultatif** (`site_settings.email_signature_link`,
   même écran) : un clic sur la photo ouvre cette adresse ; `https://` seulement
   (`lienSignatureValide`), revérifié à l'envoi. Vide : photo non cliquable.
+- **Signature : réseaux sociaux et tutos** (03/12/2026, sans ticket) : sous « L'équipe de Je pâtisse ! », un encart « Bien démarrer en vidéo » (lien `/aide`) puis les réseaux en **ronds** (`habillerEmail`, options `tutos` / `reseaux`). Lus par `signatureEmail` (cache 5 min) : `social_links` via `liensAffichables` (mêmes règles que l'en-tête, Admin → Réseaux sociaux) et au moins une ligne `tutos.visible` — sans tuto visible, pas d'encart (l'onglet n'existerait pas sur `/aide`), et chaque lecture en échec retire seulement son bloc. **Les ronds sont des PNG** servis par le site (`public/email/<réseau>.png`, 64 px affichés à 32) : Gmail et Outlook n'affichent pas le SVG ; `scripts/icones-email.mjs` les régénère depuis `lib/social-icons.ts` si un glyphe ou la couleur change. Le mail de confirmation d'inscription cite aussi les tutos dans son corps (`blocTutos`, `lib/gotrue-modeles.ts`), même condition. Le texte du bouton (`boutonEmail`) est centré.
+- **Test e-mail du back-office : un type d'e-mail existant, sur données fictives** (Admin → Test e-mail, admin complet, JEP-441 / JEP-442). Liste déroulante « Type d'e-mail » (« Saisie libre » par défaut : le formulaire d'origine reste intact), regroupée par famille (compte et sécurité, abonnement, notifications, récapitulatifs, contact). Le catalogue est `lib/email-tests.ts` (pur et testé) : **mêmes composeurs que la production**, alimentés par une fausse recette, un faux pseudo et de fausses adresses — on relit ainsi un e-mail que rien ne déclenche (aucun rappel de fournée, aucun abonnement à résilier). Chaque événement du catalogue des notifications est repris d'office ; **le test `lib/email-tests.test.ts` échoue si un événement ajouté n'a pas son e-mail de test** (les messages précomposés — abonnement, compte, contact — sont listés à la main). Le contenu est composé par `/api/admin/send-test-email` (`GET ?type=` : aperçu habillé, sans envoi ; `POST { email, type }` : envoi) — le navigateur ne reçoit que libellés et familles. **Rien n'est écrit** : ni `notifier()`, ni cloche, ni file ; objet préfixé « [TEST] » (`PREFIXE_TEST`) ; l'envoi passe par `sendEmail`, donc avec la vraie signature (réseaux, tutos). Destinataire pré-rempli avec l'adresse de l'admin connecté, conservé après l'envoi d'un type (on le reteste souvent). Un nouveau composeur d'e-mail précomposé doit ajouter son entrée à `lib/email-tests.ts`.
 - **Passe quotidienne = un seul e-mail par membre** (JEP-375) : les rappels
   (étapes du jour, veille, invitation à l'avis, mise en avant) passent par
   `notifier` avec `regrouperEmail` — leur e-mail rejoint la file du
@@ -3314,10 +3538,50 @@ projet Supabase/Jira réel : **`docs/contact-jira.md`**.
 ## Réglages du compte
 
 `/reglages` (l'atelier — ce qu'on règle pour soi, distinct de la vitrine
-`/u/[handle]`) porte, sous `ProfileHeader` et `PasswordChangeCard` : trois
-blocs repliables (`SettingsCard`, replié par défaut, compte affiché dans
-l'en-tête), un par relation révocable côté propriétaire — jamais ouverts par
-défaut, pour ne pas payer le coût visuel d'un bloc vide à chaque visite.
+`/u/[handle]`) est découpé en **sept rubriques**, chacune sa route, avec un
+**menu latéral** (03/12/2026, sans ticket ; maquettes A + recherche C).
+Déclaration unique : `lib/reglages-rubriques.ts` (`RUBRIQUES`, `REGLAGES_INDEX`,
+pur et testé).
+
+| Rubrique | Route | Blocs |
+|---|---|---|
+| Profil | `/reglages/profil` | `ProfileHeader` + formulaire de profil en ligne |
+| Connexion et sécurité | `/reglages/securite` | e-mail, mot de passe |
+| Forfait et crédits IA | `/reglages/forfait` | `UsageCard`, historique des crédits |
+| Notifications | `/reglages/notifications` | grille cloche / e-mail / téléphone |
+| Partages et abonnements | `/reglages/partages` | suivis, partages de carnet, de recettes |
+| Mes demandes | `/reglages/demandes` | demandes de contact (fiche : `/reglages/mes-demandes/[reference]`) |
+| Mes données | `/reglages/donnees` | export, suppression du compte |
+
+- **Le layout (`app/reglages/layout.tsx`) ne lit rien** : en-tête, menu
+  (`ReglagesShell`, `MenuReglages`) et pied de page y sont posés une fois ;
+  chaque page garde son `requireUser` et ne lit **que ses propres données**
+  (la page unique en lisait onze). Le profil applicatif partagé par Profil et
+  Mes données vient de `chargerProfilReglages` (`lib/reglages-data.ts`).
+- **Dès 1 024 px** : menu latéral collant à gauche. **En dessous** : `/reglages`
+  est la liste des rubriques (titre + description), chaque rubrique ouverte
+  porte un lien « ‹ Réglages ». La liste est masquée sur grand écran et
+  `AllerALaRubrique` renvoie alors vers Profil (le serveur ne connaît pas la
+  largeur : un bref passage à vide est possible).
+- **Anciennes adresses** : un fragment n'atteint pas le serveur, donc
+  `/reglages#notifications` (e-mails déjà envoyés) est redirigé dans le
+  navigateur (`adresseDepuisAncienneAncre`) ; `?abonnement=confirme` est
+  redirigé par le serveur vers `/reglages/forfait`. Les liens émis par le code
+  (pied des e-mails `CHEMIN_PREFERENCES`, retour Stripe, notifications d'abonnement
+  et de mot de passe) pointent directement vers la rubrique. Le gabarit GoTrue
+  de changement d'adresse vise toujours `/reglages` (modèle externe).
+- **Le formulaire de profil est affiché dans la page** (`ProfileHeader`, prop `editeurEnLigne`, 03/12/2026) : pseudo, devise, ville, date de naissance, bio et liens sous l'en-tête, sans le bouton « Modifier le profil » ni la fenêtre (qui reste l'éditeur partout où la prop est absente). La bio et les icônes de liens de l'en-tête, redondantes, sont masquées ; le formulaire reste ouvert après l'enregistrement (« Profil enregistré. », pas d'« Annuler »). Masqué en lecture seule (« en tant que »). Mêmes règles qu'avant (`/api/pseudo/choisir`, délai de 60 jours).
+- **Recherche « Chercher un réglage »** (2 lettres minimum, casse et accents
+  ignorés, `chercherReglages`) : un résultat mène à la rubrique ET au bloc
+  (`#ancre`, `SettingsCard id`). **Tout bloc ajouté doit entrer dans
+  `REGLAGES_INDEX`** ; le test vérifie que chaque ancre existe dans
+  `components/profile`. Mots-clés (`mots`) pour les termes absents du libellé.
+- **`SettingsCard` est désormais ouvert par défaut** (la rubrique est déjà un
+  choix), toujours repliable ; il suit `hashchange` pour amener au bloc.
+- Pas de badge de compte dans le menu : cela coûterait une lecture par page.
+
+Chaque rubrique rend les blocs suivants, un par relation révocable côté
+propriétaire pour les partages :
 
 - **`FollowingCard`** (« Mes abonnements ») : pâtissiers suivis
   (`lib/follows.ts` `getFollowing`), retrait via `follows` delete.
@@ -3771,9 +4035,14 @@ invite : `lib/ai/redaction.ts` ; route : `POST /api/recette/rediger` ;
 composants : `components/redaction/RedactionIA.tsx` (`ZoneRedaction` rend le bouton et le panneau de relecture séparément : le bouton va dans l'en-tête du champ, y compris dans un `<summary>` — son clic rouvre le volet sans le basculer —, le panneau sous le champ) ; droit et solde lus par la
 page : `etatRedaction` (`lib/redaction-ia-data.ts`).
 
-- **Coût** (`lib/credits-ia.ts`) : 1 crédit par champ (`redaction_champ`) ;
-  « Compléter » (`redaction_completion`) = 1 crédit par tranche de 3 champs
-  vides, 2 au minimum, au plus 12 étapes par appel. **Le serveur recompte les
+- **Coût** (`lib/credits-ia.ts`) : **suit le modèle qui rédige le champ**
+  (JEP-438, 29/11/2026) — 1 crédit pour un champ du modèle rapide (description,
+  conseils de la recette, conseils d'une étape), **2 pour un champ du modèle fort**
+  (dégustation et conservation, préparation à l'avance, complément sur les
+  quantités : `CHAMPS_MODELE_FORT`, liste unique dont `estChampConservation` déduit le
+  modèle appelé — prix et modèle ne peuvent pas diverger). « Compléter »
+  (`redaction_completion`) **additionne le coût de chaque champ vide** (plus de
+  tranche de 3 ni de minimum), au plus 12 étapes par appel. **Le serveur recompte les
   champs vides** sur la recette reçue (`champsVides`) : le navigateur ne peut
   pas payer moins en en annonçant moins. Modèle `IMPORT_MODEL` (Haiku).
   Crédits rendus si l'appel échoue. Coût à remesurer sur `ai_usage`
@@ -3806,13 +4075,22 @@ page : `etatRedaction` (`lib/redaction-ia-data.ts`).
   `IMPORT_MODEL` (Haiku) : une durée fausse peut rendre malade, et ces champs sont le
   plus souvent vides (le modèle raisonne seul) ou à vérifier. Un appel par groupe, en
   parallèle ; un groupe en échec n'annule pas l'autre (crédits rendus seulement si rien
-  n'est revenu). **Coût inchangé : 1 crédit par champ**, à remesurer sur `ai_usage` (grille
-  à relever si l'écart pèse). **Ce que l'auteur a écrit PRIME** : une durée déjà écrite
+  n'est revenu). **Coût : 2 crédits par champ du modèle fort** (JEP-438, cf. « Coût » ci-dessus), à remesurer sur `ai_usage`. **Ce que l'auteur a écrit PRIME** : une durée déjà écrite
   n'est jamais raccourcie ni contredite, et la note de préparation à l'avance n'est pas
   « complétée » (l'IA la reprend telle quelle) ; la prudence « durée la plus courte » ne vaut
   que pour une durée que l'IA doit proposer elle-même. Cause du décalage avec la compétence
   `fiche-composant` (note « 5 jours » contredite par une proposition « 1 jour ») : consignes
   de prudence contraires à la note existante, envoyée en « complément ».
+- **Temps de repos ≠ durée de conservation (v4, 29/11/2026, sans ticket)** : seule une
+  durée de CONSERVATION écrite fait foi. Un temps de repos, de prise ou de réfrigération
+  des étapes (« placer 4 h au réfrigérateur ») est un MINIMUM de fabrication : il ne borne
+  jamais la conservation. Bug constaté sur une ganache (prise de 4 h → proposition « Jusqu'à
+  4 h au réfrigérateur » au lieu d'environ 3 jours) : la règle PRIME, la « durée courte » de
+  la consigne et « en cas de doute, la plus courte » poussaient toutes vers les 4 h. La
+  consigne `avance_etape` demande désormais une durée prudente mais réaliste pour le type
+  de préparation, le contenant (hermétique, filmé au contact) et la congélation si elle
+  convient. La prudence reste : « la plus courte des durées réalistes », jamais le repos.
+- **Complément d'informations sur les quantités** (JEP-438, 29/11/2026) : sixième champ (`complement`, `yield_notes`), dans `/creer` et la relecture d'import, pas dans le mode projet. **Proposé seulement pour un rendement « Par nombre d'unités / poids » en g, kg, ml, cl ou l** (`complementPossible`, `lib/redaction-ia.ts`, qui réutilise `uniteMasseVolume`) : pièces, unités, personnes, moule et dimensions sont exclus — un moule se règle par les ajustements de fournée (moule, IA), qu'un texte figé doublerait et contredirait. La **route revérifie** (`cibleValide`, `champsVides`) d'après `rendementQte` / `rendementUnite` envoyés : le navigateur masque le bouton, il ne décide pas. L'IA y donne la masse UTILISABLE (nette de la perte de réalisation) puis des utilisations chiffrées par format, ou « rien de pertinent » (`possible: false`, réponse affichée, rien à ajouter, crédit débité). **Modèle fort** (`REDACTION_CONSERVATION_MODEL`, Sonnet) comme la conservation (`estChampConservation`) ; 2 crédits (modèle fort) ; invite v5. Aucune migration : action `redaction_champ` existante.
 - **Le contexte envoyé** est la recette telle qu'elle est À L'ÉCRAN (titre,
   rendement, étapes, ingrédients, temps, textes déjà saisis) — un champ déjà
   rempli est COMPLÉTÉ, sans répétition. Mode projet : la recette de la page lit
@@ -3937,6 +4215,7 @@ par texte collé lui donne depuis toujours : du texte déjà linéarisé.
 | `TRANSCRIBE_MODEL` | Modèle de lecture des photos (optionnel, défaut `claude-sonnet-5`) | Serveur uniquement |
 | `PSEUDO_MODERATION_MODEL` | Modèle du contrôle des pseudos à l'inscription (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `COMMENT_MODERATION_MODEL` | Modèle du score IA sur les avis d'une fournée terminée (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
+| `YOUTUBE_API_KEY` | Durée des tutos vidéo (JEP-439, optionnelle) : YouTube Data API v3, lecture publique. Absente : pas de durée, rien ne casse. Lue à l'exécution | Serveur uniquement |
 | `IMPORT_DAILY_QUOTA` | Quota d'imports/jour (optionnel) | Serveur uniquement |
 | `COMING_SOON` | `true` affiche la page d'attente (`/bientot-disponible`) à la place du site — posée sur le projet Vercel résiduel, qui sert encore `www.jepatisse.com`. Voir « Domaines » : `dev.jepatisse.com` en est exempté par `middleware.ts`, quel que soit ce réglage. | Serveur uniquement |
 | `CRON_SECRET` | Protège les routes planifiées (`/api/cron/*`) : l'appelant doit envoyer `Authorization: Bearer <CRON_SECRET>`. Vercel l'ajoutait automatiquement à ses appels programmés ; une fois les crons portés sur GitHub Actions, c'est au workflow de poser l'en-tête. | Serveur uniquement |
@@ -3994,7 +4273,7 @@ Historique de la migration depuis Vercel + Supabase :
   l'étiquette sur la PR courante plutôt que la poser d'emblée — c'est un
   geste délibéré (construction sur une vraie machine avec de vrais secrets),
   pas une étape automatique du push.
-  **Après un push qui a essuyé une erreur 500 de GitHub** (« remote rejected… Internal Server Error », puis réussi au réessai), vérifier que le run « Déploiement — aperçu d'une PR » existe bien pour le SHA poussé (liste des runs de la branche) : le 04/11/2026, pendant l'incident GitHub (Actions, Pull Requests, Git ; dès 09:49 UTC), l'événement `synchronize` n'a pas été émis et rien ne s'est lancé — et GitHub ne le rejoue pas après la clôture de l'incident. Remède : un petit commit réel, ou retirer puis reposer l'étiquette `preview` ; jamais un commit vide.
+  **Aucun run d'aperçu après un push : vérifier d'abord `mergeable_state` de la PR** (`gh api repos/{owner}/{repo}/pulls/{n} --jq .mergeable_state`). **Une PR en conflit avec `main` (`dirty`) ne déclenche AUCUN workflow `pull_request`** : ni `synchronize`, ni `labeled`, ni `unlabeled` ne lancent quoi que ce soit, sans erreur ni message. C'est la vraie cause de l'absence d'aperçu sur la PR #506 les 02-03/12/2026 (quatre pushes et plusieurs reposes d'étiquette sans effet), que l'on avait d'abord mise sur le compte d'un incident GitHub — à tort. Remède : fusionner `origin/main` dans la branche, résoudre les conflits, pousser (le run part alors normalement) ; jamais un commit vide, jamais retirer puis reposer l'étiquette en boucle. « Re-run all jobs » ne remplace pas la fusion : il rejoue l'événement d'origine, donc redéploie l'ancien SHA. **Après un push qui a essuyé une erreur 500 de GitHub** (puis réussi au réessai), vérifier aussi que le run « Déploiement — aperçu d'une PR » existe pour le SHA poussé : pendant un vrai incident GitHub (le 04/11/2026, Actions, Pull Requests, Git), l'événement `synchronize` a pu ne pas être émis ; un petit commit réel le relance, une fois l'incident clos (statut sur githubstatus.com).
 - **Ne jamais ajouter de nœud à la couche applicative de `jepatisse-app`.** La
   plateforme régénère `upstream common` à partir de la **couche entière** : un
   nœud ajouté s'y retrouve rangé, et l'équilibreur envoie des visiteurs dessus.

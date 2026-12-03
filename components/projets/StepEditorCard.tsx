@@ -13,7 +13,7 @@ import { createPortal } from 'react-dom';
 import { ImageSlot } from '@/components/ImageSlot';
 import { useDialog } from '@/components/Dialog';
 import { resizeFilesToDataUrls } from '@/lib/images';
-import { swapAt } from '@/lib/photo-reorder';
+import { destinationInsertion, moveAt, swapAt } from '@/lib/photo-reorder';
 import { usePhotoDragReorder } from '@/lib/use-photo-drag-reorder';
 import { BoutonsOrdrePhoto } from '@/components/BoutonsOrdrePhoto';
 import { DureeInput } from '@/components/DureeInput';
@@ -21,6 +21,8 @@ import type { ComponentStepDraft, ComponentUtensil } from '@/lib/projects';
 import { ADVANCE_NOTE_MAX } from '@/lib/recipe-view';
 import { ZoneRedaction } from '@/components/redaction/RedactionIA';
 import { autoGrow } from '@/lib/auto-grow';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 
 type Ingredient = ComponentStepDraft['ingredients'][number];
 
@@ -125,7 +127,11 @@ export function StepEditorCard({
   // Réordonner les photos (glisser-déposer ; flèches au doigt), comme dans la
   // vue des étapes du projet.
   const deplacerPhotos = (de: number, vers: number) => onChange({ photos: swapAt(photos, de, vers) });
-  const photoReorder = usePhotoDragReorder((de, vers) => deplacerPhotos(Number(de), Number(vers)));
+  const photoReorder = usePhotoDragReorder(
+    (de, vers) => deplacerPhotos(Number(de), Number(vers)),
+    // Insertion dans la gouttière (JEP-434).
+    (de, vers, zone) => onChange({ photos: moveAt(photos, Number(de), destinationInsertion(Number(de), Number(vers), zone)) }),
+  );
   const sous = step.sous_etapes;
   const modeListe = Array.isArray(sous) && sous.length > 0;
   const [popup, setPopup] = useState<number | null>(null);
@@ -135,6 +141,15 @@ export function StepEditorCard({
   const majUstensile = (k: number, patch: Partial<ComponentUtensil>) =>
     onChange({ utensils: ustensiles.map((u, m) => (m === k ? { ...u, ...patch, ref_id: null } : u)) });
   const majSous = (liste: string[]) => onChange({ sous_etapes: liste });
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
+  const deplacerSous = (de: number, vers: number) => {
+    const l = [...(sous ?? [])];
+    if (vers < 0 || vers >= l.length) return;
+    const [deplace] = l.splice(de, 1);
+    l.splice(vers, 0, deplace);
+    majSous(l);
+  };
   const idStep = `projet-etape-${index}`;
 
   return (
@@ -168,7 +183,7 @@ export function StepEditorCard({
         >
           drag_indicator
         </span>
-        <span className="font-display-lg text-headline-lg text-primary">{String(index + 1).padStart(2, '0')}</span>
+        <span className="font-display-lg text-[28px] leading-[36px] md:text-headline-lg text-primary">{String(index + 1).padStart(2, '0')}</span>
         <button type="button" onClick={onInsertBefore} title="Insérer une étape avant celle-ci" className="p-1 text-secondary hover:opacity-70 shrink-0 md:order-2">
           <span className="material-symbols-outlined">add_row_above</span>
         </button>
@@ -352,6 +367,7 @@ export function StepEditorCard({
                 <div className="flex flex-wrap min-[1232px]:flex-nowrap items-center min-[1232px]:items-start gap-x-4 gap-y-1.5">
                   <div className="relative flex-[2] min-w-0">
                     <input
+                      data-cible={`ing-${j}`}
                       value={g.name}
                       // Nom saisi ≠ ingrédient rattaché : le rattachement est refait
                       // à l'enregistrement. Un ingrédient du référentiel pré-remplit
@@ -534,6 +550,7 @@ export function StepEditorCard({
         {!modeListe ? (
           <>
             <textarea
+              data-cible="description"
               ref={autoGrow}
               value={step.description ?? ''}
               onChange={(e) => {
@@ -586,6 +603,9 @@ export function StepEditorCard({
                   majSous(l);
                 }}
               >
+                {tactile ? (
+                  <FlechesSousEtape index={k} total={(sous ?? []).length} onDeplacer={(d) => deplacerSous(k, k + d)} />
+                ) : (
                 <span
                   className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                   title="Glisser pour déplacer"
@@ -598,7 +618,9 @@ export function StepEditorCard({
                 >
                   drag_indicator
                 </span>
+                )}
                 <textarea
+                  data-cible={`sous-${k}`}
                   ref={autoGrow}
                   value={t}
                   onChange={(e) => {
@@ -725,7 +747,7 @@ export function StepEditorCard({
         <p className="mb-2 text-[12px] text-on-surface-variant">Cliquez ou glissez — plusieurs photos à la fois sont acceptées, elles se répartissent sur les emplacements libres.</p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {photos.map((p, k) => (
-            <div key={k} className="space-y-1.5" {...photoReorder.dropProps(String(k))}>
+            <div key={k} className={`space-y-1.5 ${photoReorder.classeDepot(String(k))}`} {...photoReorder.dropProps(String(k))}>
               <div
                 className={`relative aspect-square border border-dashed overflow-hidden cursor-grab active:cursor-grabbing ${
                   photoReorder.overKey === String(k) ? 'border-primary ring-2 ring-primary' : 'border-outline-variant'
@@ -795,6 +817,7 @@ export function StepEditorCard({
         </summary>
         <div className="pb-6">
           <textarea
+            data-cible="conseil"
             ref={autoGrow}
             value={step.tips ?? ''}
             onChange={(e) => {
@@ -828,7 +851,7 @@ export function StepEditorCard({
                 <div className="absolute inset-0 bg-black/30" onClick={() => setPopup(null)} />
                 <div className="relative w-full max-w-sm bg-surface-bright border border-outline-variant rounded-xl shadow-xl p-6">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-headline-md text-lg font-semibold text-primary">Allergènes</h3>
+                    <h3 className="font-headline-md text-primary text-titre-sous">Allergènes</h3>
                     <button type="button" onClick={() => setPopup(null)} className="text-on-surface-variant hover:text-primary">
                       <span className="material-symbols-outlined">close</span>
                     </button>

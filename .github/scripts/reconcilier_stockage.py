@@ -39,6 +39,10 @@ CIBLES_PAR_CONTENEUR = {
             # script s'arrête AVANT toute suppression — jamais l'inverse, qui
             # ferait passer toutes les photos `realisations/` pour orphelines.
             ("batch_photos", ["url", "thumb_url"]),
+            # Portfolio du profil public (JEP-420) : mêmes objets `realisations/`,
+            # même règle — table obligatoire, sinon le script s'arrête avant toute
+            # suppression (sans cela, le portfolio entier serait pris pour orphelin).
+            ("portfolio_photos", ["url", "thumb_url"]),
             ("profiles", ["avatar_url", "banner_url"]),
             ("tags", ["category_picto"]),
             ("allergens", ["picto"]),

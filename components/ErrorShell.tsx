@@ -52,7 +52,7 @@ export function ErrorShell({
           <p className="font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline">
             {eyebrow}
           </p>
-          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">{title}</h1>
+          <h1 className="font-headline-lg text-primary text-titre-page">{title}</h1>
           <div className="flex flex-col gap-3 font-body-md text-body-md text-on-surface-variant leading-relaxed">
             {children}
           </div>

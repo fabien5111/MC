@@ -1,7 +1,7 @@
 // Bloc visiteur de l'accueil, à la même place que le carrousel de sessions
 // d'un membre — les deux occupent le même emplacement, jamais ensemble
 // (cf. README Écran 1). Dit ce qu'est le produit en trois points, avant que
-// la recette de la semaine et la recherche ne le montrent en pratique.
+// la recette à la une et la recherche ne le montrent en pratique.
 export function GuestIntro() {
   return (
     <section className="pt-6 mb-20">
@@ -9,7 +9,7 @@ export function GuestIntro() {
         <p className="font-label-md text-[10px] font-semibold uppercase tracking-[0.18em] text-outline mb-4">
           Je pâtisse !
         </p>
-        <h2 className="font-headline-lg text-[30px] rail:text-[38px] font-bold leading-tight text-primary mb-5">
+        <h2 className="font-headline-lg text-primary mb-5 text-titre-section">
           Vos recettes s&apos;adaptent enfin à votre cuisine
         </h2>
         <p className="text-[16px] leading-relaxed text-on-surface-variant">

@@ -4,7 +4,7 @@ import {
   ajouterTexte,
   champsVides,
   cibleValide,
-  coutCompletion,
+  complementPossible,
   lireCible,
   normaliserPropositions,
   normaliserRecette,
@@ -14,7 +14,7 @@ import {
   ETAPES_MAX_COMPLETION,
   type RecetteRedaction,
 } from '@/lib/redaction-ia';
-import { lignesCoutIA, DROIT_ACTION } from '@/lib/credits-ia';
+import { lignesCoutIA, DROIT_ACTION, coutChamp, coutCompletion } from '@/lib/credits-ia';
 import { buildRedaction, estChampConservation } from '@/lib/ai/redaction';
 
 const etape = (p: Partial<RecetteRedaction['etapes'][number]> = {}) => ({
@@ -38,14 +38,21 @@ const recette = (p: Partial<RecetteRedaction> = {}): RecetteRedaction => ({
   ...p,
 });
 
-describe('coutCompletion', () => {
-  it('1 crédit par tranche de 3 champs, 2 au minimum', () => {
-    expect(coutCompletion(0)).toBe(2);
-    expect(coutCompletion(1)).toBe(2);
-    expect(coutCompletion(3)).toBe(2);
-    expect(coutCompletion(6)).toBe(2);
-    expect(coutCompletion(7)).toBe(3);
-    expect(coutCompletion(15)).toBe(5);
+describe('coutChamp / coutCompletion', () => {
+  it('1 crédit pour un champ du modèle rapide, 2 pour un champ du modèle fort', () => {
+    for (const c of ['description', 'conseils', 'conseil_etape']) expect(coutChamp(c)).toBe(1);
+    for (const c of ['degustation', 'avance_etape', 'complement']) expect(coutChamp(c)).toBe(2);
+  });
+  it('« Compléter » additionne le coût de chaque champ', () => {
+    expect(coutCompletion([])).toBe(0);
+    expect(coutCompletion(['description'])).toBe(1);
+    expect(coutCompletion(['description', 'conseils', 'degustation'])).toBe(4);
+    expect(coutCompletion(['conseil_etape', 'avance_etape', 'conseil_etape', 'avance_etape'])).toBe(6);
+  });
+  it('le prix suit le modèle : un champ à 2 crédits passe par le modèle fort', () => {
+    for (const champ of ['description', 'conseils', 'degustation', 'complement', 'conseil_etape', 'avance_etape'] as const) {
+      expect(estChampConservation({ champ })).toBe(coutChamp(champ) === 2);
+    }
   });
   it('les deux actions ouvrent sur le droit redaction_ia', () => {
     expect(DROIT_ACTION.redaction_champ).toBe('redaction_ia');
@@ -153,6 +160,8 @@ describe('mise en texte', () => {
   it('ingrédients, temps et recette', () => {
     expect(ligneIngredient({ name: 'Farine', qty: '200', unit: 'g', comment: 'tamisée' })).toBe('200 g Farine — tamisée');
     expect(ligneIngredient({ name: '  ' })).toBe('');
+    // Quantité numérique (import IA) : ne doit pas planter.
+    expect(ligneIngredient({ name: 'Farine', qty: 200 as unknown as string, unit: 'g' })).toBe('200 g Farine');
     expect(texteTemps({ prep: 20, cook: 90, temp: 180, wait: null })).toBe('Préparation 20 min · Cuisson 1h30 à 180 °C');
     const t = texteRecette(recette());
     expect(t).toContain('ÉTAPE 1 — Crème pâtissière');
@@ -191,5 +200,51 @@ describe('mise en texte', () => {
     expect(estChampConservation({ champ: 'avance_etape', etape: 0 })).toBe(true);
     expect(estChampConservation({ champ: 'conseil_etape', etape: 0 })).toBe(false);
     expect(estChampConservation({ champ: 'conseils' })).toBe(false);
+  });
+});
+
+// JEP-438 — complément d'informations sur les quantités
+describe('complément sur les quantités (JEP-438)', () => {
+  const poids = (qte: string, unite: string, p: Partial<RecetteRedaction> = {}) =>
+    recette({ rendementQte: qte, rendementUnite: unite, ...p });
+
+  it('possible seulement pour un rendement en poids ou en volume', () => {
+    expect(complementPossible(poids('500', 'g'))).toBe(true);
+    expect(complementPossible(poids('1,2', 'kg'))).toBe(true);
+    expect(complementPossible(poids('1', 'l'))).toBe(true);
+    // pièces, unités, personnes : exclus ; moule / dimensions : rendement vide
+    expect(complementPossible(poids('30', 'unite'))).toBe(false);
+    expect(complementPossible(poids('6', 'pers'))).toBe(false);
+    expect(complementPossible(recette())).toBe(false);
+    expect(complementPossible(poids('', 'g'))).toBe(false);
+    expect(complementPossible(poids('0', 'g'))).toBe(false);
+  });
+  it('cibleValide refuse le champ pour une recette hors poids / volume', () => {
+    expect(cibleValide(poids('500', 'g'), { champ: 'complement' })).toBe(true);
+    expect(cibleValide(poids('30', 'unite'), { champ: 'complement' })).toBe(false);
+    expect(cibleValide(poids('500', 'g'), { champ: 'complement', etape: 0 })).toBe(false);
+  });
+  it('champsVides ne propose le complément que si possible et vide', () => {
+    const cles = (r: RecetteRedaction) => champsVides(r).cibles.map((c) => c.champ);
+    expect(cles(poids('500', 'g'))).toContain('complement');
+    expect(cles(poids('500', 'g', { complement: 'déjà écrit' }))).not.toContain('complement');
+    expect(cles(poids('3', 'unite'))).not.toContain('complement');
+  });
+  it('normaliserRecette borne les nouveaux champs', () => {
+    const r = normaliserRecette({ titre: 'Ganache', complement: 'x'.repeat(3000), rendementQte: '500', rendementUnite: 'g' });
+    expect(r?.complement).toHaveLength(2000);
+    expect(r?.rendementUnite).toBe('g');
+  });
+  it('« rien à ajouter » est une réponse, pas un échec', () => {
+    const cibles = [{ champ: 'complement' as const }];
+    expect(normaliserPropositions({ propositions: [{ champ: 'complement', texte: '', possible: false }] }, cibles)).toEqual([
+      { champ: 'complement', possible: false, texte: '' },
+    ]);
+    expect(normaliserPropositions({ propositions: [{ champ: 'complement', texte: '' }] }, cibles)).toEqual([]);
+    expect(normaliserPropositions({ propositions: [{ champ: 'complement', texte: ' ≈ 450 g utilisables ' }] }, cibles)[0].texte).toBe('≈ 450 g utilisables');
+  });
+  it('passe par le modèle fort et l’invite cite le champ', () => {
+    expect(estChampConservation({ champ: 'complement' })).toBe(true);
+    expect(buildRedaction(poids('500', 'g'), [{ champ: 'complement' }])).toContain('"champ": "complement"');
   });
 });

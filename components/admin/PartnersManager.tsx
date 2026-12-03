@@ -97,7 +97,7 @@ export function PartnersManager({ items }: { items: AdRow[] }) {
       <div className="bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
         <div className="p-6 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-headline-md text-lg font-semibold">Campagnes publicitaires</h3>
+            <h3 className="font-headline-md text-titre-sous">Campagnes publicitaires</h3>
             <p className="text-xs text-on-surface-variant mt-0.5">
               Une campagne s&apos;affiche sur son emplacement entre ses dates de diffusion. Plusieurs
               campagnes peuvent se chevaucher : la priorité la plus haute passe en premier.
@@ -396,7 +396,7 @@ function AdForm({
       className="scroll-mt-24 bg-surface-container-lowest border border-outline-variant rounded overflow-hidden"
     >
       <div className="flex items-center justify-between gap-4 px-6 py-5 border-b border-outline-variant">
-        <h3 className="font-headline-md text-lg font-semibold">
+        <h3 className="font-headline-md text-titre-sous">
           {entry ? `Modifier la publicité « ${entry.name} »` : 'Nouvelle publicité'}
         </h3>
         <button onClick={onClose} className="text-on-surface-variant hover:text-primary" title="Fermer">

@@ -5,7 +5,7 @@
 // étape sans revenir à la grille. Le wrapper de chaque vignette reste un
 // `<div>` (pas un `<button>`) : la mise en page d'impression
 // (`.print-step-photos > div`, app/globals.css) cible ce tag directement.
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AiPhotoBadge } from '@/components/AiPhotoBadge';
 
 // `thumb_url` (vignette de la grille) et `legende` (sous la photo du
@@ -29,13 +29,27 @@ export function StepPhotoGallery({
   // Classes de colonnes de la grille, à la place des deux réglages par défaut
   // (galeries « Mes réalisations » : 3 à 6 colonnes).
   grille,
+  // Cellule posée après la dernière vignette (tuile « ajouter une photo »).
+  fin,
+  // Attributs ajoutés à chaque vignette (glisser-déposer pour réordonner) et
+  // contenu posé dessus (flèches du doigt) — galerie du profil.
+  propsVignette,
+  surVignette,
+  // Classes ajoutées à la cellule de la grille (mosaïque : première photo en grand).
+  classeCellule,
 }: {
   photos: StepPhoto[];
   compact?: boolean;
   sousVignette?: (index: number) => ReactNode;
   grille?: string;
+  fin?: ReactNode;
+  propsVignette?: (index: number) => React.HTMLAttributes<HTMLDivElement>;
+  surVignette?: (index: number) => ReactNode;
+  classeCellule?: (index: number) => string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Glissement du doigt sur la photo : précédente / suivante (téléphone).
+  const debutGlisse = useRef<number | null>(null);
 
   const close = useCallback(() => setOpenIndex(null), []);
   const prev = useCallback(
@@ -64,9 +78,11 @@ export function StepPhotoGallery({
     <>
       <div className={`print-step-photos grid ${grille ?? `grid-cols-2 ${compact ? '' : 'md:grid-cols-4'}`} gap-4`}>
         {photos.map((p, k) => {
+          const extra = propsVignette?.(k);
           const vignette = (
             <div
               key={k}
+              {...extra}
               role="button"
               tabIndex={0}
               onClick={() => setOpenIndex(k)}
@@ -76,23 +92,25 @@ export function StepPhotoGallery({
                   setOpenIndex(k);
                 }
               }}
-              className="relative aspect-square bg-surface-container-high border border-outline-variant overflow-hidden cursor-zoom-in"
+              className={`relative aspect-square bg-surface-container-high border border-outline-variant overflow-hidden cursor-zoom-in ${extra?.className ?? ''}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- data-URL / cross-origin */}
               <img src={p.thumb_url || p.url} alt={p.legende ?? ''} className="w-full h-full object-cover" />
-              {p.ai_retouched && <AiPhotoBadge />}
+              {p.ai_retouched && <AiPhotoBadge compact />}
+              {surVignette?.(k)}
             </div>
           );
           // Enveloppe seulement s'il y a un contenu sous la vignette : la règle
           // d'impression vise la vignette, enfant direct de la grille.
           if (!sousVignette) return vignette;
           return (
-            <div key={k} className="flex flex-col gap-1.5 min-w-0">
+            <div key={k} className={`flex flex-col gap-1.5 min-w-0 ${classeCellule?.(k) ?? ''}`}>
               {vignette}
               {sousVignette(k)}
             </div>
           );
         })}
+        {fin}
       </div>
 
       {openIndex !== null && (
@@ -101,6 +119,16 @@ export function StepPhotoGallery({
           role="dialog"
           aria-modal="true"
           onClick={close}
+          onTouchStart={(e) => {
+            debutGlisse.current = e.touches.length === 1 ? e.touches[0].clientX : null;
+          }}
+          onTouchEnd={(e) => {
+            const debut = debutGlisse.current;
+            debutGlisse.current = null;
+            if (debut == null || photos.length < 2) return;
+            const dx = e.changedTouches[0].clientX - debut;
+            if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+          }}
         >
           <button type="button" onClick={close} title="Fermer" className={`absolute top-4 right-4 z-10 ${overlayIconBtn}`}>
             <span className="material-symbols-outlined">close</span>

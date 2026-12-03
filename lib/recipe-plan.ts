@@ -69,6 +69,10 @@ export type PlanningDayItem = {
   stepId: number;
   planId: number;
   recipeTitle: string;
+  // Titre de la recette SANS le préfixe « [Projet] » et marque « projet en
+  // cours » à part : la vue par jour affiche le projet par un picto.
+  recipeTitleBrut: string;
+  projet: boolean;
   recipeId: string | null;
   // Numéro d'étape au sein de sa propre recette (pas un numéro transverse au
   // jour) : c'est le même numéro que sur la fiche fournée.
@@ -109,7 +113,9 @@ export function groupPlanningStepsByDate(plans: BatchListRow[]): PlanningDayGrou
   const withDate: (PlanningDayItem & { date: string })[] = [];
   plans.forEach((p) => {
     if (!p.planned_date) return;
-    const recipeTitle = titreAvecProjet(p.recipe_title || p.recipes?.title || '', p.recipes);
+    const recipeTitleBrut = p.recipe_title || p.recipes?.title || '';
+    const recipeTitle = titreAvecProjet(recipeTitleBrut, p.recipes);
+    const projet = recipeTitle !== recipeTitleBrut;
     [...p.batch_steps]
       .sort((a, b) => a.order_index - b.order_index)
       .forEach((s, i) => {
@@ -119,6 +125,8 @@ export function groupPlanningStepsByDate(plans: BatchListRow[]): PlanningDayGrou
           stepId: s.id,
           planId: p.id,
           recipeTitle,
+          recipeTitleBrut,
+          projet,
           recipeId: p.recipes?.id ?? p.recipe_id,
           number: i + 1,
           title: s.title,
@@ -611,6 +619,22 @@ export function computeInsertOrderIndexes(planOrders: number[], anchors: (number
 // par étape.
 export function suggestedExpansionDay(consumingDayOffset: number, subStepDayOffset: number): number {
   return Math.max(0, consumingDayOffset) + Math.max(0, subStepDayOffset);
+}
+
+// Jours proposés dans les fenêtres de remplacement (ingrédient ou étape par une
+// recette) : du jour de la dégustation (0) au plus tôt des jours déjà utilisés
+// par la fournée ET des jours proposés pour les étapes insérées, plus deux
+// d'anticipation. Sans les jours proposés, une étape qui doit commencer plus tôt
+// que toute la fournée (blancs à clarifier 4 jours avant les coques) n'avait pas
+// son jour dans la liste : le sélecteur affichait alors la première option, le
+// jour de la dégustation, et l'étape s'insérait après les autres.
+export function joursProposes(
+  etapes: { day_offset?: number | null; base_day_offset?: number | null }[],
+  suggeres: number[] = [],
+): number[] {
+  const used = etapes.flatMap((s) => [Math.max(0, s.day_offset || 0), Math.max(0, s.base_day_offset ?? 0)]);
+  const max = Math.max(0, ...used, ...suggeres.map((d) => Math.max(0, d || 0))) + 2;
+  return Array.from({ length: max + 1 }, (_, i) => i);
 }
 
 // ── Étape remplacée par une recette ────────────────────────────────────

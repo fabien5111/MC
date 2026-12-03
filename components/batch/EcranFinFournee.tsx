@@ -8,10 +8,11 @@
 // Fournée d'une recette : bilan, case « Fournée validée » (qui déplie le tri des
 // retours à garder), puis l'avis, proposé après la clôture (carte `#sec-avis`).
 // Essai d'un projet en cours : bilan, verdict de l'essai, retour au projet.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { EcartProduitChamp } from '@/components/batch/EcartProduitChamp';
 import { ChoixRemarque, PorteeEdition } from '@/components/batch/DerniereFois';
+import { PhotosFourneeBloc } from '@/components/batch/PhotosFournee';
 import { TriRetours } from '@/components/batch/ValidationFournee';
 import { BILAN_MAX, cleRemarque, type Remarque } from '@/lib/batch-lecons';
 import { phraseAutresValidees } from '@/lib/batch-lecons-client';
@@ -44,6 +45,7 @@ const VERDICTS: { value: VerdictEssai; label: string }[] = [
 export function EcranFinFournee({
   batchId,
   titre,
+  aide,
   bilanInitial,
   deja,
   essaiProjet,
@@ -59,6 +61,8 @@ export function EcranFinFournee({
 }: {
   batchId: number;
   titre: string;
+  // Picto d'aide (bloc `fournee.cloture`) à côté du titre.
+  aide?: ReactNode;
   bilanInitial: string | null;
   // Fournée déjà marquée « validée » (reprise puis reclôturée) : case cochée d'office.
   deja: boolean;
@@ -120,11 +124,14 @@ export function EcranFinFournee({
   const btn = 'px-4 py-2.5 rounded-pill font-label-md text-label-md disabled:opacity-50';
   return createPortal(
     <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/50 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Fin de la fournée">
-      <div className="flex max-h-[100dvh] w-full max-w-2xl flex-col bg-white shadow-xl sm:max-h-[92vh] sm:rounded-2xl">
+      <div className="flex max-h-[100dvh] w-full max-w-4xl flex-col bg-white shadow-xl sm:max-h-[92vh] sm:rounded-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-outline-variant px-5 py-4">
           <div className="min-w-0">
             <p className="font-label-md text-[11px] uppercase tracking-widest text-on-surface-variant">{essaiProjet ? 'Fin de l’essai' : 'Fin de la fournée'}</p>
-            <h2 className="truncate font-headline-sm text-primary">{titre}</h2>
+            <div className="flex items-center gap-2">
+              <h2 className="truncate font-headline-sm text-primary">{titre}</h2>
+              {aide}
+            </div>
           </div>
           <button type="button" onClick={onFermer} disabled={envoi} aria-label="Fermer sans terminer" className="rounded p-1 text-on-surface-variant hover:bg-surface-container">
             <span className="material-symbols-outlined">close</span>
@@ -157,6 +164,8 @@ export function EcranFinFournee({
           </section>
 
           <RecapNotes etapes={etapes} propres={propres} onEtape={onEtape} onSousEtape={onSousEtape} />
+
+          <PhotosFourneeBloc etapes={etapes.map((e) => ({ id: e.id, titre: e.titre }))} />
 
           {essaiProjet ? (
             <section className="flex flex-col gap-2">

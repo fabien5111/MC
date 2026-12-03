@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import {
   BATCH_PHOTOS_MAX,
+  FOURNEE_PHOTOS_MAX,
   LEGENDE_MAX,
   estTableAbsente,
   grouperParFournee,
   ordresApresEchange,
+  ordresApresInsertion,
   normaliserLegende,
   photosDeEtape,
+  messagePlein,
+  photosEtapesPermises,
   placesRestantes,
   prochainOrdre,
   trierPhotos,
@@ -33,9 +37,26 @@ describe('photos de réalisation — règles', () => {
   it('dépose sur le conteneur public, réservé aux membres connectés', () => {
     expect(USAGES.realisation).toEqual({ conteneur: 'photos', prefixe: 'realisations', acces: 'membre' });
   });
-  it('compte les places restantes, jamais en négatif', () => {
-    expect(placesRestantes([])).toBe(BATCH_PHOTOS_MAX);
-    expect(placesRestantes(Array(BATCH_PHOTOS_MAX + 2).fill(0))).toBe(0);
+  it('compte les places restantes par emplacement, jamais en négatif', () => {
+    expect(placesRestantes([], null)).toBe(FOURNEE_PHOTOS_MAX);
+    expect(placesRestantes([], 3)).toBe(BATCH_PHOTOS_MAX);
+    const fin = Array.from({ length: FOURNEE_PHOTOS_MAX + 2 }, () => ({ batch_step_id: null }));
+    expect(placesRestantes(fin, null)).toBe(0);
+    // Les photos de fin de fournée ne prennent pas la place d'une étape, et inversement.
+    expect(placesRestantes(fin, 3)).toBe(BATCH_PHOTOS_MAX);
+    const etape = [{ batch_step_id: 3 }, { batch_step_id: 3 }, { batch_step_id: 4 }];
+    expect(placesRestantes(etape, 3)).toBe(BATCH_PHOTOS_MAX - 2);
+    expect(placesRestantes(etape, null)).toBe(FOURNEE_PHOTOS_MAX);
+  });
+  it('réserve les photos d’étape à l’auteur de la recette', () => {
+    expect(photosEtapesPermises('u1', 'u1')).toBe(true);
+    expect(photosEtapesPermises('u2', 'u1')).toBe(false);
+    expect(photosEtapesPermises(null, 'u1')).toBe(false);
+    expect(photosEtapesPermises(undefined, undefined)).toBe(false);
+  });
+  it('nomme l’emplacement plein', () => {
+    expect(messagePlein(null)).toMatch(/pour la fournée/);
+    expect(messagePlein(5)).toMatch(/par étape/);
   });
   it('place une nouvelle photo après la dernière', () => {
     expect(prochainOrdre([])).toBe(0);
@@ -104,5 +125,33 @@ describe('ordresApresEchange', () => {
   it('ne fait rien pour deux étapes différentes ou une photo inconnue', () => {
     expect(ordresApresEchange([ph(1, 7, 0), ph(2, 8, 1)], 1, 2)).toEqual([]);
     expect(ordresApresEchange([ph(1, 7, 0)], 1, 9)).toEqual([]);
+  });
+});
+
+describe('ordresApresInsertion (JEP-434)', () => {
+  const ph = (id: number, step: number | null, ordre: number) => photo(id, { batch_step_id: step, order_index: ordre });
+  const l = [ph(1, 7, 0), ph(2, 7, 1), ph(3, 7, 2)];
+  it('insère avant la cible en décalant les autres', () => {
+    // 3 devant 1 : 3, 1, 2
+    expect(ordresApresInsertion(l, 3, 1, 'avant')).toEqual([
+      { id: 3, ordre: 0 },
+      { id: 1, ordre: 1 },
+      { id: 2, ordre: 2 },
+    ]);
+  });
+  it('insère après la cible', () => {
+    // 1 après 2 : 2, 1, 3
+    expect(ordresApresInsertion(l, 1, 2, 'apres')).toEqual([
+      { id: 2, ordre: 0 },
+      { id: 1, ordre: 1 },
+    ]);
+  });
+  it('ne change rien quand la photo est déjà à cette place', () => {
+    expect(ordresApresInsertion(l, 2, 1, 'apres')).toEqual([]);
+    expect(ordresApresInsertion(l, 1, 2, 'avant')).toEqual([]);
+  });
+  it('ignore une autre étape ou la photo elle-même', () => {
+    expect(ordresApresInsertion([ph(1, 7, 0), ph(2, 8, 1)], 1, 2, 'avant')).toEqual([]);
+    expect(ordresApresInsertion(l, 1, 1, 'avant')).toEqual([]);
   });
 });
