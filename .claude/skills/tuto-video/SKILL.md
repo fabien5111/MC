@@ -6,14 +6,29 @@ description: Produire un tutoriel vidéo du site « Je pâtisse ! » — texte d
 # Produire un tutoriel vidéo du site
 
 Pipeline éprouvé sur les parties 4 et 5 de « Création / modification d'une recette » (novembre 2026).
-L'utilisateur **ne filme pas** : il fournit la voix (ElevenLabs), des visuels et un jingle ; Claude écrit
-le texte, filme les gestes sur dev, monte et livre. Lire `references/pieges.md` avant de filmer : chaque
-ligne vient d'une erreur réellement commise.
+L'utilisateur **ne filme pas** : il fournit la voix (ElevenLabs) ; Claude écrit le texte, filme les gestes sur dev, monte et livre.
+Lire `references/pieges.md` avant de filmer : chaque ligne vient d'une erreur réellement commise.
+
+**Source de vérité : cette skill du dépôt (`.claude/skills/tuto-video/`).** Une copie plus ancienne, sans scripts ni ressources, peut aussi être chargée
+depuis le compte (skill « synchronisée ») : elle est périmée (elle dit 1920×1080, ignore la vue de tournage 1280×720, le zoom, la page de garde et le jingle).
+Si seul `SKILL.md` est disponible et que `scripts/` manque, **ne pas improviser** : chercher la skill du dépôt (`git fetch`, branche qui la porte) ou le dire à l'utilisateur.
+
+## Ressources déjà dans la skill (ne pas les redemander à l'utilisateur)
+
+| Fichier | Rôle | Où l'utiliser |
+|---|---|---|
+| `assets/fond-garde.webp` | **Visuel de la page de garde** (fond, logo, 4 icônes, « jepatisse.com ») | `cartes.json` : `"fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp"` (chemin depuis `tutos-video/<dossier>/`) |
+| `assets/jingle.mp4` | **Jingle de fin** (≈ 5 s, 1920×1080, ajouté tel quel) | `spec.json` : `"jingle": "../../.claude/skills/tuto-video/assets/jingle.mp4"` |
+| `references/regles-voix-elevenlabs.md` | Règles du texte de voix (ElevenLabs) | Étape 1 |
+| `references/pieges.md`, `references/exemple-spec.json` | Pièges rencontrés, exemple de `spec.json` | Avant de filmer / pour écrire `spec.json` |
+
+(Les tutoriels déjà faits utilisent `tutos-video/assets/`, qui contient les mêmes deux fichiers.) Les écrans de chapitre sont générés par `cartes.js` sur ce même visuel.
+**Ne redemander le visuel ou le jingle à l'utilisateur que s'il annonce vouloir les changer.**
 
 ## Constantes
 
 - **Voix : Victoria (ElevenLabs), vitesse 1,15** ≈ 170 mots/minute. Durée estimée = mots / 170 min + pauses.
-- **Durée visée par partie : 60 à 90 s** (gabarit `TEMPLATE_tuto.md` : 90 s, dérogation 120 s possible).
+- **Durée visée par partie : 60 à 90 s** (90 s visées, dérogation à 120 s possible ; le gabarit `TEMPLATE_tuto.md` cité autrefois n'existe pas : prendre pour modèle un script de `docs/tutos/` ou `docs/tutos/import/`).
 - **Compte de démonstration** : variables d'environnement `DEMO_EMAIL` / `DEMO_PASSWORD` (compte « Julie pâtisse »,
   formule Plus). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
 - **Environnement** : `https://dev.jepatisse.com` (jamais `www`). Playwright + Chromium et `ffmpeg` sont déjà installés.
@@ -26,7 +41,7 @@ ligne vient d'une erreur réellement commise.
 1. **Série « Création / modification d'une recette », en parties numérotées** (« Partie N sur 8 »). Un tutoriel ne
    mélange pas deux sujets : le calendrier d'une étape (jour J, préparation à l'avance) et l'ajustement des
    quantités sont deux parties distinctes. On est dans la **saisie** d'une recette ; la planification n'en est que le résultat.
-2. **Page de garde** : le visuel fourni par l'utilisateur, grand titre « Création / modification d'une recette »,
+2. **Page de garde** : le visuel `assets/fond-garde.webp` (déjà dans la skill), grand titre « Création / modification d'une recette »,
    « Partie N sur 8 », titre de la partie et liste « Dans cette partie ». La voix dit l'ouverture pendant la garde.
 3. **Un écran titre par chapitre** (numéro + titre), la voix annonce le chapitre pendant l'écran. Les visuels des écrans
    de chapitre sont ceux de l'utilisateur quand il les fournit ; sinon ils sont provisoires (à dire).
@@ -34,7 +49,7 @@ ligne vient d'une erreur réellement commise.
 5. **Du temps sur les résultats** : +2 s de plan fixe sur ce que la fonction produit (carte, fiche, fournée).
 6. **Voix « formatrice »** : elle explique à voix posée (pourquoi, puis comment), au vouvoiement, sans commenter l'évident.
 7. **Jamais de « Bonjour »** en ouverture, **jamais de renvoi vers « la prochaine partie »** (les parties ne se regardent pas dans l'ordre).
-8. **Jingle de fin** fourni par l'utilisateur, ajouté tel quel après la conclusion.
+8. **Jingle de fin** `assets/jingle.mp4` (déjà dans la skill), ajouté tel quel après la conclusion.
 9. Ne pas répéter ce que dit déjà le bloc d'aide « ? » de l'écran : la vidéo le **montre**. Les textes des blocs sont dans
    Admin → Blocs d'aide (en base, illisibles par Claude : demander une capture ou un collage) ; clés dans `lib/help-blocks.ts`.
 10. Ne montrer que des fonctions **actives** (OneDrive, OneNote, Notion ne le sont pas) et signaler celles réservées aux formules Plus/Pro.
@@ -51,7 +66,7 @@ Un fichier = les phrases de la partie, **une par ligne, sans numéro ni identifi
 - Donner à l'utilisateur la **liste ordonnée** des phrases (chaque phrase = un segment, il générera un seul mp3).
 - Se baser sur ce que l'écran **affiche réellement** (libellés exacts, valeurs). Vérifier par une capture avant d'écrire.
   Les écrans changent : l'écran de lancement d'une fournée et l'éditeur ont été modifiés en cours de projet.
-- Garder le script (voix + plans) dans `docs/tutos/NN-nom.md` selon `TEMPLATE_tuto.md` ; règles dans `docs/tutos/regles-voix-elevenlabs.md`.
+- Garder le script (voix + plans) dans `docs/tutos/NN-nom.md` (modèle : un script existant, par ex. `docs/tutos/import/partie-03-relecture-essentiel.md`) ; règles de voix dans `references/regles-voix-elevenlabs.md`.
 
 ## Étape 2 — Recevoir et couper l'audio
 
