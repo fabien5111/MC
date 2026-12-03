@@ -43,7 +43,7 @@ def main():
         else:
             n = probe(m['fichier'])
             if n + 0.05 < plan[m['nom']]['longueur']: print(f"ATTENTION : {m['nom']} filmé {n:.2f} s < planifié {plan[m['nom']]['longueur']:.2f} s")
-            vf = f'scale={W}:{H},format=yuv420p,fade=t=in:st=0:d=0.25:color=0xfff8f7,fade=t=out:st={n-0.25:.3f}:d=0.25:color=0xfff8f7'
+            vf = f'scale={W}:{H},setsar=1,format=yuv420p,fade=t=in:st=0:d=0.25:color=0xfff8f7,fade=t=out:st={n-0.25:.3f}:d=0.25:color=0xfff8f7'
             subprocess.check_call(['ffmpeg', '-y', '-loglevel', 'error', '-i', m['fichier'], '-vf', vf, '-r', '25', '-c:v', 'libx264', '-crf', '20', '-an', out])
         n = probe(out)
         for nom, off in plan[m['nom']]['decalages'].items(): audio.append((nom, t + off))

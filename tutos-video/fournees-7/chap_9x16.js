@@ -57,13 +57,13 @@ async function reset() {
       await at(LEN('QF')); return { after: async p2 => { for (const n of ['Sucre glace', 'Sucre semoule']) { await ing(p2, n).click(); await repos(p2); } await geste(p2, 'Tamiser ensemble').click(); await repos(p2); } }; } });
   await run('QG', { url: URL, prep: async p => { await p.waitForTimeout(500); },
     act: async (p, { at }) => { const L = D('QG', 'q11');
-      await at(L + 1.0); await glideTo(p, titreCase(p), 600); await titreCase(p).click(); await repos(p);
+      await at(L + 1.0); await vers(p, titreCase(p), 260); await glideTo(p, titreCase(p), 600); await titreCase(p).click(); await repos(p);
       await at(L + 4.6); await glideTo(p, segment(p, 1), 600);
       await at(LEN('QG')); } });
   await run('QH', { url: URL, prep: async p => { await p.waitForTimeout(500); },
     act: async (p, { at }) => { const L = D('QH', 'q12');
       await at(L + 0.3); await glideTo(p, segment(p, 1), 500); await segment(p, 1).click(); await repos(p);
-      await at(L + 2.0); await glideTo(p, titreCase(p), 500); await titreCase(p).click(); await repos(p);
+      await at(L + 2.0); await vers(p, titreCase(p), 260); await glideTo(p, titreCase(p), 500); await titreCase(p).click(); await repos(p);
       await at(LEN('QH')); } });
   await run('QI', { url: URL, prep: async p => { await p.waitForTimeout(500); },
     act: async (p, { at }) => { const L = D('QI', 'q14');

@@ -54,6 +54,7 @@ async function clip(name, { url, prep, act, mobile }) {
     : { viewport: zoomee ? null : { width: 1920, height: 1080 }, locale: 'fr-FR', timezoneId: 'Europe/Zurich', storageState: process.env.TUTO_STATE || 'state.json', recordVideo: { dir, size: { width: 1920, height: 1080 } } });
   await ctx.addInitScript(CUR);
   const t0 = Date.now(); const p = await ctx.newPage();
+  if (paysage) { const cdp0 = await ctx.newCDPSession(p); await cdp0.send('Emulation.setEmulatedMedia', { features: [{ name: 'pointer', value: 'coarse' }, { name: 'any-pointer', value: 'coarse' }, { name: 'hover', value: 'none' }, { name: 'any-hover', value: 'none' }] }); }  // le site se comporte comme sur un écran tactile (boutons « Prendre une photo » / « Galerie »)
   await p.goto(url, { waitUntil: 'networkidle' });
   await p.getByRole('button', { name: 'Refuser' }).click({ timeout: 1500 }).catch(() => {});
   pos = variante === 'vertical' ? { x: 215, y: 382 } : paysage ? { x: 320, y: 180 } : mobile ? { x: 215, y: 466 } : { x: vue.cx, y: vue.cy }; await p.mouse.move(pos.x, pos.y);
