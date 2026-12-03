@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileNav } from '@/components/MobileNav';
+import { lireIdentiteProprietaire } from '@/lib/profil-identite-data';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
 import { EmailChangeCard } from '@/components/profile/EmailChangeCard';
 import { PasswordChangeCard } from '@/components/profile/PasswordChangeCard';
@@ -74,6 +75,7 @@ export default async function ReglagesPage({ searchParams }: SearchParams) {
   // Délai entre deux changements de pseudo (lib/pseudo.ts) : calculé ici, côté
   // serveur, pour que l'éditeur grise le message sans deviner une date.
   const echeancePseudo = prochainChangementPseudo(await dernierChangementPseudo(user.id));
+  const identite = await lireIdentiteProprietaire(user.id);
 
   const admin = await isAdmin(user.id);
   const manager = await isManager(user.id);
@@ -149,6 +151,7 @@ export default async function ReglagesPage({ searchParams }: SearchParams) {
           isAdmin={admin}
           followCounts={followCounts}
           prochainChangementPseudo={echeancePseudo?.toISOString() ?? null}
+          identite={identite}
         />
         <UsageCard
           usage={usage}

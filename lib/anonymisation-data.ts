@@ -90,6 +90,7 @@ const TABLES_A_VIDER: [table: string, colonne: string][] = [
   ['batch_photos', 'user_id'],
   // Portfolio du profil public (JEP-420).
   ['portfolio_photos', 'user_id'],
+  ['profile_naissance', 'user_id'],
   ['remarques_gardees', 'user_id'],
   // Vidéos vues des tutos (JEP-439, lot 2).
   ['tuto_vues', 'user_id'],

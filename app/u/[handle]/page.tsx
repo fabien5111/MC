@@ -1,3 +1,5 @@
+import { lireIdentitePublique } from '@/lib/profil-identite-data';
+import { ligneIdentite } from '@/lib/profil-identite';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -62,7 +64,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
   }
 
   const surRecettes = reglages.onglet === 'recettes';
-  const [user, stats, difficulties, recipes, galerie, favIds, followCounts, defaultPhoto] = await Promise.all([
+  const [user, stats, difficulties, recipes, galerie, favIds, followCounts, defaultPhoto, identite] = await Promise.all([
     getCurrentUser(),
     getPublicProfileStats(profile.id),
     surRecettes ? getPublicProfileDifficulties(profile.id) : Promise.resolve([]),
@@ -71,6 +73,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
     getFavoriteIds(),
     getFollowCounts(profile.id),
     getRecipeDefaultPhoto(),
+    lireIdentitePublique(profile.id),
   ]);
   // Après le `getCurrentUser()` ci-dessus : `isFollowing` a besoin de son
   // résultat, donc hors du même `Promise.all`.
@@ -91,6 +94,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
   const memberSince = profile.created_at
     ? new Date(profile.created_at).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
     : null;
+  const ligne = ligneIdentite({ ville: identite.ville, age: identite.age, depuis: memberSince });
   const links = activeLinks(profile as never);
   // L'onglet « Réalisations » n'existe que s'il y a quelque chose à voir, sauf
   // pour le propriétaire, qui y dépose ses photos.
@@ -140,7 +144,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
 
               <div className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:pt-[104px]">
                 <h1 className="font-headline-lg text-primary text-titre-page break-words">{name}</h1>
-                {memberSince && <p className="mt-1 text-[14px] text-on-surface-variant">Membre depuis {memberSince}</p>}
+                {ligne && <p className="mt-1 text-[14px] text-on-surface-variant">{ligne}</p>}
                 {/* Réseaux + partage sous le nom, à toute largeur. */}
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
                   {links.map((l) => (
@@ -212,9 +216,15 @@ export default async function PublicProfilePage({ params, searchParams }: Params
               )}
             </dl>
 
+            {identite.devise && (
+              <p className="mt-10 max-w-3xl border-l-2 border-primary/40 pl-4 font-headline-md text-[20px] italic leading-snug text-primary">
+                « {identite.devise} »
+              </p>
+            )}
+
             {profile.bio && (
               <p
-                className="mt-10 max-w-3xl text-justify text-[17px] leading-relaxed text-on-surface hyphens-auto"
+                className={`${identite.devise ? 'mt-6' : 'mt-10'} max-w-3xl text-justify text-[17px] leading-relaxed text-on-surface hyphens-auto`}
                 lang="fr"
               >
                 {profile.bio}

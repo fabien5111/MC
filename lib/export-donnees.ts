@@ -103,6 +103,11 @@ export const RUBRIQUES = [
       'légende, la fournée et l’étape auxquelles elles sont rattachées.',
   },
   {
+    cle: 'date_de_naissance',
+    titre: 'Date de naissance',
+    description: 'La date de naissance que vous avez éventuellement renseignée (jamais affichée : seul votre âge l’est).',
+  },
+  {
     cle: 'portfolio',
     titre: 'Portfolio du profil',
     description:

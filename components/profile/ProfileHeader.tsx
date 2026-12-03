@@ -4,6 +4,8 @@
 // (data-URL dans profiles), nom, bio repliable, éditeur de profil (bio + liens),
 // liens réseaux, bouton admin. Uploads/enregistrements via le client Supabase
 // navigateur ; router.refresh() propage l'avatar au Header serveur.
+import { AGE_AFFICHAGE_MIN, DEVISE_MAX, VILLE_MAX, erreurNaissance, nettoyerDevise, nettoyerVille } from '@/lib/profil-identite';
+import type { IdentiteProprietaire } from '@/lib/profil-identite-data';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -35,6 +37,7 @@ export function ProfileHeader({
   isAdmin,
   followCounts,
   prochainChangementPseudo,
+  identite,
 }: {
   userId: string;
   profile: Profile | null;
@@ -49,6 +52,8 @@ export function ProfileHeader({
   // si le membre peut changer dès maintenant — calculée par le serveur
   // (lib/pseudo.ts `prochainChangementPseudo`), jamais ici.
   prochainChangementPseudo: string | null;
+  // Devise, ville et date de naissance (facultatives), lues à part par le serveur.
+  identite: IdentiteProprietaire;
 }) {
   const router = useRouter();
   const dialog = useDialog();
@@ -245,6 +250,7 @@ export function ProfileHeader({
           initialUsername={username}
           prochainChangement={prochainChangementPseudo}
           initialLinks={links}
+          initialIdentite={identite}
           onClose={() => setEditorOpen(false)}
           onSaved={(newBio, newUsername, newLinks) => {
             setBio(newBio);
@@ -308,6 +314,7 @@ function ProfileEditor({
   initialUsername,
   prochainChangement,
   initialLinks,
+  initialIdentite,
   onClose,
   onSaved,
 }: {
@@ -317,6 +324,7 @@ function ProfileEditor({
   initialUsername: string;
   prochainChangement: string | null;
   initialLinks: LinkValues;
+  initialIdentite: IdentiteProprietaire;
   onClose: () => void;
   onSaved: (bio: string, username: string, links: LinkValues) => void;
 }) {
@@ -324,6 +332,9 @@ function ProfileEditor({
   const [bio, setBio] = useState(initialBio);
   const [pseudo, setPseudo] = useState(initialPseudo);
   const [links, setLinks] = useState<LinkValues>(initialLinks);
+  const [devise, setDevise] = useState(initialIdentite.devise);
+  const [ville, setVille] = useState(initialIdentite.ville);
+  const [naissance, setNaissance] = useState(initialIdentite.naissance);
   const [busy, setBusy] = useState(false);
   const IN = 'border border-outline-variant rounded px-3 py-2 font-body-md text-sm';
   const LBL = 'font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant';
@@ -398,6 +409,11 @@ function ProfileEditor({
       dialog.alert(pseudoCheckMessage || 'Ce pseudo est déjà pris.');
       return;
     }
+    const erreurDate = erreurNaissance(naissance);
+    if (erreurDate) {
+      dialog.alert(erreurDate);
+      return;
+    }
     setBusy(true);
 
     // Le pseudo d'abord : un refus (pris, non autorisé, délai) interrompt tout,
@@ -434,12 +450,31 @@ function ProfileEditor({
       tiktok_url: clean('tiktok_url'),
       pinterest_url: clean('pinterest_url'),
     };
+    // Devise et ville : colonnes posées par migration, donc écrites seulement si
+    // elles changent (avant la migration, le reste s'enregistre quand même).
+    const deviseNette = nettoyerDevise(devise);
+    const villeNette = nettoyerVille(ville);
+    const identite: Record<string, string | null> = {};
+    if (deviseNette !== nettoyerDevise(initialIdentite.devise)) identite.devise = deviseNette;
+    if (villeNette !== nettoyerVille(initialIdentite.ville)) identite.ville = villeNette;
     const supabase = createClient();
-    const { error } = await supabase.from('profiles').upsert(payload);
+    const { error } = await supabase.from('profiles').upsert({ ...payload, ...identite });
     if (error) {
       dialog.alert('Erreur lors de l’enregistrement : ' + error.message);
       setBusy(false);
       return;
+    }
+    // Date de naissance : table privée (lecture propriétaire seul), jamais `profiles`.
+    if (naissance !== initialIdentite.naissance) {
+      const prive = supabase as unknown as { from: (t: string) => any };
+      const { error: errNaissance } = naissance
+        ? await prive.from('profile_naissance').upsert({ user_id: userId, naissance })
+        : await prive.from('profile_naissance').delete().eq('user_id', userId);
+      if (errNaissance) {
+        dialog.alert('La date de naissance n’a pas pu être enregistrée : ' + errNaissance.message);
+        setBusy(false);
+        return;
+      }
     }
     onSaved(bio.trim(), nouvelleAdresse, links);
   }
@@ -497,6 +532,42 @@ function ProfileEditor({
                 changer de pseudo pendant {PSEUDO_DELAI_CHANGEMENT_JOURS} jours.
               </span>
             )}
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={LBL}>Devise (facultatif)</span>
+            <input
+              type="text"
+              className={IN}
+              placeholder="Le beurre, c'est la vie"
+              maxLength={DEVISE_MAX}
+              value={devise}
+              onChange={(e) => setDevise(e.target.value)}
+            />
+            <span className="font-body-md text-xs text-on-surface-variant">Affichée à côté de votre bio.</span>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={LBL}>Ville (facultatif)</span>
+            <input
+              type="text"
+              className={IN}
+              placeholder="Reims"
+              autoComplete="address-level2"
+              maxLength={VILLE_MAX}
+              value={ville}
+              onChange={(e) => setVille(e.target.value)}
+            />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className={LBL}>Date de naissance (facultatif)</span>
+            <input
+              type="date"
+              className={IN}
+              value={naissance}
+              onChange={(e) => setNaissance(e.target.value)}
+            />
+            <span className="font-body-md text-xs text-on-surface-variant">
+              Seul votre âge est affiché, à partir de {AGE_AFFICHAGE_MIN} ans, jamais la date. Elle reste privée.
+            </span>
           </label>
           <label className="flex flex-col gap-1">
             <span className={LBL}>Bio</span>

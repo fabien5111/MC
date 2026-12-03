@@ -250,6 +250,8 @@ export async function exporterDonneesMembre(
     const photosRealisation = await lire(db, 'batch_photos', { colonne: 'user_id', valeur: membreId });
     // Portfolio du profil public (JEP-420) : adresses seulement.
     const portfolio = await lire(db, 'portfolio_photos', { colonne: 'user_id', valeur: membreId });
+    // Date de naissance (facultative, privée) : donnée du membre, art. 15.
+    const naissance = await lire(db, 'profile_naissance', { colonne: 'user_id', valeur: membreId });
 
     // ── Avis, idées, favoris ─────────────────────────────────
     const [avis, idees, votes, favoris] = await Promise.all([
@@ -368,6 +370,7 @@ export async function exporterDonneesMembre(
       tutos_video_vus: nettoyer(tutosVus, 'tuto_vues'),
       photos_de_realisation: nettoyer(photosRealisation, 'batch_photos'),
       portfolio: nettoyer(portfolio, 'portfolio_photos'),
+      date_de_naissance: nettoyer(naissance, 'profile_naissance'),
       avis: nettoyer(avis, 'comments'),
       idees: {
         proposees: nettoyer(idees, 'ideas'),
