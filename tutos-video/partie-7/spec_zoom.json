@@ -1,0 +1,100 @@
+{
+ "sortie": "../videos/partie7-quantites-zoom.mp4",
+ "jingle": "../assets/jingle.mp4",
+ "lead": 0.3,
+ "pause": 0.5,
+ "queue": 0.9,
+ "audio": {
+  "dossiers": [
+   "seg"
+  ]
+ },
+ "morceaux": [
+  {
+   "nom": "garde7",
+   "type": "carte",
+   "image": "cards/garde7.png",
+   "sequence": [
+    "q01"
+   ]
+  },
+  {
+   "nom": "c1",
+   "type": "carte",
+   "image": "cards/chap1.png",
+   "sequence": [
+    "q02"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "CA",
+   "type": "clip",
+   "fichier": "clips_zoom/CA.mp4",
+   "sequence": [
+    "q03",
+    "q04",
+    "q05",
+    "q06",
+    "q07"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c2",
+   "type": "carte",
+   "image": "cards/chap2.png",
+   "sequence": [
+    "q08"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "CB1",
+   "type": "clip",
+   "fichier": "clips_zoom/CB1.mp4",
+   "sequence": [
+    "q09"
+   ],
+   "queue": 1.2
+  },
+  {
+   "nom": "CB2",
+   "type": "clip",
+   "fichier": "clips_zoom/CB2.mp4",
+   "sequence": [
+    "q10"
+   ],
+   "queue": 1.2
+  },
+  {
+   "nom": "CC1",
+   "type": "clip",
+   "fichier": "clips_zoom/CC1.mp4",
+   "sequence": [
+    "q11",
+    "q12"
+   ],
+   "queue": 2.0
+  },
+  {
+   "nom": "CC2",
+   "type": "clip",
+   "fichier": "clips_zoom/CC2.mp4",
+   "sequence": [
+    "q13",
+    "q14"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "CEnd",
+   "type": "clip",
+   "fichier": "clips_zoom/CEnd.mp4",
+   "sequence": [
+    "q15"
+   ],
+   "queue": 1.5
+  }
+ ]
+}

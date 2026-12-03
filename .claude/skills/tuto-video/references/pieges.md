@@ -10,6 +10,10 @@
   qu'un seul `button[title="Supprimer"]` — jamais le premier bouton Supprimer de la page.
 - Nettoyer à la fin, **avec l'accord de l'utilisateur** : copie de la recette et fournées créées (carte « En cuisine », corbeille).
 
+## Dates et langue
+- **Format des dates à l'écran** : un champ `<input type=date>` suit la langue d'interface de Chromium, pas celle du site. Par défaut (anglais) : MM/JJ/AAAA, soit « 12/05/2026 » pour le 5 décembre. `rec.js` et `connexion.js` imposent `--lang=fr-FR`, `locale: 'fr-FR'` et `timezoneId: 'Europe/Zurich'` ; un script qui ouvre son propre navigateur doit faire de même. `locale` seul ne suffit pas : l'argument `--lang` est nécessaire pour les champs natifs. Découvert le 02/12/2026 (série « Les fournées », parties 1 à 5 refilmées).
+- Contrôle : une image du plan avec le champ de date lisible, avant de monter.
+
 ## Sélecteurs
 - **Jamais `following::button[1]` depuis un titre** : sur une étape, le premier bouton suivant est « Insérer une étape avant
   celle-ci » ; il a créé des étapes vides. Utiliser les attributs `title` (`button[title="Replier / déplier l'étape"]`, `button[title="Supprimer"]`).

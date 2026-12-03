@@ -24,3 +24,10 @@ relecture-id.txt
 
 # Vidéos finales : produites par produire.sh / monter.py, livrées par téléchargement, jamais versionnées
 videos/
+
+# Versions avec zooms (voir .claude/skills/tuto-video, étape 6 bis) : régénérables
+partie-*/clips_zoom/
+import-*/clips_zoom/
+partie-*/montage-zoom.log
+import-*/montage-zoom.log
+partie-*/seg/*.wav

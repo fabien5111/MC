@@ -123,3 +123,20 @@ Les vidéos finales (`videos/`, 15 fichiers, ≈ 87 Mo) ne sont plus suivies par
 versionnées (voix en FLAC, plans filmés dans `clips/`, cartes) — `produire.sh N` pour la série « Création », la procédure « Remonter une partie sans refilmer » ci-dessus
 pour la série « Import ». Les plans filmés (`clips/*.mp4`, ≈ 100 Mo) restent versionnés : ce sont les sources qui évitent de refilmer.
 **L'historique de la branche contient encore les anciennes versions** des vidéos ; seule une réécriture d'historique les en retirerait.
+
+## Versions avec zooms (03/12/2026)
+
+Chaque tutoriel monté (séries « Création » : parties 1, 2, 3, 6, 7, 8 ; « Import » : parties 1 à 7) a une version `<nom>-zoom.mp4` à côté de l'original
+(`videos/`, non versionné), qui **n'est jamais modifié**. Même voix, mêmes plans, mêmes durées : seule l'image est recadrée quand l'action se concentre sur
+une partie de l'écran (jamais au-delà de ×1,6, un cadrage fixe par plan, glissement doux de 1,2 s entre deux cadrages).
+Méthode et règles : `.claude/skills/tuto-video/SKILL.md`, « Étape 6 bis ». Par dossier : `zoom.json` (corrections de cadrage), `spec_zoom.json` (montage) ;
+`clips_zoom/` et les `.wav` sont régénérables et ignorés.
+
+```bash
+python3 .claude/skills/tuto-video/scripts/zoom.py tutos-video/import-3          # écrit clips_zoom/ et spec_zoom.json
+cd tutos-video/import-3 && python3 ../../.claude/skills/tuto-video/scripts/monter.py spec_zoom.json   # → ../videos/<nom>-zoom.mp4
+```
+
+Corrigés à la main (`zoom.json`) : la détection centre le cadre sur la zone qui bouge et coupait le bord droit des éditeurs (colonne recentrée, x = 389) ;
+les plans qui changent de page (carnet, fiche, fournée) repassent plein écran au lieu d'hériter du cadrage précédent ; `import-2` n'a aucun zoom
+(plans sur toute la largeur) : sa version zoom est visuellement identique à l'original. Partie « 4 et 5 » héritée : non traitée (pas de `spec.json`).
