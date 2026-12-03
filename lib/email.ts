@@ -109,8 +109,16 @@ export async function signatureEmail(): Promise<SignatureEmail> {
       /* pas de réseaux */
     }
     try {
-      const { data: videos } = await admin.from('tutos' as never).select('id').eq('visible', true).limit(1);
-      signature.tutos = ((videos ?? []) as unknown[]).length > 0;
+      const { data: videos, error } = await admin.from('tutos' as never).select('id').eq('visible', true).limit(1);
+      if (error) {
+        // supabase-js ne lève pas : sans ce contrôle, une lecture refusée valait « aucun tuto » sans trace.
+        console.error('signatureEmail : lecture des tutos en échec —', error.message);
+        // Repli sur la lecture du site (rôle anon, publique), qui sert déjà l'onglet « Tutos vidéo ».
+        const { getTutosReference } = await import('@/lib/data/reference');
+        signature.tutos = (await getTutosReference()).some((t) => t.visible);
+      } else {
+        signature.tutos = ((videos ?? []) as unknown[]).length > 0;
+      }
     } catch {
       /* pas d'encart tutos */
     }
