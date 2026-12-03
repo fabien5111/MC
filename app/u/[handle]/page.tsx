@@ -216,19 +216,25 @@ export default async function PublicProfilePage({ params, searchParams }: Params
               )}
             </dl>
 
-            {identite.devise && (
-              <p className="mt-10 max-w-3xl border-l-2 border-primary/40 pl-4 font-headline-md text-[20px] italic leading-snug text-primary">
-                « {identite.devise} »
-              </p>
-            )}
-
-            {profile.bio && (
-              <p
-                className={`${identite.devise ? 'mt-6' : 'mt-10'} max-w-3xl text-justify text-[17px] leading-relaxed text-on-surface hyphens-auto`}
-                lang="fr"
+            {(identite.devise || profile.bio) && (
+              <div
+                className={
+                  identite.devise && profile.bio
+                    ? 'mt-10 grid items-start gap-6 md:grid-cols-2 md:gap-12'
+                    : 'mt-10'
+                }
               >
-                {profile.bio}
-              </p>
+                {identite.devise && (
+                  <p className="font-headline-md text-[24px] italic leading-snug text-primary md:text-[28px]">
+                    « {identite.devise} »
+                  </p>
+                )}
+                {profile.bio && (
+                  <p className="text-justify text-[17px] leading-relaxed text-on-surface hyphens-auto" lang="fr">
+                    {profile.bio}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         </section>
