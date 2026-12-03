@@ -7,7 +7,7 @@
 // supprimée). Les gestes sont ceux de l'onglet « Réalisations »
 // (`useGestionGalerie`), qui garde la gestion complète.
 import { LoadingOverlay } from '@/components/LoadingOverlay';
-import { Legende } from '@/components/profile/GaleriePublique';
+import { Legende, GRILLE_MOSAIQUE, cellulePremiere } from '@/components/profile/GaleriePublique';
 import { TuileAjoutPortfolio } from '@/components/profile/TuileAjoutPortfolio';
 import { useGestionGalerie } from '@/components/profile/useGestionGalerie';
 import { StepPhotoGallery } from '@/components/recipe/StepPhotoGallery';
@@ -53,7 +53,8 @@ export function BandeProprietaire({
       <LoadingOverlay visible={busy} />
       <StepPhotoGallery
         photos={photos}
-        grille="grid-flow-col auto-cols-[8.5rem] sm:auto-cols-[12.5rem] overflow-x-auto pb-2 snap-x"
+        grille={GRILLE_MOSAIQUE}
+        classeCellule={cellulePremiere}
         fin={tuileAjout}
         propsVignette={
           deplacable

@@ -38,13 +38,19 @@ export function GaleriePublique({ photos }: { photos: GaleriePhoto[] }) {
   return <StepPhotoGallery photos={photos} grille={GRILLE} sousVignette={(i) => <Legende photo={photos[i]} />} />;
 }
 
-/** Bande d'aperçu posée avant les onglets : défile sur le côté, ouvre le diaporama. */
+// Mosaïque d'aperçu : 2 colonnes sur téléphone, 4 dès 640 px ; la première
+// photo (la plus récente) occupe deux colonnes, et deux lignes dès 640 px.
+export const GRILLE_MOSAIQUE = 'grid-cols-2 sm:grid-cols-4 gap-3';
+export const cellulePremiere = (i: number) => (i === 0 ? 'col-span-2 sm:row-span-2' : '');
+
+/** Aperçu posé avant les onglets : mosaïque dont la première photo est en grand, ouvre le diaporama. */
 export function BandeRealisations({ photos }: { photos: GaleriePhoto[] }) {
   if (photos.length === 0) return null;
   return (
     <StepPhotoGallery
       photos={photos}
-      grille="grid-flow-col auto-cols-[8.5rem] sm:auto-cols-[12.5rem] overflow-x-auto pb-2 snap-x"
+      grille={GRILLE_MOSAIQUE}
+      classeCellule={cellulePremiere}
       sousVignette={(i) => <Legende photo={photos[i]} />}
     />
   );

@@ -110,12 +110,11 @@ export default async function PublicProfilePage({ params, searchParams }: Params
         <RetourContextuel fallbackHref="/" fallbackLabel="Accueil" currentLabel={name} />
       </div>
       <main className="mb-24 pb-8">
-        {/* ── Bannière + identité (JEP-420) ───────────────────────────── */}
+        {/* ── Bannière + identité (JEP-420, mise en page « vitrine éditoriale ») ──
+            Le nom n'est jamais sur la bannière : seule la photo la chevauche.
+            Sous la photo (bureau) : « Suivre » avec le nombre d'abonnés. */}
         <section className="relative">
-          <div
-            className="w-full overflow-hidden bg-surface-container-high"
-            style={{ aspectRatio: '4 / 1', minHeight: 140, maxHeight: 320 }}
-          >
+          <div className="h-44 w-full overflow-hidden bg-surface-container-high md:h-[260px] lg:h-[360px]">
             {profile.banner_url ? (
               // eslint-disable-next-line @next/next/no-img-element -- data-URL / cross-origin
               <img src={profile.banner_url} alt="" className="h-full w-full object-cover" />
@@ -124,9 +123,11 @@ export default async function PublicProfilePage({ params, searchParams }: Params
 
           <div className="mx-auto max-w-[1200px] px-margin-mobile md:px-margin-desktop">
             {/* Photo posée à cheval sur la bannière : elle passe au premier plan
-                (`relative z-10`), sans quoi la bannière, positionnée, la masquerait. */}
-            <div className="relative z-10 -mt-12 flex flex-col gap-3 md:-mt-14 md:flex-row md:items-end md:gap-6">
-              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-pill border-4 border-surface bg-surface-container shadow-lg md:h-36 md:w-36">
+                (`relative z-10`), sans quoi la bannière, positionnée, la masquerait.
+                Grille à deux colonnes dès 768 px (photo + actions | identité) ; sur
+                téléphone, une seule colonne dans l'ordre photo, nom, actions. */}
+            <div className="relative z-10 -mt-14 grid justify-items-center gap-y-4 text-center md:-mt-[88px] md:grid-cols-[11rem_1fr] md:justify-items-stretch md:gap-x-8 md:text-left">
+              <div className="h-28 w-28 shrink-0 justify-self-center overflow-hidden rounded-pill border-4 border-surface bg-surface-container shadow-lg md:col-start-1 md:row-start-1 md:h-44 md:w-44 md:border-[6px]">
                 {profile.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element -- data-URL / cross-origin
                   <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
@@ -136,89 +137,102 @@ export default async function PublicProfilePage({ params, searchParams }: Params
                   </span>
                 )}
               </div>
-              {/* Sur téléphone la photo est au-dessus du nom : il dispose de toute
-                  la largeur et tient sur une ligne tant qu'il n'est pas très long. */}
-              <div className="min-w-0 flex-1 md:pb-2">
-                {/* Nom puis réseaux + partage dessous, à toute largeur (bureau,
-                    tablette, téléphone) : même présentation partout. */}
-                <div className="flex flex-col items-start gap-y-3">
-                  <h1 className="font-headline-lg text-primary text-titre-page break-words">{name}</h1>
-                  <div className="flex flex-wrap items-center gap-2">
-                    {links.map((l) => (
-                      <a
-                        key={l.field}
-                        href={normalizeUrl(profile[l.field] || '')}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={l.label}
-                        aria-label={l.label}
-                        className="flex h-10 w-10 items-center justify-center rounded-pill border border-outline-variant text-secondary transition-all hover:bg-primary hover:text-white"
-                      >
-                        {l.svg ? (
-                          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                            <path d={l.svg} />
-                          </svg>
-                        ) : (
-                          <span className="material-symbols-outlined text-[20px]">{l.icon}</span>
-                        )}
-                      </a>
-                    ))}
-                    <PartageProfilButton titre={name} />
-                  </div>
+
+              <div className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:pt-[104px]">
+                <h1 className="font-headline-lg text-primary text-titre-page break-words">{name}</h1>
+                {memberSince && <p className="mt-1 text-[14px] text-on-surface-variant">Membre depuis {memberSince}</p>}
+                {/* Réseaux + partage sous le nom, à toute largeur. */}
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+                  {links.map((l) => (
+                    <a
+                      key={l.field}
+                      href={normalizeUrl(profile[l.field] || '')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={l.label}
+                      aria-label={l.label}
+                      className="flex h-10 w-10 items-center justify-center rounded-pill border border-outline-variant text-secondary transition-all hover:bg-primary hover:text-white"
+                    >
+                      {l.svg ? (
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                          <path d={l.svg} />
+                        </svg>
+                      ) : (
+                        <span className="material-symbols-outlined text-[20px]">{l.icon}</span>
+                      )}
+                    </a>
+                  ))}
+                  <PartageProfilButton titre={name} />
                 </div>
-                {memberSince && <p className="mt-1 text-[13px] text-on-surface-variant">Membre depuis {memberSince}</p>}
+              </div>
+
+              {/* « Modifier le profil » discret pour le propriétaire, « Suivre »
+                  pour un visiteur (arbitrage du 01/12/2026) — sous la photo. */}
+              <div className="flex w-full flex-col items-center gap-3 md:col-start-1 md:row-start-2">
+                {isOwnProfile ? (
+                  <Link
+                    href="/reglages"
+                    className="inline-flex items-center gap-1.5 text-[13px] text-on-surface-variant underline underline-offset-4 transition-colors hover:text-primary"
+                  >
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden>
+                      edit
+                    </span>
+                    Modifier le profil
+                  </Link>
+                ) : (
+                  <FollowButton
+                    profileId={profile.id}
+                    currentUserId={user?.id ?? null}
+                    initialFollowing={following}
+                    abonnes={followCounts.followers}
+                  />
+                )}
+                {viewerIsAdmin && (
+                  <ImpersonateButton
+                    profileId={profile.id}
+                    name={name}
+                    className="flex items-center gap-2 rounded-lg border border-outline-variant px-6 py-3 font-label-md text-label-md text-on-surface-variant transition-all hover:border-primary hover:text-primary disabled:opacity-50"
+                  />
+                )}
               </div>
             </div>
 
-            <div className="mt-6 flex gap-8">
+            {/* Bandeau de chiffres : filets fins entre les cases (fond + `gap-px`).
+                La note n'existe qu'avec au moins une note reçue : 3 cases sinon. */}
+            <dl
+              className={`mt-10 grid gap-px overflow-hidden border-y border-outline-variant/60 bg-outline-variant/40 ${
+                stats.ratingAvg != null ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-3'
+              }`}
+            >
               <Stat value={stats.recipeCount} label="Recettes" />
               <Stat value={followCounts.followers} label="Abonnés" />
-              {stats.ratingAvg != null && <Stat value={stats.ratingAvg.toFixed(1).replace('.', ',')} label="Note moyenne" />}
-            </div>
+              <Stat value={galerie.length} label="Réalisations" />
+              {stats.ratingAvg != null && (
+                <Stat value={stats.ratingAvg.toFixed(1).replace('.', ',')} suffixe="★" label="Note moyenne" />
+              )}
+            </dl>
 
             {profile.bio && (
-              <p className="mt-5 text-justify text-[15px] leading-relaxed text-on-surface-variant hyphens-auto" lang="fr" style={{ maxWidth: '72ch' }}>
+              <p
+                className="mt-10 max-w-3xl text-justify text-[17px] leading-relaxed text-on-surface hyphens-auto"
+                lang="fr"
+              >
                 {profile.bio}
               </p>
             )}
-
-            {/* Sous le texte : « Modifier le profil » discret pour le propriétaire,
-                « Suivre » pour un visiteur (arbitrage du 01/12/2026). */}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              {isOwnProfile ? (
-                <Link
-                  href="/reglages"
-                  className="inline-flex items-center gap-1.5 text-[13px] text-on-surface-variant underline underline-offset-4 transition-colors hover:text-primary"
-                >
-                  <span className="material-symbols-outlined text-[16px]" aria-hidden>
-                    edit
-                  </span>
-                  Modifier le profil
-                </Link>
-              ) : (
-                <FollowButton profileId={profile.id} currentUserId={user?.id ?? null} initialFollowing={following} />
-              )}
-              {viewerIsAdmin && (
-                <ImpersonateButton
-                  profileId={profile.id}
-                  name={name}
-                  className="flex items-center gap-2 rounded-lg border border-outline-variant px-6 py-3 font-label-md text-label-md text-on-surface-variant transition-all hover:border-primary hover:text-primary disabled:opacity-50"
-                />
-              )}
-            </div>
           </div>
         </section>
 
-        {/* ── Bande de réalisations (variante B) ──────────────────────── */}
+        {/* ── Mosaïque des dernières réalisations ─────────────────────── */}
         {(galerie.length > 0 || (gestion && gestion.portfolioDisponible)) && (
-          <section className="mx-auto mt-10 max-w-[1200px] px-margin-mobile md:px-margin-desktop" aria-labelledby="bande-realisations">
-            <div className="mb-3 flex flex-col items-start gap-1">
+          <section className="mx-auto mt-14 max-w-[1200px] px-margin-mobile md:px-margin-desktop" aria-labelledby="bande-realisations">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 id="bande-realisations" className="text-titre-section font-headline-md text-primary">
                 Dernières réalisations
               </h2>
               {galerie.length > 0 && (
-                <Link href={lienOnglet('realisations')} className="text-[13px] text-on-surface-variant underline underline-offset-4 hover:text-primary">
-                  Tout voir ({galerie.length})
+                <Link href={lienOnglet('realisations')} className="font-label-md text-[14px] text-primary underline-offset-4 hover:underline">
+                  Voir les {galerie.length} réalisations →
                 </Link>
               )}
             </div>
@@ -239,8 +253,8 @@ export default async function PublicProfilePage({ params, searchParams }: Params
         )}
 
         {/* ── Onglets ─────────────────────────────────────────────────── */}
-        <section className="mx-auto mt-10 max-w-[1200px] px-margin-mobile md:px-margin-desktop">
-          <nav aria-label="Contenu du profil" className="mb-6 flex gap-1 border-b border-outline-variant/60">
+        <section className="mx-auto mt-14 max-w-[1200px] px-margin-mobile md:px-margin-desktop">
+          <nav aria-label="Contenu du profil" className="mb-6 flex gap-6 border-b border-outline-variant/60 md:gap-8">
             {(
               [
                 { id: 'recettes', label: 'Recettes', n: stats.recipeCount, visible: true },
@@ -255,7 +269,7 @@ export default async function PublicProfilePage({ params, searchParams }: Params
                     key={o.id}
                     href={lienOnglet(o.id)}
                     aria-current={actif ? 'page' : undefined}
-                    className={`-mb-px border-b-2 px-4 py-3 font-label-md text-[14px] transition-colors ${
+                    className={`-mb-px border-b-2 pb-3 font-headline-md text-[20px] transition-colors md:text-[24px] ${
                       actif ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:text-primary'
                     }`}
                   >
@@ -308,11 +322,14 @@ export default async function PublicProfilePage({ params, searchParams }: Params
   );
 }
 
-function Stat({ value, label }: { value: number | string; label: string }) {
+function Stat({ value, label, suffixe }: { value: number | string; label: string; suffixe?: string }) {
   return (
-    <div>
-      <span className="block font-headline-md text-[22px] leading-none text-primary">{value}</span>
-      <span className="font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant">{label}</span>
+    <div className="flex flex-col items-center gap-1 bg-surface py-5 md:py-7">
+      <dd className="order-1 font-headline-md text-[32px] leading-none text-primary md:text-[44px]">
+        {value}
+        {suffixe && <span className="ml-1 text-[60%]">{suffixe}</span>}
+      </dd>
+      <dt className="order-2 font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant md:text-[12px]">{label}</dt>
     </div>
   );
 }

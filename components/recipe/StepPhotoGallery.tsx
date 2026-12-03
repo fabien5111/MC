@@ -35,6 +35,8 @@ export function StepPhotoGallery({
   // contenu posé dessus (flèches du doigt) — galerie du profil.
   propsVignette,
   surVignette,
+  // Classes ajoutées à la cellule de la grille (mosaïque : première photo en grand).
+  classeCellule,
 }: {
   photos: StepPhoto[];
   compact?: boolean;
@@ -43,6 +45,7 @@ export function StepPhotoGallery({
   fin?: ReactNode;
   propsVignette?: (index: number) => React.HTMLAttributes<HTMLDivElement>;
   surVignette?: (index: number) => ReactNode;
+  classeCellule?: (index: number) => string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   // Glissement du doigt sur la photo : précédente / suivante (téléphone).
@@ -101,7 +104,7 @@ export function StepPhotoGallery({
           // d'impression vise la vignette, enfant direct de la grille.
           if (!sousVignette) return vignette;
           return (
-            <div key={k} className="flex flex-col gap-1.5 min-w-0">
+            <div key={k} className={`flex flex-col gap-1.5 min-w-0 ${classeCellule?.(k) ?? ''}`}>
               {vignette}
               {sousVignette(k)}
             </div>
