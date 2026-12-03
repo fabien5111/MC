@@ -1,0 +1,37 @@
+{
+ "fond": "../assets/fond-garde.webp",
+ "kicker_chapitre": "Les fournées",
+ "cartes": [
+  {
+   "nom": "garde7",
+   "type": "garde",
+   "kicker": "Partie 7 sur 10",
+   "titre": "Les fournées",
+   "sous_titre": "Pâtisser, une étape à la fois",
+   "points": [
+    "L'écran d'une étape",
+    "Suivre l'avancement",
+    "Passer d'une étape à l'autre"
+   ]
+  },
+  {
+   "nom": "chap1",
+   "type": "chapitre",
+   "numero": "1",
+   "titre": "L'écran d'une étape"
+  },
+  {
+   "nom": "chap2",
+   "type": "chapitre",
+   "numero": "2",
+   "titre": "Suivre l'avancement"
+  },
+  {
+   "nom": "chap3",
+   "type": "chapitre",
+   "numero": "3",
+   "titre": "Passer d'une étape à l'autre"
+  }
+ ],
+ "format": "9x16"
+}

@@ -1,0 +1,150 @@
+{
+ "sortie": "../videos/fournees-7-patisser-9x16.mp4",
+ "jingle": "../assets/jingle.mp4",
+ "lead": 0.3,
+ "pause": 0.5,
+ "queue": 0.9,
+ "audio": {
+  "dossiers": [
+   "seg"
+  ]
+ },
+ "morceaux": [
+  {
+   "nom": "garde7",
+   "type": "carte",
+   "image": "cards_9x16/garde7.png",
+   "sequence": [
+    "q01"
+   ]
+  },
+  {
+   "nom": "c1",
+   "type": "carte",
+   "image": "cards_9x16/chap1.png",
+   "sequence": [
+    "q02"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "QA",
+   "type": "clip",
+   "fichier": "clips_9x16/QA.mp4",
+   "sequence": [
+    "q03"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "QB",
+   "type": "clip",
+   "fichier": "clips_9x16/QB.mp4",
+   "sequence": [
+    "q04"
+   ],
+   "queue": 2.5
+  },
+  {
+   "nom": "QC",
+   "type": "clip",
+   "fichier": "clips_9x16/QC.mp4",
+   "sequence": [
+    "q05"
+   ],
+   "queue": 0.9
+  },
+  {
+   "nom": "QD",
+   "type": "clip",
+   "fichier": "clips_9x16/QD.mp4",
+   "sequence": [
+    "q06"
+   ],
+   "queue": 0.9
+  },
+  {
+   "nom": "QE",
+   "type": "clip",
+   "fichier": "clips_9x16/QE.mp4",
+   "sequence": [
+    "q07",
+    "q08"
+   ],
+   "queue": 1.2
+  },
+  {
+   "nom": "c2",
+   "type": "carte",
+   "image": "cards_9x16/chap2.png",
+   "sequence": [
+    "q09"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "QF",
+   "type": "clip",
+   "fichier": "clips_9x16/QF.mp4",
+   "sequence": [
+    "q10"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "QG",
+   "type": "clip",
+   "fichier": "clips_9x16/QG.mp4",
+   "sequence": [
+    "q11"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "QH",
+   "type": "clip",
+   "fichier": "clips_9x16/QH.mp4",
+   "sequence": [
+    "q12"
+   ],
+   "queue": 3.0
+  },
+  {
+   "nom": "c3",
+   "type": "carte",
+   "image": "cards_9x16/chap3.png",
+   "sequence": [
+    "q13"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "QI",
+   "type": "clip",
+   "fichier": "clips_9x16/QI.mp4",
+   "sequence": [
+    "q14"
+   ],
+   "queue": 2.0
+  },
+  {
+   "nom": "QJ",
+   "type": "clip",
+   "fichier": "clips_9x16/QJ.mp4",
+   "sequence": [
+    "q15"
+   ],
+   "queue": 2.0
+  },
+  {
+   "nom": "QK",
+   "type": "clip",
+   "fichier": "clips_9x16/QK.mp4",
+   "sequence": [
+    "q16"
+   ],
+   "queue": 2.5
+  }
+ ],
+ "format": "9x16"
+}
