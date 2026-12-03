@@ -58,21 +58,10 @@ export async function PartnerSlot({
 
   return (
     <div className={`no-print ${className ?? ''}`}>
-      <Mention />
       <PartnerLink adId={ad.id} href={ad.link_url} className={`${box} group`}>
         {inner}
       </PartnerLink>
     </div>
-  );
-}
-
-// Mention systématique, y compris sur un encart illustré : un contenu
-// commercial doit rester identifiable comme tel.
-function Mention() {
-  return (
-    <span className="block font-label-md text-[10px] uppercase tracking-[0.2em] text-outline mb-1.5">
-      Publicité
-    </span>
   );
 }
 
