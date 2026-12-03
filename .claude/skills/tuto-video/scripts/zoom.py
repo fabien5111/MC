@@ -109,7 +109,7 @@ def encoder(src, dst, a, b, d_glisse):
     y = f"({a[2]}+({b[2]}-{a[2]})*{sm})"
     z = f"({W0}/{w})"
     vf = (f"scale=w='{W0}*{z}':h='{H0}*{z}':eval=frame:flags=bicubic,"
-          f"crop={W0}:{H0}:x='{x}*{z}':y='{y}*{z}'")
+          f"crop={W0}:{H0}:x='{x}*{z}':y='{y}*{z}',setsar=1")
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vf', vf, '-an', '-c:v', 'libx264', '-crf', '18',
                     '-pix_fmt', 'yuv420p', dst], check=True)
 

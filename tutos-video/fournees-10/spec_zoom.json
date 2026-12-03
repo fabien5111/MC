@@ -1,0 +1,193 @@
+{
+ "sortie": "../videos/fournees-10-apres-la-fournee-zoom.mp4",
+ "jingle": "../assets/jingle.mp4",
+ "lead": 0.3,
+ "pause": 0.5,
+ "queue": 0.9,
+ "audio": {
+  "dossiers": [
+   "seg"
+  ]
+ },
+ "morceaux": [
+  {
+   "nom": "garde10",
+   "type": "carte",
+   "image": "cards/garde10.png",
+   "sequence": [
+    "q01"
+   ]
+  },
+  {
+   "nom": "c1",
+   "type": "carte",
+   "image": "cards/chap1.png",
+   "sequence": [
+    "q02"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "SA",
+   "type": "clip",
+   "fichier": "clips_zoom/SA.mp4",
+   "sequence": [
+    "q03"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SB",
+   "type": "clip",
+   "fichier": "clips_zoom/SB.mp4",
+   "sequence": [
+    "q04"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SC",
+   "type": "clip",
+   "fichier": "clips_zoom/SC.mp4",
+   "sequence": [
+    "q05"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c2",
+   "type": "carte",
+   "image": "cards/chap2.png",
+   "sequence": [
+    "q06"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "SD",
+   "type": "clip",
+   "fichier": "clips_zoom/SD.mp4",
+   "sequence": [
+    "q07"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SE",
+   "type": "clip",
+   "fichier": "clips_zoom/SE.mp4",
+   "sequence": [
+    "q08"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SF",
+   "type": "clip",
+   "fichier": "clips_zoom/SF.mp4",
+   "sequence": [
+    "q09"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SG",
+   "type": "clip",
+   "fichier": "clips_zoom/SG.mp4",
+   "sequence": [
+    "q10"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c3",
+   "type": "carte",
+   "image": "cards/chap3.png",
+   "sequence": [
+    "q11"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "SH",
+   "type": "clip",
+   "fichier": "clips_zoom/SH.mp4",
+   "sequence": [
+    "q12"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SI",
+   "type": "clip",
+   "fichier": "clips_zoom/SI.mp4",
+   "sequence": [
+    "q13"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SJ",
+   "type": "clip",
+   "fichier": "clips_zoom/SJ.mp4",
+   "sequence": [
+    "q14"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c4",
+   "type": "carte",
+   "image": "cards/chap4.png",
+   "sequence": [
+    "q15"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "SK",
+   "type": "clip",
+   "fichier": "clips_zoom/SK.mp4",
+   "sequence": [
+    "q16"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SL",
+   "type": "clip",
+   "fichier": "clips_zoom/SL.mp4",
+   "sequence": [
+    "q17"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SM",
+   "type": "clip",
+   "fichier": "clips_zoom/SM.mp4",
+   "sequence": [
+    "q18"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SN",
+   "type": "clip",
+   "fichier": "clips_zoom/SN.mp4",
+   "sequence": [
+    "q19"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "SO",
+   "type": "clip",
+   "fichier": "clips_zoom/SO.mp4",
+   "sequence": [
+    "q20"
+   ],
+   "queue": 2.5
+  }
+ ]
+}
