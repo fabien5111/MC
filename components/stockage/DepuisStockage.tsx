@@ -78,7 +78,7 @@ export function DepuisStockage({
   // éditée (usage `image`, sous la grille de photos d'une étape). Ce sont SES
   // photos, pas un service tiers : ouvert à toutes les formules, même quand
   // les stockages en ligne sont verrouillés.
-  const avecFournees = usage === 'image' && !!fournees?.recipeId && fournees.places > 0;
+  const avecFournees = usage === 'image' && !!fournees && (!!fournees.recipeId || fournees.mode === 'realisations') && fournees.places > 0;
   if ((!sources.length && !avecFournees) || max < 1) return null;
   const autorise = !!valeur?.autorise;
   // « Cet appareil » (JEP-431) : un fichier du disque, ouvert à toutes les
@@ -119,7 +119,7 @@ export function DepuisStockage({
       <button
         type="button"
         disabled={disabled}
-        title={`${LIBELLE} (${[...(avecFournees ? ['Mes fournées'] : []), ...sources.map((s) => s.nom)].join(', ')})`}
+        title={`${LIBELLE} (${[...(avecFournees ? [fournees?.mode === 'realisations' ? 'Mes réalisations' : 'Mes fournées'] : []), ...sources.map((s) => s.nom)].join(', ')})`}
         aria-label={LIBELLE}
         className={classes}
         onClick={(e) => {
@@ -139,6 +139,7 @@ export function DepuisStockage({
             verrouillees={autorise ? [] : sources}
             config={valeur?.config ?? null}
             avecFournees={avecFournees}
+            libelleFournees={fournees?.mode === 'realisations' ? 'Mes réalisations' : 'Mes fournées'}
             avecAppareil={avecAppareil}
             onFournees={() => {
               setOuvert(false);
@@ -166,6 +167,7 @@ function FenetreStockage({
   verrouillees,
   config: configProp,
   avecFournees,
+  libelleFournees,
   avecAppareil,
   onFournees,
   onClose,
@@ -178,6 +180,7 @@ function FenetreStockage({
   verrouillees: DefinitionSource[];
   config: ConfigStockage | null;
   avecFournees: boolean;
+  libelleFournees: string;
   avecAppareil: boolean;
   onFournees: () => void;
   onClose: () => void;
@@ -438,7 +441,7 @@ function FenetreStockage({
                     <span className="material-symbols-outlined text-primary" aria-hidden>
                       photo_library
                     </span>
-                    <span className="font-body-md flex-1">Mes fournées</span>
+                    <span className="font-body-md flex-1">{libelleFournees}</span>
                     <span className="material-symbols-outlined text-on-surface-variant text-[18px]" aria-hidden>
                       chevron_right
                     </span>

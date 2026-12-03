@@ -31,12 +31,21 @@ export function StepPhotoGallery({
   grille,
   // Cellule posée après la dernière vignette (tuile « ajouter une photo »).
   fin,
+  // Attributs ajoutés à chaque vignette (glisser-déposer pour réordonner) et
+  // contenu posé dessus (flèches du doigt) — galerie du profil.
+  propsVignette,
+  surVignette,
+  // Classes ajoutées à la cellule de la grille (mosaïque : première photo en grand).
+  classeCellule,
 }: {
   photos: StepPhoto[];
   compact?: boolean;
   sousVignette?: (index: number) => ReactNode;
   grille?: string;
   fin?: ReactNode;
+  propsVignette?: (index: number) => React.HTMLAttributes<HTMLDivElement>;
+  surVignette?: (index: number) => ReactNode;
+  classeCellule?: (index: number) => string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   // Glissement du doigt sur la photo : précédente / suivante (téléphone).
@@ -69,9 +78,11 @@ export function StepPhotoGallery({
     <>
       <div className={`print-step-photos grid ${grille ?? `grid-cols-2 ${compact ? '' : 'md:grid-cols-4'}`} gap-4`}>
         {photos.map((p, k) => {
+          const extra = propsVignette?.(k);
           const vignette = (
             <div
               key={k}
+              {...extra}
               role="button"
               tabIndex={0}
               onClick={() => setOpenIndex(k)}
@@ -81,18 +92,19 @@ export function StepPhotoGallery({
                   setOpenIndex(k);
                 }
               }}
-              className="relative aspect-square bg-surface-container-high border border-outline-variant overflow-hidden cursor-zoom-in"
+              className={`relative aspect-square bg-surface-container-high border border-outline-variant overflow-hidden cursor-zoom-in ${extra?.className ?? ''}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- data-URL / cross-origin */}
               <img src={p.thumb_url || p.url} alt={p.legende ?? ''} className="w-full h-full object-cover" />
               {p.ai_retouched && <AiPhotoBadge compact />}
+              {surVignette?.(k)}
             </div>
           );
           // Enveloppe seulement s'il y a un contenu sous la vignette : la règle
           // d'impression vise la vignette, enfant direct de la grille.
           if (!sousVignette) return vignette;
           return (
-            <div key={k} className="flex flex-col gap-1.5 min-w-0">
+            <div key={k} className={`flex flex-col gap-1.5 min-w-0 ${classeCellule?.(k) ?? ''}`}>
               {vignette}
               {sousVignette(k)}
             </div>

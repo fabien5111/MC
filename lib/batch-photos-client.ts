@@ -164,3 +164,33 @@ export async function photosDesFournees(
   });
   return sortie.sort((a, b) => Number(b.correspond) - Number(a.correspond) || (b.date ?? '').localeCompare(a.date ?? '') || a.id - b.id);
 }
+
+/**
+ * Mes réalisations pas encore montrées sur le profil (JEP-420) : le résultat
+ * de chaque fournée (sans étape) dont `publiee` est faux, la plus récente
+ * d'abord. Alimente l'entrée « Mes réalisations » du nuage « Depuis… » de la
+ * bande du profil. Lecture seule, sous RLS (mes fournées), best-effort :
+ * colonne `publiee` ou table absente → liste vide.
+ */
+export async function photosDeMesRealisations(): Promise<PhotoDeFournee[]> {
+  const db = createClient() as unknown as { from: (t: string) => any };
+  const { data, error } = await db
+    .from('batch_photos')
+    .select('id, url, thumb_url, legende, created_at, batches!inner(planned_date)')
+    .is('batch_step_id', null)
+    .eq('publiee', false)
+    .order('created_at', { ascending: false })
+    .limit(120);
+  if (error) return [];
+  return ((data ?? []) as { id: number; url: string; thumb_url: string | null; legende: string | null; created_at: string; batches: { planned_date: string | null } | null }[]).map(
+    (p): PhotoDeFournee => ({
+      id: p.id,
+      url: p.url,
+      thumb_url: p.thumb_url,
+      legende: p.legende,
+      date: p.batches?.planned_date ?? p.created_at,
+      etape: null,
+      correspond: false,
+    }),
+  );
+}

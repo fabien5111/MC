@@ -6,6 +6,8 @@ import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
 import { CARD_SELECT, withAllergenNames, type RecipeCardWithAllergenNames } from '@/lib/recipes';
 import type { Database } from '@/lib/database.types';
+import { termeEffectif, type ProfilParams } from '@/lib/profil-params';
+import { withNormColumn } from '@/lib/text-search';
 
 export type PublicProfile = Pick<
   Database['public']['Tables']['profiles']['Row'],
@@ -95,28 +97,70 @@ export async function getPublicProfileCategories(authorId: string): Promise<{ na
   return [...seen.entries()].map(([slug, name]) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 }
 
+export type FiltresRecettesProfil = Pick<ProfilParams, 'cat' | 'q' | 'diff' | 'note' | 'tri'>;
+
+// Recettes publiées d'un pâtissier, filtrées comme le carnet (JEP-420) :
+// terme libre (3 caractères au moins, sans accents ni casse), catégorie,
+// difficulté, note minimale, tri. Une recette sans avis n'a pas de note : elle
+// n'apparaît pas dès qu'un seuil est choisi.
 export async function getPublicProfileRecipes(
   authorId: string,
-  categorySlug?: string,
+  filtres: FiltresRecettesProfil | string = { cat: '', q: '', diff: null, note: null, tri: 'recent' },
 ): Promise<RecipeCardWithAllergenNames[]> {
+  // Ancienne signature (`categorySlug`) : gardée pour ne casser aucun appelant.
+  const f: FiltresRecettesProfil =
+    typeof filtres === 'string' ? { cat: filtres, q: '', diff: null, note: null, tri: 'recent' } : filtres;
   const supabase = await createClient();
-  let q = supabase.from('recipes').select(CARD_SELECT).eq('author_id', authorId).eq('status', 'published');
+  let recipeIds: string[] | null = null;
   // Filtrer par catégorie impose de passer par la jointure `recipe_tags` :
   // un `.eq()` direct sur `recipe_tags.tags.slug` n'est pas exprimable via le
   // client PostgREST, d'où la sous-requête d'identifiants.
-  if (categorySlug) {
+  if (f.cat) {
     const { data: ids } = await supabase
       .from('recipe_tags')
       .select('recipe_id, tags!inner(slug)')
-      .eq('tags.slug', categorySlug);
-    const recipeIds = ((ids as { recipe_id: string }[]) ?? []).map((r) => r.recipe_id);
+      .eq('tags.slug', f.cat);
+    recipeIds = ((ids as { recipe_id: string }[]) ?? []).map((r) => r.recipe_id);
     if (recipeIds.length === 0) return [];
-    q = q.in('id', recipeIds);
   }
-  const { data, error } = await q.order('created_at', { ascending: false });
+  const terme = termeEffectif(f.q);
+  const lancer = (colonneTitre: string, valeur: string) => {
+    let q = supabase.from('recipes').select(CARD_SELECT).eq('author_id', authorId).eq('status', 'published');
+    if (recipeIds) q = q.in('id', recipeIds);
+    if (terme) q = q.ilike(colonneTitre, `%${valeur.replace(/[%_\\]/g, (c) => `\\${c}`)}%`);
+    if (f.diff != null) q = q.eq('difficulty_id', f.diff);
+    if (f.note != null) q = q.gte('rating_avg', f.note);
+    if (f.tri === 'note') return q.order('rating_avg', { ascending: false, nullsFirst: false }).order('created_at', { ascending: false });
+    if (f.tri === 'alpha') return q.order('title', { ascending: true });
+    return q.order('created_at', { ascending: false });
+  };
+  const { data, error } = terme
+    ? await withNormColumn((col, v) => lancer(col, v), 'title_norm', 'title', terme)
+    : await lancer('title', '');
   if (error) {
     console.error('getPublicProfileRecipes:', error.message);
     return [];
   }
   return withAllergenNames(data as unknown as import('@/lib/recipes').RecipeCard[]);
+}
+
+// Difficultés réellement portées par une recette publiée de ce pâtissier :
+// jamais tout le référentiel — un filtre qui ne renvoie rien est inutile.
+export async function getPublicProfileDifficulties(authorId: string): Promise<{ id: number; name: string; level: number }[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('difficulty_id, difficulties(id, name, level)')
+    .eq('author_id', authorId)
+    .eq('status', 'published')
+    .not('difficulty_id', 'is', null);
+  if (error) {
+    console.error('getPublicProfileDifficulties:', error.message);
+    return [];
+  }
+  const vues = new Map<number, { id: number; name: string; level: number }>();
+  for (const r of (data as unknown as { difficulties: { id: number; name: string; level: number } | null }[]) ?? []) {
+    if (r.difficulties) vues.set(r.difficulties.id, r.difficulties);
+  }
+  return [...vues.values()].sort((a, b) => a.level - b.level);
 }
