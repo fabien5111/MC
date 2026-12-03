@@ -51,6 +51,8 @@ import { demanderVignettes, televerserImage } from '@/lib/storage-client';
 import { connexionHref } from '@/lib/nav';
 import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
 import { PictoAvance } from '@/components/recipe/PictoAvance';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 import { allergeneDeReference, estIngredientConnu, ingredientsConnus } from '@/lib/ingredient-ref-lookup';
 
 type MeasureType = 'units' | 'mold' | 'dimensions';
@@ -466,6 +468,8 @@ export function RelectureEditor({
   const [dragSp, setDragSp] = useState<number | null>(null);
   // Sous-étape en cours de glisser-déposer (étape + index), null si aucune.
   const [dragEtape, setDragEtape] = useState<{ si: number; ei: number } | null>(null);
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
 
   const alertes = Array.isArray(importRow.alertes) ? (importRow.alertes as string[]) : [];
   const STATUT_LBL: Record<string, [string, string]> = {
@@ -1975,21 +1979,6 @@ export function RelectureEditor({
                   <span className="text-xs text-on-surface-variant">j</span>
                 </span>
               </label>
-              <label
-                className="flex flex-col items-center text-center gap-1 cursor-pointer"
-                title="L'étape peut être préparée à l'avance"
-              >
-                <span className="font-label-md text-[9px] uppercase tracking-widest text-on-surface-variant">À l&apos;avance</span>
-                <span className="flex items-center gap-1 h-[2.125rem]">
-                  <input
-                    type="checkbox"
-                    checked={sp.avance}
-                    onChange={(e) => patchSp(si, { avance: e.target.checked })}
-                    className="w-4 h-4 accent-primary"
-                  />
-                  <span className="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
-                </span>
-              </label>
               <ZoneRedaction
                 cible={{ champ: 'avance_etape', etape: si }}
                 valeur={sp.avance ? sp.avanceNote : ''}
@@ -1997,8 +1986,23 @@ export function RelectureEditor({
               >
               {(boutonIA, panneauIA) => (
               <>
-              <span className="self-end pb-0.5">{boutonIA}</span>
-              <HelpBlockSlot blockKey="relecture.jour_et_avance" help={help} className="ml-auto self-center" />
+              {/* Case et bouton IA sur une même ligne, comme dans /creer : en
+                  dernière colonne des temps, le bouton passait seul à la ligne,
+                  loin de la case qu'il concerne. */}
+              <div className="basis-full flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-3 cursor-pointer w-fit">
+                  <input
+                    type="checkbox"
+                    checked={sp.avance}
+                    onChange={(e) => patchSp(si, { avance: e.target.checked })}
+                    className="w-4 h-4 accent-primary"
+                  />
+                  <span className="material-symbols-outlined text-[18px] text-primary">event_upcoming</span>
+                  <span className="font-label-md text-label-md text-outline">PEUT ÊTRE PRÉPARÉE À L&apos;AVANCE</span>
+                </label>
+                {boutonIA}
+                <HelpBlockSlot blockKey="relecture.jour_et_avance" help={help} className="ml-auto" />
+              </div>
               {sp.avance && (
                 <div className="basis-full flex flex-col gap-1">
                   <textarea
@@ -2223,6 +2227,13 @@ export function RelectureEditor({
                       dragEtape?.si === si && dragEtape.ei === ei ? 'opacity-50' : ''
                     }`}
                   >
+                    {tactile ? (
+                      <FlechesSousEtape
+                        index={ei}
+                        total={sp.etapes.length}
+                        onDeplacer={(d) => moveEtape(si, ei, ei + d)}
+                      />
+                    ) : (
                     <span
                       className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                       title="Glisser pour déplacer la sous-étape"
@@ -2235,6 +2246,7 @@ export function RelectureEditor({
                     >
                       drag_indicator
                     </span>
+                    )}
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-x-6 gap-y-1 items-start flex-1">
                       <div className="text-sm text-on-surface-variant lg:pt-2">
                         {e.imported ? e.imported : <span className="italic opacity-60">ajoutée</span>}

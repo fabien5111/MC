@@ -70,6 +70,8 @@ import { revalidateReference } from '@/lib/revalidate-reference';
 import { translateQuotaError } from '@/lib/quota-message-client';
 import { connexionHref } from '@/lib/nav';
 import { autoGrow, useAutoGrowOnResize } from '@/lib/auto-grow';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 import { PictoAvance } from '@/components/recipe/PictoAvance';
 import { allergeneDeReference, estIngredientConnu, ingredientsConnus } from '@/lib/ingredient-ref-lookup';
 
@@ -747,6 +749,8 @@ export function CreerForm({
 
   // ── Sous-étapes : bascule texte libre ⇄ liste éditable ──
   const [dragSub, setDragSub] = useState<{ si: number; idx: number } | null>(null);
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
   // « Éclater en sous-étapes » : découpe la description en lignes éditables et
   // passe la description en mode liste (le texte libre est vidé).
   const splitToSubsteps = (si: number) =>
@@ -2643,6 +2647,13 @@ export function CreerForm({
                               setDragSub(null);
                             }}
                           >
+                            {tactile ? (
+                              <FlechesSousEtape
+                                index={idx}
+                                total={st.subSteps?.length ?? 0}
+                                onDeplacer={(d) => moveSubstep(si, idx, idx + d)}
+                              />
+                            ) : (
                             <span
                               className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                               title="Glisser pour déplacer"
@@ -2655,6 +2666,7 @@ export function CreerForm({
                             >
                               drag_indicator
                             </span>
+                            )}
                             <textarea
                               ref={autoGrow}
                               value={t}

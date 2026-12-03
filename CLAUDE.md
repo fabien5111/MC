@@ -1724,6 +1724,12 @@ directes :
     prête. Une nuit de repos recule donc l'étape d'un jour, toute seule. Ce jour
     proposé est figé dans `base_day_offset`, ce qui permet de le rétablir depuis
     la fiche comme pour n'importe quelle étape déplacée.
+    **La liste des jours inclut toujours le jour proposé** (`joursProposes`,
+    `lib/recipe-plan.ts`, testé, partagé par `IngredientExpandDialog` et
+    `StepExpandDialog`) : bornée aux jours déjà utilisés par la fournée, elle
+    omettait une étape à commencer plus tôt (blancs à clarifier 4 jours avant
+    les coques, J-5 dans une fournée qui s'arrête à J-1), et le sélecteur
+    retombait sur le jour de la dégustation (02/12/2026).
   L'intercalation utilise `computeInsertOrderIndexes` : `batch_steps.order_index`
   étant `numeric`, on calcule des valeurs intermédiaires plutôt que de
   renuméroter la fournée (ce qui invaliderait les positions retenues
@@ -2007,6 +2013,10 @@ mobile » (piste A retenue).
   (`PatisserBody`) ne sert plus qu'à l'impression** (`hidden print:flex`) : le lien « Voir
   tout le déroulé » a été retiré (25/11/2026). Mêmes règles de coche (`gestesEtape`).
   Géométrie non vérifiée visuellement.
+
+## Sous-étapes : flèches au doigt (01/12/2026, sans ticket)
+
+Le glisser-déposer HTML5 ne fonctionnant pas au toucher, **sur appareil tactile** (`useTactile`, `pointer: coarse`) la poignée `drag_indicator` d'une sous-étape est remplacée par deux flèches empilées « Monter / Descendre » (`components/FlechesSousEtape.tsx`, grisées en bout de liste), qui appellent la même fonction de déplacement que le glisser-déposer. À la souris, la poignée reste. Quatre écrans : `/creer` (`CreerForm`), relecture d'import (`RelectureEditor`), « Modifier cette préparation » du mode projet (`StepEditorCard`) et mode Préparer d'une fournée (`BatchStepDonePanel`, masqué sur une fournée close comme la poignée). Un nouvel écran à sous-étapes réordonnables doit faire de même.
 
 ## Ajuster les quantités d'une étape, sans fournée (JEP-435)
 

@@ -621,6 +621,22 @@ export function suggestedExpansionDay(consumingDayOffset: number, subStepDayOffs
   return Math.max(0, consumingDayOffset) + Math.max(0, subStepDayOffset);
 }
 
+// Jours proposés dans les fenêtres de remplacement (ingrédient ou étape par une
+// recette) : du jour de la dégustation (0) au plus tôt des jours déjà utilisés
+// par la fournée ET des jours proposés pour les étapes insérées, plus deux
+// d'anticipation. Sans les jours proposés, une étape qui doit commencer plus tôt
+// que toute la fournée (blancs à clarifier 4 jours avant les coques) n'avait pas
+// son jour dans la liste : le sélecteur affichait alors la première option, le
+// jour de la dégustation, et l'étape s'insérait après les autres.
+export function joursProposes(
+  etapes: { day_offset?: number | null; base_day_offset?: number | null }[],
+  suggeres: number[] = [],
+): number[] {
+  const used = etapes.flatMap((s) => [Math.max(0, s.day_offset || 0), Math.max(0, s.base_day_offset ?? 0)]);
+  const max = Math.max(0, ...used, ...suggeres.map((d) => Math.max(0, d || 0))) + 2;
+  return Array.from({ length: max + 1 }, (_, i) => i);
+}
+
 // ── Étape remplacée par une recette ────────────────────────────────────
 // « J'ai une pâte sucrée dans ma recette, mais je veux la faire à partir
 // d'une autre recette » — même principe que le remplacement d'un ingrédient

@@ -644,6 +644,7 @@ export function BatchView({
         <EcranFinFournee
           batchId={batch.id}
           titre={titreAffiche}
+          aide={help ? <HelpBlockSlot blockKey="fournee.cloture" help={help} auDessus /> : undefined}
           bilanInitial={batch.commentaire_global}
           deja={!!(batch as { refaisable?: boolean }).refaisable}
           essaiProjet={essaiProjet}
@@ -1643,6 +1644,7 @@ function PreparerView({
             isLoggedIn
             conversions={conversions}
             units={units}
+            aide={help ? <HelpBlockSlot blockKey="fournee.courses" help={help} /> : undefined}
           />
         </div>
       )}
@@ -1699,6 +1701,7 @@ function PreparerView({
                         className="font-normal"
                       />
                     ))}
+                  {help && <HelpBlockSlot blockKey="fournee.remplacement_etape" help={help} />}
                 </h4>
                 {added && (
                   <span className="font-body-md text-[12px] text-green-700 font-normal">

@@ -33,6 +33,13 @@ def controler(d):
     # Une étape unique porte le nom de la recette.
     if len(etapes) == 1 and etapes[0].get('nom_etape') != d.get('titre'):
         err.append(f"Étape unique : nom_etape « {etapes[0].get('nom_etape')} » doit être égal au titre « {d.get('titre')} »")
+    # Ustensiles : objets { nom, complement? }, sans dimension dans le nom.
+    for u in d.get('ustensiles', []):
+        if not isinstance(u, dict) or not u.get('nom') or set(u) - {'nom', 'complement'}:
+            err.append(f'Ustensile mal formé (objet {{"nom", "complement"}} attendu) : {u}')
+        elif re.search(r'\d', u['nom']):
+            err.append(f"Ustensile « {u['nom']} » : les dimensions vont dans \"complement\", pas dans \"nom\"")
+
     total = 0.0
     for n, e in enumerate(etapes, 1):
         if not CLES_ETAPE <= set(e) or set(e) - CLES_ETAPE - CLES_ETAPE_FACULTATIVES:
@@ -52,6 +59,11 @@ def controler(d):
         for i in e.get('ingredients', []):
             if not {'nom', 'quantite', 'unite'} <= set(i) or set(i) - {'nom', 'quantite', 'unite', 'commentaire'}:
                 err.append(f'Ingrédient mal formé : {i}')
+            nom_ing = str(i.get('nom') or '')
+            if re.search(r'cr[èe]me liquide', nom_ing, re.I) and nom_ing != 'Crème liquide 30%':
+                err.append(f"« {nom_ing} » : la crème liquide s'écrit « Crème liquide 30% » (jamais 35 %)")
+            if re.search(r'\bà (chauffer|refroidir|fondre)\b|\bfroide?\b|\bfondu', nom_ing, re.I):
+                err.append(f"« {nom_ing} » : l'état ou le geste va dans \"commentaire\", pas dans le nom")
             if i.get('unite') != 'g':
                 err.append(f"Unité non g : {i.get('nom')}")
             q = i.get('quantite')

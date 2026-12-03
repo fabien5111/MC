@@ -93,7 +93,7 @@ export function StepPhotoGallery({
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- data-URL / cross-origin */}
               <img src={p.thumb_url || p.url} alt={p.legende ?? ''} className="w-full h-full object-cover" />
-              {p.ai_retouched && <AiPhotoBadge />}
+              {p.ai_retouched && <AiPhotoBadge compact />}
               {surVignette?.(k)}
             </div>
           );

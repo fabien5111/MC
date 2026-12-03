@@ -117,6 +117,18 @@ export const HELP_BLOCKS: HelpBlockDef[] = [
   { key: 'fournee.lancer', title: 'Lancer une fournée', page: 'fournee', adminLabel: "Panneau « Lancer une fournée », en tête (fiche recette)" },
   { key: 'fournee.preparer_intro', title: 'Préparer sa fournée', page: 'fournee', adminLabel: "Mode Préparer, en tête de l'écran" },
   {
+    key: 'fournee.courses',
+    title: 'Ajouter les ingrédients à une liste de courses',
+    page: 'fournee',
+    adminLabel: "Mode Préparer, en-tête du bloc « Ajouter à une liste de courses »",
+  },
+  {
+    key: 'fournee.remplacement_etape',
+    title: 'Remplacer une étape par une recette',
+    page: 'fournee',
+    adminLabel: "Mode Préparer, 1ʳᵉ étape, à côté du titre de l'étape",
+  },
+  {
     key: 'fournee.deja_realise',
     title: 'Marquer une étape comme déjà réalisée',
     page: 'fournee',
@@ -130,6 +142,7 @@ export const HELP_BLOCKS: HelpBlockDef[] = [
   },
   { key: 'fournee.notes', title: 'Ma note et le commentaire du jour J', page: 'fournee', adminLabel: "Mode Préparer, 1ʳᵉ étape, avant « Ma note »" },
   { key: 'fournee.patisser_intro', title: 'Cuisiner pas à pas', page: 'fournee', adminLabel: "Mode Pâtisser, en tête de l'écran" },
+  { key: 'fournee.cloture', title: 'Clôturer sa fournée', page: 'fournee', adminLabel: "Écran « Fin de la fournée », à côté du titre" },
   // Mode projet (JEP-373, lot 1) — page `projet`, /projets/[id].
   { key: 'projet.intention', title: 'Décrire son projet de dessert', page: 'projet', adminLabel: "Bloc « Votre intention », avant le champ" },
   { key: 'projet.structure', title: 'Composer ses préparations', page: 'projet', adminLabel: "Bloc « Structure », avant la liste des préparations" },

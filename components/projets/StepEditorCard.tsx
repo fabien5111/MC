@@ -21,6 +21,8 @@ import type { ComponentStepDraft, ComponentUtensil } from '@/lib/projects';
 import { ADVANCE_NOTE_MAX } from '@/lib/recipe-view';
 import { ZoneRedaction } from '@/components/redaction/RedactionIA';
 import { autoGrow } from '@/lib/auto-grow';
+import { FlechesSousEtape } from '@/components/FlechesSousEtape';
+import { useTactile } from '@/lib/use-tactile';
 
 type Ingredient = ComponentStepDraft['ingredients'][number];
 
@@ -139,6 +141,15 @@ export function StepEditorCard({
   const majUstensile = (k: number, patch: Partial<ComponentUtensil>) =>
     onChange({ utensils: ustensiles.map((u, m) => (m === k ? { ...u, ...patch, ref_id: null } : u)) });
   const majSous = (liste: string[]) => onChange({ sous_etapes: liste });
+  // Sur appareil tactile, flèches à la place de la poignée (le glisser-déposer ne marche pas au doigt).
+  const tactile = useTactile();
+  const deplacerSous = (de: number, vers: number) => {
+    const l = [...(sous ?? [])];
+    if (vers < 0 || vers >= l.length) return;
+    const [deplace] = l.splice(de, 1);
+    l.splice(vers, 0, deplace);
+    majSous(l);
+  };
   const idStep = `projet-etape-${index}`;
 
   return (
@@ -592,6 +603,9 @@ export function StepEditorCard({
                   majSous(l);
                 }}
               >
+                {tactile ? (
+                  <FlechesSousEtape index={k} total={(sous ?? []).length} onDeplacer={(d) => deplacerSous(k, k + d)} />
+                ) : (
                 <span
                   className="material-symbols-outlined text-outline-variant select-none cursor-grab active:cursor-grabbing p-1 -m-1 mt-2 shrink-0"
                   title="Glisser pour déplacer"
@@ -604,6 +618,7 @@ export function StepEditorCard({
                 >
                   drag_indicator
                 </span>
+                )}
                 <textarea
                   data-cible={`sous-${k}`}
                   ref={autoGrow}
