@@ -31,7 +31,8 @@ Si seul `SKILL.md` est disponible et que `scripts/` manque, **ne pas improviser*
 - **Voix : Victoria (ElevenLabs), vitesse 1,15** ≈ 170 mots/minute. Durée estimée = mots / 170 min + pauses.
 - **Durée visée par partie : 60 à 90 s** (90 s visées, dérogation à 120 s possible ; le gabarit `TEMPLATE_tuto.md` cité autrefois n'existe pas : prendre pour modèle `references/exemple-script-voix.md`).
 - **Compte de démonstration** : variables d'environnement `DEMO_EMAIL` / `DEMO_PASSWORD` (compte « Julie pâtisse »,
-  formule Plus). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
+  **formule Pro**, abonnement offert sans date de fin — constaté le 04/12/2026 ; il voit donc aussi les fonctions Pro, et ne montre
+  pas l'état verrouillé d'une fonction : la voix dit « réservé à la formule … »). Ne jamais les afficher, les écrire dans un fichier ni les envoyer ailleurs que dans le formulaire de connexion.
 - **Environnement** : `https://dev.jepatisse.com` (jamais `www`). Playwright + Chromium et `ffmpeg` sont déjà installés.
 - **Résolution** : vidéo finale 1920×1080, 25 images/s. **Vue de tournage (décision du 03/12/2026, voir « Vue de tournage » ci-dessous) :
   le site est filmé dans une fenêtre de 1280×720 rendue en 1920×1080** (échelle 1,5), pour que l'interface reste lisible sur un téléphone.
