@@ -1,0 +1,70 @@
+{
+ "garde": {
+  "longueur": 11.37,
+  "decalages": {
+   "s01": 0.3
+  }
+ },
+ "chap1": {
+  "longueur": 3.27,
+  "decalages": {
+   "s02": 0.3
+  }
+ },
+ "ban_android": {
+  "longueur": 8.17,
+  "decalages": {
+   "s03": 0.3
+  }
+ },
+ "sys_android": {
+  "longueur": 9.48,
+  "decalages": {
+   "s04": 0.3
+  }
+ },
+ "chap2": {
+  "longueur": 2.85,
+  "decalages": {
+   "s05": 0.3
+  }
+ },
+ "samsung": {
+  "longueur": 11.41,
+  "decalages": {
+   "s06": 0.3,
+   "s07": 5.694
+  }
+ },
+ "chap3": {
+  "longueur": 3.39,
+  "decalages": {
+   "s08": 0.3
+  }
+ },
+ "sys_iphone_1": {
+  "longueur": 7.37,
+  "decalages": {
+   "s09": 0.3
+  }
+ },
+ "sys_iphone_2": {
+  "longueur": 4.89,
+  "decalages": {
+   "s10": 0.3
+  }
+ },
+ "sys_iphone_3": {
+  "longueur": 4.2,
+  "decalages": {
+   "s11": 0.3
+  }
+ },
+ "final": {
+  "longueur": 11.84,
+  "decalages": {
+   "s12": 0.3,
+   "s13": 5.671
+  }
+ }
+}

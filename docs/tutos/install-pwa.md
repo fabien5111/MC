@@ -70,3 +70,12 @@ Les plans dessinés se montent comme des clips : image fixe (`ffmpeg -loop 1`) p
 - Contexte de tournage vierge : cookies refusés, `maryse.pwa.install-dismissed-at` absent, bannière visible seulement sous 1024 px et hors mode installé.
 - Prononciation de « Je pâtisse » : à valider à l'oreille (phrases 1, 13).
 - Rappel : Claude n'écoute pas le son.
+
+## Production (04/12/2026)
+
+- Audio : deux fichiers ElevenLabs (phrases 1 à 7, puis 8 à 13), `tutos-video/install-pwa/audio/`, découpés par `couper_audio.py` (voix : 61 s).
+- Les deux vraies bannières sont filmées par `tournage.js` (agents utilisateur Android et Samsung Internet, option `ua` ajoutée à `rec.js`) ; les écrans du système sont montés par `construire_clips.py`.
+- Chapitre Samsung en **un seul plan** (`samsung`) : bannière, puis menu, liste et icône, pour que l'image suive la voix.
+- Montage : `python3 ../../.claude/skills/tuto-video/scripts/monter.py spec.json` → `installer-application.mp4` (86 s, jingle compris).
+- Titre en haut des cartes : « Prise en main » (garde et écrans de chapitre).
+- Pas de version « zoom » : l'étape 6 bis ne s'applique pas (plans téléphone, `tout_ignorer`).
