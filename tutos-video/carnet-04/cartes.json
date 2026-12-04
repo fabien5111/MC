@@ -1,0 +1,8 @@
+{ "fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp", "kicker_chapitre": "Mon carnet de recettes",
+  "cartes": [
+    { "nom": "garde", "type": "garde", "kicker": "Partie 4 sur 7", "titre": "Mon carnet de recettes",
+      "sous_titre": "Partager son carnet ou une recette", "points": ["Partager une recette", "Partager tout son carnet", "Partager par lien", "Ce que voit le destinataire"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Partager une recette" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Partager tout son carnet" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Partager par lien" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "Ce que voit le destinataire" } ] }
