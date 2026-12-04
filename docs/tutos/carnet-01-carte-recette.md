@@ -31,7 +31,7 @@ Le petit calendrier signale qu'au moins une étape peut être préparée à l'av
 <break time="2.0s" />
 Sous le titre et la description, les pictos d'allergènes : survolez-en un pour lire son nom. Ils aident à trier, mais ne garantissent rien : vérifiez toujours la liste des ingrédients.
 <break time="2.0s" />
-En bas, le nom du pâtissier et la note moyenne de ses recettes ; un clic ouvre son profil. Quand la recette a reçu des avis, sa propre note s'affiche à droite.
+En bas, le nom du pâtissier et la note moyenne de ses recettes ; un clic ouvre son profil. À droite, la note de la recette, avec le nombre d'avis entre parenthèses.
 <break time="2.0s" />
 Deuxième point : les boutons de la photo.
 <break time="2.0s" />
@@ -49,6 +49,8 @@ Voilà : une carte vous dit l'essentiel d'une recette, et vous laisse agir sans 
 ```
 
 Estimation : environ 240 mots, soit 1 min 25 de voix ; avec la garde et les 3 écrans de chapitre, environ 1 min 45 (dérogation à 120 s).
+
+> Montée le 04/12/2026 : voix en 2 fichiers (phrases 1-7, puis 8-14), 1 min 37 avec le jingle ; version zoomée ×1,4 sur les plans 1 à 3.
 
 ## Plans (compte Julie)
 
