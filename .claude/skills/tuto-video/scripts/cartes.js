@@ -32,7 +32,7 @@ li:before{content:"";display:inline-block;width:16px;height:16px;border-radius:5
 .num{font-family:PF;font-size:150px;color:#ffc6ce;line-height:1.25;margin-bottom:34px;-webkit-text-stroke:3px #4a1e26}
 .main .kicker{font-size:32px;margin-bottom:30px}.main h1{font-size:112px;max-width:1500px}.main .rule{width:140px;margin:46px auto 0;opacity:1;background:#ffc6ce}
 `+(V?`
-.garde{background-size:auto 1920px;background-position:23% 100%}.t{left:80px;top:150px;width:920px}h1{font-size:68px}h2{font-size:42px}ul{font-size:34px}.kicker{font-size:24px}.main{padding:0 90px}.main h1{font-size:92px;max-width:900px}.num{font-size:170px}.logo{left:60px}
+.garde{background-size:auto 1920px;background-position:19% 100%}.t{left:0;top:150px;width:1080px;text-align:center}.t ul{display:inline-block;text-align:left}.rule{margin-left:auto;margin-right:auto}h1{font-size:68px}h2{font-size:42px}ul{font-size:34px}.kicker{font-size:24px}.main{padding:0 90px}.main h1{font-size:92px;max-width:900px}.num{font-size:170px}.logo{left:60px}
 `:'');
 (async () => {
   fs.mkdirSync(out, { recursive: true });
