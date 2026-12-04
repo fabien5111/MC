@@ -1,0 +1,113 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300"><style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
+.ecran{position:relative;width:430px;height:932px;overflow:hidden;background:#fff8f7;color:#1d1b1c}
+.site{position:absolute;left:0;right:0;background:url(site.png) top/430px auto no-repeat}
+.voile{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.statut{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-between;padding:8px 22px;font-size:13px;font-weight:600;z-index:5}
+.barre-nav{position:absolute;top:34px;left:0;right:0;height:52px;background:#f1eeee;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:4;border-bottom:1px solid #d8d4d4}
+.url{flex:1;height:34px;border-radius:17px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:14px;color:#444}
+.ico{font-family:"Material Symbols Outlined";font-variation-settings:"wght" 300;font-weight:300;font-style:normal;letter-spacing:normal;text-transform:none;white-space:nowrap;font-size:26px;color:#333}
+.page{position:absolute;top:86px;left:0;right:0;bottom:0;background:url(site-android.png) top/430px 846px no-repeat}
+.ios .page{top:34px;bottom:108px;background-image:url(site-iphone.png);background-size:430px 790px}
+.menu{position:absolute;top:92px;right:10px;width:290px;background:#fff;border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,.35);padding:8px 0;z-index:6;font-size:16px}
+.menu div{padding:13px 20px;display:flex;gap:14px;align-items:center}
+.menu .on{background:#ffe0e6;font-weight:600;position:relative}
+.menu .on::after{content:"";position:absolute;inset:0;border:3px solid #300a12;border-radius:10px;pointer-events:none}
+.dialogue{position:absolute;left:28px;right:28px;top:300px;background:#fff;border-radius:28px;padding:26px;box-shadow:0 8px 40px rgba(0,0,0,.4);z-index:7}
+.dialogue h2{font-size:22px;font-weight:500;margin-bottom:16px}
+.app{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.app img{width:52px;height:52px;border-radius:12px}
+.app b{display:block;font-size:17px}.app small{color:#666;font-size:14px}
+.btns{display:flex;justify-content:flex-end;gap:22px;font-size:16px;font-weight:600;color:#300a12}
+.btns .p{background:#300a12;color:#fff;padding:10px 22px;border-radius:20px;position:relative}
+.btns .p::after{content:"";position:absolute;inset:-6px;border:3px solid #300a12;border-radius:26px}
+.accueil{background:linear-gradient(180deg,#e9c9cf,#c8a2ad 60%,#8e6b78);color:#fff}
+.grille{position:absolute;top:130px;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 0;padding:0 18px}
+.ap{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ap i{display:block;width:62px;height:62px;border-radius:15px;background:rgba(255,255,255,.35)}
+.ap img{width:62px;height:62px;border-radius:15px}
+.ap.nouv{position:relative}.ap.nouv img{outline:3px solid #fff;outline-offset:3px}
+.dock{position:absolute;bottom:26px;left:16px;right:16px;height:92px;border-radius:30px;background:rgba(255,255,255,.3);display:flex;justify-content:space-around;align-items:center}
+.dock i{width:60px;height:60px;border-radius:15px;background:rgba(255,255,255,.45)}
+/* iPhone */
+.safari-bas{position:absolute;bottom:0;left:0;right:0;height:108px;background:#f6f6f6;border-top:1px solid #cfcfcf;padding:10px 16px;z-index:4}
+.safari-bas .url{height:38px;margin-bottom:12px;justify-content:center;background:#e6e6e6}
+.safari-bas .outils{display:flex;justify-content:space-around;align-items:center}
+.safari-bas .outils .ico{font-size:28px;color:#2060d0}
+.safari-bas .partager{position:relative}
+.safari-bas .partager::after{content:"";position:absolute;inset:-9px -11px;border:3px solid #300a12;border-radius:12px}
+.feuille{position:absolute;left:0;right:0;bottom:0;height:640px;background:#f2f2f2;border-radius:24px 24px 0 0;z-index:6;padding:18px}
+.feuille .tete{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid #d0d0d0;margin-bottom:14px}
+.feuille .tete img{width:48px;height:48px;border-radius:11px}
+.feuille .tete small{color:#777;display:block;font-size:13px}
+.liste{background:#fff;border-radius:14px;overflow:hidden}
+.liste div{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:17px;border-bottom:1px solid #eee}
+.liste div:last-child{border:0}
+.liste .on{position:relative;font-weight:600;background:#ffe9ed}
+.liste .on::after{content:"";position:absolute;inset:2px;border:3px solid #300a12;border-radius:10px}
+.ajout{position:absolute;inset:0;background:#f2f2f2;z-index:8;padding:18px}
+.ajout .nav{display:flex;justify-content:space-between;font-size:17px;color:#2060d0;margin:36px 4px 28px}
+.ajout .nav b{color:#000}
+.ajout .champ{background:#fff;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ajout .champ img{width:60px;height:60px;border-radius:13px}
+.ajout .champ span{font-size:18px}.ajout .champ small{display:block;color:#888;font-size:13px}
+.ajout .on{position:relative}.ajout .on::after{content:"";position:absolute;inset:-4px;border:3px solid #300a12;border-radius:16px}
+.ajout p{color:#777;font-size:14px;padding:0 6px}
+</style><body>
+<!-- A1 : menu du navigateur Android -->
+<div class="ecran" id="a1">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="barre-nav"><div class="url">🔒 dev.jepatisse.com</div><span class="ico">more_vert</span></div>
+ <div class="page"></div>
+ <div class="menu"><div><span class="ico">add</span>Nouvel onglet</div><div><span class="ico">history</span>Historique</div><div><span class="ico">star</span>Favoris</div>
+  <div class="on"><span class="ico">install_mobile</span>Installer l’application</div><div><span class="ico">share</span>Partager…</div><div><span class="ico">settings</span>Paramètres</div></div>
+</div>
+<!-- A2 : boîte de dialogue Android -->
+<div class="ecran" id="a2">
+ <div class="page" style="top:0;bottom:0;background-size:430px 932px"></div><div class="voile"></div>
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="dialogue"><h2>Installer l’application ?</h2>
+  <div class="app"><img src="icone.png"><div><b>Je pâtisse !</b><small>dev.jepatisse.com</small></div></div>
+  <div class="btns"><span>Annuler</span><span class="p">Installer</span></div></div>
+</div>
+<!-- A3 : écran d'accueil Android -->
+<div class="ecran accueil" id="a3">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="grille">
+  <div class="ap"><i></i>Photos</div><div class="ap"><i></i>Messages</div><div class="ap"><i></i>Agenda</div><div class="ap"><i></i>Horloge</div>
+  <div class="ap"><i></i>Notes</div><div class="ap"><i></i>Cartes</div><div class="ap nouv"><img src="icone.png">Je pâtisse !</div><div class="ap"><i></i>Météo</div>
+ </div><div class="dock"><i></i><i></i><i></i><i></i></div>
+</div>
+<!-- I1 : barre Safari, bouton Partager -->
+<div class="ecran ios" id="i1">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="page"></div>
+ <div class="safari-bas"><div class="url">🔒 dev.jepatisse.com</div>
+  <div class="outils"><span class="ico">chevron_left</span><span class="ico">chevron_right</span><span class="ico partager">ios_share</span><span class="ico">menu_book</span><span class="ico">content_copy</span></div></div>
+</div>
+<!-- I2 : feuille de partage -->
+<div class="ecran" id="i2" data-os="ios">
+ <div class="page" style="top:0;bottom:0;background-size:430px 932px"></div><div class="voile"></div>
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="feuille"><div class="tete"><img src="icone.png"><div><b>Je pâtisse !</b><small>dev.jepatisse.com</small></div></div>
+  <div class="liste"><div>Copier <span class="ico">content_copy</span></div><div>Ajouter aux signets <span class="ico">menu_book</span></div><div>Ajouter à Lire plus tard <span class="ico">visibility</span></div>
+   <div class="on">Sur l’écran d’accueil <span class="ico">add_box</span></div><div>Imprimer <span class="ico">print</span></div></div></div>
+</div>
+<!-- I3 : fenêtre « Sur l'écran d'accueil » -->
+<div class="ecran" id="i3" data-os="ios">
+ <div class="page" style="top:0;bottom:0;background-size:430px 932px"></div><div class="voile"></div>
+ <div class="feuille" style="height:700px"></div>
+ <div class="ajout"><div class="nav"><span>Annuler</span><b>Sur l’écran d’accueil</b><span class="on" style="font-weight:600">Ajouter</span></div>
+  <div class="champ"><img src="icone.png"><span>Je pâtisse !<small>dev.jepatisse.com</small></span></div>
+  <p>Une icône sera ajoutée à votre écran d’accueil pour accéder rapidement à ce site.</p></div>
+</div>
+<!-- I4 : écran d'accueil iPhone -->
+<div class="ecran accueil" id="i4">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="grille">
+  <div class="ap"><i></i>Photos</div><div class="ap"><i></i>Messages</div><div class="ap"><i></i>Calendrier</div><div class="ap"><i></i>Horloge</div>
+  <div class="ap"><i></i>Notes</div><div class="ap"><i></i>Plans</div><div class="ap nouv"><img src="icone.png">Je pâtisse !</div><div class="ap"><i></i>Météo</div>
+ </div><div class="dock"><i></i><i></i><i></i><i></i></div>
+</div>
+</body></html>
