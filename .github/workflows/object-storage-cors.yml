@@ -120,12 +120,15 @@ jobs:
           url="$OS_STORAGE_URL/$CONTENEUR/$objet"
           echo "Vérification sur : $CONTENEUR/$objet"
 
-          entetes=$(curl -sS -I -H 'Origin: https://dev.jepatisse.com' "$url")
-          echo "$entetes"
+          # Les deux origines du site : `dev` (URL de test) et `www` (public).
+          for origine in https://dev.jepatisse.com https://www.jepatisse.com; do
+            entetes=$(curl -sS -I -H "Origin: $origine" "$url")
+            echo "$entetes"
 
-          if echo "$entetes" | grep -qi '^access-control-allow-origin:'; then
-            echo "OK — le conteneur renvoie Access-Control-Allow-Origin."
-          else
-            echo "ÉCHEC — en-tête absent : le traitement canvas resterait refusé."
-            exit 1
-          fi
+            if echo "$entetes" | grep -qi '^access-control-allow-origin:'; then
+              echo "OK ($origine) — le conteneur renvoie Access-Control-Allow-Origin."
+            else
+              echo "ÉCHEC ($origine) — en-tête absent : le traitement canvas resterait refusé."
+              exit 1
+            fi
+          done

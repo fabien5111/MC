@@ -8,10 +8,10 @@ le service managé.
 
 ## Repères pour travailler sur ce dépôt
 
-- **Production** : `www.jepatisse.com` et `dev.jepatisse.com` sont tous deux
-  servis depuis Virtuozzo — `www` affiche la page d'attente `COMING_SOON`,
-  `dev` en est exempté et sert le site réel (voir « Déploiement »). Ne
-  pousser sur `main` que du code vérifié.
+- **Production** : `www.jepatisse.com` est le site ouvert au public (JEP-372) ;
+  `dev.jepatisse.com`, servi par le même nœud Virtuozzo, reste l'**URL de test**
+  (non indexée, trafic interne dans GA4 ; voir « Déploiement »). Ne pousser sur
+  `main` que du code vérifié.
 - **L'utilisateur travaille exclusivement en ligne, jamais en local** — pas de
   terminal sur sa machine, pas de client SSH installé. Toute action côté
   infrastructure (Virtuozzo, DNS Infomaniak, secrets GitHub…) doit donc
@@ -4219,7 +4219,7 @@ par texte collé lui donne depuis toujours : du texte déjà linéarisé.
 | `COMMENT_MODERATION_MODEL` | Modèle du score IA sur les avis d'une fournée terminée (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `YOUTUBE_API_KEY` | Durée des tutos vidéo (JEP-439, optionnelle) : YouTube Data API v3, lecture publique. Absente : pas de durée, rien ne casse. Lue à l'exécution | Serveur uniquement |
 | `IMPORT_DAILY_QUOTA` | Quota d'imports/jour (optionnel) | Serveur uniquement |
-| `COMING_SOON` | `true` affiche la page d'attente (`/bientot-disponible`) à la place du site — posée sur le projet Vercel résiduel, qui sert encore `www.jepatisse.com`. Voir « Domaines » : `dev.jepatisse.com` en est exempté par `middleware.ts`, quel que soit ce réglage. | Serveur uniquement |
+| `COMING_SOON` | `true` affiche la page d'attente (`/bientot-disponible`) à la place du site. **Absente depuis l'ouverture au public (JEP-372)** ; la remettre à `true` sur le nœud applicatif est le retour arrière. Voir « Domaines » : `dev.jepatisse.com` en est exempté par `middleware.ts`, quel que soit ce réglage. | Serveur uniquement |
 | `CRON_SECRET` | Protège les routes planifiées (`/api/cron/*`) : l'appelant doit envoyer `Authorization: Bearer <CRON_SECRET>`. Vercel l'ajoutait automatiquement à ses appels programmés ; une fois les crons portés sur GitHub Actions, c'est au workflow de poser l'en-tête. | Serveur uniquement |
 | `MAINTENANCE_FREEZE` | `true` bloque **tout** le site par un 503, les deux domaines compris — fenêtre de bascule uniquement, à retirer après. Contrairement à `COMING_SOON`, n'exempte pas `dev.jepatisse.com` ; ne couvre ni `/api/*` ni les écritures directes du navigateur vers Supabase (cf. en-tête de `middleware.ts`) | Serveur uniquement |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Client SMTP unique (`lib/email.ts`) — Brevo depuis la migration Infomaniak | Serveur uniquement |
@@ -4337,13 +4337,14 @@ Historique de la migration depuis Vercel + Supabase :
   pas en erreur applicative.
 - **Domaines, tous sur Infomaniak depuis la phase 3 du lot A** (§ 7.21).
   `www.jepatisse.com` est le domaine canonique, servi par Virtuozzo (CNAME
-  vers l'hôte de l'environnement) et affichant la page d'attente
-  `COMING_SOON` — posée sur le nœud applicatif, plus sur Vercel. `jepatisse.com`
+  vers l'hôte de l'environnement), ouvert au public depuis JEP-372
+  (`COMING_SOON` retirée du nœud applicatif). `jepatisse.com`
   et les deux `.fr` redirigent en 301 via la **redirection web** du manager
   Infomaniak (pas de CNAME à l'apex, qui l'interdit). **`dev.jepatisse.com`**
-  reste l'URL des testeurs, exemptée de la page d'attente par `middleware.ts`
-  (comparaison sur `Host`) — c'est elle qu'il faut utiliser pour vérifier
-  qu'un correctif se comporte comme attendu tant que `COMING_SOON` est posé.
+  reste l'URL de test, exemptée de la page d'attente par `middleware.ts`
+  (comparaison sur `Host`) : elle continue de servir les vérifications, et
+  c'est la seule qui reste ouverte si `COMING_SOON` est remise à `true`
+  (retour arrière).
 - **Redirection HTTP → HTTPS et HSTS** posés sur l'équilibreur (§ 7.21,
   fichiers `nginx-jelastic.conf` et `conf.d/ssl.conf` du nœud 216680) — deux
   protections que Vercel fournissait sans qu'on les demande, et qui manquaient
