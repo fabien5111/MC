@@ -11,15 +11,48 @@ const bouton = p => p.locator('main [title*="mprimer"]').first();
 const item = (p, t) => p.locator(`[role=menuitem]:has-text("${t}"), a:has-text("${t}")`).first();
 const pastilleCap = p => p.locator('main').getByRole('link', { name: /^Carnet CAP/ }).first();
 
+
+// Génère le PDF de la fiche complète (média « print », A4) et prépare un faux aperçu d'impression au-dessus de la page.
+async function installerApercu(p) {
+  const fs = require('fs'), cp = require('child_process');
+  if (!fs.existsSync('apercu/page-1.png')) {
+    fs.mkdirSync('apercu', { recursive: true }); await p.pdf({ path: 'apercu/fiche.pdf', format: 'A4', printBackground: true });
+    cp.execSync('pdftoppm -r 110 -png apercu/fiche.pdf apercu/page');
+  }
+  const n = fs.readdirSync('apercu').filter(f => /^page-\d+\.png$/.test(f)).sort();
+  const imgs = n.map(f => 'data:image/png;base64,' + fs.readFileSync('apercu/' + f).toString('base64'));
+  await p.evaluate(imgs => {
+    window.__page = i => { const el = document.querySelectorAll('#__pages img')[i]; el && document.getElementById('__pages').scrollTo({ top: el.offsetTop - 24, behavior: 'smooth' });
+      document.getElementById('__num').textContent = (i + 1) + ' sur ' + imgs.length; };
+    window.print = () => {
+      const o = document.createElement('div'); o.id = '__apercu';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483645;display:flex;background:#525659;font:13px system-ui,sans-serif;color:#202124';
+      o.innerHTML = '<div style="width:300px;background:#fff;padding:20px 22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">' +
+        '<div style="font-size:20px">Imprimer</div><div style="color:#5f6368">' + imgs.length + ' pages</div>' +
+        '<div><div style="color:#5f6368">Destination</div><div style="border:1px solid #dadce0;border-radius:4px;padding:8px 10px;margin-top:4px">Enregistrer au format PDF</div></div>' +
+        '<div><div style="color:#5f6368">Pages</div><div style="border:1px solid #dadce0;border-radius:4px;padding:8px 10px;margin-top:4px">Toutes</div></div>' +
+        '<div><div style="color:#5f6368">Mise en page</div><div style="border:1px solid #dadce0;border-radius:4px;padding:8px 10px;margin-top:4px">Portrait</div></div>' +
+        '<div style="margin-top:auto;display:flex;gap:8px;justify-content:flex-end"><span style="padding:8px 16px;border:1px solid #dadce0;border-radius:4px;color:#1a73e8">Annuler</span><span style="padding:8px 16px;background:#1a73e8;color:#fff;border-radius:4px">Enregistrer</span></div></div>' +
+        '<div style="flex:1;position:relative"><div id="__pages" style="position:absolute;inset:0;overflow:hidden;padding:24px 0;text-align:center">' +
+        imgs.map(s => '<img src="' + s + '" style="height:92%;display:block;margin:0 auto 24px;box-shadow:0 2px 8px rgba(0,0,0,.5);background:#fff">').join('') +
+        '</div><div id="__num" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#323639;color:#fff;padding:4px 12px;border-radius:12px">1 sur ' + imgs.length + '</div></div>';
+      document.body.appendChild(o);
+    };
+  }, imgs);
+}
+
 const PLANS = {
-  // Phrase 3 : bouton d'impression de la fiche, menu à deux formats.
+  // Phrase 3 : bouton d'impression, menu à deux formats, puis « Fiche complète » → faux aperçu d'impression
+  // (la vraie boîte du navigateur ne se filme pas : on la remplace par les pages réellement produites, rendues en PDF A4).
   p1: () => clip('p1', {
-    url: FICHE, prep: async () => sleep(1500),
+    url: FICHE, prep: async p => { await sleep(1500); await installerApercu(p); },
     act: async (p, { at }) => {
       const d = plan.p1.decalages;
-      await at(d.s03 + 0.8); await glideTo(p, bouton(p)); await at(d.s03 + 1.8); await bouton(p).click(); await sleep(600);
-      await at(d.s03 + 3.6); await glideTo(p, item(p, 'Fiche complète'), 700);
-      await at(d.s03 + 5.6); await glideTo(p, item(p, 'Carnet CAP'), 700);
+      await at(d.s03 + 0.6); await glideTo(p, bouton(p)); await at(d.s03 + 1.4); await bouton(p).click(); await sleep(500);
+      const fc = item(p, 'Fiche complète'), cap = item(p, 'Carnet CAP');
+      await at(d.s03 + 2.4); await glideTo(p, cap, 600); await at(d.s03 + 3.2); await glideTo(p, fc, 500);
+      await at(d.s03 + 4.0); await fc.click(); await sleep(400);
+      for (let i = 1; i < 4; i++) { await at(d.s03 + 4.4 + i * 1.3); await p.evaluate(i => window.__page(i), i); }
       await at(plan.p1.longueur);
     },
   }),
