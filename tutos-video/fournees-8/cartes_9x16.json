@@ -1,0 +1,37 @@
+{
+ "fond": "../assets/fond-garde.webp",
+ "kicker_chapitre": "Les fournées",
+ "cartes": [
+  {
+   "nom": "garde8",
+   "type": "garde",
+   "kicker": "Partie 8 sur 10",
+   "titre": "Les fournées",
+   "sous_titre": "Pâtisser : photos et commentaires",
+   "points": [
+    "Ajouter des photos",
+    "Commenter une ligne",
+    "Conclure une étape"
+   ]
+  },
+  {
+   "nom": "chap1",
+   "type": "chapitre",
+   "numero": "1",
+   "titre": "Ajouter des photos"
+  },
+  {
+   "nom": "chap2",
+   "type": "chapitre",
+   "numero": "2",
+   "titre": "Commenter une ligne"
+  },
+  {
+   "nom": "chap3",
+   "type": "chapitre",
+   "numero": "3",
+   "titre": "Conclure une étape"
+  }
+ ],
+ "format": "9x16"
+}

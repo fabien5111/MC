@@ -1,0 +1,134 @@
+{
+ "sortie": "../videos/fournees-8-patisser-photos-commentaires-9x16.mp4",
+ "jingle": "../assets/jingle.mp4",
+ "lead": 0.3,
+ "pause": 0.5,
+ "queue": 0.9,
+ "audio": {
+  "dossiers": [
+   "seg"
+  ]
+ },
+ "morceaux": [
+  {
+   "nom": "garde8",
+   "type": "carte",
+   "image": "cards_9x16/garde8.png",
+   "sequence": [
+    "q01"
+   ]
+  },
+  {
+   "nom": "c1",
+   "type": "carte",
+   "image": "cards_9x16/chap1.png",
+   "sequence": [
+    "q02"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "PA",
+   "type": "clip",
+   "fichier": "clips_9x16/PA.mp4",
+   "sequence": [
+    "q03"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "PB",
+   "type": "clip",
+   "fichier": "clips_9x16/PB.mp4",
+   "sequence": [
+    "q04"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "PC",
+   "type": "clip",
+   "fichier": "clips_9x16/PC.mp4",
+   "sequence": [
+    "q05"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "PD",
+   "type": "clip",
+   "fichier": "clips_9x16/PD.mp4",
+   "sequence": [
+    "q06"
+   ],
+   "queue": 1.0
+  },
+  {
+   "nom": "PE",
+   "type": "clip",
+   "fichier": "clips_9x16/PE.mp4",
+   "sequence": [
+    "q07"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c2",
+   "type": "carte",
+   "image": "cards_9x16/chap2.png",
+   "sequence": [
+    "q08"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "PF",
+   "type": "clip",
+   "fichier": "clips_9x16/PF.mp4",
+   "sequence": [
+    "q09",
+    "q10",
+    "q11"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "c3",
+   "type": "carte",
+   "image": "cards_9x16/chap3.png",
+   "sequence": [
+    "q12"
+   ],
+   "queue": 0.6
+  },
+  {
+   "nom": "PH",
+   "type": "clip",
+   "fichier": "clips_9x16/PH.mp4",
+   "sequence": [
+    "q13",
+    "q14"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "PJ",
+   "type": "clip",
+   "fichier": "clips_9x16/PJ.mp4",
+   "sequence": [
+    "q15"
+   ],
+   "queue": 1.5
+  },
+  {
+   "nom": "PK",
+   "type": "clip",
+   "fichier": "clips_9x16/PK.mp4",
+   "sequence": [
+    "q16"
+   ],
+   "queue": 2.5
+  }
+ ],
+ "format": "9x16"
+}
