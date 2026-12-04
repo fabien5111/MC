@@ -54,6 +54,21 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
 .ajout .champ span{font-size:18px}.ajout .champ small{display:block;color:#888;font-size:13px}
 .ajout .on{position:relative}.ajout .on::after{content:"";position:absolute;inset:-4px;border:3px solid #300a12;border-radius:16px}
 .ajout p{color:#777;font-size:14px;padding:0 6px}
+
+/* Samsung Internet : barre du bas + menu */
+.sam-bas{position:absolute;bottom:0;left:0;right:0;height:64px;background:#fafafa;border-top:1px solid #d6d6d6;display:flex;justify-content:space-around;align-items:center;z-index:4}
+.sam-bas .ico{font-size:28px;color:#333}
+.sam-bas .menu-btn{position:relative}.sam-bas .menu-btn::after{content:"";position:absolute;inset:-9px;border:3px solid #300a12;border-radius:12px}
+.ecran.sam .page{top:34px;bottom:64px;background-image:url(site-samsung.png);background-size:430px 834px}
+.sam-menu{position:absolute;left:12px;right:12px;bottom:76px;background:#fff;border-radius:22px;padding:14px;z-index:6;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+.sam-menu .rang{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.sam-menu .it{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;padding:10px 2px;border-radius:14px;color:#333}
+.sam-menu .it .ico{font-size:28px}
+.sam-menu .on{background:#ffe9ed;position:relative;font-weight:600}.sam-menu .on::after{content:"";position:absolute;inset:0;border:3px solid #300a12;border-radius:14px}
+.sam-liste{position:absolute;left:12px;right:12px;bottom:76px;background:#fff;border-radius:22px;padding:8px 0;z-index:6;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+.sam-liste h3{font-size:15px;color:#777;font-weight:500;padding:12px 22px 6px}
+.sam-liste div{padding:15px 22px;font-size:17px;display:flex;gap:16px;align-items:center}
+.sam-liste .on{background:#ffe9ed;font-weight:600;position:relative}.sam-liste .on::after{content:"";position:absolute;inset:2px 8px;border:3px solid #300a12;border-radius:12px}
 </style><body>
 <!-- A1 : menu du navigateur Android -->
 <div class="ecran" id="a1">
@@ -108,6 +123,31 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
  <div class="grille">
   <div class="ap"><i></i>Photos</div><div class="ap"><i></i>Messages</div><div class="ap"><i></i>Calendrier</div><div class="ap"><i></i>Horloge</div>
   <div class="ap"><i></i>Notes</div><div class="ap"><i></i>Plans</div><div class="ap nouv"><img src="icone.png">Je pâtisse !</div><div class="ap"><i></i>Météo</div>
+ </div><div class="dock"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- S1 : menu de Samsung Internet -->
+<div class="ecran sam" id="s1">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="page"></div>
+ <div class="sam-menu"><div class="rang">
+  <div class="it"><span class="ico">add</span>Nouvel onglet</div><div class="it"><span class="ico">star</span>Favoris</div><div class="it"><span class="ico">history</span>Historique</div><div class="it"><span class="ico">download</span>Téléchargements</div></div>
+  <div class="rang"><div class="it on"><span class="ico">add_box</span>Ajouter une page à</div><div class="it"><span class="ico">share</span>Partager</div><div class="it"><span class="ico">find_in_page</span>Rechercher</div><div class="it"><span class="ico">settings</span>Paramètres</div></div></div>
+ <div class="sam-bas"><span class="ico">chevron_left</span><span class="ico">chevron_right</span><span class="ico">home</span><span class="ico">tab</span><span class="ico menu-btn">more_vert</span></div>
+</div>
+<!-- S2 : « Ajouter une page à » -->
+<div class="ecran sam" id="s2">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="page"></div><div class="voile" style="bottom:64px"></div>
+ <div class="sam-liste"><h3>Ajouter une page à</h3><div><span class="ico">star</span>Favoris</div><div><span class="ico">grid_view</span>Barre d’outils rapide</div><div class="on"><span class="ico">smartphone</span>Écran d’accueil</div></div>
+ <div class="sam-bas"><span class="ico">chevron_left</span><span class="ico">chevron_right</span><span class="ico">home</span><span class="ico">tab</span><span class="ico">more_vert</span></div>
+</div>
+<!-- S3 : accueil Samsung -->
+<div class="ecran accueil" id="s3">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="grille">
+  <div class="ap"><i></i>Galerie</div><div class="ap"><i></i>Messages</div><div class="ap"><i></i>Agenda</div><div class="ap"><i></i>Horloge</div>
+  <div class="ap"><i></i>Notes</div><div class="ap"><i></i>Contacts</div><div class="ap nouv"><img src="icone.png">Je pâtisse !</div><div class="ap"><i></i>Météo</div>
  </div><div class="dock"><i></i><i></i><i></i><i></i></div>
 </div>
 </body></html>
