@@ -34,8 +34,13 @@ const PLANS = {
       const champ = p.locator('main input[placeholder^="Chercher dans mon carnet"]:visible').first();
       await at(d.s09 + 0.3); await glideTo(p, champ); await champ.click();
       await at(d.s09 + 1.6); await champ.pressSequentially('tarte', { delay: 180 });
+      // Les titres des cartes filtrées doivent être visibles : on descend d'un cran (barre de recherche et tri restent à l'écran).
+      await at(d.s09 + 3.3);
+      await p.evaluate(() => scrollBy({ top: 170, behavior: 'smooth' })); await sleep(900);
+      const titre = p.locator('div.group.relative.border h3').first();
+      await at(d.s09 + 4.2); await glideTo(p, titre, 800);
       const tri = p.locator('main select:visible').first();
-      await at(d.s09 + 5.3); await glideTo(p, tri); await at(d.s09 + 6.2); await tri.selectOption('alpha');
+      await at(d.s09 + 5.6); await glideTo(p, tri); await at(d.s09 + 6.5); await tri.selectOption('alpha');
       await at(plan.p2.longueur);
     },
   }),
