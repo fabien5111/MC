@@ -80,7 +80,9 @@ export async function Header({ current, className }: { current?: NavKey; classNa
             Je pâtisse !
           </Link>
           <nav className="hidden lg:flex gap-6 xl:gap-8 items-center whitespace-nowrap">
-            {DESTINATIONS.map((d) => {
+            {/* « En cuisine » n'est proposé qu'aux membres connectés : pour un
+                visiteur, le menu manquait de place et le picto « ? » le recouvrait. */}
+            {DESTINATIONS.filter((d) => user || d.key !== 'cuisine').map((d) => {
               const active = d.key === current;
               return (
                 <Link
@@ -158,7 +160,7 @@ export async function Header({ current, className }: { current?: NavKey; classNa
             </>
           ) : (
             <>
-              {/* Visiteur : les quatre destinations restent visibles et sans
+              {/* Visiteur : « Accueil », « Le blog » et « Mon carnet » restent visibles, sans
                   cadenas (« Mon carnet » et « En cuisine » mèneront à un écran
                   d'invitation). Seules les actions changent. */}
               <Link
