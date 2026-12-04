@@ -71,14 +71,11 @@ Estimation : environ 240 mots, soit 1 min 25 de voix ; avec la garde et les 3 é
 
 ## À vérifier avant tournage
 
-- **Phrase 7, note de la recette** : aucune recette visible du compte n'a d'avis publié au 04/12/2026 (aucune note à droite du pied). Soit on
-  dépose et valide un avis sur une recette de démo (compte tiers + modération), soit la phrase est dite sur un plan sans note — ce qui la rend
-  invérifiable à l'image. **À trancher.**
-- **Phrase 13, silhouette « Ne plus suivre »** : n'apparaît que sur une recette venue d'un abonnement **sans** partage. Toutes les recettes
-  d'autres membres du carnet de Julie sont partagées (lien barré). Vérifier la portée « Abonnements » ; sinon, Julie doit suivre un pâtissier
-  dont une recette publiée ne lui est pas partagée.
+- **Phrase 7, note de la recette** : avis 5 ★ déposé le 04/12/2026 par Julie sur « Caramel coulant fleur de sel » (fournée n° 257,
+  close pour l'occasion) ; **en attente de validation** dans Admin → Avis. Une fois validé, la note s'affiche à droite du pied de carte.
+- **Phrase 13, silhouette « Ne plus suivre »** : Julie suit Ann (04/12/2026) ; une carte « Ne plus suivre Ann » existe dans le carnet.
 - **Phrase 11** : seules « Publiée », « Brouillon », « Privée » existent dans le carnet de Julie ; « En attente » et « Refusée » sont dites,
   pas montrées (acceptable).
-- **Le carnet de Julie porte 3 copies « Tarte au citron meringuée - copie »** (tournages précédents) : à supprimer avant de filmer le carnet,
-  avec l'accord de l'utilisateur.
+- **Nettoyage après tournage** : la fournée n° 257 (créée pour l'avis) peut être supprimée ; l'avis, lui, reste (il porte la note filmée).
+  Les 3 copies « Tarte au citron meringuée - copie » ont été supprimées le 04/12/2026.
 - **Le cœur et la corbeille ne sont pas cliqués** : favoris et suppression ont leur propre partie (3) ; la partie ne modifie aucune donnée.
