@@ -12,6 +12,12 @@ import { RailSection, ROW_CARD } from '@/components/home/RailSection';
 import { SessionsCarousel } from '@/components/home/SessionsCarousel';
 import { GuestIntro } from '@/components/home/GuestIntro';
 import { GuestCta } from '@/components/home/GuestCta';
+import { TutosAccueil } from '@/components/home/TutosAccueil';
+import { BandeauTutosMembre } from '@/components/home/BandeauTutosMembre';
+import { getTutoSectionsReference, getTutosReference } from '@/lib/data/reference';
+import { getVuesDuMembre } from '@/lib/tutos-vues-data';
+import { premiersTutos, tutoEnCours, tutosAccueilMasque } from '@/lib/tutos-accueil';
+import { titreAffiche } from '@/lib/tutos';
 import { ArticleCard } from '@/components/blog/ArticleCard';
 import { getRecipes, withAllergenNames, getAllergensWithPicto } from '@/lib/recipes';
 import { getActiveAds } from '@/lib/ads';
@@ -104,6 +110,8 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
     allergenRefs,
     articlesPage,
     articleCategories,
+    sectionsTutos,
+    tutosBruts,
   ] = await Promise.all([
     getRecipes({ limit: 12 }),
     getActiveFeaturedRecipe(),
@@ -120,7 +128,17 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
     getAllergensWithPicto(),
     getPublishedArticles(1),
     getArticleCategories(),
+    // Tutos vidéo (cache des référentiels : aucune requête par rendu). Vides si la
+    // migration n'est pas jouée : le bloc disparaît alors de lui-même.
+    getTutoSectionsReference(),
+    getTutosReference(),
   ]);
+  // Mise en avant des tutos : trois vignettes pour un visiteur ; pour un membre,
+  // un bandeau que son compte peut masquer définitivement (métadonnées lues dans
+  // le jeton de session, aucune requête).
+  const tutosVisiteur = user ? [] : premiersTutos(sectionsTutos, tutosBruts, 3);
+  const bandeauTutos = user && !tutosAccueilMasque(user.user_metadata) && premiersTutos(sectionsTutos, tutosBruts, 1).length > 0;
+  const tutoMembreEnCours = bandeauTutos ? tutoEnCours(sectionsTutos, tutosBruts, await getVuesDuMembre(user.id)) : null;
   // Repli sur la recette la plus récente si aucune plage de mise en avant ne
   // couvre aujourd'hui (ou si la recette programmée n'est plus publique) —
   // la section ne disparaît jamais de l'accueil.
@@ -174,6 +192,14 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
           activeSessions.length > 0 && <SessionsCarousel sessions={activeSessions} />
         ) : (
           <GuestIntro />
+        )}
+
+        {/* Tutos vidéo (visiteur : 3 vignettes ; membre : bandeau masquable). */}
+        {!user && <TutosAccueil tutos={tutosVisiteur} />}
+        {user && bandeauTutos && (
+          <BandeauTutosMembre
+            enCours={tutoMembreEnCours ? { titre: titreAffiche(tutoMembreEnCours.tuto), progression: tutoMembreEnCours.progression } : null}
+          />
         )}
 
         {/* Publicité — l'encart disparaît entièrement si aucune campagne n'est
