@@ -29,13 +29,13 @@ async function reset() {
     act: async (p, { at }) => { const L = D('QA', 'q03');
       await at(L + 0.8); await glideTo(p, p.getByText("Pour l'anniversaire de Chloé"), 600);
       await at(L + 2.8); await glideTo(p, p.getByText('Goûter du dimanche'), 600);
-      await at(L + 5.2); await glideTo(p, segment(p, 1), 600);
+      await at(L + 4.4); await vers(p, segment(p, 1), 300); await at(L + 5.2); await glideTo(p, segment(p, 1), 600);
       await at(L + 6.8); await glideTo(p, segment(p, 2), 500);
       await at(LEN('QA')); } });
-  await run('QB', { url: URL, prep: async p => { await p.waitForTimeout(500); },
+  await run('QB', { url: URL, prep: async p => { await p.waitForTimeout(500); await vers(p, segment(p, 1), 300); },
     act: async (p, { at }) => { const L = D('QB', 'q04');
-      await at(L + 0.4); await glideTo(p, segment(p, 2), 500); await segment(p, 2).click(); await p.waitForTimeout(700);
-      await at(L + 1.9); await glideTo(p, segment(p, 1), 400); await segment(p, 1).click(); await p.waitForTimeout(600);
+      await at(L + 0.4); await glideTo(p, segment(p, 2), 500); await segment(p, 2).click(); await p.waitForTimeout(120); await segment(p, 1).evaluate(e => scrollTo(0, scrollY + e.getBoundingClientRect().top - 300)); await p.waitForTimeout(300);
+      await at(L + 1.9); await glideTo(p, segment(p, 1), 400); await segment(p, 1).click(); await p.waitForTimeout(120); await segment(p, 1).evaluate(e => scrollTo(0, scrollY + e.getBoundingClientRect().top - 300)); await p.waitForTimeout(300);
       const tab = p.locator('.recipe-toc-tab').first(); await at(L + 3.0); await glideTo(p, tab, 500); await tab.click(); await p.waitForTimeout(700);
       await at(LEN('QB')); } });
   await run('QC', { url: URL, prep: async p => { await p.waitForTimeout(500); },
