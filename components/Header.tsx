@@ -103,6 +103,17 @@ export async function Header({ current, className }: { current?: NavKey; classNa
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Aide & tutos : picto « ? » seul, avant la loupe, pour tous (visiteurs
+              compris) et à toutes les largeurs. `/aide` est ouverte à tous et
+              s'ouvre sur l'onglet « Tutos vidéo ». Même style que la loupe. */}
+          <Link
+            href="/aide"
+            aria-label="Aide et tutos"
+            title="Aide & tutos"
+            className="material-symbols-outlined text-primary hover:opacity-70 transition-opacity p-1"
+          >
+            help_outline
+          </Link>
           <HeaderSearch suggestions={suggestions} />
           {/* Partage du site (JEP-21) : même fenêtre que « Partager Je pâtisse ! »
               du pied de page, à côté de la loupe et avec son style. Masquée sous
