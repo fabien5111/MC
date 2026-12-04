@@ -3,12 +3,13 @@ import { updateSession } from './lib/supabase/middleware';
 import { matchBlogArticleSlug, isGoneSlug, goneArticleResponse } from './lib/blog-gone';
 import { PAGES_LEGALES } from './lib/legal';
 
-// Domaine des testeurs, exempté de la page d'attente ci-dessous : depuis que
-// jepatisse.com et dev.jepatisse.com sont deux domaines du même projet
-// Vercel (mc-snowy) — nécessaire pour que dev.jepatisse.com suive `main`
-// automatiquement — `COMING_SOON` (scopée à l'environnement Production) vaut
-// désormais `true` pour les deux. Le tri se fait donc ici, sur `Host`, et non
-// plus par l'environnement Vercel du déploiement.
+// Domaine des testeurs, exempté de la page d'attente ci-dessous. `www` et
+// `dev` sont servis par le même nœud applicatif (Virtuozzo) avec la même
+// variable `COMING_SOON` : le tri se fait donc ici, sur `Host`. Depuis
+// l'ouverture au public (JEP-372), `COMING_SOON` est retirée et `dev` n'est
+// plus que l'URL de test (non indexée, comptée comme trafic interne) ; la
+// variable reste l'interrupteur de retour arrière (la remettre à `true`
+// referme `www` en une minute, `dev` n'est pas touché).
 const TESTER_HOST = 'dev.jepatisse.com';
 
 export async function middleware(request: NextRequest) {
@@ -17,9 +18,9 @@ export async function middleware(request: NextRequest) {
   // variable, ce bloc n'existe pas.
   //
   // **Distinct de `COMING_SOON`, et il fallait qu'il le soit** : celui-ci
-  // exempte explicitement `dev.jepatisse.com` (ci-dessous), qui est la seule
-  // production réelle à ce stade — il ne gèle donc rien de ce qu'on cherche à
-  // geler. Ici aucun domaine n'est exempté, et la réponse est un 503 plutôt
+  // exempte explicitement `dev.jepatisse.com` (ci-dessous), qui sert le même
+  // site que `www` — il ne gèlerait donc pas tout ce qu'on cherche à geler.
+  // Ici aucun domaine n'est exempté, et la réponse est un 503 plutôt
   // qu'une page d'attente : c'est le code qui correspond à une
   // indisponibilité planifiée, et il évite qu'un moteur d'indexation prenne
   // la page d'attente pour le nouveau contenu du site.

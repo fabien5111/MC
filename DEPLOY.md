@@ -6,12 +6,13 @@ depuis Vercel + Supabase, achevée le 13/09/2026, est documentée pas à pas
 dans `docs/migration-infomaniak.md` ; ce fichier ne décrit que l'état courant
 et les gestes d'exploitation.
 
-> **Le site n'est pas encore ouvert au public.** `www.jepatisse.com`,
-> `jepatisse.com`, `jepatisse.fr` et `www.jepatisse.fr` sont tous servis
-> depuis Virtuozzo, mais `COMING_SOON=true` sur le nœud applicatif affiche la
-> page d'attente sur tous sauf `dev.jepatisse.com` (exempté par
-> `middleware.ts`, comparaison sur `Host`). Ouvrir le site est un simple
-> retrait de cette variable.
+> **Le site est ouvert au public** (JEP-372). `www.jepatisse.com` est le
+> domaine canonique ; `jepatisse.com`, `jepatisse.fr` et `www.jepatisse.fr`
+> le redirigent en 301. **`dev.jepatisse.com` reste en ligne comme URL de
+> test** : non indexée (`X-Robots-Tag`), comptée comme trafic interne dans GA4.
+> **Retour arrière** : remettre `COMING_SOON=true` sur le nœud applicatif puis
+> le redémarrer — `www` affiche de nouveau la page d'attente, `dev` (exempté
+> par `middleware.ts`, comparaison sur `Host`) n'est pas touché.
 
 ## Les environnements Virtuozzo
 
