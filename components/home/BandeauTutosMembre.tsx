@@ -33,7 +33,11 @@ export function BandeauTutosMembre({ enCours }: { enCours: { titre: string; prog
         await supabase.auth.refreshSession();
         return { error: null };
       },
-      { errorLabel: 'Bandeau non masqué' },
+      {
+        // Confirmation : le geste est définitif, on rassure sur où retrouver les tutos.
+        confirm: 'Masquer ce bandeau ? Les tutos restent disponibles à tout moment dans la rubrique Aide (picto « ? » en haut de page).',
+        errorLabel: 'Bandeau non masqué',
+      },
     );
     if (ok) setMasque(true);
   };
