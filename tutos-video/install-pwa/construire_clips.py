@@ -23,6 +23,8 @@ def sequence(nom, items, sortie):
 sequence('sys_android', [(M+'a1.png', 4.3), (M+'a2.png', 2.4), (M+'a3.png', None)], 'clips/sys_android.mp4')
 # Samsung : bannière filmée (début), menu à « choisissez Ajouter une page à », liste à « Dans la liste », icône à « l'icône apparaît ».
 sequence('samsung', [(('clips/ban_samsung.mp4', 0), 3.4), (M+'s1.png', 2.3), (M+'s2.png', 2.2), (M+'s3.png', None)], 'clips/samsung.mp4')
+# Saisie de l'adresse (phrase s01b, une fois l'audio reçu : morceau « adresse » du spec).
+if 'adresse' in plan: sequence('adresse', [(M+'ad.png', None)], 'clips/adresse.mp4')
 sequence('sys_iphone_1', [(M+'i1.png', None)], 'clips/sys_iphone_1.mp4')
 sequence('sys_iphone_2', [(M+'i2.png', 2.3), (M+'i3.png', None)], 'clips/sys_iphone_2.mp4')
 sequence('sys_iphone_3', [(M+'i4.png', None)], 'clips/sys_iphone_3.mp4')

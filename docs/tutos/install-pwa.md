@@ -9,10 +9,12 @@
 Prise en main · **Installer l'application** · Sur l'écran d'accueil de votre téléphone · Dans cette partie : Android, avec Chrome · Samsung Internet · iPhone, avec Safari.
 (`tutos-video/install-pwa/cartes.json` → `cards/`. Le kicker « Prise en main » est à changer si une série porte ce tuto.)
 
-## Texte de voix (13 phrases, une par ligne, 2 s de silence entre elles)
+## Texte de voix (13 phrases + 1 à ajouter, `s01b`, une par ligne, 2 s de silence entre elles)
 
 ```
 Dans cette partie, nous allons installer Je pâtisse sur l'écran d'accueil de votre téléphone : vous l'ouvrez ensuite en un geste, en plein écran, avec des notifications comme une application. La marche à suivre dépend de votre navigateur. Je pâtisse n'est pas encore disponible dans les stores
+<break time="2.0s" />
+Pour commencer, ouvrez votre navigateur et saisissez l'adresse : jepatisse point com.   ← s01b, À AJOUTER (audio à régénérer)
 <break time="2.0s" />
 Premier point : Androïd, avec Chrome.
 <break time="2.0s" />
@@ -46,6 +48,7 @@ Estimation : environ 230 mots, soit 1 min 20 de voix ; avec les pauses et les é
 | Phrase | Écran | Gestes |
 |---|---|---|
 | 1 | Page de garde | — |
+| 1 bis | Écran dessiné `ad` : barre d'adresse avec « jepatisse.com » saisi, cerclée (à ajouter avec `s01b`) | — |
 | 2 | Écran « 1 — Android, avec Chrome » | — |
 | 3 | **Vrai plan** : dev, agent Android, **sans** `beforeinstallprompt`, bannière « Installer Je pâtisse ! » avec son texte d'instructions | Curseur sur le texte, puis sur la croix (sans cliquer) |
 | 4 | `a1` (menu ⋮, « Installer l'application » cernée) → `a2` (boîte « Installer l'application ? ») → `a3` (icône sur l'accueil) | Curseur sur chaque cerclage ; +2 s sur `a3` |

@@ -69,11 +69,23 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
 .sam-liste h3{font-size:15px;color:#777;font-weight:500;padding:12px 22px 6px}
 .sam-liste div{padding:15px 22px;font-size:17px;display:flex;gap:16px;align-items:center}
 .sam-liste .on{background:#ffe9ed;font-weight:600;position:relative}.sam-liste .on::after{content:"";position:absolute;inset:2px 8px;border:3px solid #300a12;border-radius:12px}
+
+/* Saisie de l'adresse */
+.ad-fond{position:absolute;inset:0;background:#f6f3f3}
+.ad-titre{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:26px;color:#555;font-weight:500}
+.ad-barre{position:absolute;top:210px;left:22px;right:22px;height:64px;border-radius:32px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18);display:flex;align-items:center;gap:14px;padding:0 22px;font-size:23px;color:#1d1b1c;z-index:3}
+.ad-barre::after{content:"";position:absolute;inset:-8px;border:3px solid #300a12;border-radius:40px;pointer-events:none}
+.ad-barre .ico{color:#666}.curseur{display:inline-block;width:2px;height:28px;background:#300a12;margin-left:2px;vertical-align:middle}
+.ad-sugg{position:absolute;top:300px;left:22px;right:22px;background:#fff;border-radius:20px;padding:6px 0;box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:18px}
+.ad-sugg div{padding:14px 22px;display:flex;gap:14px;align-items:center}
+.ad-clavier{position:absolute;bottom:0;left:0;right:0;height:300px;background:#e4e1e2;display:flex;flex-direction:column;gap:12px;padding:16px 8px}
+.ad-clavier .r{display:flex;gap:6px;justify-content:center}.ad-clavier .k{width:36px;height:50px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ad-clavier .go{width:90px;background:#300a12;color:#fff;font-size:16px}
 </style><body>
 <!-- A1 : menu du navigateur Android -->
 <div class="ecran" id="a1">
  <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
- <div class="barre-nav"><div class="url">🔒 dev.jepatisse.com</div><span class="ico">more_vert</span></div>
+ <div class="barre-nav"><div class="url">🔒 jepatisse.com</div><span class="ico">more_vert</span></div>
  <div class="page"></div>
  <div class="menu"><div><span class="ico">add</span>Nouvel onglet</div><div><span class="ico">history</span>Historique</div><div><span class="ico">star</span>Favoris</div>
   <div class="on"><span class="ico">install_mobile</span>Installer l’application</div><div><span class="ico">share</span>Partager…</div><div><span class="ico">settings</span>Paramètres</div></div>
@@ -83,7 +95,7 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
  <div class="page" style="top:0;bottom:0;background-size:430px 932px"></div><div class="voile"></div>
  <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
  <div class="dialogue"><h2>Installer l’application ?</h2>
-  <div class="app"><img src="icone.png"><div><b>Je pâtisse !</b><small>dev.jepatisse.com</small></div></div>
+  <div class="app"><img src="icone.png"><div><b>Je pâtisse !</b><small>jepatisse.com</small></div></div>
   <div class="btns"><span>Annuler</span><span class="p">Installer</span></div></div>
 </div>
 <!-- A3 : écran d'accueil Android -->
@@ -98,14 +110,14 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
 <div class="ecran ios" id="i1">
  <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
  <div class="page"></div>
- <div class="safari-bas"><div class="url">🔒 dev.jepatisse.com</div>
+ <div class="safari-bas"><div class="url">🔒 jepatisse.com</div>
   <div class="outils"><span class="ico">chevron_left</span><span class="ico">chevron_right</span><span class="ico partager">ios_share</span><span class="ico">menu_book</span><span class="ico">content_copy</span></div></div>
 </div>
 <!-- I2 : feuille de partage -->
 <div class="ecran" id="i2" data-os="ios">
  <div class="page" style="top:0;bottom:0;background-size:430px 932px"></div><div class="voile"></div>
  <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
- <div class="feuille"><div class="tete"><img src="icone.png"><div><b>Je pâtisse !</b><small>dev.jepatisse.com</small></div></div>
+ <div class="feuille"><div class="tete"><img src="icone.png"><div><b>Je pâtisse !</b><small>jepatisse.com</small></div></div>
   <div class="liste"><div>Copier <span class="ico">content_copy</span></div><div>Ajouter aux signets <span class="ico">menu_book</span></div><div>Ajouter à Lire plus tard <span class="ico">visibility</span></div>
    <div class="on">Sur l’écran d’accueil <span class="ico">add_box</span></div><div>Imprimer <span class="ico">print</span></div></div></div>
 </div>
@@ -114,7 +126,7 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
  <div class="page" style="top:0;bottom:0;background-size:430px 932px"></div><div class="voile"></div>
  <div class="feuille" style="height:700px"></div>
  <div class="ajout"><div class="nav"><span>Annuler</span><b>Sur l’écran d’accueil</b><span class="on" style="font-weight:600">Ajouter</span></div>
-  <div class="champ"><img src="icone.png"><span>Je pâtisse !<small>dev.jepatisse.com</small></span></div>
+  <div class="champ"><img src="icone.png"><span>Je pâtisse !<small>jepatisse.com</small></span></div>
   <p>Une icône sera ajoutée à votre écran d’accueil pour accéder rapidement à ce site.</p></div>
 </div>
 <!-- I4 : écran d'accueil iPhone -->
@@ -149,5 +161,16 @@ body{font-family:Roboto,"Work Sans",Arial,sans-serif;background:#fff}
   <div class="ap"><i></i>Galerie</div><div class="ap"><i></i>Messages</div><div class="ap"><i></i>Agenda</div><div class="ap"><i></i>Horloge</div>
   <div class="ap"><i></i>Notes</div><div class="ap"><i></i>Contacts</div><div class="ap nouv"><img src="icone.png">Je pâtisse !</div><div class="ap"><i></i>Météo</div>
  </div><div class="dock"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- AD : saisie de l'adresse dans le navigateur -->
+<div class="ecran" id="ad">
+ <div class="statut"><span>9:41</span><span>● ▲ ▮</span></div>
+ <div class="ad-fond"></div><div class="ad-titre">Nouvel onglet</div>
+ <div class="ad-barre"><span class="ico">search</span><span>jepatisse.com<i class="curseur"></i></span></div>
+ <div class="ad-sugg"><div><span class="ico">language</span>jepatisse.com</div></div>
+ <div class="ad-clavier"><div class="r"><span class="k">a</span><span class="k">z</span><span class="k">e</span><span class="k">r</span><span class="k">t</span><span class="k">y</span><span class="k">u</span><span class="k">i</span><span class="k">o</span><span class="k">p</span></div>
+  <div class="r"><span class="k">q</span><span class="k">s</span><span class="k">d</span><span class="k">f</span><span class="k">g</span><span class="k">h</span><span class="k">j</span><span class="k">k</span><span class="k">l</span><span class="k">m</span></div>
+  <div class="r"><span class="k">w</span><span class="k">x</span><span class="k">c</span><span class="k">v</span><span class="k">b</span><span class="k">n</span><span class="k go">Aller</span></div></div>
 </div>
 </body></html>
