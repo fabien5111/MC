@@ -9,12 +9,12 @@
 Prise en main · **Installer l'application** · Sur l'écran d'accueil de votre téléphone · Dans cette partie : Android, avec Chrome · Samsung Internet · iPhone, avec Safari.
 (`tutos-video/install-pwa/cartes.json` → `cards/`. Le kicker « Prise en main » est à changer si une série porte ce tuto.)
 
-## Texte de voix (13 phrases + 1 à ajouter, `s01b`, une par ligne, 2 s de silence entre elles)
+## Texte de voix (14 phrases, dont `s01b` ajoutée le 04/12/2026, une par ligne, 2 s de silence entre elles)
 
 ```
 Dans cette partie, nous allons installer Je pâtisse sur l'écran d'accueil de votre téléphone : vous l'ouvrez ensuite en un geste, en plein écran, avec des notifications comme une application. La marche à suivre dépend de votre navigateur. Je pâtisse n'est pas encore disponible dans les stores
 <break time="2.0s" />
-Pour commencer, ouvrez votre navigateur et saisissez l'adresse : jepatisse point com.   ← s01b, À AJOUTER (audio à régénérer)
+Pour commencer, ouvrez votre navigateur et saisissez l'adresse : jepatisse point com.
 <break time="2.0s" />
 Premier point : Androïd, avec Chrome.
 <break time="2.0s" />
@@ -48,7 +48,7 @@ Estimation : environ 230 mots, soit 1 min 20 de voix ; avec les pauses et les é
 | Phrase | Écran | Gestes |
 |---|---|---|
 | 1 | Page de garde | — |
-| 1 bis | Écran dessiné `ad` : barre d'adresse avec « jepatisse.com » saisi, cerclée (à ajouter avec `s01b`) | — |
+| 1 bis | Écran dessiné `ad` : barre d'adresse avec « jepatisse.com » saisi, cerclée  | — |
 | 2 | Écran « 1 — Android, avec Chrome » | — |
 | 3 | **Vrai plan** : dev, agent Android, **sans** `beforeinstallprompt`, bannière « Installer Je pâtisse ! » avec son texte d'instructions | Curseur sur le texte, puis sur la croix (sans cliquer) |
 | 4 | `a1` (menu ⋮, « Installer l'application » cernée) → `a2` (boîte « Installer l'application ? ») → `a3` (icône sur l'accueil) | Curseur sur chaque cerclage ; +2 s sur `a3` |
@@ -79,6 +79,7 @@ Les plans dessinés se montent comme des clips : image fixe (`ffmpeg -loop 1`) p
 - Audio : deux fichiers ElevenLabs (phrases 1 à 7, puis 8 à 13), `tutos-video/install-pwa/audio/`, découpés par `couper_audio.py` (voix : 66 s ; phrases 1 et 2 régénérées le 04/12/2026 à 14:09, « Androïd » écrit ainsi pour la prononciation).
 - Les deux vraies bannières sont filmées par `tournage.js` (agents utilisateur Android et Samsung Internet, option `ua` ajoutée à `rec.js`) ; les écrans du système sont montés par `construire_clips.py`.
 - Chapitre Samsung en **un seul plan** (`samsung`) : bannière, puis menu, liste et icône, pour que l'image suive la voix.
-- Montage : `python3 ../../.claude/skills/tuto-video/scripts/monter.py spec.json` → `installer-application.mp4` (91 s, jingle compris).
+- Montage : `python3 ../../.claude/skills/tuto-video/scripts/monter.py spec.json` → `installer-application.mp4` (97 s, jingle compris).
 - Titre en haut des cartes : « Prise en main » (garde et écrans de chapitre).
 - Pas de version « zoom » : l'étape 6 bis ne s'applique pas (plans téléphone, `tout_ignorer`).
+- `s01b` (4,2 s) : fichier ElevenLabs réglé `s50` (sans vitesse 1,15 dans le nom), à comparer à l'oreille avec le reste.

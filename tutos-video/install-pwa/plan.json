@@ -5,6 +5,12 @@
    "s01": 0.3
   }
  },
+ "adresse": {
+  "longueur": 5.41,
+  "decalages": {
+   "s01b": 0.3
+  }
+ },
  "chap1": {
   "longueur": 3.22,
   "decalages": {

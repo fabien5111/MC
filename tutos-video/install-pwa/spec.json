@@ -20,6 +20,15 @@
       "queue": 0.9
     },
     {
+      "nom": "adresse",
+      "type": "clip",
+      "fichier": "clips/adresse.mp4",
+      "sequence": [
+        "s01b"
+      ],
+      "queue": 0.9
+    },
+    {
       "nom": "chap1",
       "type": "carte",
       "image": "cards/chap1.png",
