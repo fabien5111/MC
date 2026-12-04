@@ -12,9 +12,9 @@ Prise en main · **Installer l'application** · Sur l'écran d'accueil de votre 
 ## Texte de voix (13 phrases, une par ligne, 2 s de silence entre elles)
 
 ```
-Dans cette partie, nous allons installer Je pâtisse sur l'écran d'accueil de votre téléphone : vous l'ouvrez ensuite en un geste, en plein écran, comme une application. La marche à suivre dépend de votre navigateur.
+Dans cette partie, nous allons installer Je pâtisse sur l'écran d'accueil de votre téléphone : vous l'ouvrez ensuite en un geste, en plein écran, avec des notifications comme une application. La marche à suivre dépend de votre navigateur. Je pâtisse n'est pas encore disponible dans les stores
 <break time="2.0s" />
-Premier point : Android, avec Chrome.
+Premier point : Androïd, avec Chrome.
 <break time="2.0s" />
 Quand vous ouvrez le site, une bannière s'affiche en bas de l'écran et rappelle la marche à suivre. La croix la ferme : elle ne reviendra pas avant un mois.
 <break time="2.0s" />
@@ -73,9 +73,9 @@ Les plans dessinés se montent comme des clips : image fixe (`ffmpeg -loop 1`) p
 
 ## Production (04/12/2026)
 
-- Audio : deux fichiers ElevenLabs (phrases 1 à 7, puis 8 à 13), `tutos-video/install-pwa/audio/`, découpés par `couper_audio.py` (voix : 61 s).
+- Audio : deux fichiers ElevenLabs (phrases 1 à 7, puis 8 à 13), `tutos-video/install-pwa/audio/`, découpés par `couper_audio.py` (voix : 66 s ; phrases 1 et 2 régénérées le 04/12/2026 à 14:09, « Androïd » écrit ainsi pour la prononciation).
 - Les deux vraies bannières sont filmées par `tournage.js` (agents utilisateur Android et Samsung Internet, option `ua` ajoutée à `rec.js`) ; les écrans du système sont montés par `construire_clips.py`.
 - Chapitre Samsung en **un seul plan** (`samsung`) : bannière, puis menu, liste et icône, pour que l'image suive la voix.
-- Montage : `python3 ../../.claude/skills/tuto-video/scripts/monter.py spec.json` → `installer-application.mp4` (86 s, jingle compris).
+- Montage : `python3 ../../.claude/skills/tuto-video/scripts/monter.py spec.json` → `installer-application.mp4` (91 s, jingle compris).
 - Titre en haut des cartes : « Prise en main » (garde et écrans de chapitre).
 - Pas de version « zoom » : l'étape 6 bis ne s'applique pas (plans téléphone, `tout_ignorer`).
