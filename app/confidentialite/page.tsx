@@ -440,9 +440,43 @@ export default function ConfidentialitePage() {
             </li>
             <li>
               pour Google Photos, quand votre navigateur ne peut pas récupérer la photo lui-même, la demande
-              transite par nos serveurs, sans qu&apos;aucune copie n&apos;y soit gardée.
+              transite par nos serveurs, sans qu&apos;aucune copie n&apos;y soit gardée ;
+            </li>
+            <li>
+              pour <Fort>Google Photos</Fort>, nous n&apos;utilisons que la sélection que vous faites vous-même
+              dans le sélecteur de Google (accès en lecture seule aux photos choisies). Ces photos servent
+              uniquement à les ajouter à la recette, à l&apos;étape ou à la fournée où vous les déposez. Elles ne
+              sont ni utilisées à des fins publicitaires, ni vendues, ni transmises à des tiers, ni utilisées pour
+              entraîner des modèles d&apos;intelligence artificielle, et aucun humain ne les consulte, sauf
+              accord de votre part ou obligation légale.
             </li>
           </Liste>
+          <p>
+            L&apos;utilisation et le transfert vers toute autre application des informations reçues des API Google
+            respectent la{' '}
+            <a
+                href="https://developers.google.com/terms/api-services-user-data-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-2"
+              >
+                Politique de données utilisateur des services d&apos;API Google
+              </a>
+            , y compris les exigences d&apos;utilisation limitée.
+          </p>
+          <p lang="en">
+            <em>Je pâtisse !</em>&apos;s use and transfer to any other app of information received from Google
+            APIs will adhere to{' '}
+            <a
+                href="https://developers.google.com/terms/api-services-user-data-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-2"
+              >
+                Google API Services User Data Policy
+              </a>
+            , including the Limited Use requirements.
+          </p>
         </Section>
 
         <Section title="7. Transferts hors de l'Union européenne">
