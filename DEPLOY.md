@@ -572,8 +572,10 @@ une authentification HTTP Basic dont lui seul a les identifiants.
 - **Image figée en `0.17.0`, jamais `latest`** (05/12/2026). Les deux
   désignent la même image (publiée en novembre 2025, dernière version
   existante), mais `latest` peut changer sans prévenir au prochain
-  redéploiement — la console Infomaniak le signale d'un avertissement.
-  Changer de version est un geste délibéré : relire les notes de version de
+  redéploiement. Figée le 05/12/2026 (redéployée, `select 1` vérifié). Le
+  triangle orange à côté du tag reste affiché en `0.17.0` comme en
+  `latest` : il ne vise donc pas le tag, mais vraisemblablement l'échec de
+  post-installation décrit ci-dessous — sans conséquence. Changer de version est un geste délibéré : relire les notes de version de
   pgweb (le piège du préfixe ci-dessous est propre à 0.17.0).
 - **E-mail « Échec d'actions de post-installation de nœud » à chaque
   redéploiement : sans conséquence sur pgweb.** L'image repose sur
