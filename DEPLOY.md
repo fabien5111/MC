@@ -539,7 +539,7 @@ une authentification HTTP Basic dont lui seul a les identifiants.
 
 | Pièce | Où |
 |---|---|
-| Nœud pgweb (image `sosedoff/pgweb`) | `jepatisse-bdd`, **217256**, IP interne `10.101.26.97`, port 8081 |
+| Nœud pgweb (image `sosedoff/pgweb:0.17.0`) | `jepatisse-bdd`, **217256**, IP interne `10.101.26.97`, port 8081 |
 | Connexion à la base | variable `PGWEB_DATABASE_URL` du nœud 217256, rôle `pgweb_admin` vers `10.101.32.133:5432` |
 | Exposition | bloc `location /pgweb/` de `/etc/nginx/conf.d/ssl.conf` (nœud **216115**) |
 | Mot de passe Basic Auth | `/etc/nginx/conf.d/pgweb.htpasswd` (nœud 216115) |
@@ -569,6 +569,27 @@ une authentification HTTP Basic dont lui seul a les identifiants.
   l'environnement du processus ». Le journal de démarrage est dans
   `/var/log/run.log` sur le nœud, et il nomme la vraie cause (`connection
   refused` = mauvais hôte, `authentication failed` = mauvais mot de passe).
+- **Image figée en `0.17.0`, jamais `latest`** (05/12/2026). Les deux
+  désignent la même image (publiée en novembre 2025, dernière version
+  existante), mais `latest` peut changer sans prévenir au prochain
+  redéploiement. Figée le 05/12/2026 (redéployée, `select 1` vérifié). Le
+  triangle orange à côté du tag reste affiché en `0.17.0` comme en
+  `latest` : il ne vise donc pas le tag, mais vraisemblablement l'échec de
+  post-installation décrit ci-dessous — sans conséquence. Changer de version est un geste délibéré : relire les notes de version de
+  pgweb (le piège du préfixe ci-dessous est propre à 0.17.0).
+- **E-mail « Échec d'actions de post-installation de nœud » à chaque
+  redéploiement : sans conséquence sur pgweb.** L'image repose sur
+  **Debian 11**, dont le support s'est arrêté fin août 2026 : ses paquets ont
+  quitté les dépôts habituels (`deb.debian.org/debian-security` → 404). La
+  plateforme ne peut donc plus installer ses outils dans le conteneur
+  (`openssh-server`, `cron`, `logrotate`, `iptables-persistent`…), mais pgweb
+  n'en dépend pas. Constaté le 05/12/2026 : e-mail reçu, `select 1` répond
+  normalement. Conséquences : le **Web SSH du nœud 217256 peut être
+  indisponible** (le contrôle `ps aux | grep pgweb` ci-dessous aussi), et les
+  journaux du nœud ne tournent plus. Après un redéploiement, vérifier pgweb
+  par `select 1` dans l'éditeur, pas par l'e-mail. Une image pgweb sur une
+  Debian plus récente lèverait l'alerte ; rien d'urgent tant que l'éditeur
+  répond.
 - **Changer le mot de passe Basic Auth ne demande aucun redémarrage** :
   NGINX relit `pgweb.htpasswd` à chaque requête. Une ligne sur le nœud 216115
   suffit :
