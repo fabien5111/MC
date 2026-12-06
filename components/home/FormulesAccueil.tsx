@@ -37,7 +37,7 @@ export function FormulesAccueil({ plans, formuleActuelle }: { plans: GridPlan[];
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-headline-md text-[18px] text-primary">{p.label}</span>
-                    {prix && <span className="text-[13px] font-semibold text-secondary">{prix}</span>}
+                    {prix && prix !== p.label && <span className="text-[13px] font-semibold text-secondary">{prix}</span>}
                   </span>
                   {p.tagline && <span className="mt-0.5 block text-[13px] leading-snug text-on-surface-variant">{p.tagline}</span>}
                 </span>

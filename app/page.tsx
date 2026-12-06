@@ -194,6 +194,12 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
       />
 
       <main className="max-w-[1200px] mx-auto px-margin-mobile rail:px-margin-desktop py-12">
+        {/* Formules : visiteur et membre en formule gratuite. Aucune formule mise
+            en avant, la formule actuelle du membre est seulement signalée.
+            Visiteur : juste sous le bandeau principal, avant tout le reste ;
+            membre : sous le bandeau des tutos (cf. plus bas). */}
+        {!user && grilleFormules && <FormulesAccueil plans={grilleFormules.plans} formuleActuelle={null} />}
+
         {/* Reprendre là où j'en suis (membre) / présentation du produit
             (visiteur) — les deux occupent le même emplacement, jamais
             ensemble. Un membre sans session en cours n'a rien ici : la page
@@ -212,9 +218,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
           />
         )}
 
-        {/* Formules : visiteur et membre en formule gratuite. Aucune formule mise
-            en avant, la formule actuelle du membre est seulement signalée. */}
-        {grilleFormules && (
+        {user && grilleFormules && (
           <FormulesAccueil plans={grilleFormules.plans} formuleActuelle={abonnement?.code ?? null} />
         )}
 
