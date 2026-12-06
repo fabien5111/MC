@@ -18,11 +18,12 @@ import { formatDate } from '@/lib/format';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { CheckoutWaiverDialog } from '@/components/plans/CheckoutWaiverDialog';
 import { CGV_VERSION } from '@/lib/cgv';
-import { lignesCoutIA, type LigneCout } from '@/lib/credits-ia';
+import { PlansMobile, type TarifAffiche } from '@/components/plans/PlansMobile';
+import { lignesDeFonction } from '@/components/plans/lignes';
+import { ValeurDroit } from '@/components/plans/ValeurDroit';
 import {
   annualSaving,
   diffRights,
-  formatRight,
   hasYearlyOption,
   rightScore,
   type Grid,
@@ -403,6 +404,40 @@ export function PlansPage({
     }
   }
 
+  // Tarif tel que l'affiche le tableau, réutilisé par l'affichage téléphone.
+  function tarifAffiche(p: Grid['plans'][number]): TarifAffiche {
+    const tarif = annuel ? p.priceYearly : p.priceMonthly;
+    return {
+      texte: tarif === null ? (p.isDefault ? 'Gratuit' : '—') : tarif === 0 ? 'Gratuit' : `${tarif.toFixed(2)} €`,
+      periode: tarif !== null && tarif > 0 ? (annuel ? 'an' : 'mois') : null,
+      economie: annuel && bascule ? annualSaving(p.priceMonthly, p.priceYearly) : null,
+    };
+  }
+
+  // Les mêmes règles de bouton que le tableau (essai, plan actuel, rétrogradation…),
+  // écrites une seule fois : l'affichage téléphone ne fait que les placer.
+  function boutonPlan(p: Grid['plans'][number], compact: boolean) {
+    const tarif = annuel ? p.priceYearly : p.priceMonthly;
+    return (
+      <BoutonPlan
+        plan={p}
+        compact={compact}
+        connecte={connecte}
+        estCourant={p.code === currentPlanCode}
+        inferieur={currentIndex >= 0 && p.orderIndex < plans[currentIndex].orderIndex}
+        essaiActif={essaiActif}
+        joursRestants={currentPlanDaysLeft}
+        trialConsumed={trialConsumed}
+        aUnTarif={tarif !== null}
+        onEssayer={() => essayer(p.code, p.label)}
+        onAbonner={() =>
+          setWaiverPlan({ code: p.code, label: p.label, mode: abonnementStripe ? 'montee' : 'souscription' })
+        }
+        onRetrograder={() => retrograder(p.code)}
+      />
+    );
+  }
+
   return (
     <div>
       <LoadingOverlay visible={busy} />
@@ -481,7 +516,20 @@ export function PlansPage({
         </p>
       )}
 
-      <div className="overflow-x-auto">
+      {/* Sous 768 px : cartes + comparateur à deux colonnes (le tableau exigeait 720 px
+          de large et défilait de côté). Dès 768 px : le tableau, inchangé. */}
+      <div className="md:hidden">
+        <PlansMobile
+          plans={plans}
+          sections={sections}
+          grid={grid}
+          currentPlanCode={currentPlanCode}
+          tarif={tarifAffiche}
+          bouton={boutonPlan}
+        />
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
             {/* Trois `<tr>` plutôt qu'un seul avec un bloc flex par colonne :
@@ -530,35 +578,11 @@ export function PlansPage({
             </tr>
             <tr>
               <th className="w-1/4 px-4 pb-4 text-left align-top" />
-              {plans.map((p) => {
-                const tarif = annuel ? p.priceYearly : p.priceMonthly;
-                return (
-                  <th key={p.code} className="px-4 pb-4 text-center align-top">
-                    <BoutonPlan
-                      plan={p}
-                      connecte={connecte}
-                      estCourant={p.code === currentPlanCode}
-                      inferieur={currentIndex >= 0 && p.orderIndex < plans[currentIndex].orderIndex}
-                      essaiActif={essaiActif}
-                      joursRestants={currentPlanDaysLeft}
-                      trialConsumed={trialConsumed}
-                      // Sans tarif configuré pour cette formule, « S'abonner »
-                      // n'a rien à proposer — jamais affiché dans ce cas
-                      // (un essai reste possible, lui, sans moyen de paiement).
-                      aUnTarif={tarif !== null}
-                      onEssayer={() => essayer(p.code, p.label)}
-                      onAbonner={() =>
-                        setWaiverPlan({
-                          code: p.code,
-                          label: p.label,
-                          mode: abonnementStripe ? 'montee' : 'souscription',
-                        })
-                      }
-                      onRetrograder={() => retrograder(p.code)}
-                    />
-                  </th>
-                );
-              })}
+              {plans.map((p) => (
+                <th key={p.code} className="px-4 pb-4 text-center align-top">
+                  {boutonPlan(p, false)}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -596,56 +620,30 @@ function FragmentSection({
       </tr>
       {[...features]
         .sort((a, b) => a.orderIndex - b.orderIndex)
-        .flatMap((f) => {
-          // JEP-405 : une fonction d'IA ne montre pas un plafond mensuel mais
-          // ce qu'elle COÛTE en crédits (une ligne par usage, fourchette quand
-          // un calcul précède l'imputation). Textes calculés depuis la grille
-          // de `lib/credits-ia.ts`, jamais saisis en base.
-          const couts = lignesCoutIA(f.key);
-          const lignes: { cle: string; label: string; cout: LigneCout | null }[] = couts
-            ? couts.map((c, i) => ({ cle: `${f.key}:${i}`, label: c.label ?? f.label, cout: c }))
-            : [{ cle: f.key, label: f.label, cout: null }];
-          return lignes.map(({ cle, label, cout }) => (
-            <tr key={cle} className="border-b border-outline-variant/50">
-              <td className="sticky left-0 z-10 min-w-[8.5rem] bg-surface p-3 text-on-surface-variant shadow-[2px_0_0_0_rgb(0_0_0/0.06)] sm:shadow-none" title={f.description ?? undefined}>
-                {label}
+        .flatMap(lignesDeFonction)
+        .map(({ cle, label, cout, fonction: f }) => (
+          <tr key={cle} className="border-b border-outline-variant/50">
+            <td className="sticky left-0 z-10 min-w-[8.5rem] bg-surface p-3 text-on-surface-variant shadow-[2px_0_0_0_rgb(0_0_0/0.06)] sm:shadow-none" title={f.description ?? undefined}>
+              {label}
+            </td>
+            {plans.map((p) => (
+              // JEP-55 : un plan inactif ne peut apparaître dans `plans` que s'il est le
+              // plan courant du membre affiché (filtre plus haut, `p.active ||
+              // p.code === currentPlanCode`) — donc la colonne d'un plan technique
+              // d'essai (§12 docs/abonnements.md), jamais une formule souscriptible.
+              <td key={p.code} className="p-3 text-center">
+                <ValeurDroit right={grid.rights[p.code]?.[f.key]} fonction={f} cout={cout} essai={!p.active} />
               </td>
-              {plans.map((p) => {
-                const right = grid.rights[p.code]?.[f.key];
-                // JEP-55 : un plan inactif ne peut apparaître dans `plans` que
-                // s'il est le plan courant du membre affiché (filtre au-dessus,
-                // `p.active || p.code === currentPlanCode`) — c'est donc,
-                // structurellement, la colonne d'un plan technique d'essai
-                // (§12 docs/abonnements.md), jamais une formule qu'on peut
-                // souscrire. Pas de champ dédié à ajouter : l'invariant existe
-                // déjà.
-                const texte = formatRight(right, f, !p.active);
-                return (
-                  <td key={p.code} className="p-3 text-center">
-                    {right?.value === 'NO' || (cout && !right) ? (
-                      <span className="text-on-surface-variant/50">—</span>
-                    ) : cout && right ? (
-                      <>
-                        <span className="font-semibold text-on-surface">{cout.texte}</span>
-                        <span className="mt-0.5 block text-xs font-normal text-on-surface-variant">{cout.precision}</span>
-                      </>
-                    ) : right.value === 'YES' ? (
-                      <span className="material-symbols-outlined align-middle text-tertiary">check</span>
-                    ) : (
-                      <span className="font-semibold text-on-surface">{texte}</span>
-                    )}
-                  </td>
-                );
-              })}
-            </tr>
-          ));
-        })}
+            ))}
+          </tr>
+        ))}
     </>
   );
 }
 
 function BoutonPlan({
   plan,
+  compact = false,
   connecte,
   estCourant,
   inferieur,
@@ -658,6 +656,8 @@ function BoutonPlan({
   onRetrograder,
 }: {
   plan: Grid['plans'][number];
+  // Colonnes étroites du comparateur (téléphone) : libellés raccourcis.
+  compact?: boolean;
   connecte: boolean;
   estCourant: boolean;
   inferieur: boolean;
@@ -688,7 +688,7 @@ function BoutonPlan({
   if (estCourant && !essaiActif) {
     return (
       <button type="button" disabled className={`${cls} bg-surface-container text-on-surface-variant`}>
-        Votre plan actuel
+        {compact ? 'Plan actuel' : 'Votre plan actuel'}
       </button>
     );
   }
@@ -713,7 +713,7 @@ function BoutonPlan({
       return (
         <div className="flex flex-col gap-2">
           <Link href="/connexion?next=/plans" className={`block text-center ${clsPrincipal}`}>
-            Essayer gratuitement
+            {compact ? 'Essayer' : 'Essayer gratuitement'}
           </Link>
           {aUnTarif && (
             <Link href="/connexion?next=/plans" className={`block text-center ${clsSecondaire}`}>
@@ -738,7 +738,7 @@ function BoutonPlan({
     if (plan.isDefault) {
       return (
         <Link href="/reglages/forfait" className={`block whitespace-nowrap px-2 text-center ${clsSecondaire}`}>
-          Annuler mon essai
+          {compact ? 'Annuler l’essai' : 'Annuler mon essai'}
         </Link>
       );
     }
@@ -773,7 +773,7 @@ function BoutonPlan({
     return (
       <div className="flex flex-col gap-2">
         <button type="button" onClick={onEssayer} className={clsPrincipal}>
-          Essayer gratuitement
+          {compact ? 'Essayer' : 'Essayer gratuitement'}
         </button>
         {aUnTarif && (
           <button type="button" onClick={onAbonner} className={clsSecondaire}>

@@ -3537,6 +3537,35 @@ projet Supabase/Jira réel : **`docs/contact-jira.md`**.
   que soit la préférence de notification** : ce sont des obligations légales
   (support durable, résiliation en trois clics), pas des notifications.
 
+## Page des formules sur téléphone (06/12/2026, sans ticket)
+
+`/plans` (`PlansPage`) garde son **tableau dès 768 px**, inchangé ; **en dessous**
+(`md:hidden`) elle rend `PlansMobile` (`components/plans/PlansMobile.tsx`), car le
+tableau exigeait 720 px de large et défilait de côté. Deux affichages d'une même
+grille, sélecteur « Les formules / Comparer 2 formules » (masqué avec moins de
+trois formules) :
+
+- **Les formules** (défaut) : une carte par formule en défilement horizontal à
+  accrochage (`snap-x`, `snap-always`, flèches, points, touches ← →). Départ sur la
+  formule payante du membre, à défaut la première payante. Un **bandeau collé**
+  (nom, tarif, accroche) reste sous l'en-tête du site (`--site-header-h`) quand on
+  descend, calé sur la largeur de la carte affichée. Il est posé AVANT le
+  défilement horizontal : un `overflow` sur un ancêtre couperait le `sticky`. Les
+  boutons sont calés en bas d'un bloc de hauteur fixe (`min-h-[5.75rem]`) pour que
+  « Votre plan actuel » (un bouton) tombe à la hauteur de « S'abonner ».
+- **Comparer 2 formules** : tableau à deux colonnes au choix (le lien « Comparer
+  avec une autre formule » d'une carte préremplit sa formule et sa voisine),
+  en-tête collé (nom + tarif ; « / mois » toujours sur sa propre ligne, sans quoi un
+  prix qui passe à la ligne décale les boutons), boutons en première ligne du corps.
+- **Une seule source** : `BoutonPlan` (règles essai / plan actuel / rétrogradation,
+  prop `compact` pour les libellés courts), `lignesDeFonction` (`lignes.ts`, coûts IA
+  de `lib/credits-ia.ts`) et `ValeurDroit` sont partagés avec le tableau. Un affichage
+  de plus ne doit jamais recoder ces règles. La bascule mensuel/annuel reste gérée
+  par `hasYearlyOption` (masquée sans tarif annuel).
+- **Non vérifié sur un vrai téléphone** : géométrie contrôlée par captures à 360 px
+  (banc d'essai hors dépôt) ; le geste tactile et le `sticky` sous l'en-tête réel du
+  site sont à essayer sur l'aperçu de PR.
+
 ## Réglages du compte
 
 `/reglages` (l'atelier — ce qu'on règle pour soi, distinct de la vitrine
