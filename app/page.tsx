@@ -14,6 +14,9 @@ import { GuestIntro } from '@/components/home/GuestIntro';
 import { GuestCta } from '@/components/home/GuestCta';
 import { TutosAccueil } from '@/components/home/TutosAccueil';
 import { BandeauTutosMembre } from '@/components/home/BandeauTutosMembre';
+import { FormulesAccueil } from '@/components/home/FormulesAccueil';
+import { formulesAccueilVisibles } from '@/lib/formules-accueil';
+import { getCurrentPlan, getGrid } from '@/lib/entitlements-data';
 import { getTutoSectionsReference, getTutosReference } from '@/lib/data/reference';
 import { getVuesDuMembre } from '@/lib/tutos-vues-data';
 import { premiersTutos, tutoEnCours, tutosAccueilMasque } from '@/lib/tutos-accueil';
@@ -112,6 +115,7 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
     articleCategories,
     sectionsTutos,
     tutosBruts,
+    abonnement,
   ] = await Promise.all([
     getRecipes({ limit: 12 }),
     getActiveFeaturedRecipe(),
@@ -132,7 +136,13 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
     // migration n'est pas jouée : le bloc disparaît alors de lui-même.
     getTutoSectionsReference(),
     getTutosReference(),
+    // Formule du membre (bloc « Nos formules »). Mémoïsée par rendu ; inutile pour un visiteur.
+    user ? getCurrentPlan(user.id).catch(() => null) : Promise.resolve(undefined),
   ]);
+  // « Nos formules » : visiteur et formule gratuite seulement. Grille en cache de
+  // référence (aucune requête de plus) ; lecture en échec = bloc simplement absent.
+  const afficherFormules = formulesAccueilVisibles(abonnement === undefined ? undefined : (abonnement?.type ?? null));
+  const grilleFormules = afficherFormules ? await getGrid().catch(() => null) : null;
   // Mise en avant des tutos : trois vignettes pour un visiteur ; pour un membre,
   // un bandeau que son compte peut masquer définitivement (métadonnées lues dans
   // le jeton de session, aucune requête).
@@ -184,6 +194,12 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
       />
 
       <main className="max-w-[1200px] mx-auto px-margin-mobile rail:px-margin-desktop py-12">
+        {/* Formules : visiteur et membre en formule gratuite. Aucune formule mise
+            en avant, la formule actuelle du membre est seulement signalée.
+            Visiteur : juste sous le bandeau principal, avant tout le reste ;
+            membre : sous le bandeau des tutos (cf. plus bas). */}
+        {!user && grilleFormules && <FormulesAccueil plans={grilleFormules.plans} formuleActuelle={null} />}
+
         {/* Reprendre là où j'en suis (membre) / présentation du produit
             (visiteur) — les deux occupent le même emplacement, jamais
             ensemble. Un membre sans session en cours n'a rien ici : la page
@@ -200,6 +216,10 @@ export default async function HomePage({ searchParams }: HomeSearchParams) {
           <BandeauTutosMembre
             enCours={tutoMembreEnCours ? { titre: titreAffiche(tutoMembreEnCours.tuto), progression: tutoMembreEnCours.progression } : null}
           />
+        )}
+
+        {user && grilleFormules && (
+          <FormulesAccueil plans={grilleFormules.plans} formuleActuelle={abonnement?.code ?? null} />
         )}
 
         {/* Publicité — l'encart disparaît entièrement si aucune campagne n'est

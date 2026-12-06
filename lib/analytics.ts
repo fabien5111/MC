@@ -38,6 +38,8 @@ export type EvenementsAudience = {
   sign_up: { method: 'email' | 'google' };
   /** Clic sur un réseau social de Je pâtisse ! (JEP-15) : le réseau et l'emplacement. */
   social_click: { network: string; placement: 'header' | 'mobile_strip' | 'footer' };
+  /** Clic sur le bloc « Nos formules » de l'accueil : une carte (avec sa formule) ou « Tout comparer ». */
+  clic_formules: { emplacement: 'accueil_carte' | 'accueil_comparer'; formule?: string };
 };
 
 export type NomEvenementAudience = keyof EvenementsAudience;

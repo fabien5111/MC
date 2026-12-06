@@ -43,17 +43,17 @@ export function BandeauTutosMembre({ enCours }: { enCours: { titre: string; prog
   };
 
   return (
-    <section className="mb-12" aria-label="Tutos vidéo">
+    <section className="mb-8 md:mb-12" aria-label="Tutos vidéo">
       <LoadingOverlay visible={busy} />
-      <div className="relative flex flex-col gap-4 rounded-xl border border-outline-variant bg-surface-container p-5 pr-12 md:flex-row md:items-center md:gap-6 md:p-6 md:pr-14">
-        <span className="hidden h-[72px] w-[72px] shrink-0 place-items-center rounded-xl bg-primary-fixed-dim text-primary md:grid">
-          <span className="material-symbols-outlined text-[36px]">smart_display</span>
+      <div className="relative flex items-center gap-3 rounded-xl border border-outline-variant bg-surface-container p-3 pr-12 md:gap-6 md:p-6 md:pr-14">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-fixed-dim text-primary md:h-[72px] md:w-[72px] md:rounded-xl">
+          <span className="material-symbols-outlined text-[22px] md:text-[36px]">smart_display</span>
         </span>
         <div className="min-w-0 flex-1">
           {enCours ? (
             <>
               <p className="font-label-md text-[12px] font-semibold uppercase tracking-[0.06em] text-secondary">Reprendre où vous en étiez</p>
-              <h2 className="mt-1 font-headline-md text-[20px] text-primary">{enCours.titre}</h2>
+              <h2 className="mt-1 font-headline-md text-[16px] text-primary md:text-[20px]">{enCours.titre}</h2>
               <div className="mt-2 flex items-center gap-3">
                 <span className="h-1 max-w-[260px] flex-1 rounded-sm bg-outline-variant" role="progressbar" aria-valuenow={enCours.progression} aria-valuemin={0} aria-valuemax={100} aria-label="Progression du tuto">
                   <span className="block h-1 rounded-sm bg-primary" style={{ width: `${enCours.progression}%` }} />
@@ -63,16 +63,20 @@ export function BandeauTutosMembre({ enCours }: { enCours: { titre: string; prog
             </>
           ) : (
             <>
-              <h2 className="font-headline-md text-[22px] text-primary">Bien démarrer en vidéo</h2>
-              <p className="mt-1 text-[15px] leading-relaxed text-on-surface-variant">
+              <h2 className="font-headline-md text-[16px] leading-tight text-primary md:text-[22px]">Bien démarrer en vidéo</h2>
+              <p className="mt-1 hidden text-[15px] leading-relaxed text-on-surface-variant md:block">
                 Des tutos courts pour créer, ajuster et planifier vos recettes.
               </p>
             </>
           )}
+          {/* Téléphone : le bouton plein cède la place à un lien, pour tenir sur une ligne. */}
+          <Link href="/aide" className="mt-0.5 inline-block text-[13px] font-semibold text-primary underline underline-offset-4 md:hidden">
+            {enCours ? 'Voir mes tutos' : 'Tutos courts · Voir les tutos'}
+          </Link>
         </div>
         <Link
           href="/aide"
-          className="self-start whitespace-nowrap rounded-pill bg-primary px-6 py-3 font-label-md text-[14px] text-on-primary transition-all hover:shadow-lg active:scale-95 md:self-center"
+          className="hidden self-start whitespace-nowrap rounded-pill bg-primary px-6 py-3 font-label-md text-[14px] text-on-primary transition-all hover:shadow-lg active:scale-95 md:inline-block md:self-center"
         >
           {enCours ? 'Voir mes tutos' : 'Voir les tutos'}
         </Link>
