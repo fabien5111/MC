@@ -70,8 +70,26 @@ const nextConfig = {
   // elle passe donc aussi sous COMING_SOON, vers une page légale exemptée.
   // Temporaire (307) : un 308 resterait figé dans les navigateurs si l'adresse
   // devenait un jour une vraie page.
+  //
+  // Raccourcis de la bio Instagram (06/12/2026) : `jepatisse.com/decouvrir`
+  // s'affiche à la place d'une adresse à rallonge, et la redirection pose les
+  // paramètres `utm_` qui rangent ce trafic à part dans GA4. Notre domaine
+  // plutôt qu'un raccourcisseur tiers (confiance, pas de traceur, pas de lien
+  // mort si le service ferme). Un raccourci = un réseau : le réutiliser
+  // ailleurs (TikTok…) compterait ses visites comme venant d'Instagram.
+  // Temporaires (307) pour la même raison que `/cookies`.
   async redirects() {
-    return [{ source: '/cookies', destination: '/confidentialite#cookies', permanent: false }];
+    const instagram = (source, chemin) => ({
+      source,
+      destination: `${chemin}?utm_source=instagram&utm_medium=social&utm_campaign=bio`,
+      permanent: false,
+    });
+    return [
+      { source: '/cookies', destination: '/confidentialite#cookies', permanent: false },
+      instagram('/decouvrir', '/'),
+      instagram('/essai-gratuit', '/plans'),
+      instagram('/tutos', '/aide'),
+    ];
   },
 
   // JEP-274 — `X-Robots-Tag: noindex, nofollow` sur TOUTE réponse d'un domaine
