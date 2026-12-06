@@ -3664,11 +3664,9 @@ Raccourcis vers Instagram, TikTok, YouTube, Pinterest et Facebook, gérés depui
   requête de plus. Ne jamais l'importer depuis un Client Component.
 - **Deux présentations, une liste** (`components/SocialLinks.tsx`) : ronds entre
   la cloche et l'avatar dès 768 px (30 px bureau / 28 px tablette), bande
-  « Suivre » bordeaux sous 768 px. La bande se replie en **remontant l'en-tête**
-  (`header.has-social-strip`, `top` négatif, `globals.css`) plutôt qu'en
-  translatant la bande seule, qui laisserait un vide ; l'attribut `data-bande`
-  de `<html>` est posé par le composant. `prefers-reduced-motion` : sans
-  transition.
+  « Suivre » bordeaux sous 768 px. **La bande reste toujours visible** (décision du 06/12/2026) : elle se repliait
+  au défilement vers le bas ; la règle CSS de repli est retirée, l'attribut
+  `data-bande` de `<html>` (posé par le composant) n'a plus d'effet.
 - **Glyphes** : tracés de simple-icons (CC0) recopiés dans `lib/social-icons.ts`,
   pas de dépendance. Monochromes (`currentColor`), jamais les couleurs des marques.
 - **Mesure** : `social_click` (`network`, `placement` : `header` | `mobile_strip` | `footer`).
