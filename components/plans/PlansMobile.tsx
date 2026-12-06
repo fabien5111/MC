@@ -160,10 +160,23 @@ export function PlansMobile({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, aller, suivre]);
 
+  // Défilement vers le haut de la vue de comparaison, APRÈS son rendu (la
+  // hauteur de la page change) et sous le bas réel de l'en-tête (bande + logo).
+  const aDefiler = useRef(false);
+  useEffect(() => {
+    if (mode !== 'comparer' || !aDefiler.current) return;
+    aDefiler.current = false;
+    const el = racine.current;
+    if (!el) return;
+    caler();
+    const haut = parseFloat(el.style.getPropertyValue('--plans-top')) || 0;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - haut - 8) });
+  }, [mode, caler]);
+
   function ouvrirComparaison(i?: number) {
     setDuo(paireAutour(i ?? actif, plans.length));
     setMode('comparer');
-    racine.current?.scrollIntoView({ block: 'start' });
+    aDefiler.current = true;
   }
 
   function choisirDuo(i: number) {
@@ -186,7 +199,7 @@ export function PlansMobile({
   const tarifActif = planActif ? tarif(planActif) : null;
 
   return (
-    <div ref={racine} className="scroll-mt-24">
+    <div ref={racine}>
       {peutComparer && (
         <div role="group" aria-label="Affichage" className="mx-auto mb-4 flex max-w-sm rounded-pill bg-surface-container p-1">
           {(
