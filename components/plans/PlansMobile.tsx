@@ -26,7 +26,11 @@ type Plan = Grid['plans'][number];
 
 export type TarifAffiche = { texte: string; periode: string | null; economie: number | null };
 
-const DECALAGE_ENTETE = 'var(--site-header-h, 72px)';
+// Bord collant = bas RÉEL de l'en-tête du site, mesuré (`--plans-top`, posé par
+// `caler`) : sa hauteur change au défilement (la bande « Suivre » se replie et
+// se déplie, `header.has-social-strip`). Une valeur fixe laissait un vide sous
+// l'en-tête en descendant, et le laissait recouvrir le bandeau en remontant.
+const DECALAGE_ENTETE = 'var(--plans-top, var(--site-header-h, 72px))';
 
 function reduireMouvement(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,6 +83,37 @@ export function PlansMobile({
       behavior: doux && !reduireMouvement() ? 'smooth' : 'auto',
     });
   }, []);
+
+  // Pose le bas de l'en-tête du site en variable CSS. L'en-tête s'anime (200 ms)
+  // en repliant sa bande : on suit sa position image par image le temps de
+  // l'animation, au lieu de ne la lire qu'à l'évènement de défilement.
+  const suiviEntete = useRef(0);
+  const caler = useCallback(() => {
+    const entete = document.querySelector('header');
+    const el = racine.current;
+    if (!entete || !el) return;
+    el.style.setProperty('--plans-top', `${Math.max(0, Math.round(entete.getBoundingClientRect().bottom))}px`);
+  }, []);
+  const suivreEntete = useCallback(() => {
+    cancelAnimationFrame(suiviEntete.current);
+    const fin = performance.now() + 400;
+    const pas = () => {
+      caler();
+      if (performance.now() < fin) suiviEntete.current = requestAnimationFrame(pas);
+    };
+    pas();
+  }, [caler]);
+
+  useEffect(() => {
+    caler();
+    window.addEventListener('scroll', suivreEntete, { passive: true });
+    window.addEventListener('resize', suivreEntete);
+    return () => {
+      cancelAnimationFrame(suiviEntete.current);
+      window.removeEventListener('scroll', suivreEntete);
+      window.removeEventListener('resize', suivreEntete);
+    };
+  }, [caler, suivreEntete]);
 
   // Carte au centre du défilement + position et visibilité du bandeau collé.
   const suivre = useCallback(() => {
@@ -183,7 +218,7 @@ export function PlansMobile({
             <div
               ref={barre}
               aria-hidden="true"
-              className={`pointer-events-none absolute left-0 top-0 w-full rounded-b-2xl border-2 border-t-0 border-outline-variant bg-surface-container-lowest px-4 pb-2 pt-2 shadow-md transition-opacity duration-150 ${
+              className={`pointer-events-none absolute -top-px left-0 w-full rounded-b-2xl border-2 border-t-0 border-outline-variant bg-surface-container-lowest px-4 pb-2 pt-3 shadow-md transition-opacity duration-150 ${
                 colle ? 'opacity-100' : 'opacity-0'
               }`}
             >

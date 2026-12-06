@@ -3562,6 +3562,7 @@ trois formules) :
   de `lib/credits-ia.ts`) et `ValeurDroit` sont partagés avec le tableau. Un affichage
   de plus ne doit jamais recoder ces règles. La bascule mensuel/annuel reste gérée
   par `hasYearlyOption` (masquée sans tarif annuel).
+- **Bord collant = bas réel de l'en-tête** (`--plans-top`, mesuré par `caler`, suivi image par image pendant l'animation de la bande « Suivre ») : `--site-header-h` fixe laissait un vide en descendant et le bandeau était recouvert en remontant (retour du 06/12/2026). Même repli que `.has-social-strip` ; le logo de l'en-tête reste à 1,7 rem sous 400 px (le picto « ? » le recouvrait).
 - **Non vérifié sur un vrai téléphone** : géométrie contrôlée par captures à 360 px
   (banc d'essai hors dépôt) ; le geste tactile et le `sticky` sous l'en-tête réel du
   site sont à essayer sur l'aperçu de PR.
