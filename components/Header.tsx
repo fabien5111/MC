@@ -76,7 +76,7 @@ export async function Header({ current, className }: { current?: NavKey; classNa
       {liensSociaux.length > 0 && <SocialBandeMobile liens={liensSociaux} />}
       <div className="max-w-[1200px] mx-auto flex justify-between items-center px-margin-mobile rail:px-margin-desktop py-4">
         <div className="flex items-center gap-6 xl:gap-10 min-w-0">
-          <Link className="maryse-logo-font text-[1.7rem] min-[360px]:text-[2rem] sm:text-4xl text-primary leading-none whitespace-nowrap shrink-0 pr-2" href="/">
+          <Link className="maryse-logo-font text-[1.55rem] min-[380px]:text-[1.7rem] min-[400px]:text-[2rem] sm:text-4xl text-primary leading-none whitespace-nowrap shrink-0 pr-3" href="/">
             Je pâtisse !
           </Link>
           <nav className="hidden lg:flex gap-6 xl:gap-8 items-center whitespace-nowrap">
@@ -104,7 +104,7 @@ export async function Header({ current, className }: { current?: NavKey; classNa
           </nav>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Aide & tutos : picto « ? » seul, avant la loupe, pour tous (visiteurs
               compris) et à toutes les largeurs. `/aide` est ouverte à tous et
               s'ouvre sur l'onglet « Tutos vidéo ». Même style que la loupe. */}
@@ -112,7 +112,7 @@ export async function Header({ current, className }: { current?: NavKey; classNa
             href="/aide"
             aria-label="Aide et tutos"
             title="Aide & tutos"
-            className="material-symbols-outlined text-primary hover:opacity-70 transition-opacity p-1"
+            className="material-symbols-outlined text-primary hover:opacity-70 transition-opacity p-1 ml-1 mr-0"
           >
             help_outline
           </Link>

@@ -29,7 +29,6 @@ export async function Footer() {
                 Le Club
               </h4>
               <ul className="flex flex-col gap-1 font-body-md text-body-md text-on-surface-variant [&_a]:inline-block [&_a]:py-1.5">
-                <li><a className="hover:text-primary transition-colors" href="#">Notre Histoire</a></li>
                 <li><Link className="hover:text-primary transition-colors" href="/plans">Nos formules</Link></li>
                 <li><Link className="hover:text-primary transition-colors" href="/idees">Boîte à idées</Link></li>
                 <li><Link className="hover:text-primary transition-colors" href="/connexion">Connexion</Link></li>

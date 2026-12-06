@@ -3537,6 +3537,36 @@ projet Supabase/Jira réel : **`docs/contact-jira.md`**.
   que soit la préférence de notification** : ce sont des obligations légales
   (support durable, résiliation en trois clics), pas des notifications.
 
+## Page des formules sur téléphone (06/12/2026, sans ticket)
+
+`/plans` (`PlansPage`) garde son **tableau dès 768 px**, inchangé ; **en dessous**
+(`md:hidden`) elle rend `PlansMobile` (`components/plans/PlansMobile.tsx`), car le
+tableau exigeait 720 px de large et défilait de côté. Deux affichages d'une même
+grille, sélecteur « Les formules / Comparer 2 formules » (masqué avec moins de
+trois formules) :
+
+- **Les formules** (défaut) : une carte par formule en défilement horizontal à
+  accrochage (`snap-x`, `snap-always`, flèches, points, touches ← →). Départ sur la
+  formule payante du membre, à défaut la première payante. Un **bandeau collé**
+  (nom, tarif, accroche) reste sous l'en-tête du site (`--site-header-h`) quand on
+  descend, calé sur la largeur de la carte affichée. Il est posé AVANT le
+  défilement horizontal : un `overflow` sur un ancêtre couperait le `sticky`. Les
+  boutons sont calés en bas d'un bloc de hauteur fixe (`min-h-[5.75rem]`) pour que
+  « Votre plan actuel » (un bouton) tombe à la hauteur de « S'abonner ».
+- **Comparer 2 formules** : tableau à deux colonnes au choix (le lien « Comparer
+  avec une autre formule » d'une carte préremplit sa formule et sa voisine),
+  en-tête collé (nom + tarif ; « / mois » toujours sur sa propre ligne, sans quoi un
+  prix qui passe à la ligne décale les boutons), boutons en première ligne du corps.
+- **Une seule source** : `BoutonPlan` (règles essai / plan actuel / rétrogradation,
+  prop `compact` pour les libellés courts), `lignesDeFonction` (`lignes.ts`, coûts IA
+  de `lib/credits-ia.ts`) et `ValeurDroit` sont partagés avec le tableau. Un affichage
+  de plus ne doit jamais recoder ces règles. La bascule mensuel/annuel reste gérée
+  par `hasYearlyOption` (masquée sans tarif annuel).
+- **Bord collant = bas réel de l'en-tête** (`--plans-top`, mesuré par `caler`, suivi image par image pendant l'animation de la bande « Suivre ») : `--site-header-h` fixe laissait un vide en descendant et le bandeau était recouvert en remontant (retour du 06/12/2026). Même repli que `.has-social-strip` ; le logo de l'en-tête reste à 1,7 rem sous 400 px (le picto « ? » le recouvrait).
+- **Non vérifié sur un vrai téléphone** : géométrie contrôlée par captures à 360 px
+  (banc d'essai hors dépôt) ; le geste tactile et le `sticky` sous l'en-tête réel du
+  site sont à essayer sur l'aperçu de PR.
+
 ## Réglages du compte
 
 `/reglages` (l'atelier — ce qu'on règle pour soi, distinct de la vitrine
@@ -3634,11 +3664,9 @@ Raccourcis vers Instagram, TikTok, YouTube, Pinterest et Facebook, gérés depui
   requête de plus. Ne jamais l'importer depuis un Client Component.
 - **Deux présentations, une liste** (`components/SocialLinks.tsx`) : ronds entre
   la cloche et l'avatar dès 768 px (30 px bureau / 28 px tablette), bande
-  « Suivre » bordeaux sous 768 px. La bande se replie en **remontant l'en-tête**
-  (`header.has-social-strip`, `top` négatif, `globals.css`) plutôt qu'en
-  translatant la bande seule, qui laisserait un vide ; l'attribut `data-bande`
-  de `<html>` est posé par le composant. `prefers-reduced-motion` : sans
-  transition.
+  « Suivre » bordeaux sous 768 px. **La bande reste toujours visible** (décision du 06/12/2026) : elle se repliait
+  au défilement vers le bas ; la règle CSS de repli est retirée, l'attribut
+  `data-bande` de `<html>` (posé par le composant) n'a plus d'effet.
 - **Glyphes** : tracés de simple-icons (CC0) recopiés dans `lib/social-icons.ts`,
   pas de dépendance. Monochromes (`currentColor`), jamais les couleurs des marques.
 - **Mesure** : `social_click` (`network`, `placement` : `header` | `mobile_strip` | `footer`).
