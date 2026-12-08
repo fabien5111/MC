@@ -103,16 +103,25 @@ export function MemberDetail({
       // invitation en attente garde son statut éditable.
       let error: { message: string } | null = null;
       if (member.allowlistId) {
-        ({ error } = await supabase
+        const { data, error: e } = await supabase
           .from('allowlist')
           .update(member.profileId ? fields : { ...fields, status })
-          .eq('id', member.allowlistId));
+          .eq('id', member.allowlistId)
+          .select('id');
+        error = e;
+        // Un UPDATE refusé par la RLS (ou annulé par un trigger) touche 0 ligne
+        // SANS erreur : l'écran annonçait un succès et la valeur revenait à
+        // l'ancienne au rechargement.
+        if (!error && (data?.length ?? 0) === 0) error = { message: "Aucune ligne modifiée dans la liste d'accès (allowlist)" };
       }
       if (!error && member.profileId) {
-        ({ error } = await withImpersonationSchema(supabase)
+        const { data, error: e } = await withImpersonationSchema(supabase)
           .from('profiles')
           .update({ ...fields, impersonation_access: impAccess })
-          .eq('id', member.profileId));
+          .eq('id', member.profileId)
+          .select('id');
+        error = e;
+        if (!error && (data?.length ?? 0) === 0) error = { message: 'Aucune ligne modifiée dans le profil (profiles)' };
       }
       if (!member.allowlistId && !member.profileId) error = { message: 'Membre introuvable' };
       return { error };
