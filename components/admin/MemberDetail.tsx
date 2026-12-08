@@ -468,7 +468,7 @@ export function MemberDetail({
           )}
         </Row>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={isDemo} onChange={(e) => setIsDemo(e.target.checked)} /> Compte de démonstration
+          <input type="checkbox" checked={isDemo} onChange={(e) => setIsDemo(e.target.checked)} /> Compte de test / démonstration (masqué de la liste, visible via le filtre « Démo »)
         </label>
         <Row label="Notes">
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={FIELD} />

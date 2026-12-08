@@ -57,22 +57,26 @@ export function MembersManager({ members, iaOverview }: { members: Member[]; iaO
     connectImpersonation(m.profileId, m.fullName || m.email);
   }
 
-  const stats = useMemo(
-    () => ({
-      total: rows.length,
-      active: rows.filter((m) => m.status === 'active').length,
-      pending: rows.filter((m) => m.status === 'pending').length,
-      suspended: rows.filter((m) => m.status === 'suspended').length,
-      disabled: rows.filter((m) => m.status === 'disabled').length,
-      deleted: rows.filter((m) => m.status === 'deleted').length,
-    }),
-    [rows],
-  );
+  // Les comptes de test / démonstration (`is_demo`) sont écartés de tout,
+  // compteurs compris, sauf du filtre « Démo » qui est le seul à les montrer :
+  // ils noyaient la liste des vrais membres.
+  const stats = useMemo(() => {
+    const reels = rows.filter((m) => !m.is_demo);
+    return {
+      total: reels.length,
+      active: reels.filter((m) => m.status === 'active').length,
+      pending: reels.filter((m) => m.status === 'pending').length,
+      suspended: reels.filter((m) => m.status === 'suspended').length,
+      disabled: reels.filter((m) => m.status === 'disabled').length,
+      deleted: reels.filter((m) => m.status === 'deleted').length,
+    };
+  }, [rows]);
 
   const filtered = useMemo(() => {
     const base = rows
       .filter((m) => {
         if (filter === 'demo') return m.is_demo;
+        if (m.is_demo) return false;
         if (filter === 'trial') return m.subscription?.type === 'TRIAL';
         if (filter === 'unconfirmed') return m.emailConfirmed === false;
         if (filter === 'all') return true;
