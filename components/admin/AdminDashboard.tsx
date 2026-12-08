@@ -38,7 +38,7 @@ export function AdminDashboard({
   aiUsageDetail,
   iaOverview,
 }: {
-  stats: { totalRecipes: number; pendingRecipes: number; pendingComments: number };
+  stats: { totalRecipes: number; pendingRecipes: number; pendingComments: number; activeUsers: number };
   pending: AdminRecipeRow[];
   aiUsageDetail: AiUsageDetail;
   iaOverview: AiUsageOverview;
@@ -50,7 +50,7 @@ export function AdminDashboard({
     { icon: 'menu_book', label: 'Total Recettes', value: stats.totalRecipes.toLocaleString('fr-FR'), badge: '+12%', badgeCls: 'text-on-tertiary-container', href: '/admin/recettes' },
     { icon: 'pending_actions', label: 'En Attente', value: String(stats.pendingRecipes), badge: 'Priorité', badgeCls: 'text-error', href: '/admin/recettes' },
     { icon: 'chat_bubble', label: 'Avis à modérer', value: String(stats.pendingComments), badge: 'À valider', badgeCls: 'text-on-tertiary-container', href: '/admin/commentaires' },
-    { icon: 'group', label: 'Utilisateurs Actifs', value: '8,5k', badge: 'Actifs', badgeCls: 'text-on-tertiary-container', href: '/admin/membres' },
+    { icon: 'group', label: 'Utilisateurs Actifs', value: stats.activeUsers.toLocaleString('fr-FR'), badge: 'Actifs', badgeCls: 'text-on-tertiary-container', href: '/admin/membres' },
   ];
 
   return (

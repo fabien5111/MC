@@ -68,14 +68,29 @@ export type PendingComment = {
   ai_reason?: string | null;
 };
 
-export async function getAdminStats(): Promise<{ totalRecipes: number; pendingRecipes: number; pendingComments: number }> {
+// `activeUsers` : même définition que la carte « Actifs » d'Admin → Membres —
+// comptes inscrits au statut `active`, hors comptes de test / démonstration
+// (`is_demo`). Les profils « supprimés » (anonymisés) et les comptes bloqués
+// n'y sont donc pas comptés.
+export async function getAdminStats(): Promise<{
+  totalRecipes: number;
+  pendingRecipes: number;
+  pendingComments: number;
+  activeUsers: number;
+}> {
   const supabase = await createClient();
-  const [r, p, c] = await Promise.all([
+  const [r, p, c, u] = await Promise.all([
     supabase.from('recipes').select('*', { count: 'exact', head: true }).eq('status', 'published'),
     supabase.from('recipes').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
     supabase.from('comments').select('*', { count: 'exact', head: true }).eq('status', 'pending'),
+    supabase.from('profiles').select('*', { count: 'exact', head: true }).eq('status', 'active').eq('is_demo', false),
   ]);
-  return { totalRecipes: r.count || 0, pendingRecipes: p.count || 0, pendingComments: c.count || 0 };
+  return {
+    totalRecipes: r.count || 0,
+    pendingRecipes: p.count || 0,
+    pendingComments: c.count || 0,
+    activeUsers: u.count || 0,
+  };
 }
 
 export async function getPendingRecipes(): Promise<AdminRecipeRow[]> {
