@@ -115,13 +115,18 @@ export function MemberDetail({
         if (!error && (data?.length ?? 0) === 0) error = { message: "Aucune ligne modifiée dans la liste d'accès (allowlist)" };
       }
       if (!error && member.profileId) {
-        const { data, error: e } = await withImpersonationSchema(supabase)
-          .from('profiles')
-          .update({ ...fields, impersonation_access: impAccess })
-          .eq('id', member.profileId)
-          .select('id');
-        error = e;
-        if (!error && (data?.length ?? 0) === 0) error = { message: 'Aucune ligne modifiée dans le profil (profiles)' };
+        // Écrit par le SERVEUR (clé service_role) : la RLS de `profiles` refuse
+        // au navigateur la ligne d'un autre membre, et le refus ne remonte pas
+        // comme une erreur (0 ligne modifiée).
+        const res = await fetch(`/api/admin/membres/${member.profileId}/identite`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...fields, impersonation_access: impAccess }),
+        });
+        if (!res.ok) {
+          const d = await res.json().catch(() => ({}));
+          error = { message: d?.erreur || 'écriture du profil impossible' };
+        }
       }
       if (!member.allowlistId && !member.profileId) error = { message: 'Membre introuvable' };
       return { error };
