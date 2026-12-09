@@ -103,16 +103,30 @@ export function MemberDetail({
       // invitation en attente garde son statut éditable.
       let error: { message: string } | null = null;
       if (member.allowlistId) {
-        ({ error } = await supabase
+        const { data, error: e } = await supabase
           .from('allowlist')
           .update(member.profileId ? fields : { ...fields, status })
-          .eq('id', member.allowlistId));
+          .eq('id', member.allowlistId)
+          .select('id');
+        error = e;
+        // Un UPDATE refusé par la RLS (ou annulé par un trigger) touche 0 ligne
+        // SANS erreur : l'écran annonçait un succès et la valeur revenait à
+        // l'ancienne au rechargement.
+        if (!error && (data?.length ?? 0) === 0) error = { message: "Aucune ligne modifiée dans la liste d'accès (allowlist)" };
       }
       if (!error && member.profileId) {
-        ({ error } = await withImpersonationSchema(supabase)
-          .from('profiles')
-          .update({ ...fields, impersonation_access: impAccess })
-          .eq('id', member.profileId));
+        // Écrit par le SERVEUR (clé service_role) : la RLS de `profiles` refuse
+        // au navigateur la ligne d'un autre membre, et le refus ne remonte pas
+        // comme une erreur (0 ligne modifiée).
+        const res = await fetch(`/api/admin/membres/${member.profileId}/identite`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...fields, impersonation_access: impAccess }),
+        });
+        if (!res.ok) {
+          const d = await res.json().catch(() => ({}));
+          error = { message: d?.erreur || 'écriture du profil impossible' };
+        }
       }
       if (!member.allowlistId && !member.profileId) error = { message: 'Membre introuvable' };
       return { error };
@@ -468,7 +482,7 @@ export function MemberDetail({
           )}
         </Row>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={isDemo} onChange={(e) => setIsDemo(e.target.checked)} /> Compte de démonstration
+          <input type="checkbox" checked={isDemo} onChange={(e) => setIsDemo(e.target.checked)} /> Compte de test / démonstration (masqué de la liste, visible via le filtre « Démo »)
         </label>
         <Row label="Notes">
           <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className={FIELD} />

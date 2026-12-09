@@ -38,7 +38,7 @@ export function AdminDashboard({
   aiUsageDetail,
   iaOverview,
 }: {
-  stats: { totalRecipes: number; pendingRecipes: number; pendingComments: number };
+  stats: { totalRecipes: number; pendingRecipes: number; pendingComments: number; activeUsers: number };
   pending: AdminRecipeRow[];
   aiUsageDetail: AiUsageDetail;
   iaOverview: AiUsageOverview;
@@ -47,10 +47,10 @@ export function AdminDashboard({
   const sb = () => createClient();
 
   const cards = [
-    { icon: 'menu_book', label: 'Total Recettes', value: stats.totalRecipes.toLocaleString('fr-FR'), badge: '+12%', badgeCls: 'text-on-tertiary-container', href: '/admin/recettes' },
+    { icon: 'menu_book', label: 'Total Recettes', value: stats.totalRecipes.toLocaleString('fr-FR'), badge: '', badgeCls: '', href: '/admin/recettes' },
     { icon: 'pending_actions', label: 'En Attente', value: String(stats.pendingRecipes), badge: 'Priorité', badgeCls: 'text-error', href: '/admin/recettes' },
     { icon: 'chat_bubble', label: 'Avis à modérer', value: String(stats.pendingComments), badge: 'À valider', badgeCls: 'text-on-tertiary-container', href: '/admin/commentaires' },
-    { icon: 'group', label: 'Utilisateurs Actifs', value: '8,5k', badge: 'Actifs', badgeCls: 'text-on-tertiary-container', href: '/admin/membres' },
+    { icon: 'group', label: 'Utilisateurs Actifs', value: stats.activeUsers.toLocaleString('fr-FR'), badge: 'Actifs', badgeCls: 'text-on-tertiary-container', href: '/admin/membres' },
   ];
 
   return (
@@ -64,7 +64,7 @@ export function AdminDashboard({
           >
             <div className="flex justify-between items-start mb-4">
               <span className="material-symbols-outlined text-primary-container p-2 bg-primary-fixed rounded-lg">{c.icon}</span>
-              <span className={`text-xs font-label-md tracking-wider ${c.badgeCls}`}>{c.badge}</span>
+              {c.badge && <span className={`text-xs font-label-md tracking-wider ${c.badgeCls}`}>{c.badge}</span>}
             </div>
             <h3 className="font-label-md text-on-surface-variant uppercase tracking-widest text-xs mb-1">{c.label}</h3>
             <p className="font-headline-lg text-primary">{c.value}</p>
