@@ -1,0 +1,7 @@
+{ "fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp", "kicker_chapitre": "Mon carnet de recettes",
+  "cartes": [
+    { "nom": "garde", "type": "garde", "kicker": "Partie 7 sur 7", "titre": "Mon carnet de recettes",
+      "sous_titre": "Gérer ses abonnements et ses partages", "points": ["Les pâtissiers suivis", "Les partages de mon carnet", "Les partages de mes recettes"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Les pâtissiers suivis" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Les partages de mon carnet" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Les partages de mes recettes" } ] }

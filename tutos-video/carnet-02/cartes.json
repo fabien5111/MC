@@ -1,0 +1,8 @@
+{ "fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp", "kicker_chapitre": "Mon carnet de recettes",
+  "cartes": [
+    { "nom": "garde", "type": "garde", "kicker": "Partie 2 sur 7", "titre": "Mon carnet de recettes",
+      "sous_titre": "S'y retrouver dans son carnet", "points": ["Les rubriques du carnet", "Statut, recherche et tri", "Les imports en attente", "Le carnet sur téléphone"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Les rubriques du carnet" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Statut, recherche et tri" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Les imports en attente" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "Le carnet sur téléphone" } ] }
