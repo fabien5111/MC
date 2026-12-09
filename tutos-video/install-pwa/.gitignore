@@ -1,0 +1,6 @@
+# Enregistrements bruts et dérivés : se régénèrent (tournage.js, couper_audio.py, construire_clips.py)
+vid/
+clips/
+seg/
+planche.png
+state.json
