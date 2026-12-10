@@ -1,0 +1,97 @@
+{
+  "ticket": "local-praline-coulant-amande",
+  "recette": {
+    "titre": "Praliné coulant amande",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Praliné amande pur, onctueux et brillant, stabilisé au beurre de cacao pour ne pas se séparer et rester coulant en bouche. Il sert d'insert fondant dans un entremets ou une bûche glacée, et tient très bien au congélateur.",
+    "rendement": "1 insert Ø 20 cm, 1,5 cm de haut (≈ 470 cm³) — environ 485 g de praliné utilisable (551 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "à fond épais"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Tapis en silicone"
+      },
+      {
+        "nom": "Robot mixeur",
+        "complement": "puissant, type blender ou robot coupe"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      },
+      {
+        "nom": "Boîte hermétique"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Praliné coulant amande",
+        "page": null,
+        "temps_preparation_minutes": 40,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 15,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Amandes entières émondées",
+            "quantite": 250,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 250,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "fondu à 40 °C"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Torréfier les amandes sur une plaque de cuisson 15 min à 150 °C, jusqu'à une couleur dorée et une odeur bien marquée, puis les garder au chaud.",
+          "Verser le sucre en trois fois dans une casserole à fond épais, à feu moyen, en remuant à la maryse, jusqu'à un caramel ambré à 175–180 °C au thermomètre de cuisson.",
+          "Verser le caramel sur les amandes chaudes, mélanger vivement et étaler sur un tapis en silicone.",
+          "Laisser refroidir complètement la nougatine, environ 30 min, jusqu'à ce qu'elle soit dure et cassante.",
+          "Concasser la nougatine puis la mixer par à-coups, puis en continu 10 à 15 min, jusqu'à une pâte lisse et brillante, en raclant régulièrement les parois.",
+          "Faire fondre le beurre de cacao à 40 °C, puis l'ajouter avec la fleur de sel et mixer encore 1 min.",
+          "Laisser redescendre le praliné à 28–30 °C en le remuant, puis le couler dans le cercle à entremet posé sur le tapis en silicone, ou le conserver en boîte hermétique."
+        ],
+        "conseils_etape": "Ne pas dépasser 180 °C au caramel : au-delà, l'amertume masque l'amande. Mixer assez longtemps et par séquences de 1 à 2 min pour ne pas chauffer le moteur : la pâte doit devenir fluide et luisante avant l'ajout du beurre de cacao, qui empêche l'huile de se séparer.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 semaines en boîte hermétique, au frais ; le réchauffer à 28–30 °C et le remuer avant emploi."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert Ø 16 cm, 1 cm de haut (201 cm³) : ≈ 205 g de praliné, soit ×0,42 de la recette.",
+      "Utilisation — Insert Ø 20 cm, 1 cm de haut (314 cm³) : ≈ 325 g de praliné, soit ×0,67 de la recette.",
+      "Utilisation — Insert Ø 24 cm, 1 cm de haut (452 cm³) : ≈ 465 g de praliné, soit ×0,96 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, insert Ø 5 cm de 1 cm de haut : ≈ 20 g par pièce, soit environ 24 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert central de 20 x 4 cm et 1,5 cm de haut : ≈ 125 g de praliné, soit ×0,26 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert central de 30 x 4 cm et 1,5 cm de haut : ≈ 185 g de praliné, soit ×0,38 de la recette.",
+      "Utilisation — Cadre 18 x 18 cm, 1 cm de haut : ≈ 335 g de praliné, soit ×0,69 de la recette.",
+      "Variante — Pistache, noisette ou cacahuète : remplacer les amandes à poids égal (noisettes : les frotter après torréfaction pour retirer la peau ; pistaches : torréfaction plus courte, 8 à 10 min).",
+      "Variante — Praliné plus ferme, à découper : passer le beurre de cacao à 75 g."
+    ],
+    "conseils_conservation": "Au frais ou à température ambiante fraîche (moins de 20 °C), en boîte hermétique : 3 semaines. Au congélateur : 3 mois, en boîte hermétique. Décongeler 12 h au réfrigérateur puis remuer. Dans un entremets, couler l'insert sur le biscuit et le congeler 1 h avant d'ajouter la mousse ; il reste tendre à la dégustation."
+  }
+}
