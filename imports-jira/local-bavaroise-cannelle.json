@@ -1,0 +1,104 @@
+{
+  "ticket": "local-bavaroise-cannelle",
+  "recette": {
+    "titre": "Bavaroise cannelle",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse onctueuse et légère à la crème anglaise infusée à la cannelle, aux notes chaudes de Noël. Elle sert de mousse principale, d'insert ou de remplissage dans un entremets ou une bûche, et se marie très bien avec la pomme, la poire ou le marron.",
+    "rendement": "1 cercle Ø 20 cm, 3 cm de hauteur — environ 560 g de bavaroise utilisable (634 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Spatule maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisine"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Saladier",
+        "complement": "2, dont un grand pour le bain de glace"
+      },
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec fouet"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Bavaroise cannelle",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 50,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": 83,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Lait entier",
+            "quantite": 260,
+            "unite": "g"
+          },
+          {
+            "nom": "Bâtons de cannelle",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 250,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Casser les bâtons de cannelle en deux, les porter à frémissement avec le lait, couvrir hors du feu et laisser infuser 30 minutes.",
+          "Pendant l'infusion, hydrater la gélatine en feuilles dans un grand volume d'eau très froide pendant 10 minutes.",
+          "Blanchir les jaunes d'œufs avec le sucre semoule au fouet, jusqu'à un mélange pâle et homogène.",
+          "Réchauffer le lait infusé jusqu'au frémissement, puis le verser en trois fois sur les jaunes blanchis en fouettant.",
+          "Remettre le tout dans la casserole et cuire à feu moyen à la spatule jusqu'à 83 °C, jusqu'à ce que la crème nappe la spatule.",
+          "Hors du feu, ajouter la gélatine essorée, mélanger pour la dissoudre, filtrer au chinois et laisser refroidir jusqu'à 28-30 °C sur un bain de glace, en remuant.",
+          "Monter la crème liquide très froide en chantilly souple, jusqu'à une texture de bec d'oiseau mou.",
+          "Incorporer la chantilly à la crème anglaise en trois fois à la spatule, jusqu'à obtenir une mousse lisse, et l'utiliser aussitôt."
+        ],
+        "conseils_etape": "Ne pas dépasser 84 °C à la cuisson pour ne pas faire coaguler les jaunes. Incorporer la chantilly quand l'anglaise est à 28-30 °C : plus chaude elle fait fondre la crème, plus froide elle forme des grumeaux de gélatine. Pour une cannelle plus marquée, infuser les bâtons au froid dans le lait une nuit au réfrigérateur, puis réchauffer avant la cuisson."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, hauteur 3 cm : ≈ 360 g de bavaroise, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, hauteur 3 cm : ≈ 560 g de bavaroise, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, hauteur 3 cm : ≈ 805 g de bavaroise, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, hauteur 4 cm : ≈ 90 g par pièce, soit 6 pièces avec la recette entière (×0,16 par pièce).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en mousse principale (gouttière remplie, sans insert) : ≈ 230 g de bavaroise, soit ×0,41 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, en mousse principale (gouttière remplie, sans insert) : ≈ 450 g de bavaroise, soit ×0,80 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, hauteur 3 cm : ≈ 580 g de bavaroise, soit ×1,03 de la recette.",
+      "Utilisation — Insert Ø 16 cm, hauteur 1,5 cm, dans un entremets Ø 20 cm : ≈ 180 g de bavaroise, soit ×0,32 de la recette.",
+      "Variante — Pomme : incorporer à la mousse, au dernier moment, des petits dés de pomme poêlés au beurre, refroidis et bien égouttés.",
+      "Variante — Poire : garnir de petits dés de poire pochée à la vanille, bien égouttés, répartis dans la mousse ou en insert.",
+      "Variante — Marron : incorporer à la mousse, au dernier moment, des brisures de marrons glacés."
+    ],
+    "conseils_conservation": "La bavaroise montée s'utilise immédiatement, avant la prise de la gélatine. Un entremets fini se conserve 48 heures au réfrigérateur, filmé à 3-4 °C. Congélation possible jusqu'à 1 mois, une fois la mousse prise et protégée par un film. Décongeler 6 à 8 heures au réfrigérateur et servir bien frais, idéalement dans les 24 heures suivant la décongélation."
+  }
+}
