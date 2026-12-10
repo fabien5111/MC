@@ -1,0 +1,95 @@
+{
+  "ticket": "local-praline-coulant-pecan",
+  "recette": {
+    "titre": "Praliné coulant pécan",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Praliné pur de noix de pécan, lisse et brillant, stabilisé au beurre de cacao : il fige au congélateur et reste coulant et fondant une fois décongelé. Parfait en insert au centre d'un entremets ou d'un individuel, avec son goût de caramel et de pécan torréfié.",
+    "rendement": "1 cercle Ø 16 cm, 2 cm de hauteur — environ 405 g de praliné utilisable (451 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "à fond épais"
+      },
+      {
+        "nom": "Tapis de cuisson en silicone"
+      },
+      {
+        "nom": "Robot mixeur",
+        "complement": "puissant"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "16 cm de diamètre, 2 cm de haut"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Praliné coulant pécan",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 140,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 mois au congélateur, filmé au contact ; à poser encore congelé dans le montage.",
+        "ingredients": [
+          {
+            "nom": "Noix de pécan",
+            "quantite": 200,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 200,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "fondu"
+          }
+        ],
+        "instructions": [
+          "Torréfier les noix de pécan sur une plaque 10 minutes à 150 °C, puis les laisser tiédir.",
+          "Cuire le sucre à sec dans une casserole à fond épais, en trois fois, jusqu'à un caramel ambré (environ 170 °C).",
+          "Verser le caramel sur les pécans tièdes répartis sur un tapis en silicone.",
+          "Laisser durcir 20 minutes, puis concasser.",
+          "Mixer le caramel aux pécans avec la fleur de sel, par à-coups, jusqu'à obtenir une pâte lisse et fluide.",
+          "Faire fondre le beurre de cacao à 45 °C.",
+          "L'incorporer au praliné tiède (35 à 40 °C), puis mixer 1 minute.",
+          "Couler aussitôt dans le cercle filmé en dessous posé sur une plaque, puis congeler 2 heures."
+        ],
+        "conseils_etape": "Poursuivre le caramel jusqu'à une couleur ambrée franche, sans fumée : trop clair il manque de goût, trop foncé il est amer. Mixer par séries courtes pour que le praliné ne dépasse pas 45 °C, et n'ajouter le beurre de cacao qu'à 35-40 °C, sinon il cristallise et le praliné devient granuleux."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert Ø 16 cm de 1 cm d'épaisseur dans un entremets Ø 20 cm : ≈ 205 g de praliné, soit ×0,51 de la recette.",
+      "Utilisation — Insert Ø 20 cm de 1 cm d'épaisseur : ≈ 315 g de praliné, soit ×0,78 de la recette.",
+      "Utilisation — Insert Ø 24 cm de 1 cm d'épaisseur : ≈ 455 g de praliné, soit ×1,12 de la recette.",
+      "Utilisation — Individuels en cercles Ø 8 cm, insert Ø 5 cm de 1,5 cm de haut : ≈ 30 g de praliné par pièce, soit ×0,07 de la recette par pièce (13 pièces avec la recette entière).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 20 x 4 cm et 1,5 cm de haut : ≈ 120 g de praliné, soit ×0,30 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 30 x 5 cm et 1,5 cm de haut : ≈ 225 g de praliné, soit ×0,56 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 325 g de praliné, soit ×0,80 de la recette.",
+      "Variante — Texture plus ferme et découpable : porter le beurre de cacao à 65 g.",
+      "Variante — Version noisette ou amande : même poids de fruits secs, torréfiés 12 à 15 minutes à 150 °C, noisettes frottées pour retirer leur peau."
+    ],
+    "conseils_conservation": "Insert congelé : 1 mois au congélateur, filmé au contact. Praliné non figé : 2 semaines en pot hermétique à température ambiante. À utiliser congelé directement dans le montage : une fois décongelé 4 à 6 heures au réfrigérateur, il redevient coulant et fondant. Ne pas recongeler un insert décongelé."
+  }
+}
