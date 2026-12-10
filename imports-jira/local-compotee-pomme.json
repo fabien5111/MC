@@ -1,0 +1,53 @@
+{
+  "ticket": "local-compotee-pomme",
+  "recette": {
+    "titre": "Compotée de fruits pomme",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Compotée de pommes en petits morceaux, à la prise ferme grâce à la pectine NH, au goût franc et acidulé de pomme. Elle sert d'insert fruité et frais au cœur d'un entremets ou d'une bûche, et se détaille proprement une fois congelée.",
+    "rendement": "1 cadre 18 x 18 cm, 2 cm de hauteur — environ 650 g de compotée cuite, soit 700 g de préparation crue",
+    "ustensiles": ["Balance", "Couteau d'office", "Économe", "Casserole à fond épais", "Spatule en silicone", "Fouet", "Petit bol", "Cadre 18 x 18 cm", "Plaque", "Film alimentaire"],
+    "etapes": [
+      {
+        "nom_etape": "Compotée de pomme",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 270,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          { "nom": "Pommes Granny Smith", "quantite": 520, "unite": "g" },
+          { "nom": "Jus de citron", "quantite": 15, "unite": "g" },
+          { "nom": "Sucre semoule", "quantite": 95, "unite": "g" },
+          { "nom": "Eau", "quantite": 30, "unite": "g" },
+          { "nom": "Sucre semoule (pectine)", "quantite": 30, "unite": "g" },
+          { "nom": "Pectine NH", "quantite": 10, "unite": "g" }
+        ],
+        "instructions": [
+          "Éplucher les pommes (prévoir environ 650 g de pommes entières pour 520 g nets), retirer le cœur, tailler en dés de 1 cm et arroser aussitôt de jus de citron.",
+          "Mélanger à sec la pectine NH et le sucre semoule (pectine) dans un petit bol pour éviter les grumeaux.",
+          "Filmer hermétiquement le fond du cadre 18 x 18 cm et le poser sur une plaque.",
+          "Chauffer les dés de pomme avec le sucre semoule et l'eau dans une casserole à feu moyen, couvrir et cuire 4 min en remuant, jusqu'à ce que les dés s'attendrissent en gardant leur forme.",
+          "Hors du feu, laisser descendre à 50 °C environ, puis verser le mélange sucre-pectine en pluie en remuant avec la spatule.",
+          "Remettre sur le feu et porter à ébullition, puis cuire 1 à 2 min à gros bouillons en remuant doucement pour préserver les morceaux.",
+          "Couler aussitôt la compotée dans le cadre, lisser à la spatule et filmer au contact.",
+          "Laisser refroidir 30 min à température ambiante, puis congeler au moins 4 h avant de détailler."
+        ],
+        "conseils_etape": "La pectine NH ne prend qu'après ébullition puis refroidissement : ne pas juger la prise à chaud. Ne pas dépasser 2 min d'ébullition pour ne pas réduire les morceaux en purée."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 20 cm, insert Ø 16 cm de 2 cm de hauteur : ≈ 435 g de compotée crue, soit ×0,62 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, insert Ø 20 cm de 2 cm de hauteur : ≈ 680 g de compotée crue, soit ×0,97 de la recette.",
+      "Utilisation — Entremets rond Ø 16 cm, insert Ø 12 cm de 2 cm de hauteur : ≈ 245 g de compotée crue, soit ×0,35 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, insert Ø 5 cm de 1,5 cm de hauteur : ≈ 30 g par pièce, soit environ 22 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 5 cm et 2 cm de hauteur : ≈ 195 g de compotée crue, soit ×0,28 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 28 x 6 cm et 2 cm de hauteur : ≈ 365 g de compotée crue, soit ×0,52 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, insert de 2 cm de hauteur : ≈ 700 g de compotée crue, soit la recette entière (×1).",
+      "Astuce — Les masses sont calculées au volume (≈ 1,08 g de préparation crue par cm³), la compotée perdant environ 7 % à la cuisson.",
+      "Astuce — Pour parfumer, ajouter une demi-gousse de vanille ou 1 g de cannelle avec le sucre ; garder des pommes acidulées pour équilibrer le sucre."
+    ],
+    "conseils_conservation": "Réfrigérateur : 3 jours sous film au contact. Congélateur : 2 mois à -18 °C, coulée en cadre ou en moule et filmée. Utiliser l'insert encore congelé dans le montage, puis laisser décongeler au réfrigérateur dans l'entremets (environ 8 à 12 h)."
+  }
+}
