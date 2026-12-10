@@ -1,0 +1,116 @@
+{
+  "ticket": "local-bavaroise-mangue",
+  "recette": {
+    "titre": "Bavaroise mangue",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse onctueuse et légère, au goût franc de mangue mûre, soutenue par une crème anglaise et de la chantilly. Elle sert de corps de mousse ou d'insert dans un entremets, une bûche ou des individuels, et s'accorde avec la passion ou la coco.",
+    "rendement": "1 cercle Ø 20 cm, 3,5 cm de haut — environ 695 g de bavaroise utilisable (773 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Thermomètre de cuisine"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Spatule"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Saladier"
+      },
+      {
+        "nom": "Robot pâtissier avec fouet"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 3,5 cm de haut"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Bavaroise mangue",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": 83,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Prise en moule, se garde 2 jours au frais, filmée au contact.",
+        "ingredients": [
+          {
+            "nom": "Lait entier",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 8,
+            "unite": "g",
+            "commentaire": "à hydrater, puis essorer"
+          },
+          {
+            "nom": "Purée de mangue",
+            "quantite": 300,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron vert",
+            "quantite": 15,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 250,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine en feuilles 10 minutes dans un grand volume d'eau très froide.",
+          "Chauffer le lait à frémissement dans la casserole, puis blanchir les jaunes avec le sucre au fouet.",
+          "Verser le lait chaud sur les jaunes en mélangeant, remettre sur feu doux et cuire à la spatule à 83-84 °C, jusqu'à ce que la crème nappe la spatule.",
+          "Hors du feu, ajouter la gélatine essorée et mélanger jusqu'à dissolution complète.",
+          "Verser sur la purée de mangue et le jus de citron vert, mélanger, passer au chinois, puis refroidir à 22-24 °C sur un saladier de glaçons en remuant.",
+          "Monter la crème liquide très froide en chantilly souple, au bec d'oiseau mou.",
+          "Incorporer la chantilly en trois fois à la maryse, délicatement, jusqu'à une texture lisse et homogène.",
+          "Couler aussitôt dans le cercle ou le moule choisi, lisser, et laisser prendre au moins 4 heures au réfrigérateur."
+        ],
+        "conseils_etape": "Cuire l'anglaise sans dépasser 84 °C, sinon les jaunes granulent. Refroidir le mélange à 22-24 °C avant d'ajouter la chantilly : trop chaud, la crème retombe ; trop froid, la gélatine prend en grumeaux. Passer la purée au chinois si elle est fibreuse, pour une texture bien onctueuse."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 3,5 cm de haut : ≈ 445 g de bavaroise, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 3,5 cm de haut : ≈ 695 g de bavaroise, soit ×1,00 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 3,5 cm de haut : ≈ 1000 g de bavaroise, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 4 cm de haut : ≈ 95 g par pièce (×0,14), soit environ 7 pièces avec la recette entière.",
+      "Utilisation — Individuels en cercles Ø 8 cm, 4 cm de haut : ≈ 125 g par pièce (×0,18), soit environ 5 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, mousse de corps, remplissage complet : ≈ 245 g de bavaroise, soit ×0,35 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, mousse de corps, remplissage complet : ≈ 475 g de bavaroise, soit ×0,68 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 3 cm de haut : ≈ 615 g de bavaroise, soit ×0,88 de la recette.",
+      "Variante — Mangue-passion : remplacer 100 g de purée de mangue et le jus de citron vert par 115 g de purée de fruit de la passion, et passer le sucre à 45 g.",
+      "Variante — Mangue-coco : remplacer les 100 g de lait entier par 100 g de lait de coco bien mélangé, et passer la gélatine à 9 g."
+    ],
+    "conseils_conservation": "Une fois prise, se garde 2 jours au réfrigérateur, filmée au contact. Au congélateur, jusqu'à 1 mois en moule filmé ; décongeler 6 à 8 heures au réfrigérateur, jamais à température ambiante. À couler aussitôt dans le montage ; démouler l'entremets ou la bûche encore surgelé pour un décerclage net, puis servir bien froid."
+  }
+}
