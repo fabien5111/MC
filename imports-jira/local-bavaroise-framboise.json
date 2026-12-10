@@ -1,0 +1,96 @@
+{
+ "ticket": "local-bavaroise-framboise",
+ "recette": {
+  "titre": "Bavaroise framboise",
+  "auteur_origine": null,
+  "video_url": null,
+  "description": "Mousse onctueuse et légère, au goût franc de framboise, à la prise tendre et fondante. Elle sert de corps à un entremets ou à des individuels, et sa fraîcheur acidulée contraste avec un biscuit ou un croustillant.",
+  "rendement": "1 entremets rond Ø 20 cm, 3,5 cm de hauteur — environ 705 g de bavaroise utilisable (785 g d'ingrédients, perte ≈ 10 %)",
+  "ustensiles": [
+   {
+    "nom": "Cercle à entremet",
+    "complement": "20 cm de diamètre"
+   },
+   {
+    "nom": "Chinois fin"
+   },
+   {
+    "nom": "Maryse"
+   },
+   {
+    "nom": "Casserole"
+   },
+   {
+    "nom": "Thermomètre"
+   },
+   {
+    "nom": "Fouet"
+   },
+   {
+    "nom": "Bac d'eau glacée"
+   },
+   {
+    "nom": "Batteur avec fouet"
+   },
+   {
+    "nom": "Cul-de-poule"
+   }
+  ],
+  "etapes": [
+   {
+    "nom_etape": "Bavaroise framboise",
+    "page": null,
+    "temps_preparation_minutes": 30,
+    "temps_attente_minutes": 240,
+    "temps_cuisson_minutes": null,
+    "temperature_cuisson_celsius": null,
+    "anticipation_jours": 0,
+    "ingredients": [
+     {
+      "nom": "Purée de framboise",
+      "quantite": 350,
+      "unite": "g",
+      "commentaire": "sans pépins"
+     },
+     {
+      "nom": "Sucre semoule",
+      "quantite": 75,
+      "unite": "g"
+     },
+     {
+      "nom": "Gélatine en feuilles",
+      "quantite": 10,
+      "unite": "g"
+     },
+     {
+      "nom": "Crème liquide 30%",
+      "quantite": 350,
+      "unite": "g",
+      "commentaire": "très froide"
+     }
+    ],
+    "instructions": [
+     "Hydrater la gélatine en feuilles dans un grand volume d'eau très froide pendant 10 minutes.",
+     "Peser 350 g de purée de framboise sans pépins : purée pasteurisée du commerce de préférence, sinon purée maison passée au chinois fin en pressant à la maryse.",
+     "Chauffer 100 g de purée avec le sucre à 60 °C, puis ajouter hors du feu la gélatine essorée et mélanger jusqu'à dissolution complète.",
+     "Verser sur le reste de purée à température ambiante, mélanger, puis ramener à 25-28 °C dans un bac d'eau glacée en remuant, jusqu'à consistance sirupeuse.",
+     "Fouetter la crème très froide (4 °C) jusqu'à une texture mousseuse souple, bec d'oiseau mou, sans la serrer.",
+     "Incorporer le quart de la crème montée à la purée au fouet pour la détendre, puis le reste à la maryse en soulevant la masse, jusqu'à un mélange homogène.",
+     "Utiliser aussitôt l'appareil, avant prise, et laisser prendre au froid à 4 °C pendant au moins 4 heures."
+    ],
+    "conseils_etape": "L'acidité de la framboise (pH ≈ 3) affaiblit la gélatine : ne pas réduire les 10 g, et corriger une purée peu acide (surgelée) avec 5 g de jus de citron, une purée très acide avec 5 à 10 g de sucre en plus. Mélanger purée et crème entre 25 et 28 °C : plus chaud, la crème fond ; plus froid, la gélatine fige en grumeaux. Verser toujours la crème montée sur la purée refroidie, jamais l'inverse."
+   }
+  ],
+  "astuces_recette": [
+   "Utilisation — Entremets rond Ø 16 cm, hauteur 3,5 cm : ≈ 450 g de bavaroise, soit ×0,64 de la recette.",
+   "Utilisation — Entremets rond Ø 20 cm, hauteur 3,5 cm : ≈ 705 g de bavaroise, soit ×1 de la recette.",
+   "Utilisation — Entremets rond Ø 24 cm, hauteur 3,5 cm : ≈ 1015 g de bavaroise, soit ×1,44 de la recette.",
+   "Utilisation — Individuels en cercles Ø 7 cm, hauteur 3,5 cm : ≈ 85 g par pièce, soit ×0,12 de la recette par pièce, 8 pièces avec la recette entière.",
+   "Utilisation — Individuels en cercles Ø 8 cm, hauteur 3,5 cm : ≈ 115 g par pièce, soit ×0,16 de la recette par pièce, 6 pièces avec la recette entière.",
+   "Utilisation — Bûche en gouttière 20 x 7 cm, enveloppe, gouttière pleine (section demi-cercle Ø 7 cm) : ≈ 245 g de bavaroise, soit ×0,35 de la recette, à réduire du volume de l'insert et du biscuit.",
+   "Utilisation — Bûche en gouttière 30 x 8 cm, enveloppe, gouttière pleine (section demi-cercle Ø 8 cm) : ≈ 485 g de bavaroise, soit ×0,69 de la recette, à réduire du volume de l'insert et du biscuit.",
+   "Utilisation — Cadre carré 18 x 18 cm, hauteur 3 cm : ≈ 625 g de bavaroise, soit ×0,89 de la recette."
+  ],
+  "conseils_conservation": "Appareil à couler aussitôt dans le montage : il ne se garde pas avant prise. Bavaroise prise : 48 heures au réfrigérateur à 4 °C, filmée au contact. Congélation possible une fois montée dans l'entremets, jusqu'à 1 mois, puis décongélation au réfrigérateur pendant 6 à 8 heures. Ne pas congeler l'appareil en vrac avant de l'avoir coulé. Moment idéal pour la déguster : le lendemain du montage, après une nuit de prise."
+ }
+}
