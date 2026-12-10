@@ -1,0 +1,93 @@
+{
+  "ticket": "local-panna-cotta-citron-vert",
+  "recette": {
+    "titre": "Panna cotta citron vert",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème onctueuse infusée au zeste de citron vert, collée à la gélatine avec un dosage plus ferme qu'une panna cotta en verrine pour rester nette à la découpe et à la décongélation. Elle sert d'insert crémeux et acidulé, à surgeler puis à glisser dans un entremets ou une bûche.",
+    "rendement": "1 cercle Ø 20 cm, 1,6 cm de hauteur — environ 500 g de crème",
+    "ustensiles": [
+      "Balance",
+      "Râpe fine",
+      "Casserole",
+      "Maryse",
+      "Chinois",
+      "Thermomètre",
+      "Bol",
+      "Cercle à entremets Ø 20 cm",
+      "Plaque",
+      "Film alimentaire"
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Panna cotta",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 375,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 35 %",
+            "quantite": 270,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Zeste de citron vert",
+            "quantite": 4,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau d'hydratation",
+            "quantite": 48,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron vert",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Verser la gélatine en poudre dans l'eau froide dans un bol, mélanger et laisser gonfler 10 min au réfrigérateur.",
+          "Râper finement les zestes des citrons verts sur le sucre, puis frotter le tout du bout des doigts pour libérer les huiles essentielles.",
+          "Porter à frémissement (85 °C) la crème, le lait et le sucre parfumé dans une casserole, puis couper le feu.",
+          "Couvrir et laisser infuser 15 min, puis filtrer au chinois en pressant les zestes.",
+          "Vérifier que la crème infusée est encore à 60 °C au moins (la réchauffer si besoin), puis, hors du feu, ajouter la gélatine gonflée et mélanger jusqu'à dissolution complète.",
+          "Laisser refroidir à 30 °C en remuant de temps en temps, puis incorporer le jus de citron vert en filet à la maryse.",
+          "Couler aussitôt la crème dans un cercle posé sur une plaque, fond filmé, puis laisser prendre 2 h au réfrigérateur.",
+          "Surgeler 4 h à -18 °C, jusqu'à ce que l'insert soit parfaitement dur."
+        ],
+        "conseils_etape": "Ajouter le jus de citron vert uniquement quand la crème est refroidie à 30 °C : plus chaud, l'acidité fait trancher la crème."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert Ø 16 cm, 1 cm de hauteur : ≈ 200 g de crème, soit ×0,4 de la recette.",
+      "Utilisation — Insert Ø 20 cm, 1 cm de hauteur : ≈ 315 g de crème, soit ×0,63 de la recette.",
+      "Utilisation — Insert Ø 24 cm, 1 cm de hauteur : ≈ 450 g de crème, soit ×0,9 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, insert de 1 cm : ≈ 40 g par pièce, soit 12 pièces avec la recette entière (×0,08 par pièce).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 20 x 5 cm sur 1,5 cm d'épaisseur : ≈ 150 g de crème, soit ×0,3 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 30 x 6 cm sur 1,5 cm d'épaisseur : ≈ 270 g de crème, soit ×0,54 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, insert de 1 cm de hauteur : ≈ 320 g de crème, soit ×0,64 de la recette.",
+      "Astuce — Utiliser l'insert encore congelé pour le monter dans l'entremets : il garde sa forme et se décongèle lentement au cœur du dessert.",
+      "Astuce — Variante de parfum : remplacer la moitié du zeste de citron vert par du zeste de citron jaune pour une note plus ronde."
+    ],
+    "conseils_conservation": "Se conserve 3 jours au réfrigérateur sous film au contact, ou 2 mois au congélateur à -18 °C, démoulé et filmé. À monter encore congelé dans l'entremets. Décongeler au réfrigérateur 4 à 6 h, sans jamais recongeler."
+  }
+}
