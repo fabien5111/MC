@@ -1,0 +1,98 @@
+{
+  "ticket": "local-bavaroise-passion",
+  "recette": {
+    "titre": "Bavaroise passion",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème bavaroise onctueuse et légère, à la saveur franche et acidulée du fruit de la passion, équilibrée par un sucre ajusté. Elle sert de mousse de garniture ou de crémeux fondant dans un entremets, un insert ou une bûche, en contraste d'un biscuit ou d'un fruit plus doux.",
+    "rendement": "1 cercle Ø 20 cm, 2 cm de hauteur — environ 540 g de bavaroise utilisable (600 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 4,5 cm de haut"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Bavaroise passion",
+        "page": null,
+        "temps_preparation_minutes": 35,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Purée de fruit de la passion",
+            "quantite": 220,
+            "unite": "g",
+            "commentaire": "non sucrée, à tiédir"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 90,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "à réhydrater dans l'eau froide"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 220,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Réhydrater la gélatine dans un grand volume d'eau très froide pendant 10 minutes, et blanchir pendant ce temps les jaunes avec le sucre.",
+          "Tiédir la purée de passion dans la casserole, puis la verser sur les jaunes blanchis avec le sucre en mélangeant.",
+          "Reverser dans la casserole et cuire à feu moyen en remuant sans cesse jusqu'à 83-84 °C (la crème nappe la maryse).",
+          "Essorer la gélatine et la dissoudre dans la crème chaude, puis passer au chinois.",
+          "Refroidir sur un bain d'eau glacée en remuant jusqu'à 28-30 °C : la crème commence à épaissir sans prendre.",
+          "Monter la crème liquide en chantilly mousseuse, souple (bec d'oiseau mou).",
+          "Incorporer la chantilly en deux fois à la maryse, en soulevant, jusqu'à obtenir une crème lisse.",
+          "Couler aussitôt dans le cercle ou les moules et laisser prendre au froid au moins 4 heures."
+        ],
+        "conseils_etape": "L'acidité de la passion affaiblit la gélatine : ne pas réduire les 10 g, et ne pas ajouter de purée ou de jus en fin de recette sans augmenter le collage. Incorporer la chantilly quand la crème est à 28-30 °C : trop chaude, elle la fait retomber ; trop froide, elle prend en grumeaux de gélatine."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 2 cm de hauteur : ≈ 345 g de bavaroise, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 2 cm de hauteur : ≈ 540 g de bavaroise, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 2 cm de hauteur : ≈ 780 g de bavaroise, soit ×1,44 de la recette.",
+      "Utilisation — Entremets Ø 20 cm, 3 cm de hauteur (mousse plus haute) : ≈ 810 g de bavaroise, soit ×1,5 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 4 cm de hauteur : ≈ 130 g par pièce, soit 4 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en enveloppe, gouttière entièrement remplie sans insert : ≈ 330 g de bavaroise, soit ×0,61 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 2 cm de hauteur : ≈ 555 g de bavaroise, soit ×1,03 de la recette.",
+      "Variante — Passion-mangue : remplacer 80 g de purée de passion par de la purée de mangue et ramener le sucre à 80 g, collage inchangé.",
+      "Variante — Plus douce : réduire la purée de passion à 180 g, ajouter 40 g de purée de banane ou de mangue et garder le sucre."
+    ],
+    "conseils_conservation": "Avant démoulage : jusqu'à 2 jours au réfrigérateur, filmée au contact ou sous film dans le cercle, à 4 °C. Au congélateur : jusqu'à 1 mois, dans le montage fini ; décongeler au réfrigérateur 6 à 8 heures. À utiliser dans le montage dès que la bavaroise est coulée, avant prise : elle ne se travaille plus une fois prise."
+  }
+}
