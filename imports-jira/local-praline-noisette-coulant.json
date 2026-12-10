@@ -1,0 +1,95 @@
+{
+  "ticket": "local-praline-noisette-coulant",
+  "recette": {
+    "titre": "Praliné noisette coulant",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Praliné pur de noisettes torréfiées, lisse et coulant, stabilisé au beurre de cacao pour qu'il garde sa tenue au congélateur. Il sert d'insert fondant au cœur d'un entremets ou d'une bûche, ou de couche coulante sous une mousse.",
+    "rendement": "Insert en cercle Ø 20 cm, 1,6 cm de hauteur — environ 505 g de praliné utilisable (551 g d'ingrédients, perte ≈ 8 %)",
+    "ustensiles": [
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Tapis de cuisson en silicone"
+      },
+      {
+        "nom": "Casserole à fond épais"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Robot mixeur puissant"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Praliné noisette coulant",
+        "page": null,
+        "temps_preparation_minutes": 40,
+        "temps_attente_minutes": 150,
+        "temps_cuisson_minutes": 15,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Noisettes entières",
+            "quantite": 250,
+            "unite": "g",
+            "commentaire": "décortiquées, avec leur peau"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 250,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "à fondre à 45 °C"
+          }
+        ],
+        "instructions": [
+          "Torréfier les noisettes sur une plaque à 150 °C pendant 15 minutes, jusqu'à une couleur dorée et une odeur franche, puis les garder chaudes.",
+          "Cuire le sucre semoule en caramel à sec dans une casserole à fond épais, en trois fois, jusqu'à 175 °C (couleur ambrée).",
+          "Verser les noisettes chaudes dans le caramel, mélanger à la maryse pour bien enrober.",
+          "Couler sur un tapis en silicone, étaler et laisser refroidir complètement (30 minutes), puis concasser en morceaux.",
+          "Mixer les morceaux au robot puissant 10 à 15 minutes, en raclant régulièrement, avec la fleur de sel, jusqu'à obtenir une pâte lisse et coulante.",
+          "Laisser redescendre le praliné à 35 °C et, pendant ce temps, faire fondre le beurre de cacao à 45 °C.",
+          "Verser le beurre de cacao fondu sur le praliné et mixer 1 minute pour l'émulsionner.",
+          "Couler à 30-35 °C dans un cercle à entremet de 20 cm filmé ou dans le moule choisi, puis congeler au moins 2 heures."
+        ],
+        "conseils_etape": "Le caramel doit être ambré, jamais brun foncé, qui donnerait de l'amertume ; le pralin doit être totalement froid avant de mixer, sinon le praliné reste granuleux. Verser le beurre de cacao sur un praliné tiède (35 °C) : trop chaud il fait déphaser, trop froid il fige en grains.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 2 semaines au frais en boîte hermétique ; refondre à 35 °C avant de couler."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, insert de 1 cm : ≈ 200 g de praliné, soit ×0,40 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, insert de 1 cm : ≈ 315 g de praliné, soit ×0,62 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, insert de 1 cm : ≈ 455 g de praliné, soit ×0,90 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, insert de 1 cm : ≈ 40 g par pièce, soit 12 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 20 x 5 cm sur 1 cm de hauteur : ≈ 100 g de praliné, soit ×0,20 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 325 g de praliné, soit ×0,64 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, fond coulant de 0,5 cm : ≈ 25 g par pièce, soit 20 pièces avec la recette entière.",
+      "Variante — Version gélifiée : remplacer le beurre de cacao par 2 g de gélatine en poudre hydratée dans 12 g d'eau, fondue dans 60 g de crème liquide 30% chaude, émulsionnée dans le praliné à 35 °C (texture plus souple, à congeler aussi).",
+      "Variante — Noisettes remplacées pour moitié par des amandes, pour un praliné plus doux.",
+      "Variante — Ajouter 40 g de chocolat au lait fondu pour un praliné plus rond."
+    ],
+    "conseils_conservation": "Au réfrigérateur : 2 semaines en boîte hermétique. Au congélateur : 3 mois en insert filmé. Décongeler au réfrigérateur, ou refondre au bain-marie à 35 °C maximum. Idéal pour garnir un entremets : couler l'insert, congeler, puis monter la mousse par-dessus."
+  }
+}
