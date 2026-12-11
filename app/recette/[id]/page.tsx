@@ -401,6 +401,8 @@ export default async function RecettePage({ params, searchParams }: Params) {
           isAdmin={userIsAdmin}
           connecte={!!user}
           helpBlocks={helpPages.recette ?? []}
+          kind={recipe.kind}
+          projectStage={recipe.project_stage}
           extraction={
             user
               ? {
@@ -528,7 +530,7 @@ export default async function RecettePage({ params, searchParams }: Params) {
                 recipeId={recipe.id}
                 stage={recipe.project_stage}
                 isOwner={isOwner}
-                isPublished={recipe.status === 'published'}
+                status={recipe.status}
                 credits={projectCredits}
               />
             )}

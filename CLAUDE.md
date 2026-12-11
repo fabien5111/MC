@@ -2580,10 +2580,29 @@ essais et la validation arrivent par lots successifs.
   précédent (repéré par `component_id is null`) plutôt que d'en empiler un
   second.
 - **Fournées envoyées dans la recette à la validation** (JEP-430). Un essai porte la marque **`batches.essai_projet`** (booléen, défaut `false`, posé par `psql`, nœud 216075, lu par `select('*')`, jamais nommé) : posée au lancement (`ProjectTrials`) et recopiée par « Refaire ». « Valider le projet » ouvre `ChoixFourneesValidation` (cases pré-cochées : essais jugés « Validée », `selectionInitialeEssais`) ; `validateProject(…, fourneesRetenues)` lève la marque des fournées choisies, qui deviennent des fournées classiques. **Les essais ne sont plus sur la fiche recette** : ni bloc `ProjectTrials`, ni « Mes fournées terminées » (`getRecipeCompletedBatches`), ni retours (`getRemarques`, option `essais`, vraie sur la page projet et sur une fournée d'essai), ni « Mes réalisations de cette recette ». Ils restent sur **la page du projet validé** (`/projets/[id]`, `ProjetValidePage` : résumé + essais, lecture seule), atteinte par « Voir le projet et ses essais » (`ProjectMarking`) ; En cuisine garde leur pastille « Essai ». **Le projet validé reste dans la portée « Projets »** du carnet (`isProjectValidated` : `ready` ou `dissolved`), étiqueté « Projet validé », tout en restant une recette de « Mes recettes ». Règle unique : `estFourneeEssai` (`lib/projects.ts`, testée) — colonne absente, une fournée d'un projet en cours vaut essai et toute autre fournée vaut fournée ordinaire (ancien comportement).
-- **Réversibilité** (§8.5, `ProjectMarking`) : repasser en brouillon
-  (`project_stage: 'ready' → 'wizard'`) est possible tant que la recette n'est
-  pas `status = 'published'`. Un projet **dissous**, lui, n'a plus de bouton :
-  il n'a plus de composants à retrouver dans le dialogue.
+- **Réversibilité : « Rouvrir le projet »** (§8.5, 11/12/2026, sans ticket ;
+  `components/projets/RouvrirProjet.tsx`, logique pure `etatReouverture` /
+  `messageReouverture` dans `lib/projects.ts`, testée ; écriture `rouvrirProjet`,
+  `lib/projects-write.ts`). Un seul geste, quatre portes, propriétaire seul :
+  action du rail et de la feuille « Actions » de la fiche (`RecetteToc`, props
+  `kind` / `projectStage`), bandeau du projet sur la fiche (`ProjectMarking`),
+  bouton de la page du projet validé, picto `construction` sur la carte du
+  carnet (`MineCard`). **Projet `ready` en brouillon ou refusé** : confirmation
+  large (focus sur « Annuler ») qui dit ce qui se passe, puis `ready → wizard`
+  (filtres `kind`, `project_stage = 'ready'` et statut posés sur l'écriture
+  même) et ouverture de `/projets/<id>`. Les fournées envoyées dans la recette
+  à la validation **redeviennent des essais** : la validation pose
+  `batches.essai_leve_a_validation` (booléen, défaut `false`, posé par `psql`,
+  nœud 216075) avec `essai_projet = false`, la réouverture remet `essai_projet`
+  et efface la marque — seules ces fournées-là ; celles lancées depuis la fiche
+  après la validation restent ordinaires. Colonne absente : la validation lève
+  sans marque, la réouverture ne restaure rien et la confirmation n'en parle pas.
+  La section d'assemblage reste, la prochaine validation la remplace.
+  **Recette publiée ou en modération** : le même bouton devient « Dupliquer
+  pour retravailler » — `duplicate_recipe`, puis la copie (privée, brouillon)
+  repasse en `wizard` et s'ouvre en page projet ; la recette d'origine ne
+  bouge pas (pour la rouvrir elle-même, la repasser d'abord en brouillon).
+  **Projet dissous** : aucun bouton, le bandeau dit pourquoi.
 - **Marquage sur la fiche** (§8.4, `ProjectMarking`) : discret, affiché pour
   `ready` **et** `dissolved` — les crédits d'auteur (§9) survivent à la
   dissolution, seule la vue par composants (liée aux étapes) s'y perd. La

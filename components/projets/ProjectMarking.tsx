@@ -8,50 +8,30 @@
 // `project_stage` (`ready` ou `dissolved`) : le marquage et les crédits
 // survivent à la dissolution (spec §9, CLAUDE.md « Dissolution assumée dans
 // /creer »). Seule la réversibilité (repasser en brouillon) est réservée à
-// `ready` — un projet dissous n'a plus de dialogue où retourner.
+// `ready` — un projet dissous n'a plus de dialogue où retourner. Le geste lui-même
+// (« Rouvrir le projet », ou « Dupliquer pour retravailler » pour une recette
+// publiée) vit dans components/projets/RouvrirProjet.tsx, partagé avec le rail.
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
-import { useMutation } from '@/lib/use-mutation';
-import { LoadingOverlay } from '@/components/LoadingOverlay';
+import { BoutonRouvrirProjet } from '@/components/projets/RouvrirProjet';
 import type { ProjectCredit } from '@/lib/projects-data';
 
 export function ProjectMarking({
   recipeId,
   stage,
   isOwner,
-  isPublished,
+  status,
   credits,
 }: {
   recipeId: string;
   stage: string | null;
   isOwner: boolean;
-  isPublished: boolean;
+  status: string | null;
   credits: ProjectCredit[];
 }) {
-  const router = useRouter();
-  const { mutate, busy } = useMutation();
   const [ouvert, setOuvert] = useState(false);
-
-  // Réversibilité (spec §8.5) : possible tant que la recette n'a pas été
-  // publiée publiquement, et seulement depuis l'état `ready` — un projet déjà
-  // dissous par l'éditeur classique n'a plus de composants à retrouver dans
-  // le dialogue.
-  async function revenirAuBrouillon() {
-    const ok = await mutate(
-      () => createClient().from('recipes').update({ project_stage: 'wizard' } as never).eq('id', recipeId),
-      {
-        confirm: 'Repasser ce projet en brouillon ? Vous reviendrez au parcours guidé.',
-        errorLabel: 'Passage en brouillon',
-        refresh: false,
-      },
-    );
-    if (ok) router.push(`/projets/${recipeId}`);
-  }
 
   return (
     <div className="no-print mb-8 rounded-xl border border-outline-variant bg-surface-container-low px-5 py-3">
-      <LoadingOverlay visible={busy} />
       <button
         type="button"
         onClick={() => setOuvert((o) => !o)}
@@ -105,18 +85,12 @@ export function ProjectMarking({
               Voir le projet et ses essais
             </a>
           )}
-          {isOwner && stage === 'ready' && !isPublished && (
-            <button
-              type="button"
-              onClick={() => void revenirAuBrouillon()}
-              className="font-label-md text-[12px] font-semibold text-primary hover:underline"
-            >
-              Repasser en brouillon
-            </button>
+          {isOwner && stage === 'ready' && (
+            <BoutonRouvrirProjet recette={{ id: recipeId, kind: 'project', project_stage: stage, status }} />
           )}
-          {isOwner && stage === 'ready' && isPublished && (
+          {isOwner && stage === 'dissolved' && (
             <p className="text-[11.5px] text-outline">
-              Publiée : ce projet ne peut plus être repassé en brouillon.
+              Recette modifiée dans l’éditeur classique : ses préparations sont dissoutes, ce projet ne peut plus être rouvert.
             </p>
           )}
         </div>
