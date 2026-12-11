@@ -20,7 +20,7 @@ describe('grille des crédits IA (JEP-405)', () => {
   it('coûts fixes arbitrés le 11/11/2026', () => {
     expect(COUT_AJUSTEMENT).toBe(1);
     expect(COUT_PROJET_STRUCTURE).toBe(1);
-    expect(COUT_PROJET_COMPOSANT).toBe(2);
+    expect(COUT_PROJET_COMPOSANT).toBe(5);
   });
 
   it('import texte ou PDF : 3 / 6 / 9 selon la longueur', () => {
@@ -92,10 +92,10 @@ describe('tarif affiché sur la page des plans', () => {
     ]);
   });
 
-  it('mode projet : de 1 à 2 crédits selon la demande', () => {
+  it('mode projet : de 1 à 5 crédits selon la demande', () => {
     const l = lignesCoutIA('mode_projet_ia_mensuel');
-    expect(l?.[0].texte).toBe('1 à 2 crédits IA');
-    expect(l?.[0].precision).toBe('1 par proposition de structure, 2 par préparation');
+    expect(l?.[0].texte).toBe('1 à 5 crédits IA');
+    expect(l?.[0].precision).toBe('1 par proposition de structure, 5 par préparation');
   });
 
   it('une fonctionnalité qui n’est pas une IA n’a pas de ligne de coût', () => {

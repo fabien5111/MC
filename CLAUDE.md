@@ -3978,7 +3978,7 @@ principales :
 non plus un quota par fonction : fonctionnalité FLOW `credits_ia_mensuel` de la
 grille (PLUS 120, PRO 300, PRO_ESSAI 40, FREE sans accès). Grille pure et
 testée : `lib/credits-ia.ts`, **seul endroit où un coût est écrit** —
-ajustement 1, structure de projet 1, préparation de projet 2, import texte ou
+ajustement 1, structure de projet 1, préparation de projet 5 (2 jusqu'au 11/12/2026, sous Haiku), import texte ou
 PDF 3 / 6 / 9 selon la longueur du texte envoyé (seuils 8 000 et 20 000
 caractères, recalculés par la route), import photo 2 + 3 par page (8 pages au
 plus). Règle de chiffrage d'une nouvelle fonction : coût p90 ÷ 0,004 $, arrondi
@@ -4177,7 +4177,15 @@ page : `etatRedaction` (`lib/redaction-ia-data.ts`).
 - `POST /api/projet/composant` — propose une recette de base pour un composant
   (§5.4). L'échec est ici **remonté**, contrairement à la route précédente :
   l'utilisateur a explicitement demandé une proposition, il doit savoir qu'elle
-  n'est pas venue. `maxDuration = 60 s`.
+  n'est pas venue. `maxDuration = 60 s`. **Contrôle du chef dans le même
+  appel** (11/12/2026, prompt v2 de `buildComponentContenu`) : l'IA tient le
+  rôle d'un MOF et relit sa recette avant de la rendre (ratio de référence,
+  quantités pour le format et le rôle, cuisson, gestes, dosages sensibles,
+  sécurité alimentaire) — la revue du chef de `fiche-composant`, sans le
+  rendement ni les utilisations, et sans second appel (coût, délai de 60 s de
+  l'équilibreur). Modèle `PROJET_COMPOSANT_MODEL` (Sonnet 5), `max_tokens`
+  4 000 (la réflexion s'y décompte), **5 crédits, valeur provisoire** à recaler
+  sur le p90 de `ai_usage` (`feature = 'projet_composant'`).
 
 **Import en lot depuis Jira** (JEP-242) : des recettes préparées dans des
 tickets Jira (texte + photo finale du dessert) sont importées en **brouillon**
@@ -4243,6 +4251,7 @@ par texte collé lui donne depuis toujours : du texte déjà linéarisé.
 | `ANTHROPIC_API_KEY` | API Claude (import / ajustement) | Serveur uniquement |
 | `IMPORT_MODEL` | Modèle de structuration (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `TRANSCRIBE_MODEL` | Modèle de lecture des photos (optionnel, défaut `claude-sonnet-5`) | Serveur uniquement |
+| `PROJET_COMPOSANT_MODEL` | Modèle de « Demander une proposition à l'IA » d'une préparation du mode projet (optionnel, défaut `claude-sonnet-5` ; `claude-haiku-4-5` pour revenir au modèle rapide) | Serveur uniquement |
 | `PSEUDO_MODERATION_MODEL` | Modèle du contrôle des pseudos à l'inscription (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `COMMENT_MODERATION_MODEL` | Modèle du score IA sur les avis d'une fournée terminée (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `YOUTUBE_API_KEY` | Durée des tutos vidéo (JEP-439, optionnelle) : YouTube Data API v3, lecture publique. Absente : pas de durée, rien ne casse. Lue à l'exécution | Serveur uniquement |
