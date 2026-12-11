@@ -1,0 +1,123 @@
+{
+  "ticket": "local-bavaroise-cassis",
+  "recette": {
+    "titre": "Bavaroise cassis",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème bavaroise à base d'une anglaise à la purée de cassis, collée à la gélatine et allégée de crème montée : texture fondante et tenue, couleur violine intense. Son acidité marquée équilibre un entremets au marron ou au chocolat blanc, en couche principale ou en insert.",
+    "rendement": "1 cercle Ø 20 cm, 4 cm de hauteur — environ 745 g de bavaroise utilisable (830 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 4,5 cm de haut"
+      },
+      {
+        "nom": "Rhodoïd"
+      },
+      {
+        "nom": "Plateau"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Anglaise au cassis",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 20,
+        "temps_cuisson_minutes": 6,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Purée de cassis",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "sucrée à 10 %"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 90,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Réhydrater les feuilles de gélatine 10 minutes dans un grand volume d'eau froide.",
+          "Porter la purée de cassis à frémissement dans la casserole.",
+          "Blanchir les jaunes d'œufs avec le sucre semoule au fouet, sans les faire mousser.",
+          "Verser un tiers de la purée chaude sur les jaunes en fouettant, puis reverser le tout dans la casserole.",
+          "Cuire à feu doux en remuant à la maryse jusqu'à 82-84 °C, la crème nappant la maryse.",
+          "Hors du feu, ajouter la gélatine essorée et mélanger jusqu'à dissolution complète.",
+          "Débarrasser dans un cul-de-poule posé sur un bain d'eau glacée et refroidir jusqu'à 25-28 °C en remuant régulièrement."
+        ],
+        "conseils_etape": "Goûter l'anglaise avant d'ajouter la gélatine : avec une purée sans sucre ajouté, compter 20 à 30 g de sucre en plus pour adoucir le cassis, sans masquer son acidité qui fait l'intérêt de la bavaroise. Ne jamais dépasser 85 °C, les jaunes coagulent plus vite au contact de l'acidité du fruit ; mixer quelques secondes en cas de petits grains."
+      },
+      {
+        "nom_etape": "Crème montée et prise",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 350,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Monter la crème liquide très froide au batteur en crème mousseuse, souple et non ferme.",
+          "Incorporer un tiers de la crème montée à l'anglaise au cassis au fouet pour détendre l'appareil.",
+          "Ajouter le reste de la crème montée en soulevant délicatement à la maryse jusqu'à une couleur homogène.",
+          "Couler aussitôt dans le cercle à entremet chemisé de rhodoïd posé sur un plateau, ou sur le fond prévu.",
+          "Lisser et placer au réfrigérateur au moins 4 heures, ou au congélateur pour un démoulage net."
+        ],
+        "conseils_etape": "L'anglaise doit être à 25-28 °C au moment de l'incorporation : trop chaude, elle fait retomber la crème ; trop froide, la gélatine prend en grumeaux. Une crème montée trop ferme donne une bavaroise granuleuse et difficile à lisser.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 48 h au réfrigérateur une fois prise, filmée au contact, ou 2 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 20 cm, 4 cm de hauteur : ≈ 745 g de bavaroise, soit la recette entière (×1).",
+      "Utilisation — Entremets rond Ø 16 cm, 4 cm de hauteur : ≈ 475 g de bavaroise, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 4 cm de hauteur : ≈ 1 075 g de bavaroise, soit ×1,44 de la recette.",
+      "Utilisation — Insert Ø 16 cm, 2 cm de hauteur : ≈ 240 g de bavaroise, soit ×0,32 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 4 cm de hauteur : ≈ 90 g par pièce, soit 8 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en enveloppe : ≈ 230 g pour la gouttière pleine (volume de l'insert et du biscuit à déduire), soit ×0,31 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, en enveloppe : ≈ 445 g pour la gouttière pleine (volume de l'insert et du biscuit à déduire), soit ×0,60 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 3 cm de hauteur : ≈ 575 g de bavaroise, soit ×0,77 de la recette.",
+      "Variante — Cassis-framboise : remplacer un tiers de la purée de cassis par de la purée de framboise pour une bavaroise plus douce."
+    ],
+    "conseils_conservation": "Se conserve 48 h au réfrigérateur, filmée au contact. Se congèle 2 mois, idéalement déjà moulée dans son cercle ou sa gouttière ; décongeler une nuit au réfrigérateur, jamais à température ambiante. Préparer la bavaroise la veille du montage permet de démouler et de glacer l'entremets encore congelé."
+  }
+}
