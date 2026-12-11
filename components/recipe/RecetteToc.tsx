@@ -21,6 +21,7 @@ import type { VisibleHelpBlock } from '@/lib/help';
 import { ExtractStepsDialog, type EtapeAExtraire } from '@/components/recipe/ExtractStepsDialog';
 import { actionRapideActive, declencherActionRapide } from '@/lib/actions-rapides';
 import type { ConversionRef, UnitRef } from '@/lib/ingredient-conversions';
+import { useRouvrirProjet } from '@/components/projets/RouvrirProjet';
 
 // Même seuil que `SPY_THRESHOLD` dans lib/use-toc.ts : on veut retrouver la
 // même étape que celle mise en surbrillance dans le sommaire au moment du
@@ -52,6 +53,8 @@ export function RecetteToc({
   extraction,
   connecte = false,
   helpBlocks = [],
+  kind = null,
+  projectStage = null,
 }: {
   // Membre connecté : la tuile « Listes » n'existe que pour lui (le bouton
   // « Listes » sous le titre n'est rendu qu'à un membre connecté).
@@ -81,6 +84,10 @@ export function RecetteToc({
   };
   // Blocs d'aide de la page `recette` (JEP-373) : fenêtre d'extraction.
   helpBlocks?: VisibleHelpBlock[];
+  // Nature de la recette : un projet validé propose « Rouvrir le projet »
+  // (propriétaire seul, cf. components/projets/RouvrirProjet.tsx).
+  kind?: string | null;
+  projectStage?: string | null;
 }) {
   const router = useRouter();
   const help = useHelpBlocks(helpBlocks);
@@ -91,6 +98,7 @@ export function RecetteToc({
   // chacun a son propre libellé de spinner.
   const [pending, setPending] = useState<'edit' | 'duplicate' | null>(null);
   const [extracting, setExtracting] = useState(false);
+  const reouverture = useRouvrirProjet({ id: recipeId, kind, project_stage: projectStage, status });
 
   async function extract() {
     if (pending || !extraction) return;
@@ -214,6 +222,18 @@ export function RecetteToc({
     ...(isOwner
       ? [{ id: 'duplicate', icon: 'content_copy', label: 'Dupliquer la recette', variant: 'outline' as const, onClick: duplicate, disabled: pending !== null }]
       : []),
+    ...(isOwner && reouverture.disponible
+      ? [
+          {
+            id: 'rouvrir-projet',
+            icon: 'construction',
+            label: reouverture.libelle,
+            variant: 'outline' as const,
+            onClick: () => void reouverture.rouvrir(),
+            disabled: pending !== null,
+          },
+        ]
+      : []),
     ...(extraction && extraction.steps.length > 0
       ? [
           {
@@ -293,6 +313,7 @@ export function RecetteToc({
       />
       <LoadingOverlay visible={pending !== null} label={pending === 'duplicate' ? 'Duplication de la recette…' : 'Ouverture de l’éditeur…'} />
       <LoadingOverlay visible={statusBusy} label="Mise à jour du statut…" />
+      {reouverture.voile}
       {extracting && extraction && (
         <ExtractStepsDialog
           recipeId={recipeId}

@@ -61,6 +61,49 @@ export function isProjectValidated(r: ProjectMarks | null | undefined): boolean 
   return r?.kind === 'project' && (r?.project_stage === 'ready' || r?.project_stage === 'dissolved');
 }
 
+// Rouvrir un projet validé (« Rouvrir le projet ») : l'erreur de validation se
+// corrige en repassant le projet en cours (`ready` → `wizard`). Seul un projet
+// `ready` se rouvre — un projet dissous par `/creer` n'a plus de composants à
+// retrouver. Une recette publiée ou en attente de modération ne repasse pas en
+// projet sous les yeux des visiteurs (ou du modérateur) : on la duplique, et la
+// copie s'ouvre comme un projet en cours.
+export type EtatReouverture = 'possible' | 'publiee' | 'moderation' | 'dissous' | 'aucun';
+export function etatReouverture(r: ProjectMarks & { status?: string | null }): EtatReouverture {
+  if (r.kind !== 'project') return 'aucun';
+  if (r.project_stage === 'dissolved') return 'dissous';
+  if (r.project_stage !== 'ready') return 'aucun';
+  if (r.status === 'published') return 'publiee';
+  if (r.status === 'pending') return 'moderation';
+  return 'possible';
+}
+
+// Texte de la confirmation. `restaurees` : fournées envoyées dans la recette à
+// la validation, qui redeviendront des essais ; `null` = inconnu (colonne
+// `essai_leve_a_validation` absente), rien n'en est dit.
+export function messageReouverture(restaurees: number | null): string {
+  const lignes = [
+    'Rouvrir ce projet ?',
+    'La recette quitte « Mes recettes » et revient dans « Projets », en cours, jusqu’à sa prochaine validation. Ses fournées se lancent alors comme des essais.',
+  ];
+  if (restaurees && restaurees > 0) {
+    lignes.push(
+      restaurees > 1
+        ? `Les ${restaurees} fournées envoyées dans la recette à la validation redeviendront des essais du projet.`
+        : 'La fournée envoyée dans la recette à la validation redeviendra un essai du projet.',
+    );
+  }
+  lignes.push('Vous pourrez valider de nouveau à tout moment : l’étape d’assemblage sera alors réécrite.');
+  return lignes.join('\n\n');
+}
+
+export function messageDuplicationProjet(etat: 'publiee' | 'moderation'): string {
+  const raison =
+    etat === 'publiee'
+      ? 'Cette recette est publiée : elle ne peut plus redevenir un projet en cours sans disparaître du site.'
+      : 'Cette recette attend la validation d’un modérateur : elle ne peut pas redevenir un projet en cours.';
+  return `${raison}\n\nPour la retravailler, dupliquez-la : la copie, privée et en brouillon, s’ouvre comme un projet en cours, avec ses préparations. La recette d’origine ne change pas.`;
+}
+
 // Fournée d'essai d'un projet (JEP-430) : `batches.essai_projet`, posée au
 // lancement d'un essai et levée à la validation pour les fournées que le membre
 // envoie dans la recette. Colonne posée par `psql` : absente (migration pas

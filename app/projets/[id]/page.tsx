@@ -23,6 +23,7 @@ import { ProjectV2 } from '@/components/projets/v2/ProjectV2';
 import { ProjectReadOnly } from '@/components/projets/ProjectReadOnly';
 import { ProjectTrials } from '@/components/projets/ProjectTrials';
 import Link from 'next/link';
+import { BoutonRouvrirProjet } from '@/components/projets/RouvrirProjet';
 
 export const metadata: Metadata = { title: 'Projet | Je pâtisse !' };
 // Tout s'enregistre au fil de l'eau et se relit à chaque rendu serveur,
@@ -49,7 +50,7 @@ export default async function ProjetPage({ params }: Params) {
   // Projet validé (JEP-430) : c'est une recette ordinaire, mais sa page projet
   // reste — résumé du projet et fournées d'essai, qui ne sont pas sur la fiche.
   if (project.stage === 'ready' || project.stage === 'dissolved') {
-    return <ProjetValidePage id={id} project={project} />;
+    return <ProjetValidePage id={id} project={project} userId={user.id} />;
   }
   if (project.stage !== 'wizard') redirect(`/recette/${id}`);
 
@@ -152,7 +153,15 @@ export default async function ProjetPage({ params }: Params) {
 // Page d'un projet validé (JEP-430) : lecture seule. Les fournées d'essai non
 // envoyées dans la recette n'apparaissent qu'ici ; verdict et retours restent
 // consultables (et le verdict modifiable), relancer un essai passe par la fiche.
-async function ProjetValidePage({ id, project }: { id: string; project: NonNullable<Awaited<ReturnType<typeof getProjectFull>>> }) {
+async function ProjetValidePage({
+  id,
+  project,
+  userId,
+}: {
+  id: string;
+  project: NonNullable<Awaited<ReturnType<typeof getProjectFull>>>;
+  userId: string;
+}) {
   const [recipe, trials, remarquesEssais] = await Promise.all([getRecipeFull(id, 'lecture'), getProjectTrials(id, false), getRemarquesEssais(id)]);
   const essais = trials.filter((t) => t.essai);
   const envoyees = trials.length - essais.length;
@@ -174,6 +183,14 @@ async function ProjetValidePage({ id, project }: { id: string; project: NonNulla
               <Link href={`/recette/${id}`} className="font-label-md text-[13px] font-semibold text-primary underline">
                 Voir la recette
               </Link>
+              {/* Erreur de validation : « Rouvrir le projet » (ou la duplication
+                  pour une recette publiée), propriétaire seul. */}
+              {recipe && recipe.author_id === userId && (
+                <BoutonRouvrirProjet
+                  variante="bouton"
+                  recette={{ id, kind: 'project', project_stage: project.stage, status: recipe.status }}
+                />
+              )}
             </div>
           }
           apres={

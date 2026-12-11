@@ -588,6 +588,9 @@ export async function writeAssemblyStep(
 // deviennent des fournées ordinaires de la fiche. Les autres restent des essais,
 // visibles sur la page du projet seulement. Colonne absente (migration pas
 // jouée) : rien à lever, la validation passe quand même.
+// Les fournées levées portent aussi `essai_leve_a_validation` (colonne posée
+// par `psql`) : c'est ce qui permet à « Rouvrir le projet » de les rendre aux
+// essais, et à elles seules. Colonne absente : on lève sans la marque.
 export async function validateProject(
   supabase: Supabase,
   recipeId: string,
@@ -598,12 +601,55 @@ export async function validateProject(
   const { error } = await supabase.from('recipes').update({ project_stage: 'ready' } as never).eq('id', recipeId);
   if (error) throw error;
   if (!fourneesRetenues.length) return;
+  const lever = (valeurs: Record<string, boolean>) =>
+    supabase.from('batches').update(valeurs as never).eq('recipe_id', recipeId).in('id', fourneesRetenues);
+  let { error: bErr } = await lever({ essai_projet: false, essai_leve_a_validation: true });
+  if (bErr && /essai_leve_a_validation/.test(bErr.message)) ({ error: bErr } = await lever({ essai_projet: false }));
+  if (bErr && !/essai_projet/.test(bErr.message)) throw bErr;
+}
+
+// Fournées que « Rouvrir le projet » rendra aux essais : celles levées à la
+// dernière validation. `null` = inconnu (colonne absente ou lecture en échec).
+export async function compterFourneesLevees(supabase: Supabase, recipeId: string): Promise<number | null> {
+  const { count, error } = await supabase
+    .from('batches')
+    .select('id', { count: 'exact', head: true })
+    .eq('recipe_id', recipeId)
+    .eq('essai_leve_a_validation' as never, true as never);
+  return error ? null : (count ?? 0);
+}
+
+// « Rouvrir le projet » : défait la validation. Le projet repasse en cours
+// (`ready` → `wizard`) — seulement s'il est encore `ready` et ni publié ni en
+// modération (filtres posés sur l'écriture même : deux onglets ne peuvent pas
+// rouvrir une recette publiée entre-temps). Puis les fournées envoyées dans la
+// recette à la validation redeviennent des essais. La section d'assemblage reste
+// en place : la prochaine validation la remplace (`writeAssemblyStep`).
+// Les fournées lancées depuis la fiche APRÈS la validation restent ordinaires :
+// elles ont été faites sur la recette validée.
+export async function rouvrirProjet(supabase: Supabase, recipeId: string) {
+  const { data, error } = await supabase
+    .from('recipes')
+    .update({ project_stage: 'wizard' } as never)
+    .eq('id', recipeId)
+    .eq('kind' as never, 'project' as never)
+    .eq('project_stage' as never, 'ready' as never)
+    .in('status', ['draft', 'rejected'])
+    .select('id');
+  if (error) throw error;
+  if (!data?.length) {
+    throw new Error('ce projet ne peut plus être rouvert (publié, en modération, dissous ou déjà rouvert). Rechargez la page.');
+  }
   const { error: bErr } = await supabase
     .from('batches')
-    .update({ essai_projet: false } as never)
+    .update({ essai_projet: true, essai_leve_a_validation: false } as never)
     .eq('recipe_id', recipeId)
-    .in('id', fourneesRetenues);
-  if (bErr && !/essai_projet/.test(bErr.message)) throw bErr;
+    .eq('essai_leve_a_validation' as never, true as never);
+  if (bErr && !/essai_leve_a_validation|essai_projet/.test(bErr.message)) {
+    throw new Error(
+      `le projet est rouvert, mais ses fournées n’ont pas pu redevenir des essais (${bErr.message}). Elles restent des fournées ordinaires.`,
+    );
+  }
 }
 
 // Ustensiles d'une préparation copiée d'une recette existante : mémorisés sur

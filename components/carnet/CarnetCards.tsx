@@ -20,6 +20,7 @@ import { RecipeCardTime } from '@/components/recipe/RecipeCardTime';
 import { AllergenPictosView } from '@/components/recipe/AllergenPictosView';
 import { PlanBadgeIcon } from '@/components/recipe/PlanBadgeIcon';
 import { isProjectDraft, isProjectValidated } from '@/lib/projects';
+import { BoutonRouvrirProjet } from '@/components/projets/RouvrirProjet';
 import type { CarnetItem } from '@/lib/carnet';
 import type { AllergenRef } from '@/lib/recipes';
 
@@ -166,6 +167,9 @@ export function MineCard({
         <div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-1.5">
           {!projet && (
             <>
+              {/* Projet validé par erreur : le rouvrir (ou le dupliquer s'il est
+                  publié). Le picto n'existe que pour un projet `ready`. */}
+              <BoutonRouvrirProjet variante="picto" recette={r} />
               <Link
                 href={`/recette/${r.id}?planifier=1`}
                 title="Lancer une fournée"
