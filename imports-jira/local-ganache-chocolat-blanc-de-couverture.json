@@ -1,0 +1,85 @@
+{
+  "ticket": "local-ganache-chocolat-blanc-de-couverture",
+  "recette": {
+    "titre": "Ganache chocolat blanc de couverture",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Ganache ferme et stable au chocolat blanc, lisse et tartinable, qui tient les bords nets d'un layer cake. Elle garnit les étages et couvre le gâteau avec un goût lacté et vanillé.",
+    "rendement": "Layer cake Ø 20 cm, 3 étages, 10 cm de haut (2 couches de garniture de 0,5 cm et couverture de 4 à 5 mm) — environ 740 g de ganache utilisable (820 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Four à micro-ondes"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Ganache chocolat blanc de couverture",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se prépare la veille ; se garde 5 jours au réfrigérateur, filmée au contact, à remettre à température ambiante avant usage.",
+        "ingredients": [
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 600,
+            "unite": "g",
+            "commentaire": "de couverture, haché ou en pistoles"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 200,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire fondre à moitié le chocolat blanc dans un cul-de-poule au micro-ondes, par à-coups de 15 secondes, en mélangeant entre chaque passage.",
+          "Chauffer la crème avec le sirop de glucose dans une casserole jusqu'aux premiers frémissements, vers 80 °C, sans la laisser bouillir.",
+          "Verser la crème chaude en trois fois sur le chocolat en mélangeant à la maryse du centre vers l'extérieur pour créer une émulsion lisse et brillante.",
+          "Mixer au mixeur plongeant, lame immergée et sans bouger la tête, jusqu'à une texture parfaitement lisse, autour de 35 °C.",
+          "Filmer au contact et laisser cristalliser 12 heures à température ambiante (18 à 20 °C), à l'abri de la chaleur.",
+          "Avant d'utiliser, lisser la ganache quelques secondes à la maryse pour obtenir une consistance tartinable, puis l'utiliser entre 18 et 22 °C."
+        ],
+        "conseils_etape": "Le chocolat blanc brûle vite : ne jamais dépasser 45 °C à la fonte ni faire bouillir la crème, sinon la ganache graine et rejette son gras. Une ganache trop ferme se détend quelques secondes au micro-ondes puis se relisse ; ne jamais la fouetter, l'air la rendrait mousseuse et cassante."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Layer cake Ø 16 cm, 3 étages, 10 cm de haut, garniture et couverture : ≈ 520 g de ganache, soit ×0,70 de la recette.",
+      "Utilisation — Layer cake Ø 24 cm, 3 étages, 10 cm de haut, garniture et couverture : ≈ 995 g de ganache, soit ×1,34 de la recette.",
+      "Utilisation — Couverture seule d'un gâteau Ø 20 cm, 10 cm de haut, 4 à 5 mm d'épaisseur : ≈ 425 g de ganache, soit ×0,57 de la recette.",
+      "Utilisation — Garniture seule d'un layer cake Ø 20 cm, 2 couches de 0,5 cm : ≈ 315 g de ganache, soit ×0,43 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, enveloppe de 4 à 5 mm : ≈ 115 g de ganache, soit ×0,16 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, enveloppe de 4 à 5 mm : ≈ 190 g de ganache, soit ×0,26 de la recette.",
+      "Utilisation — Cadre 18 x 18 cm, 2 couches de garniture de 0,5 cm : ≈ 325 g de ganache, soit ×0,44 de la recette.",
+      "Utilisation — Macarons, ≈ 8 g de garniture par macaron : environ 90 macarons avec la recette entière (×1).",
+      "Variante — Vanille : faire infuser une gousse de vanille fendue et grattée dans la crème chaude 15 minutes à couvert, puis réchauffer avant de verser.",
+      "Variante — Colorée : ajouter un colorant liposoluble ou en poudre au moment du mixage, jamais un colorant à base d'eau qui déstabiliserait l'émulsion.",
+      "Variante — Par forte chaleur : passer à 650 g de chocolat blanc pour la même quantité de crème afin d'obtenir une couverture encore plus ferme."
+    ],
+    "conseils_conservation": "5 jours au réfrigérateur, filmée au contact dans une boîte hermétique ; 2 mois au congélateur. Décongeler 12 heures au réfrigérateur, laisser revenir à température ambiante puis lisser à la maryse avant usage. Idéale le lendemain de sa fabrication : masquer le gâteau bien froid, puis le sortir 30 minutes avant la dégustation."
+  }
+}
