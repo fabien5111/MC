@@ -22,6 +22,15 @@ export const TRANSCRIBE_MODEL = process.env.TRANSCRIBE_MODEL || 'claude-sonnet-5
 // `claude-haiku-4-5` pour revenir au modèle rapide.
 export const REDACTION_CONSERVATION_MODEL = process.env.REDACTION_CONSERVATION_MODEL || 'claude-sonnet-5';
 
+// Modèle de la PROPOSITION D'UNE PRÉPARATION du mode projet (« Demander une
+// proposition à l'IA », /api/projet/composant). L'IA y invente une recette
+// entière, sans texte source : c'est là que Haiku se trompait le plus
+// (proportions, quantités pour le format, températures). Le prompt lui fait
+// tenir le rôle d'un chef MOF qui contrôle sa recette avant de la rendre
+// (arbitrage du 11/12/2026, un seul appel plutôt qu'une relecture séparée).
+// Ramener la variable à `claude-haiku-4-5` pour revenir au modèle rapide.
+export const PROJET_COMPOSANT_MODEL = process.env.PROJET_COMPOSANT_MODEL || 'claude-sonnet-5';
+
 // Modèle de la MODÉRATION de contenu (contrôle IA à la validation des
 // recettes, annexe A). Décision de modération : la reproductibilité prime
 // sur la créativité, d'où `claude-sonnet-5` par défaut (cf. annexe A.6).

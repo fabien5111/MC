@@ -1,6 +1,12 @@
 // Mode projet — génération d'une recette de base pour un composant
 // (spec §5.4). Fonctions pures, même doctrine que project-structure.ts.
 //
+// v2 (11/12/2026) : l'IA tient le rôle d'un chef MOF et contrôle sa recette
+// avant de la rendre — la « revue du chef » de la compétence fiche-composant,
+// ramenée à ce qui sert ici (pas de rendement utilisable ni d'utilisations par
+// format) et intégrée au même appel plutôt qu'en relecture séparée (coût et
+// délai de l'équilibreur, 60 s). Modèle : PROJET_COMPOSANT_MODEL.
+//
 // Cette proposition n'est qu'un point de départ : elle est copiée dans le
 // projet comme le serait n'importe quelle recette existante, et s'édite
 // ensuite exactement pareil. Elle n'entre jamais au carnet toute seule.
@@ -43,8 +49,10 @@ Produis une NOUVELLE version complète qui applique ces corrections, en gardant
 ce qu'elles ne remettent pas en cause.`
     : '';
 
-  return `Tu écris UNE préparation de base du répertoire classique de la
-pâtisserie française, telle qu'elle entre dans la composition d'un dessert.
+  return `Tu es chef pâtissier, 25 ans de laboratoire, formateur au BTM, meilleur
+ouvrier de France. Tu écris UNE préparation de base du répertoire classique de
+la pâtisserie française, telle qu'elle entre dans la composition d'un dessert,
+pour des pâtissiers amateurs exigeants qui la réaliseront telle quelle.
 
 ${lignes.join('\n')}${blocRevision}
 
@@ -78,7 +86,29 @@ Règles :
   est réparti entre elles, avec la quantité propre à chacune.
 - Quantités chiffrées et réalistes pour la quantité visée, unités du système
   métrique. Pas de fourchette (« 10 à 15 g »), une seule valeur.
-- Aucun commentaire, aucune note, aucun texte hors du JSON.`;
+- Aucun commentaire, aucune note, aucun texte hors du JSON.
+
+Avant de répondre, relis ta recette comme si un autre l'avait écrite et que tu
+devais la valider sans indulgence. Ne valide un point qu'après l'avoir recalculé,
+jamais « à vue d'œil », et corrige dans le JSON tout ce qui ne tient pas :
+- Proportions : compare-les au ratio de référence de cette préparation (ex.
+  génoise : œufs / sucre / farine ≈ 2 / 1 / 1 en poids ; ganache, crème
+  pâtissière, pâte sucrée… chacune le sien).
+- Quantités : cohérentes avec le format du dessert, le nombre de parts et le
+  rôle de la préparation dans l'assemblage (un insert ou un glaçage n'en demande
+  pas autant qu'un biscuit qui fonce tout le moule). Quantités réalisables en
+  cuisine : œufs entiers proches de multiples de 50 g, jaunes de 20 g, blancs de
+  30 g ; crème liquide à 30 %.
+- Cuisson : température et durée cohérentes avec l'épaisseur et le format.
+- Gestes : ordre logique, repères de texture, aucun geste manquant entre deux
+  sous-étapes, points critiques (température d'une crème cuite, d'une
+  meringue, d'un sucre cuit).
+- Dosages sensibles : gélatine, levure, sel, agents de texture.
+- Sécurité alimentaire : œufs crus, pasteurisation quand elle est nécessaire,
+  refroidissement rapide.
+- Ingrédients : noms nus, sans état ni quantité dans le nom ; chaque
+  ingrédient d'une sous-étape figure dans les ingrédients de son étape.
+Ne rends que la version corrigée : ni revue, ni liste de contrôle dans la réponse.`;
 }
 
 function minutes(v: unknown): number | null {

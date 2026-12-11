@@ -11,7 +11,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { isReadOnlySession } from '@/lib/impersonation';
-import { callClaude, parseStrictJson } from '@/lib/ai/claude';
+import { PROJET_COMPOSANT_MODEL, callClaude, parseStrictJson } from '@/lib/ai/claude';
 import { buildComponentContenu, draftToText, normaliseComponentRecipe } from '@/lib/ai/project-component';
 import type { ComponentStepDraft } from '@/lib/projects';
 import { collecteurAppelsIa, enregistrerAppelsIa } from '@/lib/ai/usage-log';
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
   // de `consignes` ci-dessus, qui corrige une proposition déjà vue.
   const contexteLibre = typeof body?.contexteLibre === 'string' ? body.contexteLibre.trim().slice(0, 500) || null : null;
 
-  // Crédits IA (JEP-405) : 2 crédits, débités avant l'appel, rendus s'il échoue.
+  // Crédits IA (JEP-405) : `COUT_PROJET_COMPOSANT` crédits, débités avant l'appel, rendus s'il échoue.
   const quota = await reserverCredits(user.id, 'projet_composant', COUT_PROJET_COMPOSANT);
   if (estRefusCredits(quota)) return quota.refus;
 
@@ -88,9 +88,11 @@ export async function POST(req: Request) {
     const raw = await callClaude(
       apiKey,
       buildComponentContenu(name, role, contexte, revision, contexteLibre),
-      2000,
+      // 4 000 et non plus 2 000 : la réflexion adaptative de Sonnet (le
+      // contrôle du chef) se décompte du même plafond que le JSON rendu.
+      4000,
       50_000,
-      undefined,
+      PROJET_COMPOSANT_MODEL,
       undefined,
       undefined,
       sink,

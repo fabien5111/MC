@@ -68,7 +68,13 @@ export const LIBELLE_ACTION: Record<ActionCredits, string> = {
 
 export const COUT_AJUSTEMENT = 1;
 export const COUT_PROJET_STRUCTURE = 1;
-export const COUT_PROJET_COMPOSANT = 2;
+/**
+ * Proposition d'une préparation du mode projet : 5 crédits depuis le passage à
+ * Sonnet avec contrôle du chef (11/12/2026, auparavant 2 sous Haiku). Valeur
+ * PROVISOIRE, estimée (sortie ~1,5 k jetons + réflexion, 2 $ / 10 $ par million) :
+ * à recaler sur le p90 de `ai_usage` (`feature = 'projet_composant'`).
+ */
+export const COUT_PROJET_COMPOSANT = 5;
 export const COUT_PHOTO_PAGE = 3;
 export const COUT_PHOTO_STRUCTURATION = 2;
 
