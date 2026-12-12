@@ -225,6 +225,30 @@ export const PROJECT_FORMATS: Record<
   },
 };
 
+// Nombre d'exemplaires du projet (bûches, gâteaux, empreintes), porté par
+// `recipes.yield_qty` — jamais `servings`, qui est le nombre de PARTS. Même
+// lecture que la page projet : 1 par défaut si la valeur est absente ou
+// invalide.
+export function nombreExemplaires(yieldQty: string | number | null | undefined): number {
+  const n = parseInt(String(yieldQty ?? '1'), 10);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+
+// Phrase transmise à l'IA d'ajustement quand le projet compte plusieurs
+// exemplaires : dans le libellé du format (« 2 × 27 cm × 10 cm »), le nombre
+// se confondait avec une dimension. Le nom vient du `countLabel` du format
+// (« Nombre de bûches » → « bûches ») ; à défaut, « exemplaires ». `null`
+// pour un seul exemplaire (rien à préciser).
+export function phraseExemplairesIA(nombre: number, format: ProjectFormat | null | undefined): string | null {
+  if (!Number.isFinite(nombre) || nombre <= 1) return null;
+  const libelle = format ? PROJECT_FORMATS[format]?.countLabel : null;
+  const nom = libelle ? libelle.replace(/^Nombre\s+(de\s+|d['’]\s*)/i, '').trim() : '';
+  return (
+    `Nombre d’exemplaires à réaliser : ${nombre}${nom ? ` ${nom}` : ''}. ` +
+    'Les dimensions indiquées sont celles d’UN exemplaire ; la quantité calculée doit couvrir l’ENSEMBLE des exemplaires.'
+  );
+}
+
 export const PROJECT_FORMAT_KEYS = Object.keys(PROJECT_FORMATS) as ProjectFormat[];
 
 export function isProjectFormat(v: unknown): v is ProjectFormat {

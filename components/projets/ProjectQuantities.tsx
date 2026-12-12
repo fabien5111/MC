@@ -37,7 +37,10 @@ import {
   lignesRendement,
   quantitiesStale,
   scaledQuantityText,
+  nombreExemplaires,
+  phraseExemplairesIA,
   type ComponentSourceKind,
+  type ProjectFormat,
   type ScalableFormat,
   type ScaleProposal,
 } from '@/lib/projects';
@@ -203,6 +206,7 @@ export function QuantitiesStep({
   quotaAjustementIA = null,
   suggestion = null,
   estimerMasse,
+  formatProjet = null,
 }: {
   project: ProjectFull;
   targetForme: string | null;
@@ -238,6 +242,9 @@ export function QuantitiesStep({
   // Masse par le référentiel (conversions, masse volumique) : sans lui, seules
   // les lignes en g / kg comptent dans « Ingrédients pesés ».
   estimerMasse?: EstimerMasse;
+  // Format enregistré du projet (bûche, rond…) : sert à nommer les exemplaires
+  // (« 2 bûches ») dans la demande faite à l'IA. Absent : « exemplaires ».
+  formatProjet?: ProjectFormat | null;
 }) {
   const dialog = useDialog();
   // Seuils d'arrondi à l'unité des quantités calculées (JEP-389).
@@ -420,6 +427,9 @@ export function QuantitiesStep({
       const prompt = [
         `Adapter la préparation « ${c.name} »${c.role ? `, rôle : ${c.role},` : ''} au dessert « ${project.title} » :`,
         `format ${formatLabel}, ${project.servings ?? '?'} parts.`,
+        // Plusieurs exemplaires : le nombre n'apparaissait que dans le libellé
+        // (« 2 × 27 cm × 10 cm »), où l'IA le prenait pour une dimension.
+        phraseExemplairesIA(nombreExemplaires(project.yield_qty), formatProjet),
         autres.length ? `Les autres préparations de l’assemblage sont : ${autres.join(', ')}.` : null,
         masseBase ? `La recette telle que saisie produit environ ${masseTexte(masseBase)}.` : null,
         c.role

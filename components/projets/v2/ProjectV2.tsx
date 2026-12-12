@@ -1663,6 +1663,7 @@ export function ProjectV2({
                         </summary>
                         <div className="border-t border-outline-variant/40 px-4 py-4">
                           <QuantitiesStep project={project} targetForme={formeCible} formatLabel={formatLabel}
+                            formatProjet={formatBase}
                             componentId={c.id}
                             etapeIds={own.map((st) => st.id)}
                             ecarts={own.map((st) => ({ id: st.id, titre: st.title ?? '', ajustement: ajustementEcart(c, st) }))}

@@ -33,6 +33,13 @@ Règles :
   SANS marge de fonçage — même si les mots « fond de tarte » ou « tartelette »
   y apparaissent. La marge de fonçage (+2×hauteur) est réservée à une préparation
   qui est elle-même une pâte abaissée (cas B).
+  PLUSIEURS EXEMPLAIRES (vaut pour le CAS A comme pour le CAS B) : si la demande
+  indique plusieurs exemplaires (ex. « 2 × 27 cm × 10 cm », « 2 bûches »,
+  « Nombre d'exemplaires à réaliser : 2 »), le premier nombre suivi de « × » est un
+  NOMBRE D'EXEMPLAIRES, pas une dimension. Calcule le volume ou la surface d'UN
+  exemplaire, multiplie par le nombre d'exemplaires, puis compare au total de
+  départ. Les champs "calcul" et "explication" mentionnent alors explicitement ce
+  multiplicateur (ex. « × 2 bûches »).
   Si une hauteur manque, suppose la même qu'à l'origine.
   MAIS si une table « Moules de référence » est fournie et que le moule de départ
   ET le moule cible y figurent (ou correspondent clairement), utilise plutôt le

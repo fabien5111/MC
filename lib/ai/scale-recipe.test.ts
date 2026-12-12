@@ -68,3 +68,13 @@ describe('buildContenu', () => {
     expect(txt).toContain('PLUSIEURS PROPOSITIONS');
   });
 });
+
+describe('buildContenu — plusieurs exemplaires', () => {
+  it('explique que « N × » en tête est un nombre d\'exemplaires, pour le volume comme pour la surface', () => {
+    const c = buildContenu({ titre: 'Mousse', rendement: '1 bûche de 27 cm' }, 'format Bûche — 2 × 27 cm × 10 cm', []);
+    expect(c).toContain("NOMBRE D'EXEMPLAIRES, pas une dimension");
+    expect(c).toContain('vaut pour le CAS A comme pour le CAS B');
+    expect(c).toContain("multiplie par le nombre d'exemplaires");
+    expect(c).toContain('« × 2 bûches »');
+  });
+});

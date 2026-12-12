@@ -15,7 +15,7 @@
 // rien d'interactif à montrer.
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { COMPONENT_SOURCE_LABELS, PROJECT_FORMATS, formatYieldDesc, isProjectFormat } from '@/lib/projects';
+import { COMPONENT_SOURCE_LABELS, PROJECT_FORMATS, formatYieldDesc, isProjectFormat, nombreExemplaires } from '@/lib/projects';
 import type { ProjectFull } from '@/lib/projects-data';
 
 // `bandeau` remplace l'encart « Lecture seule » : la page d'un projet validé
@@ -34,7 +34,9 @@ export function ProjectReadOnly({
 }) {
   const format = isProjectFormat(project.measure_type) ? PROJECT_FORMATS[project.measure_type] : null;
   const dims = (project.mold_dims ?? {}) as Record<string, number>;
-  const yieldDesc = format ? formatYieldDesc(project.measure_type as never, dims, project.servings) : null;
+  // Nombre d'EXEMPLAIRES (yield_qty), jamais `servings` (nombre de parts) :
+  // 10 parts s'affichaient « 10 × 27 cm × 10 cm ».
+  const yieldDesc = format ? formatYieldDesc(project.measure_type as never, dims, nombreExemplaires(project.yield_qty)) : null;
 
   return (
     <div className="space-y-8">
