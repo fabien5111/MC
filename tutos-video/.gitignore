@@ -1,0 +1,9 @@
+# Fichiers de travail des tutoriels : seuls les scripts et réglages de tournage sont versionnés.
+# state.json = session du compte de démo : ne JAMAIS le versionner.
+*
+!.gitignore
+!*/
+!*/tournage.js
+!*/spec.json
+!*/cartes.json
+!*/zoom.json

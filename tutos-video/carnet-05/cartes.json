@@ -1,0 +1,8 @@
+{ "fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp", "kicker_chapitre": "Mon carnet de recettes",
+  "cartes": [
+    { "nom": "garde", "type": "garde", "kicker": "Partie 5 sur 7", "titre": "Mon carnet de recettes",
+      "sous_titre": "Imprimer ses recettes et son carnet CAP", "points": ["Imprimer une recette", "La fiche CAP d'une recette", "Constituer sa liste CAP", "Imprimer le carnet CAP"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Imprimer une recette" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "La fiche CAP d'une recette" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Constituer sa liste CAP" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "Imprimer le carnet CAP" } ] }
