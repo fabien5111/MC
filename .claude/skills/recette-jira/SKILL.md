@@ -65,10 +65,9 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
      (une seule chaîne) ;
    - `peut_preparer_avance` / `precisions_avance` seulement si le ticket le
      dit explicitement.
-   - film alimentaire au four : le **laisser tel quel** dans cette version,
-     malgré l'exception de sécurité du `PROMPT` — c'est la revue MOF qui le
-     remplace par du papier aluminium, en CORRECTION numérotée, pour qu'il
-     figure dans la trace Jira de l'étape 10.
+   - film alimentaire au four : le **laisser tel quel** dans cette version
+     (fidélité) — c'est la revue MOF qui propose le papier aluminium, en
+     CORRECTION numérotée, tracée dans Jira à l'étape 10.
    Rien de ce que le ticket ne dit pas n'est ajouté à cette version. Ne pas
    l'afficher à l'utilisateur ; dire en une phrase que la transcription est
    faite.

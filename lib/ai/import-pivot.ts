@@ -115,7 +115,6 @@ FIDÉLITÉ. Tu EXTRAIS, tu ne rédiges pas. La recette fait autorité, pas ton i
 - Recopie les nombres (températures, durées, quantités) exactement tels qu'ils apparaissent, sans arrondir ni « rendre vraisemblable ».
 - Découpe une instruction longue en plusieurs entrées UNIQUEMENT aux frontières de phrases, sans rien réécrire au passage.
 - Si le contenu porte une marque « [illisible] », conserve-la : elle signale un passage que la lecture n'a pas pu établir.
-- SEULE EXCEPTION, pour la sécurité : du film alimentaire au four (cuisson, séchage, four éteint encore chaud) est remplacé par du papier aluminium. Le film alimentaire au froid (réfrigérateur, congélateur, « filmé au contact ») est recopié tel quel.
 
 MISE EN PAGE. Le contenu peut porter des marqueurs « [colonne N] » : ils restituent la composition d'origine de la page. Un titre de section ne possède QUE les lignes qui le suivent DANS SA COLONNE, jusqu'au titre suivant de cette même colonne. Ne fusionne JAMAIS des lignes appartenant à deux colonnes différentes : deux listes d'ingrédients imprimées côte à côte sont deux sous-préparations distinctes, et l'une ne complète pas l'autre.`;
 
