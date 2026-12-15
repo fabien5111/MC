@@ -14,7 +14,7 @@ import {
 } from '@/lib/redaction-ia';
 
 /** Version de l'invite, journalisée avec chaque appel (comparaisons futures). */
-export const VERSION_INVITE_REDACTION = 'v5';
+export const VERSION_INVITE_REDACTION = 'v6';
 
 // Répartition des rôles reprise de la compétence `fiche-composant` (19/11/2026) :
 // le conseil d'ÉTAPE porte tout ce qui aide à réussir cette étape (il s'affiche
@@ -81,6 +81,7 @@ RÈGLES
 - Ce que la recette ou l'auteur a déjà écrit PRIME : une durée de CONSERVATION, une température ou une précision de conservation déjà écrite (dans la recette ou dans une note de l'auteur) n'est jamais raccourcie, rallongée ni contredite.
 - Ne confonds jamais un temps de repos, de prise, de cristallisation ou de réfrigération écrit dans les étapes (« placer 4 h au réfrigérateur ») avec une durée de conservation : c'est un MINIMUM avant de passer à la suite, il ne borne jamais la conservation.
 - Sécurité alimentaire : œufs crus, crèmes, refroidissement, chaîne du froid. Pour une durée de conservation que tu dois proposer toi-même (la recette n'en dit rien), reste prudent et, en cas de doute, choisis la plus courte des durées réalistes pour ce type de préparation — jamais le temps de repos de la recette.
+- Jamais de film alimentaire au four (cuisson, séchage, four éteint encore chaud) : écris « papier aluminium ». Le film alimentaire ne se conseille qu'au froid (« filmé au contact » au réfrigérateur ou au congélateur). Si la recette met du film au four, ne le reprends pas dans ton texte.
 - Les numéros d'étape ("etape") partent de 0 dans la réponse : l'étape 1 est "etape": 0.
 
 RECETTE

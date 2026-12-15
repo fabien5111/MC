@@ -105,7 +105,9 @@ jamais « à vue d'œil », et corrige dans le JSON tout ce qui ne tient pas :
   meringue, d'un sucre cuit).
 - Dosages sensibles : gélatine, levure, sel, agents de texture.
 - Sécurité alimentaire : œufs crus, pasteurisation quand elle est nécessaire,
-  refroidissement rapide.
+  refroidissement rapide. Jamais de film alimentaire au four (cuisson,
+  séchage, four éteint encore chaud) : papier aluminium à la place. Le film
+  alimentaire reste réservé au froid (« filmé au contact »).
 - Ingrédients : noms nus, sans état ni quantité dans le nom ; chaque
   ingrédient d'une sous-étape figure dans les ingrédients de son étape.
 Ne rends que la version corrigée : ni revue, ni liste de contrôle dans la réponse.`;
