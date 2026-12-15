@@ -4229,7 +4229,12 @@ qu'une clé locale ne puisse jamais avoir la forme d'un ticket, même en
 majuscules. Mode opératoire de bout en bout (JSON + compte destinataire →
 brouillon) : compétence `.claude/skills/import-recette/` ; chaîne complète
 depuis le seul nom d'un composant (fiche + revue du chef, validation, membre,
-import, lien de relecture) : `/nouveau-composant`. Destinataire donné par
+import, lien de relecture) : `/nouveau-composant` ; chaîne complète depuis un
+ticket Jira (transcription fidèle, revue « MOF » dans un agent Opus séparé qui
+PROPOSE des ajustements numérotés, choix de l'utilisateur, import, trace des
+ajustements retenus en commentaire du ticket) : `/recette-jira <CLÉ>`
+(`.claude/skills/recette-jira/`, `ecarts.py` liste mécaniquement les écarts
+entre la version du ticket et la version importée). Destinataire donné par
 pseudo → l'import suit la simulation sans nouvelle question (arbitrage du
 09/10/2026) ; par e-mail → confirmation du pseudo trouvé d'abord. Une
 **fiche de composant** (entrées `astuces_recette` préfixées « Utilisation — »)
