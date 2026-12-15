@@ -65,6 +65,9 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
      (une seule chaîne) ;
    - `peut_preparer_avance` / `precisions_avance` seulement si le ticket le
      dit explicitement.
+   - film alimentaire au four : le **laisser tel quel** dans cette version
+     (fidélité) — c'est la revue MOF qui propose le papier aluminium, en
+     CORRECTION numérotée, tracée dans Jira à l'étape 10.
    Rien de ce que le ticket ne dit pas n'est ajouté à cette version. Ne pas
    l'afficher à l'utilisateur ; dire en une phrase que la transcription est
    faite.
@@ -176,6 +179,7 @@ B. Le dessert entier
 
 C. Sécurité alimentaire
 - Œufs crus ou peu cuits, refroidissement, chaîne du froid, décongélation, durées de conservation réalistes.
+- Film alimentaire : jamais au four (cuisson, séchage, four éteint encore chaud) — toute mention de film alimentaire au four est une CORRECTION : « film alimentaire » → « papier aluminium ». Au froid (« filmé au contact » au réfrigérateur ou au congélateur), il reste juste : aucun ajustement.
 
 D. Format de l'application (les règles fournies plus bas priment)
 - Clés exactes, JSON valide, aucune clé en plus, structure inchangée.

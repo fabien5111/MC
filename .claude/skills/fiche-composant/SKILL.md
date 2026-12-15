@@ -150,6 +150,7 @@ Autres champs
 "conseils_conservation" : durée au réfrigérateur et au congélateur, emballage, décongélation, et moment idéal pour l'utiliser dans un montage.
 "auteur_origine" : l'auteur si les précisions imposent une source précise, sinon null.
 Une recette éprouvée, aux proportions classiques ; aucune invention.
+Jamais de film alimentaire au four (cuisson, séchage, four éteint encore chaud, plaque ou moule qui y entre) : il fond et peut migrer dans l'aliment. Au four, couvrir avec du papier aluminium. Le film alimentaire reste réservé au froid (« filmé au contact » au réfrigérateur ou au congélateur).
 
 VÉRIFICATION AVANT DE RÉPONDRE
 JSON valide ; au plus 3 étapes ; toutes les unités en "g" ; "conseils_etape" rempli sur chaque étape ; somme des ingrédients = S ; N = S × (1 − P/100) ; utilisations calculées sur N et cohérentes entre elles (un Ø 24 cm demande plus qu'un Ø 20 cm, dans le rapport des surfaces ou des volumes) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — ».
@@ -169,6 +170,7 @@ A. Technique
 - Ordre des gestes, repères de texture, points critiques ; aucun geste manquant entre deux instructions.
 - Dosages sensibles : gélatine, levure, sel, agents de texture.
 - Sécurité alimentaire : œufs crus, pasteurisation quand elle est nécessaire, refroidissement, durées de conservation réalistes.
+- Film alimentaire : jamais au four (cuisson, séchage, four éteint encore chaud) — le remplacer par du papier aluminium. Au froid (« filmé au contact » au réfrigérateur ou au congélateur), il reste juste : n'y touche pas.
 
 B. Quantités
 - Toutes les unités en "g" ; quantités réalisables en cuisine (œufs entiers proches de multiples de 50 g, jaunes de 20 g, blancs de 30 g).
