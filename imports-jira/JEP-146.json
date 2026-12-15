@@ -1,0 +1,268 @@
+{
+  "ticket": "JEP-146",
+  "recette": {
+    "titre": "Flan Vanille de Cédric Grolet",
+    "auteur_origine": "Chaîne YouTube de Charles et Ava",
+    "video_url": "https://www.youtube.com/watch?v=LR9fDO_lG84",
+    "description": "Un flan d'exception alliant une pâte à brioche feuilletée croustillante et caramélisée à l'extérieur, garnie d'un appareil crémeux et parfumé à la vanille, avec une finition brillante au nappage neutre.",
+    "rendement": "1 flan de 14 à 16 cm de diamètre (haute bordure), 6 personnes",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "muni du crochet"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Papier sulfurisé"
+      },
+      {
+        "nom": "Film étirable"
+      },
+      {
+        "nom": "Couteau",
+        "complement": "bien affûté"
+      },
+      {
+        "nom": "Cercle à pâtisserie",
+        "complement": "14 cm de diamètre (ou 16 cm selon l'épaisseur souhaitée) et haut"
+      },
+      {
+        "nom": "Emporte-pièce ou cercle",
+        "complement": "13 cm de diamètre"
+      },
+      {
+        "nom": "Pinceau de cuisine"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Spatule ou Maryse"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Le pâton de brioche (détrempe)",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Farine T45",
+            "quantite": 412.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 25,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 75,
+            "unite": "g",
+            "commentaire": "battus"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Levure boulangère fraîche",
+            "quantite": 37,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 37,
+            "unite": "g",
+            "commentaire": "pommade"
+          }
+        ],
+        "instructions": [
+          "Dans la cuve du robot munie du crochet, verser la levure fraîche émiettée, la farine, le sel, le sucre, les œufs battus et le lait entier.",
+          "Pétrir en première vitesse jusqu'à l'obtention d'un mélange homogène.",
+          "Passer en deuxième vitesse et pétrir pendant environ 5 minutes, jusqu'à ce que la pâte commence à se décoller des parois du bol.",
+          "Ajouter le beurre pommade.",
+          "Poursuivre le pétrissage en deuxième vitesse jusqu'à incorporation complète du beurre et obtention d'une pâte bien lisse.",
+          "Débarrasser la pâte, former un pâton, le filmer au contact et le placer au réfrigérateur pour une nuit complète (environ 12 heures) de pointage."
+        ],
+        "conseils_etape": "Veiller à ce que la levure n'entre pas en contact direct prolongé avec le sel et le sucre avant le début du pétrissage."
+      },
+      {
+        "nom_etape": "Le tourage de la brioche feuilletée",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 110,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Beurre de tourage",
+            "quantite": 450,
+            "unite": "g",
+            "commentaire": "ou beurre sec à 82-84% MG minimum"
+          }
+        ],
+        "instructions": [
+          "Placer le beurre de tourage entre deux feuilles de papier sulfurisé et le taper au rouleau pour former un carré régulier de 20 cm de côté, puis réserver 1 heure au réfrigérateur.",
+          "Récupérer le pâton de brioche reposé, le défilmer et le dégazer fermement avec le poing.",
+          "Abaisser la pâte en un rectangle de 20 x 40 cm (même largeur que le beurre, deux fois plus long).",
+          "Placer l'abaisse de pâte 15 minutes au congélateur, puis 15 minutes au réfrigérateur pour bloquer la texture.",
+          "Déposer le carré de beurre froid au centre de la pâte sur un plan de travail très légèrement fariné.",
+          "Couper nettement les excédents de pâte latéraux au couteau pour rabattre sans surépaisseur, bien souder les bords afin d'enfermer totalement le beurre.",
+          "Tourner la pâte d'un quart de tour, étaler dans la longueur jusqu'à 7 mm d'épaisseur (environ quatre fois plus long que large).",
+          "Parer les extrémités sans beurre, puis réaliser un tour double en repliant les quarts supérieur et inférieur vers le centre, puis en repliant la pâte en deux sur elle-même.",
+          "Couper légèrement les plis latéraux au couteau pour détendre le réseau glutineux.",
+          "Filmer la pâte et la placer 10 minutes au congélateur, puis 15 minutes au réfrigérateur.",
+          "Tourner le pâton d'un quart de tour, abaisser à 1 cm d'épaisseur, puis effectuer un tour simple (plier en trois en portefeuille).",
+          "Filmer et réserver 15 minutes au congélateur, puis 10 minutes au réfrigérateur."
+        ],
+        "conseils_etape": "Entailler les pliures au couteau soulage la tension du gluten et évite la rétraction de la pâte lors des abaisses successives."
+      },
+      {
+        "nom_etape": "Le fonçage et le blocage au froid",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Beurre",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "pommade (quantité suffisante pour beurrer le cercle)"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quantité suffisante pour chemiser le cercle"
+          }
+        ],
+        "instructions": [
+          "Abaisser la pâte à brioche feuilletée sur un plan fariné à environ 4 mm d'épaisseur.",
+          "Détailler un disque de pâte de 13 cm de diamètre pour le fond.",
+          "Découper une bande de pâte de 45 cm de longueur et d'une hauteur légèrement supérieure à celle du cercle.",
+          "Beurrer généreusement l'intérieur du cercle à pâtisserie avec du beurre pommade à l'aide d'un pinceau, puis le chemiser entièrement de sucre semoule.",
+          "Poser le cercle sur une plaque de cuisson recouverte de papier sulfurisé.",
+          "Plaquer la bande de pâte contre la paroi intérieure du cercle en soudant fermement la jonction.",
+          "Déposer le disque de pâte au fond et souder soigneusement la base avec la bande latérale.",
+          "Placer l'ensemble foncé au congélateur pendant au moins 2 heures pour figer la pâte."
+        ],
+        "conseils_etape": "Le chemisage au sucre crée une caramélisation croustillante et dorée à la cuisson, tout en limitant le détrempage de la brioche."
+      },
+      {
+        "nom_etape": "L'appareil à flan vanille",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 10,
+        "temps_cuisson_minutes": 3,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Lait entier",
+            "quantite": 500,
+            "unite": "g"
+          },
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 1,
+            "unite": "unité",
+            "commentaire": "de bonne qualité, type vanille bleue ou bourbon"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule de maïs",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 50,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Fendre la gousse de vanille en deux dans la longueur, gratter les grains et déposer grains et gousse dans une casserole avec le lait entier.",
+          "Porter le lait à frémissement, retirer du feu, filmer la casserole et laisser infuser pendant 10 minutes.",
+          "Dans un cul-de-poule, fouetter vivement les œufs entiers avec le sucre semoule jusqu'à léger blanchiment.",
+          "Incorporer la fécule de maïs et fouetter pour obtenir une texture fluide sans grumeaux.",
+          "Retirer la gousse de vanille du lait, puis verser la moitié du lait chaud sur l'appareil à base d'œufs tout en mélangeant.",
+          "Reverser le tout dans la casserole et cuire à feu moyen sans cesser de fouetter jusqu'à épaississement complet (environ 1 minute après l'ébullition).",
+          "Hors du feu, incorporer le beurre froid coupé en morceaux, puis émulsionner la crème au mixeur plongeant jusqu'à consistance lisse et brillante."
+        ],
+        "conseils_etape": "L'émulsion au mixeur plongeant affine la structure de l'appareil et garantit un crémeux homogène sans poches d'air."
+      },
+      {
+        "nom_etape": "Cuisson et finition",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 60,
+        "temperature_cuisson_celsius": 180,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Nappage neutre",
+            "quantite": 20,
+            "unite": "g",
+            "commentaire": "fondu"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 180°C en chaleur statique.",
+          "Couler la crème pâtissière encore chaude directement dans le fond de tarte congelé.",
+          "Lisser la surface à l'aide d'une spatule.",
+          "Enfourner pendant 1 heure à 180°C.",
+          "Laisser tiédir le flan à la sortie du four, puis le décercler avec précaution.",
+          "Chauffer très légèrement le nappage neutre et l'appliquer au pinceau sur la surface du flan tiédi.",
+          "Laisser refroidir complètement puis réserver une nuit au réfrigérateur avant dégustation."
+        ],
+        "conseils_etape": "Le contraste thermique (crème chaude sur pâte congelée) évite à la brioche de s'affaisser et favorise un développement net du feuilletage."
+      }
+    ],
+    "astuces_recette": [
+      "Respecter scrupuleusement les temps de repos au congélateur et au réfrigérateur pour éviter que le beurre de tourage ne fonde ou ne traverse la pâte.",
+      "La recette de pâte fournit un excédent : congeler les chutes ou les portions restantes bien filmées pour une utilisation ultérieure sous 2 mois.",
+      "Utiliser un beurre sec (teneur en matière grasse supérieure ou égale à 82-84 %) pour garantir un feuilletage net et régulier."
+    ],
+    "conseils_conservation": "Dégustation : Déguster bien frais après une nuit complète de repos au froid pour que l'appareil prenne sa texture crémeuse optimale. Conservation : Se conserve 48 à 72 heures au réfrigérateur. Éviter de couvrir avec un film étanche pour préserver le croustillant de la bordure feuilletée."
+  }
+}
