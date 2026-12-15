@@ -1,0 +1,81 @@
+{
+  "ticket": "local-puree-de-fruits-rouges",
+  "recette": {
+    "titre": "Purée de fruits rouges",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Purée de framboises, lisse et sans pépins, sucrée à 10 % : couleur vive et goût de fruit frais. Elle remplace à poids égal une purée du commerce à 10 % de sucre dans une mousse, un insert, un coulis ou un sorbet.",
+    "rendement": "1 bocal de purée — environ 470 g de purée utilisable (550 g d'ingrédients, perte ≈ 15 %)",
+    "ustensiles": [
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Tamis",
+        "complement": "maille fine, ou chinois étamine"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Boîte hermétique"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Purée de fruits rouges",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Framboises",
+            "quantite": 500,
+            "unite": "g",
+            "commentaire": "fraîches de préférence ; surgelées : pochées 2 minutes"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Si les framboises sont surgelées, les porter à ébullition 2 minutes dans une casserole, puis les refroidir aussitôt sur de la glace avec leur jus.",
+          "Mettre les framboises et le sucre dans un cul-de-poule.",
+          "Mixer au mixeur plongeant 1 minute environ, jusqu'à ce que le sucre soit dissous et qu'il ne reste aucun morceau.",
+          "Verser dans le tamis fin posé sur un cul-de-poule propre.",
+          "Pousser la pulpe avec la maryse, jusqu'à ce qu'il ne reste que des pépins presque secs.",
+          "Racler le dessous du tamis pour récupérer toute la pulpe.",
+          "Verser dans une boîte hermétique et filmer au contact.",
+          "Réserver au réfrigérateur."
+        ],
+        "conseils_etape": "Ne pas mixer trop longtemps : les pépins broyés passent le tamis et donnent des grains et de l'amertume. Ne pas cuire les framboises fraîches ; les surgelées sont pochées 2 minutes par sécurité (norovirus, hépatite A), sans prolonger, pour garder couleur et goût frais.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 48 h au réfrigérateur, filmée au contact, ou 3 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Coulis pour 6 assiettes : ≈ 180 g de purée (30 g par assiette), soit ×0,38 de la recette.",
+      "Utilisation — Insert gélifié Ø 16 cm, 1 cm de haut (pour un entremets Ø 20 cm) : ≈ 180 g de purée, soit ×0,38 de la recette.",
+      "Utilisation — Mousse aux fruits rouges, entremets rond Ø 16 cm, 4 cm de haut (≈ 480 g de mousse, 45 % de purée) : ≈ 215 g de purée, soit ×0,46 de la recette.",
+      "Utilisation — Mousse aux fruits rouges, entremets rond Ø 20 cm, 4 cm de haut (≈ 755 g de mousse, 45 % de purée) : ≈ 340 g de purée, soit ×0,72 de la recette.",
+      "Utilisation — Mousse aux fruits rouges, entremets rond Ø 24 cm, 4 cm de haut (≈ 1 085 g de mousse, 45 % de purée) : ≈ 490 g de purée, soit ×1,04 de la recette.",
+      "Utilisation — Mousses individuelles en cercles Ø 7 cm, 4 cm de haut (≈ 40 g de purée par pièce) : la recette entière donne 11 pièces.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert gélifié de 18 x 3 x 1,5 cm : ≈ 70 g de purée, soit ×0,15 de la recette.",
+      "Variante — Fraise : 500 g de fraises équeutées à la place des framboises, même sucre ; ne pas cuire les fraîches, pocher 2 minutes les surgelées ; tamisage facultatif (les akènes sont fins) ; perte ≈ 8 %, soit environ 505 g utilisables ; 24 h au réfrigérateur seulement.",
+      "Variante — Cassis : 500 g de cassis égrappés ; mixer un peu plus longtemps, tamis obligatoire (peaux et pépins) ; perte ≈ 20 %, soit environ 440 g utilisables. Goût très acide : garder 10 % de sucre pour rester interchangeable, et sucrer davantage le dessert si besoin.",
+      "Variante — Mûre : 500 g de mûres ; tamis obligatoire, les pépins sont durs ; perte ≈ 18 %, soit environ 450 g utilisables."
+    ],
+    "conseils_conservation": "Réfrigérateur : 48 h au plus, filmée au contact dans une boîte hermétique (une purée crue fermente vite). Congélation : 3 mois, en sachets à plat ou en bacs à glaçons pour portionner. Décongeler une nuit au réfrigérateur et remixer quelques secondes. À utiliser bien froide dans une mousse ou un insert."
+  }
+}

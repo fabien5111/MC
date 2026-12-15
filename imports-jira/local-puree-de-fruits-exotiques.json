@@ -1,0 +1,80 @@
+{
+  "ticket": "local-puree-de-fruits-exotiques",
+  "recette": {
+    "titre": "Purée de fruits exotiques",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Purée crue de mangue, onctueuse et parfumée, sucrée à 10 % : texture veloutée et goût de fruit mûr. Elle remplace à poids égal une purée du commerce à 10 % de sucre dans une mousse, un crémeux, un insert ou un coulis.",
+    "rendement": "1 bocal de purée — environ 460 g de purée utilisable (500 g d'ingrédients, perte ≈ 8 %)",
+    "ustensiles": [
+      {
+        "nom": "Couteau d'office"
+      },
+      {
+        "nom": "Balance"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Boîte hermétique"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Purée de fruits exotiques",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Mangue",
+            "quantite": 450,
+            "unite": "g",
+            "commentaire": "chair seule, bien mûre (environ 2 mangues)"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Peler les mangues et détacher la chair du noyau en écartant la partie fibreuse qui y adhère.",
+          "Couper la chair en morceaux et la peser.",
+          "Mixer la chair avec le sucre au mixeur plongeant 1 à 2 minutes, jusqu'à une purée parfaitement lisse.",
+          "Passer au chinois en poussant avec la maryse pour retirer les fibres.",
+          "Verser dans une boîte hermétique, filmer au contact et réserver au réfrigérateur."
+        ],
+        "conseils_etape": "Choisir des mangues bien mûres, souples sous le doigt et parfumées : une mangue verte donne une purée fade et fibreuse. Ne pas racler la chair collée au noyau, elle est filandreuse.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 48 h au réfrigérateur, filmée au contact, ou 3 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Coulis pour 6 assiettes : ≈ 180 g de purée (30 g par assiette), soit ×0,39 de la recette.",
+      "Utilisation — Insert gélifié Ø 16 cm, 1 cm de haut (pour un entremets Ø 20 cm ; ≈ 200 g d'insert, 90 % de purée) : ≈ 180 g de purée, soit ×0,39 de la recette.",
+      "Utilisation — Mousse exotique, entremets rond Ø 16 cm, 4 cm de haut (≈ 480 g de mousse, 45 % de purée) : ≈ 215 g de purée, soit ×0,47 de la recette.",
+      "Utilisation — Mousse exotique, entremets rond Ø 20 cm, 4 cm de haut (≈ 755 g de mousse, 45 % de purée) : ≈ 340 g de purée, soit ×0,74 de la recette.",
+      "Utilisation — Mousse exotique, entremets rond Ø 24 cm, 4 cm de haut (≈ 1 085 g de mousse, 45 % de purée) : ≈ 490 g de purée, soit ×1,07 de la recette.",
+      "Utilisation — Mousses individuelles en cercles Ø 7 cm, 4 cm de haut (≈ 90 g de mousse, 45 % de purée : ≈ 40 g de purée par pièce) : la recette entière donne 11 pièces.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert gélifié de 18 x 3 x 1,5 cm (≈ 80 g d'insert, 90 % de purée) : ≈ 70 g de purée, soit ×0,15 de la recette.",
+      "Variante — Passion : 450 g de pulpe de fruits de la Passion avec ses graines (environ 15 fruits) ; mixer seulement quelques secondes pour décoller la pulpe sans broyer les graines, puis tamis obligatoire ; perte ≈ 30 %, soit environ 350 g utilisables. Très acide : l'associer à la mangue ou à une crème.",
+      "Variante — Ananas : 450 g de chair d'ananas sans le cœur. Ananas cru et gélatine sont incompatibles (une enzyme empêche la prise et fait tourner les crèmes) : porter la purée à 85 °C pendant 2 minutes, puis la refroidir aussitôt avant de l'associer à de la gélatine ou à un produit laitier.",
+      "Variante — Kiwi ou papaye : 450 g de chair. Même enzyme que l'ananas : chauffer la purée à 85 °C pendant 2 minutes puis la refroidir aussitôt ; pour le kiwi, mixer brièvement sans broyer les graines noires, qui donnent de l'amertume."
+    ],
+    "conseils_conservation": "Réfrigérateur : 48 h au plus, filmée au contact dans une boîte hermétique. Congélation : 3 mois, en sachets à plat ou en bacs à glaçons pour portionner. Décongeler une nuit au réfrigérateur et remixer quelques secondes. À utiliser bien froide dans une mousse ou un crémeux."
+  }
+}

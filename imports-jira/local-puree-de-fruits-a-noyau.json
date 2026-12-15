@@ -1,0 +1,88 @@
+{
+  "ticket": "local-puree-de-fruits-a-noyau",
+  "recette": {
+    "titre": "Purée de fruits à noyau",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Purée d'abricots brièvement cuits, lisse et sans peau, sucrée à 10 % : couleur orangée et goût acidulé. Elle remplace à poids égal une purée du commerce à 10 % de sucre dans une mousse, un insert, un coulis ou une pâte de fruits.",
+    "rendement": "1 bocal de purée — environ 495 g de purée utilisable (560 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Couteau d'office"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "avec couvercle"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Boîte hermétique"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Purée de fruits à noyau",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Abricots",
+            "quantite": 500,
+            "unite": "g",
+            "commentaire": "dénoyautés (environ 550 g entiers)"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 10,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Laver les abricots, les dénoyauter et les couper en quartiers.",
+          "Les mettre dans la casserole avec le sucre et le jus de citron.",
+          "Couvrir et cuire 8 à 10 minutes à feu doux, en remuant de temps en temps, jusqu'à ce que les fruits soient fondants.",
+          "Mixer finement au mixeur plongeant.",
+          "Passer au chinois en poussant avec la maryse pour retirer les peaux.",
+          "Refroidir rapidement dans un cul-de-poule posé sur de la glace, jusqu'à moins de 10 °C.",
+          "Filmer au contact et réserver au réfrigérateur."
+        ],
+        "conseils_etape": "Cuire juste le temps de rendre les fruits fondants, à couvert : une cuisson longue fonce la purée et lui donne un goût de confiture. Refroidir vite pour garder la couleur et limiter le développement des bactéries.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au réfrigérateur, filmée au contact, ou 3 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Coulis pour 6 assiettes : ≈ 180 g de purée (30 g par assiette), soit ×0,36 de la recette.",
+      "Utilisation — Insert gélifié Ø 16 cm, 1 cm de haut (pour un entremets Ø 20 cm ; ≈ 200 g d'insert, 90 % de purée) : ≈ 180 g de purée, soit ×0,36 de la recette.",
+      "Utilisation — Mousse à l'abricot, entremets rond Ø 16 cm, 4 cm de haut (≈ 480 g de mousse, 45 % de purée) : ≈ 215 g de purée, soit ×0,43 de la recette.",
+      "Utilisation — Mousse à l'abricot, entremets rond Ø 20 cm, 4 cm de haut (≈ 755 g de mousse, 45 % de purée) : ≈ 340 g de purée, soit ×0,69 de la recette.",
+      "Utilisation — Mousse à l'abricot, entremets rond Ø 24 cm, 4 cm de haut (≈ 1 085 g de mousse, 45 % de purée) : ≈ 490 g de purée, soit ×0,99 de la recette.",
+      "Utilisation — Mousses individuelles en cercles Ø 7 cm, 4 cm de haut (≈ 42 g de purée par pièce) : la recette entière donne 11 pièces.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert gélifié de 18 x 3 x 1,5 cm (≈ 80 g d'insert, 90 % de purée) : ≈ 75 g de purée, soit ×0,15 de la recette.",
+      "Variante — Pêche : 500 g de pêches pelées (30 secondes dans l'eau bouillante, puis eau glacée) et dénoyautées ; jus de citron porté à 15 g contre l'oxydation ; cuisson 5 minutes seulement ; le chinois devient facultatif.",
+      "Variante — Cerise : 500 g de cerises dénoyautées ; cuisson 10 minutes ; tamis obligatoire pour les peaux ; perte ≈ 15 %.",
+      "Variante — Prune ou quetsche : 500 g dénoyautées ; même cuisson et même tamisage que l'abricot."
+    ],
+    "conseils_conservation": "Réfrigérateur : 3 jours au plus, filmée au contact dans une boîte hermétique. Congélation : 3 mois, en sachets à plat ou en bacs à glaçons pour portionner. Décongeler une nuit au réfrigérateur et remixer quelques secondes. À utiliser bien froide dans une mousse ou un insert."
+  }
+}

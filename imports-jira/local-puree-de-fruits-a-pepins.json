@@ -1,0 +1,93 @@
+{
+  "ticket": "local-puree-de-fruits-a-pepins",
+  "recette": {
+    "titre": "Purée de fruits à pépins",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Purée de pommes cuites, lisse et claire, sucrée à 10 % : texture de compote fine et goût de fruit franc. Elle sert d'insert, de fond de tarte, de garniture de tartelette ou de base de coulis.",
+    "rendement": "1 cercle Ø 20 cm, 1,7 cm de hauteur — environ 535 g de purée utilisable (595 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Économe"
+      },
+      {
+        "nom": "Couteau d'office"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "avec couvercle"
+      },
+      {
+        "nom": "Cuillère en bois"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Boîte hermétique"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Purée de fruits à pépins",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Pommes",
+            "quantite": 500,
+            "unite": "g",
+            "commentaire": "épluchées et épépinées (environ 650 g entières), variété fondante type Golden ou Reine des reinettes"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 55,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 30,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Éplucher les pommes, retirer le cœur et les pépins, puis les couper en dés de 2 cm.",
+          "Les arroser aussitôt du jus de citron et mélanger.",
+          "Mettre les dés dans la casserole avec le sucre et l'eau.",
+          "Couvrir et cuire 15 à 20 minutes à feu doux, jusqu'à ce que les dés s'écrasent sous la cuillère.",
+          "Découvrir et laisser s'évaporer 2 à 3 minutes si du jus reste au fond.",
+          "Mixer finement au mixeur plongeant jusqu'à une purée lisse.",
+          "Refroidir rapidement dans un cul-de-poule posé sur de la glace.",
+          "Filmer au contact et réserver au réfrigérateur."
+        ],
+        "conseils_etape": "Citronner les pommes dès qu'elles sont coupées : elles noircissent en quelques minutes. Cuire à couvert et à feu doux pour attendrir sans dessécher ; une purée trop liquide détrempe un fond de tarte.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 4 jours au réfrigérateur, filmée au contact, ou 3 mois au congélateur."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert Ø 16 cm, 1 cm de haut (pour un entremets Ø 20 cm) : ≈ 200 g de purée, soit ×0,37 de la recette.",
+      "Utilisation — Couche de 1 cm dans un cercle Ø 20 cm : ≈ 315 g de purée, soit ×0,59 de la recette.",
+      "Utilisation — Couche de 1 cm dans un cercle Ø 24 cm : ≈ 450 g de purée, soit ×0,84 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 325 g de purée, soit ×0,61 de la recette.",
+      "Utilisation — Inserts individuels Ø 7 cm, 1 cm de haut (≈ 40 g par pièce) : la recette entière donne 13 pièces.",
+      "Utilisation — Tartelettes Ø 8 cm (intérieur ≈ Ø 7,5 cm une fois foncées), fond de purée de 0,8 cm (≈ 35 g par pièce) : la recette entière en garnit 15.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 3 x 1,5 cm : ≈ 80 g de purée, soit ×0,15 de la recette.",
+      "Variante — Poire : 500 g de poires épluchées et épépinées, sans eau ; cuisson 8 à 10 minutes seulement, la poire rend beaucoup de jus.",
+      "Variante — Coing : 500 g de coings épluchés et épépinés ; eau portée à 150 g et cuisson 40 à 45 minutes, le coing cru est trop dur ; passer au chinois après mixage."
+    ],
+    "conseils_conservation": "Réfrigérateur : 4 jours au plus, filmée au contact dans une boîte hermétique. Congélation : 3 mois, en sachets à plat ou en bacs à glaçons pour portionner. Décongeler une nuit au réfrigérateur et remélanger. À utiliser froide en garniture ; pour un insert, couler la purée dans un cercle filmé et congeler au moins 4 heures avant le montage."
+  }
+}
