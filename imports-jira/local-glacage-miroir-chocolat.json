@@ -1,0 +1,99 @@
+{
+  "ticket": "local-glacage-miroir-chocolat",
+  "recette": {
+    "titre": "Glaçage miroir chocolat",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Glaçage brillant et fondant au chocolat noir, qui nappe un entremets d'une couche lisse et miroitante. Il habille mousses et bavarois congelés et leur donne leur finition de vitrine.",
+    "rendement": "Nappage d'un entremets Ø 20 cm, 5 cm de haut — environ 570 g de glaçage utilisable (635 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Grille"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Glaçage miroir chocolat",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 semaine au réfrigérateur, filmé au contact ; se réchauffe doucement à 35 °C avant emploi.",
+        "ingredients": [
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 75,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait concentré sucré",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat noir",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "haché"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine 10 min dans un grand volume d'eau froide.",
+          "Porter l'eau, le sucre et le sirop de glucose à 103 °C dans une casserole.",
+          "Hors du feu, ajouter le lait concentré sucré puis la gélatine essorée.",
+          "Verser en trois fois sur le chocolat haché dans un cul-de-poule.",
+          "Mixer au mixeur plongeant, tête immergée et inclinée, sans incorporer d'air, puis passer au chinois.",
+          "Filmer au contact et réserver 12 h au réfrigérateur.",
+          "Réchauffer doucement à 35 °C, puis mixer à nouveau sans incorporer de bulles.",
+          "Napper en une seule fois l'entremets congelé posé sur une grille."
+        ],
+        "conseils_etape": "Les bulles sont l'ennemi du miroir : garder la tête du mixeur toujours immergée et passer au chinois. Napper à 35 °C sur un entremets bien congelé (−18 °C), en une seule fois, sans repasser la spatule."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 20 cm, 5 cm de haut (dessus et tour, ≈ 630 cm²) : ≈ 570 g de glaçage à verser, excédent récupérable, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 16 cm, 4,5 cm de haut (≈ 430 cm²) : ≈ 390 g de glaçage à verser, soit ×0,68 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 5 cm de haut (≈ 830 cm²) : ≈ 750 g de glaçage à verser, soit ×1,32 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 4 cm de haut, glacés en série sur grille : ≈ 40 g retenus par pièce, excédent récupéré, soit une douzaine de pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, glaçage de l'enveloppe (≈ 260 cm²) : ≈ 235 g de glaçage à verser, soit ×0,41 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, glaçage de l'enveloppe (≈ 430 cm²) : ≈ 390 g de glaçage à verser, soit ×0,68 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, dessus seul coulé sur 3 mm puis lissé : ≈ 95 g, soit ×0,17 de la recette.",
+      "Variante — Chocolat au lait : remplacer le chocolat noir par 175 g de chocolat au lait.",
+      "Variante — Plus sombre : ajouter 20 g de cacao en poudre dans le sirop chaud."
+    ],
+    "conseils_conservation": "1 semaine au réfrigérateur filmé au contact, 3 mois au congélateur en boîte hermétique ; décongeler une nuit au réfrigérateur. Réchauffer à 35 °C et mixer avant emploi ; l'excédent récupéré sous la grille se réutilise après un passage au chinois. Un entremets glacé se garde 48 h au réfrigérateur."
+  }
+}
