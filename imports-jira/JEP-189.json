@@ -78,7 +78,7 @@
           {
             "nom": "Œufs",
             "quantite": 3,
-            "unite": "unité"
+            "unite": "unité(s)"
           },
           {
             "nom": "Beurre doux",
@@ -111,12 +111,12 @@
           {
             "nom": "Œuf entier",
             "quantite": 1,
-            "unite": "unité"
+            "unite": "unité(s)"
           },
           {
             "nom": "Jaune d'œuf",
             "quantite": 1,
-            "unite": "unité"
+            "unite": "unité(s)"
           },
           {
             "nom": "Eau",
@@ -157,7 +157,7 @@
           {
             "nom": "Gousses de vanille",
             "quantite": 1.5,
-            "unite": "unité"
+            "unite": "unité(s)"
           },
           {
             "nom": "Sucre semoule",
