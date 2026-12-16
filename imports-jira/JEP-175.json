@@ -1,0 +1,355 @@
+{
+  "ticket": "JEP-175",
+  "recette": {
+    "titre": "Galette des Rois Chocolat et Fève Tonka (Pâte Feuilletée Inversée Cacao)",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Galette des rois associant un feuilletage inversé au cacao ultra-fondant et une frangipane originale au chocolat infusée à la fève tonka. Une préparation technique nécessitant de la précision et de longs temps de repos.",
+    "rendement": "1 galette de 22 cm de diamètre, pour 6 personnes",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec l'outil feuille"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Papier sulfurisé"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Petit récipient"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Plat",
+        "complement": "à fond large"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Microplane"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cercle à pâtisserie",
+        "complement": "18 cm"
+      },
+      {
+        "nom": "Cercle à pâtisserie",
+        "complement": "22 cm"
+      },
+      {
+        "nom": "Cuillère"
+      },
+      {
+        "nom": "Cutter"
+      },
+      {
+        "nom": "Couteau"
+      },
+      {
+        "nom": "Tapis de coupe",
+        "complement": "auto-cicatrisant"
+      },
+      {
+        "nom": "Tapis de cuisson",
+        "complement": "anti-adhésif"
+      },
+      {
+        "nom": "Pinceau"
+      },
+      {
+        "nom": "Pic en bois"
+      },
+      {
+        "nom": "Cales de cuisson",
+        "complement": "4 cm"
+      },
+      {
+        "nom": "Plaque de cuisson",
+        "complement": "lourde"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Préparation de la détrempe",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 147,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 3,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 46,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 63,
+            "unite": "g"
+          },
+          {
+            "nom": "Vinaigre blanc",
+            "quantite": 2,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Mettre l'eau, le vinaigre blanc, le sel fin et la farine dans la cuve du robot.",
+          "Mélanger en première vitesse avec la feuille jusqu'à obtenir un mélange homogène.",
+          "Ajouter le beurre doux et arrêter le mélange dès qu'une pâte se forme pour ne pas trop la travailler.",
+          "Étaler la pâte en un rectangle de 13 cm par 10 cm à l'intérieur d'un papier sulfurisé pré-plié, en s'aidant d'un rouleau pour épouser les bords.",
+          "Placer au réfrigérateur pendant au moins 4 heures.",
+          "Après 30 minutes, envelopper la détrempe dans du film alimentaire pour éviter le contact avec l'air."
+        ],
+        "conseils_etape": "L'utilisation d'une planche à découper pour appuyer sur le papier sulfurisé permet d'obtenir un rectangle de détrempe parfaitement net."
+      },
+      {
+        "nom_etape": "Préparation du beurre manié cacao",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 164,
+            "unite": "g",
+            "commentaire": "pommade"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 63,
+            "unite": "g"
+          },
+          {
+            "nom": "Cacao en poudre",
+            "quantite": 40,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Mettre le beurre pommade, le cacao en poudre et la farine dans la cuve du robot.",
+          "Mélanger à l'aide de la feuille jusqu'à obtenir une texture très homogène, sans aucun morceau de beurre visible.",
+          "Séparer la préparation en deux parts égales.",
+          "Étaler chaque moitié dans un rectangle de papier sulfurisé de 14 cm par 12 cm à l'aide du rouleau à pâtisserie.",
+          "Placer les deux rectangles au réfrigérateur pour un minimum de 4 heures, idéalement toute une nuit."
+        ],
+        "conseils_etape": "Contrairement à la détrempe, le beurre manié peut être mélangé longuement sans risque pour assurer une incorporation parfaite du cacao."
+      },
+      {
+        "nom_etape": "Tourage du feuilletage inversé",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 480,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "pour le plan de travail, quantité non définie"
+          }
+        ],
+        "instructions": [
+          "Sortir les deux beurres maniés et la détrempe.",
+          "Fariner généreusement le plan de travail.",
+          "Placer la détrempe entre les deux couches de beurre manié.",
+          "Laisser reposer 5 à 10 minutes à température ambiante pour éviter que le beurre ne casse.",
+          "Abaisser la pâte au rouleau sur 6 à 8 mm d'épaisseur en farinant bien au début, puis couper les bords pour obtenir un rectangle net.",
+          "Réaliser un premier tour simple : replier le tiers supérieur sur le tiers moyen, brosser l'excédent de farine, puis replier le tiers inférieur par-dessus.",
+          "Tourner le pâton d'un quart de tour et réaliser immédiatement un deuxième tour simple selon la même méthode.",
+          "Abaisser de nouveau à 6-8 mm, couper les bords et réaliser un troisième tour simple.",
+          "Filmer au contact et placer au réfrigérateur pendant au moins 4 heures, idéalement une nuit.",
+          "Sortir la pâte, laisser reposer 10 à 20 minutes à température ambiante, puis abaisser à 6-8 mm.",
+          "Réaliser un quatrième tour simple, suivi immédiatement d'un cinquième et dernier tour simple.",
+          "Laisser reposer au réfrigérateur pendant 4 heures minimum avant l'utilisation finale."
+        ],
+        "conseils_etape": "Gardez toujours un repère visuel pour tourner le pâton dans le même sens à chaque tour. Ne pas hésiter à fariner généreusement au départ, puis à retirer l'excédent au pinceau avant de plier."
+      },
+      {
+        "nom_etape": "Crème pâtissière chocolat et tonka",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 2,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Le jour de la dégustation (Jour J), ou la veille.",
+        "ingredients": [
+          {
+            "nom": "Lait",
+            "quantite": 90,
+            "unite": "g"
+          },
+          {
+            "nom": "Fève de tonka",
+            "quantite": 0.25,
+            "unite": "unité"
+          },
+          {
+            "nom": "Jaune d'œuf",
+            "quantite": 22,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre roux",
+            "quantite": 18,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule de maïs",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Cacao en poudre",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 9,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat noir",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Fouetter énergiquement les jaunes d'oeufs avec le sucre roux dans un récipient.",
+          "Ajouter la fécule de maïs, fouetter, puis intégrer le cacao en poudre.",
+          "Verser le lait dans une casserole, ajouter la fève de tonka râpée à la microplane, et porter à ébullition.",
+          "Verser la moitié du lait bouillant sur le mélange aux oeufs en fouettant, puis ajouter le reste du lait.",
+          "Remettre le tout dans la casserole et cuire en fouettant jusqu'à ébullition.",
+          "Maintenir l'ébullition pendant 1 minute 30 pour cuire la fécule.",
+          "Retirer du feu, ajouter le beurre doux et le chocolat noir, puis fouetter jusqu'à obtenir une texture homogène.",
+          "Verser dans un plat à fond large, filmer au contact et placer au réfrigérateur pendant 1 heure."
+        ],
+        "conseils_etape": "Le temps de cuisson d'une minute trente après l'ébullition est crucial pour enlever le goût farineux de la fécule de maïs."
+      },
+      {
+        "nom_etape": "Frangipane chocolat noisette",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 65,
+            "unite": "g",
+            "commentaire": "pommade"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 57,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre de noisette",
+            "quantite": 65,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule de maïs",
+            "quantite": 7,
+            "unite": "g"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 39,
+            "unite": "g"
+          },
+          {
+            "nom": "Fève",
+            "quantite": 1,
+            "unite": "unité",
+            "commentaire": "ou 1 noisette entière"
+          }
+        ],
+        "instructions": [
+          "Prélever 72g de la crème pâtissière réalisée à l'étape précédente et la détendre au fouet.",
+          "Dans un cul de poule ou la cuve du robot (avec la feuille), mélanger le beurre pommade, l'oeuf, le sucre glace, la poudre de noisette et la fécule de maïs.",
+          "Incorporer la crème pâtissière détendue et mélanger à la maryse jusqu'à obtenir une texture lisse.",
+          "Placer un cercle de 18 cm sur une plaque, y verser la frangipane et lisser à la cuillère.",
+          "Insérer la fève (ou la noisette) dans la crème.",
+          "Placer au congélateur pendant 1 à 2 heures jusqu'à ce que le disque soit complètement dur."
+        ],
+        "conseils_etape": "Le passage au congélateur du disque de frangipane est essentiel. Il permet une manipulation facile lors du montage et assure une cuisson uniforme sans fuite."
+      },
+      {
+        "nom_etape": "Montage et cuisson de la galette",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 90,
+        "temps_cuisson_minutes": 65,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Œuf entier",
+            "quantite": 1,
+            "unite": "unité",
+            "commentaire": "pour la dorure"
+          }
+        ],
+        "instructions": [
+          "Pré-abaisser la pâte feuilletée sur 40 cm de long environ, puis la couper en deux.",
+          "Abaisser chaque moitié sur environ 4 mm d'épaisseur sur un tapis anti-adhésif, puis placer au réfrigérateur pendant 1 heure.",
+          "Déposer le disque de frangipane congelé au centre d'une des abaisses de pâte.",
+          "Mouiller la pâte autour de la frangipane avec l'oeuf battu à l'aide d'un pinceau.",
+          "Recouvrir avec la deuxième abaisse de pâte, chasser l'air et presser avec les doigts pour sceller les deux pâtes.",
+          "Découper la galette à l'aide d'un cutter en suivant le contour intérieur d'un cercle de 22 cm (sans appuyer le cercle sur la pâte).",
+          "Retourner la galette sur le tapis de cuisson final et appliquer une première couche de dorure.",
+          "Réfrigérer 30 minutes.",
+          "Appliquer une seconde couche de dorure.",
+          "Percer le centre avec un pic en bois.",
+          "Réaliser le motif désiré avec le dos d'un couteau, puis faire quelques petits trous supplémentaires au pic en bois pour la vapeur.",
+          "Disposer des cales de 4 cm autour de la galette, poser une plaque par-dessus, et enfourner pour 45 minutes.",
+          "Retirer la plaque supérieure et poursuivre la cuisson à découvert pendant 20 minutes."
+        ],
+        "conseils_etape": "Ne jamais utiliser la lame du couteau pour rayer la galette afin de ne pas percer le feuilletage. Le fait de retourner la galette avant de la dorer permet d'avoir une surface parfaitement plate."
+      }
+    ],
+    "astuces_recette": [
+      "L'utilisation d'une pâte feuilletée inversée garantit un développement optimal et une texture extrêmement fondante, le beurre emprisonnant la pâte à l'extérieur.",
+      "Il est impératif de respecter les temps de repos au froid pour éviter la rétractation de la pâte à la cuisson et la fuite du beurre.",
+      "Pour accentuer la brillance finale, un sirop (100g d'eau pour 50g de sucre portés à ébullition) peut être appliqué au pinceau à la sortie du four."
+    ],
+    "conseils_conservation": "Laisser tiédir la galette sur une grille à la sortie du four avant de la découper pour éviter d'écraser le feuilletage. Elle se déguste idéalement tiède. Elle peut être conservée 24 heures à température ambiante, enveloppée dans un linge propre, puis 24 heures de plus au réfrigérateur, filmée, et réchauffée 10 minutes à 150°C avant le service. Le réfrigérateur ramollit la pâte feuilletée : le passage au four lui rend son croustillant."
+  }
+}
