@@ -1,5 +1,5 @@
 {
-  "ticket": "local-pate-sucree-au-chocolat",
+  "ticket": "local-pate-sucree-au-chocolat-v2",
   "recette": {
     "titre": "Pâte sucrée au chocolat",
     "auteur_origine": null,
@@ -65,16 +65,10 @@
         "precisions_avance": "Se garde 3 jours au réfrigérateur, filmée au contact, ou 2 mois au congélateur.",
         "ingredients": [
           {
-            "nom": "Farine T55",
-            "quantite": 225,
+            "nom": "Beurre doux",
+            "quantite": 150,
             "unite": "g",
-            "commentaire": "tamisée avec le cacao"
-          },
-          {
-            "nom": "Cacao en poudre non sucré",
-            "quantite": 25,
-            "unite": "g",
-            "commentaire": "tamisé avec la farine"
+            "commentaire": "pommade"
           },
           {
             "nom": "Sucre glace",
@@ -92,28 +86,34 @@
             "unite": "g"
           },
           {
-            "nom": "Beurre doux",
-            "quantite": 150,
-            "unite": "g",
-            "commentaire": "froid, en dés"
-          },
-          {
             "nom": "Œufs entiers",
             "quantite": 50,
             "unite": "g",
             "commentaire": "battus"
+          },
+          {
+            "nom": "Farine T55",
+            "quantite": 225,
+            "unite": "g",
+            "commentaire": "tamisée avec le cacao"
+          },
+          {
+            "nom": "Cacao en poudre non sucré",
+            "quantite": 25,
+            "unite": "g",
+            "commentaire": "tamisé avec la farine"
           }
         ],
         "instructions": [
-          "Tamiser la farine avec le cacao en poudre.",
-          "Mélanger la farine et le cacao tamisés avec le sucre glace, la poudre d'amande et le sel dans la cuve du robot muni de la feuille.",
-          "Ajouter le beurre froid en dés et mélanger à vitesse lente jusqu'à obtenir un sable fin, sans morceau de beurre visible.",
-          "Verser l'œuf battu et mélanger juste jusqu'à ce que la pâte forme une boule.",
+          "Travailler le beurre pommade avec le sucre glace, la poudre d'amande et le sel dans la cuve du robot muni de la feuille, à vitesse lente, jusqu'à un mélange lisse, sans le faire blanchir.",
+          "Ajouter l'œuf battu en deux fois, en attendant que la première moitié soit absorbée avant de verser la seconde.",
+          "Tamiser la farine avec le cacao.",
+          "Ajouter la farine et le cacao tamisés en une fois et mélanger juste jusqu'à ce que la pâte se rassemble.",
           "Fraser la pâte sur le plan de travail avec la paume de la main et la corne, deux fois au plus, pour l'homogénéiser.",
           "Aplatir la pâte en un disque de 2 cm d'épaisseur et la filmer au contact.",
           "Réfrigérer au moins 2 h, idéalement une nuit."
         ],
-        "conseils_etape": "Travailler vite avec un beurre bien froid : une pâte trop pétrie ou réchauffée devient élastique et se rétracte à la cuisson. Le repos au froid détend le gluten et raffermit le beurre, il ne se saute pas. Tamiser le cacao avec la farine : il forme sinon des grumeaux qui restent visibles dans la pâte."
+        "conseils_etape": "Méthode par crémage, attendue au CAP : le beurre doit être pommade, souple comme une crème épaisse mais jamais fondu, sinon la pâte devient grasse et collante. Ne pas faire blanchir le mélange et ne travailler la farine que le temps de la rassembler : une pâte trop travaillée devient élastique et se rétracte à la cuisson. Le repos au froid raffermit le beurre et détend le gluten, il ne se saute pas. Tamiser le cacao avec la farine : il forme sinon des grumeaux qui restent visibles dans la pâte."
       },
       {
         "nom_etape": "Fonçage et cuisson à blanc",
