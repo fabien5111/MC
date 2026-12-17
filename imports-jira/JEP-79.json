@@ -55,7 +55,7 @@
           {
             "nom": "Citron vert",
             "quantite": 2,
-            "unite": "unité",
+            "unite": "unité(s)",
             "commentaire": "zestes"
           }
         ],
@@ -95,13 +95,13 @@
           {
             "nom": "Citron vert",
             "quantite": 2,
-            "unite": "unité",
+            "unite": "unité(s)",
             "commentaire": "zestes"
           },
           {
             "nom": "Œuf",
             "quantite": 1,
-            "unite": "unité",
+            "unite": "unité(s)",
             "commentaire": "à température ambiante"
           },
           {
