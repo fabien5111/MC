@@ -1,0 +1,129 @@
+{
+  "ticket": "local-mousse-caramel-vanille",
+  "recette": {
+    "titre": "Mousse caramel-vanille",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse légère et fondante au caramel décuit à la crème infusée à la vanille, au goût de caramel rond et doux, sans amertume. Elle sert de mousse principale d'un entremets ou d'une bûche, se marie aux biscuits chocolat, noisette ou amande et se congèle très bien pour un montage à l'envers.",
+    "rendement": "1 cercle à entremet Ø 20 cm, 2,5 cm de mousse — environ 495 g de mousse utilisable (561 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "fond épais"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      },
+      {
+        "nom": "Rhodoïd",
+        "complement": "4,5 cm de haut"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Caramel à la crème vanillée",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 6,
+            "unite": "g",
+            "commentaire": "réhydratée dans l'eau froide"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 4,
+            "unite": "g",
+            "commentaire": "fendue et grattée"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Réhydrater la gélatine 10 min dans un grand volume d'eau froide.",
+          "Porter la crème à frémissement avec la gousse fendue et ses grains, couvrir hors du feu et laisser infuser 15 min, puis retirer la gousse.",
+          "Cuire le sucre à sec dans la casserole, en l'ajoutant en trois fois, jusqu'à un caramel ambré à 175-180 °C.",
+          "Réchauffer la crème infusée et la verser en trois fois sur le caramel hors du feu, en mélangeant à la maryse pour le décuire.",
+          "Remettre 1 min sur feu doux pour dissoudre les éventuels morceaux de caramel.",
+          "Hors du feu, ajouter la fleur de sel et la gélatine essorée, mélanger jusqu'à dissolution complète.",
+          "Débarrasser dans un cul-de-poule et laisser refroidir à 30-35 °C."
+        ],
+        "conseils_etape": "Verser une crème chaude, jamais froide, sur le caramel : elle limite les projections et la cristallisation. Un caramel ambré mais pas brun donne la douceur ronde recherchée ; trop poussé, il devient amer. Contrôler la température au thermomètre avant l'incorporation : au-dessus de 35 °C la crème montée retombe, en dessous de 28 °C la gélatine prend en grains."
+      },
+      {
+        "nom_etape": "Mousse",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Monter la crème très froide au batteur jusqu'à une texture mousseuse et souple, qui forme un bec d'oiseau qui retombe.",
+          "Vérifier que le caramel est entre 30 et 35 °C.",
+          "Incorporer un tiers de la crème montée au caramel au fouet pour le détendre.",
+          "Ajouter le reste de la crème montée en deux fois à la maryse, en soulevant délicatement la masse.",
+          "Couler aussitôt dans le cercle chemisé de rhodoïd et lisser.",
+          "Laisser prendre 4 h au réfrigérateur, ou congeler pour un montage à l'envers."
+        ],
+        "conseils_etape": "Ne pas serrer la crème : montée ferme, elle donne une mousse granuleuse et difficile à lisser. Les deux masses doivent avoir une consistance proche au moment du mélange. Couler immédiatement, la gélatine commençant à prendre dès le mélange."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 2,5 cm de mousse : ≈ 315 g de mousse, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 2,5 cm de mousse : ≈ 495 g de mousse, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 2,5 cm de mousse : ≈ 715 g de mousse, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 8 cm, 3 cm de mousse : ≈ 95 g par pièce (×0,19), soit 5 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en enveloppe autour d'un insert et d'un biscuit (≈ 60 % du volume) : ≈ 145 g de mousse, soit ×0,29 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, en enveloppe autour d'un insert et d'un biscuit (≈ 60 % du volume) : ≈ 285 g de mousse, soit ×0,58 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 2,5 cm de mousse : ≈ 510 g de mousse, soit ×1,03 de la recette.",
+      "Utilisation — Verrines de 8 cl de mousse : ≈ 50 g par verrine, soit 9 verrines avec la recette entière (×0,10 par verrine).",
+      "Variante — Caramel salé : porter la fleur de sel à 2,5 g.",
+      "Variante — Fève tonka : infuser 0,5 g de fève tonka râpée dans la crème à la place de la vanille."
+    ],
+    "conseils_conservation": "Se garde 48 h au réfrigérateur dans le montage, à l'abri des odeurs. Se congèle 2 mois, filmée au contact ou en boîte hermétique ; décongeler 12 h au réfrigérateur. Idéale coulée la veille et congelée pour un démoulage net et un glaçage le jour même."
+  }
+}
