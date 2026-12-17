@@ -1,0 +1,103 @@
+{
+  "ticket": "local-lemon-curd-citron-vert",
+  "recette": {
+    "titre": "Lemon curd au citron vert",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème d'agrume onctueuse et brillante, à l'acidité vive et au parfum frais du citron vert, liée par les œufs et le beurre. Elle garnit tartes et tartelettes, sert d'insert dans un entremets ou une bûche, ou de garniture de macarons.",
+    "rendement": "1 cercle Ø 20 cm, 1,5 cm de hauteur — environ 470 g de crème utilisable (534 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Râpe",
+        "complement": "type Microplane"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "fond épais"
+      },
+      {
+        "nom": "Saladier"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisine"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Lemon curd au citron vert",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 4 jours au réfrigérateur, filmé au contact.",
+        "ingredients": [
+          {
+            "nom": "Zeste de citron vert",
+            "quantite": 4,
+            "unite": "g",
+            "commentaire": "finement râpé"
+          },
+          {
+            "nom": "Jus de citron vert",
+            "quantite": 120,
+            "unite": "g",
+            "commentaire": "fraîchement pressé"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 140,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 120,
+            "unite": "g",
+            "commentaire": "froid, en dés"
+          }
+        ],
+        "instructions": [
+          "Râper finement le zeste des citrons verts, puis presser leur jus.",
+          "Frotter le zeste avec le sucre du bout des doigts pour en libérer les huiles essentielles.",
+          "Fouetter dans le saladier les œufs avec le sucre zesté, sans faire mousser.",
+          "Porter le jus de citron vert à frémissement dans la casserole, puis le verser sur le mélange en fouettant.",
+          "Reverser le tout dans la casserole et cuire à feu moyen sans cesser de fouetter jusqu'à épaississement, 82 à 84 °C.",
+          "Laisser tiédir hors du feu jusqu'à 40 °C, puis incorporer le beurre froid en dés au mixeur plongeant, lame immergée, jusqu'à une crème lisse et brillante.",
+          "Filmer au contact et réserver au moins 4 h au réfrigérateur avant utilisation."
+        ],
+        "conseils_etape": "Fouetter sans relâche en raclant le fond et les angles de la casserole : les œufs coagulent au contact du métal chaud et forment des grumeaux. Retirer du feu dès 84 °C, au-delà la crème tranche. Incorporer le beurre à 40 °C seulement : plus chaud, il fond et la crème perd sa tenue et son brillant."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert d'entremets Ø 16 cm, 1 cm d'épaisseur : ≈ 200 g de crème, soit ×0,43 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, couche de 1 cm : ≈ 315 g de crème, soit ×0,67 de la recette.",
+      "Utilisation — Tarte Ø 24 cm, garniture de 1,5 cm : ≈ 680 g de crème, soit ×1,45 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, garniture de 1,5 cm : ≈ 75 g par pièce, soit 6 tartelettes avec la recette entière (×0,16 par pièce).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 3,5 cm sur 1,5 cm : ≈ 95 g de crème, soit ×0,20 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 28 x 4 cm sur 1,5 cm : ≈ 170 g de crème, soit ×0,36 de la recette.",
+      "Utilisation — Cadre 18 x 18 cm, couche de 1 cm : ≈ 325 g de crème, soit ×0,69 de la recette.",
+      "Variante — Citron jaune : remplacer jus et zeste de citron vert par la même masse de citron jaune.",
+      "Variante — Insert de tenue : ajouter 4 g de gélatine en feuilles hydratée et essorée hors du feu, avant le beurre, pour un insert qui se démoule et se tranche net."
+    ],
+    "conseils_conservation": "Se garde 4 jours au réfrigérateur, filmé au contact dans une boîte hermétique. Se congèle 2 mois, coulé en insert ou en boîte ; décongeler une nuit au réfrigérateur et lisser au fouet avant usage. Idéal préparé la veille : il prend sa texture après une nuit au froid."
+  }
+}
