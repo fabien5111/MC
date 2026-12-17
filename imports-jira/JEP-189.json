@@ -1,0 +1,244 @@
+{
+  "ticket": "JEP-189",
+  "recette": {
+    "titre": "Tarte Tropézienne façon Cyril Lignac",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Cette recette propose une brioche moelleuse surmontée de sucre grain, garnie d'une crème diplomate légère et onctueuse à la vanille.",
+    "rendement": "1 tarte de 16 cm de diamètre, pour 4 à 6 personnes.",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec crochet et fouet"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Cercle à entremets",
+        "complement": "16 cm"
+      },
+      {
+        "nom": "Pinceau de cuisine"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Tamis ou passoire fine"
+      },
+      {
+        "nom": "Fouet manuel"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Poche à douille",
+        "complement": "avec douille lisse de 20 mm"
+      },
+      {
+        "nom": "Couteau à pain",
+        "complement": "couteau-scie"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Pâte à brioche",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 1020,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 280,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Levure boulangère",
+            "quantite": 12,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs",
+            "quantite": 3,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 225,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Placer la farine, le sucre, le sel et la levure boulangère dans la cuve du robot muni du crochet.",
+          "Mélanger à petite vitesse et incorporer les œufs battus progressivement.",
+          "Pétrir environ 5 minutes jusqu'à ce que la pâte se décolle des parois.",
+          "Ajouter le beurre coupé en dés et poursuivre le pétrissage à faible vitesse jusqu'à incorporation complète.",
+          "Débarrasser la pâte dans un cul-de-poule fariné et laisser reposer 2 heures à température ambiante.",
+          "Rabattre la pâte, la filmer au contact et la réserver 1 heure au réfrigérateur pour la raffermir.",
+          "Étaler la pâte sur un plan de travail légèrement fariné sur 2 cm d'épaisseur, puis détailler un disque à l'aide d'un cercle de 16 cm préalablement beurré.",
+          "Retirer l'excédent de pâte, filmer le cercle sans trop tendre le plastique et réserver 12 heures au réfrigérateur.",
+          "Retirer le film et placer la brioche 1 heure 30 à 2 heures dans un four chauffé à 28°C pour la phase de pousse, jusqu'à ce qu'elle ait doublé de volume et qu'une légère pression du doigt laisse une marque qui remonte lentement."
+        ],
+        "conseils_etape": "La levure ne doit pas entrer en contact direct avec le sel avant le pétrissage pour ne pas annuler son effet. Le beurre doit être à bonne température, ni trop dur, ni fondu."
+      },
+      {
+        "nom_etape": "Dorure et cuisson",
+        "page": null,
+        "temps_preparation_minutes": 2,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 25,
+        "temperature_cuisson_celsius": 165,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Œuf entier",
+            "quantite": 1,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Jaune d'œuf",
+            "quantite": 1,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 1,
+            "unite": "cuillère à soupe"
+          },
+          {
+            "nom": "Sucre grain",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "Quantité suffisante"
+          }
+        ],
+        "instructions": [
+          "Sortir la brioche du four et préchauffer le four à 165°C.",
+          "Mélanger l'oeuf entier, le jaune et l'eau dans un petit récipient.",
+          "Appliquer cette dorure sur la brioche levée à l'aide d'un pinceau.",
+          "Parsemer généreusement la surface de sucre grain.",
+          "Enfourner 25 minutes à 165°C.",
+          "Sortir du four, passer la lame d'un couteau sur les bords pour décercler sans abîmer, et laisser refroidir."
+        ],
+        "conseils_etape": "Surveiller la coloration lors des 5 dernières minutes de cuisson et adapter selon la puissance du four."
+      },
+      {
+        "nom_etape": "Crème diplomate vanille",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 85,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Lait",
+            "quantite": 325,
+            "unite": "g"
+          },
+          {
+            "nom": "Gousses de vanille",
+            "quantite": 1.5,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 60,
+            "unite": "g",
+            "commentaire": "environ 3 gros oeufs"
+          },
+          {
+            "nom": "Fécule de maïs",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine",
+            "quantite": 1.5,
+            "unite": "feuille"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 22,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30% MG",
+            "quantite": 110,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine dans un grand volume d'eau très froide pendant au moins 10 minutes.",
+          "Chauffer le lait avec les gousses de vanille fendues et grattées jusqu'à ébullition.",
+          "Stopper le feu, filmer la casserole et laisser infuser 15 minutes.",
+          "Fouetter vivement les jaunes d'oeufs et le sucre pendant 20 secondes, puis incorporer la fécule de maïs.",
+          "Refaire chauffer le lait infusé jusqu'à un léger frémissement.",
+          "Verser le lait chaud sur le mélange jaunes-sucre à travers un tamis, homogénéiser, puis reverser le tout dans la casserole.",
+          "Cuire à feu moyen en fouettant continuellement, et maintenir l'ébullition pendant 1 minute 30.",
+          "Retirer du feu, incorporer la gélatine bien essorée, fouetter, puis ajouter le beurre froid coupé en morceaux.",
+          "Débarrasser dans un récipient large, filmer au contact et placer au réfrigérateur pendant 1 heure.",
+          "Monter la crème liquide froide en chantilly souple (texture tombante) au robot en augmentant progressivement la vitesse.",
+          "Sortir la crème pâtissière froide et la détendre vivement au fouet manuel.",
+          "Incorporer la première moitié de la crème montée au fouet, puis intégrer délicatement le reste à l'aide d'une maryse en soulevant la masse.",
+          "Placer la crème diplomate dans une poche munie d'une douille de 20 mm et réserver au frais jusqu'au montage."
+        ],
+        "conseils_etape": "L'incorporation de la crème montée nécessite une texture de pâtissière bien lisse et détendue en amont pour éviter les grumeaux sans faire retomber l'air de la chantilly."
+      },
+      {
+        "nom_etape": "Montage et finitions",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Sucre glace",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "Quantité suffisante"
+          }
+        ],
+        "instructions": [
+          "Découper la brioche refroidie en deux dans l'épaisseur, en tournant la brioche plutôt que le couteau pour assurer une découpe droite.",
+          "Retirer la partie supérieure (le chapeau).",
+          "Pocher de généreuses boules de crème diplomate sur la base de la brioche, en insistant bien sur les bords extérieurs.",
+          "Reposer délicatement le chapeau sur la crème en exerçant une très légère pression.",
+          "Saupoudrer de sucre glace.",
+          "Placer au réfrigérateur pendant 15 minutes avant la découpe."
+        ],
+        "conseils_etape": "Assurez-vous que la brioche est totalement à température ambiante, voire froide, pour éviter que la crème diplomate ne fonde au contact de la mie."
+      }
+    ],
+    "astuces_recette": [
+      "L'utilisation d'un cercle à entremets plutôt que de façonner une boule à la main garantit une levée verticale uniforme et un bord parfaitement net, idéal pour la présentation.",
+      "La crème diplomate peut être aromatisée différemment selon les goûts, par exemple avec de la fleur d'oranger ou des zestes d'agrumes, en les infusant de la même manière que la vanille."
+    ],
+    "conseils_conservation": "Conserver le gâteau au réfrigérateur et le sortir idéalement 10 minutes avant le service pour que la brioche retrouve son moelleux et que la crème révèle ses arômes. À consommer de préférence dans les 24 à 48 heures, la crème diplomate étant une préparation fragile et humide qui finira par détremper la pâte à brioche."
+  }
+}
