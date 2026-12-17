@@ -27,11 +27,17 @@ SUITE_PERMISE = re.compile(
 
 
 def tailles_de_moule(texte):
-    """Mentions de diamètre ou de format de moule trouvées dans `texte`."""
+    """Mentions de diamètre ou de format de moule trouvées dans `texte`.
+
+    Jumeau TypeScript : lib/taille-moule.ts (`taillesDeMoule`), à garder aligné.
+    """
     t = texte or ''
     trouve = [m.group(0) for m in re.finditer(r'[ØøⲐ]\s*\d+', t)]
-    trouve += [m.group(0) for m in re.finditer(r'\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?(?:\s*cm)?', t)]
+    formats = list(re.finditer(r'\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?(?:\s*cm)?', t))
+    trouve += [m.group(0) for m in formats]
     for m in re.finditer(r'\d+(?:[.,]\d+)?\s*cm\b', t):
+        if any(f.start() <= m.start() and m.end() <= f.end() for f in formats):
+            continue
         if SUITE_PERMISE.match(t[m.end():]):
             continue
         apres = t[m.end():m.end() + 20]

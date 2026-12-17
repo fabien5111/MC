@@ -70,7 +70,8 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
      CORRECTION numérotée, tracée dans Jira à l'étape 10.
    - taille d'un moule, d'un cercle, d'un cadre (« cercle de 20 cm », « Ø 18 »,
      complément d'ustensile « 20 cm de diamètre ») : la **recopier telle
-     quelle** dans cette version (fidélité) — c'est la revue MOF qui propose de
+     quelle** dans cette version (fidélité), **par exception à la règle
+     « TAILLE DES MOULES » du `PROMPT`** — c'est la revue MOF qui propose de
      la remplacer par le rôle du moule, en ajustements numérotés tracés dans
      Jira.
    Rien de ce que le ticket ne dit pas n'est ajouté à cette version. Ne pas

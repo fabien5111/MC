@@ -65,7 +65,7 @@ Le JSON doit respecter scrupuleusement la structure et les clés suivantes :
   "description": "Description courte de la recette",
   "rendement": "Taille, nombre d'unités ou de personnes (ex: 1 gâteau de 20cm, 8 personnes)",
   "ustensiles": [
-    { "nom": "Cercle à entremet", "complement": "22 cm de diamètre" },
+    { "nom": "Cercle à entremet", "complement": "Taille finale de l'entremets" },
     { "nom": "Fouet" }
   ],
   "etapes": [
@@ -102,7 +102,13 @@ PRÉPARATION À L'AVANCE. "peut_preparer_avance": true UNIQUEMENT si la recette 
 
 COMMENTAIRE D'INGRÉDIENT. "nom" ne contient que l'ingrédient (« Beurre », « Farine T55 », « Crème liquide 30% ») ; la précision écrite à côté — état ou geste à faire sur l'ingrédient (« mou », « tamisée », « à température ambiante », « à chauffer », « froide », « fondu ») — va dans "commentaire", recopiée telle quelle. Ex. « 300 g de crème liquide 30 % à chauffer » → "nom": "Crème liquide 30%", "commentaire": "à chauffer". Sans précision, OMETS la clé.
 
-USTENSILES. Chaque ustensile est un objet : "nom" porte l'ustensile générique, sans dimension (« Cercle à entremet », « Moule à cake », « Douille cannelée ») ; "complement" porte ce qui le précise, recopié tel quel : dimensions, contenance, numéro, matière (« 22 cm de diamètre », « 24 x 8 cm », « n° 10 », « en silicone »). Ex. « un cercle à entremet de 22 cm de diamètre » → { "nom": "Cercle à entremet", "complement": "22 cm de diamètre" }. Sans précision, OMETS "complement".
+USTENSILES. Chaque ustensile est un objet : "nom" porte l'ustensile générique, sans dimension (« Cercle à entremet », « Moule à cake », « Douille cannelée ») ; "complement" porte ce qui le précise, recopié tel quel : contenance, numéro, matière, hauteur (« n° 10 », « en silicone », « 4,5 cm de haut »). Sans précision, OMETS "complement".
+
+TAILLE DES MOULES. La recette sera refaite dans d'autres formats : une taille de moule écrite dans les ustensiles ou dans les étapes deviendrait fausse. La taille (diamètre, longueur, « 22 cm », « Ø 22 », « 24 x 8 cm ») d'un cercle, d'un moule, d'un cadre, d'une gouttière ou d'une plaque :
+- va dans "rendement", qui garde TOUJOURS le format d'origine (ex. « 1 entremets Ø 22 cm, 8 personnes ») ;
+- n'apparaît PAS dans "complement" : il dit le rôle du moule par rapport au format final. Ex. « un cercle à entremet de 22 cm » → { "nom": "Cercle à entremet", "complement": "Taille finale de l'entremets" } ; un cercle de 18 cm pour l'insert → { "nom": "Cercle", "complement": "4 cm plus petit que la taille finale" } (écart = taille finale − taille du cercle) ;
+- n'apparaît PAS dans "instructions", "conseils_etape" ni "precisions_avance" : le moule y est nommé par son rôle. Ex. « Couler dans le cercle de 18 cm » → « Couler dans le cercle de l'insert » ; « Monter dans le cercle de 22 cm » → « Monter dans le cercle à entremet ».
+C'est la seule exception à la FIDÉLITÉ ci-dessous. Les épaisseurs, hauteurs et écarts (« étaler sur 1 cm d'épaisseur », « 4,5 cm de haut ») restent tels quels.
 
 Si le contenu comporte des marqueurs « --- page N --- », renseigne "page" avec le numéro de la page où commence chaque étape. Sinon, mets "page": null.
 
@@ -112,7 +118,7 @@ FIDÉLITÉ. Tu EXTRAIS, tu ne rédiges pas. La recette fait autorité, pas ton i
 - Ne remplace JAMAIS un terme technique par un autre : « caramel à sec » n'est pas « caramel d'eau », « crème liquide » n'est pas « crème fraîche », « sucre glace » n'est pas « sucre semoule ».
 - Ne supprime AUCUNE précision : « sur feu doux à moyen » ne devient pas « sur feu doux », « beurre fondu tiédi » ne devient pas « beurre fondu », « blanc d'œuf (2) » garde son numéro.
 - Ne corrige jamais ce qui te semble improbable ou inhabituel : une technique qui te surprend est une technique que tu recopies.
-- Recopie les nombres (températures, durées, quantités) exactement tels qu'ils apparaissent, sans arrondir ni « rendre vraisemblable ».
+- Recopie les nombres (températures, durées, quantités) exactement tels qu'ils apparaissent, sans arrondir ni « rendre vraisemblable » (seule exception : la TAILLE DES MOULES, ci-dessus).
 - Découpe une instruction longue en plusieurs entrées UNIQUEMENT aux frontières de phrases, sans rien réécrire au passage.
 - Si le contenu porte une marque « [illisible] », conserve-la : elle signale un passage que la lecture n'a pas pu établir.
 
