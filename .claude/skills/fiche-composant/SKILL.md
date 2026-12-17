@@ -80,7 +80,7 @@ STRUCTURE — clés exactes, aucune clé en plus :
   "description": "2 phrases : texture, goût, rôle dans un dessert.",
   "rendement": "Format de référence — environ N g de <préparation> utilisable (S g d'ingrédients, perte ≈ P %)",
   "ustensiles": [
-    { "nom": "Cercle à entremet", "complement": "20 cm de diamètre" },
+    { "nom": "Cercle à entremet", "complement": "Taille finale de l'entremets" },
     { "nom": "Fouet" }
   ],
   "etapes": [
@@ -147,7 +147,8 @@ Autres champs
 "anticipation_jours" : nombre de jours AVANT le moment où le composant doit être prêt (0 = le jour même ; 1 pour une pâte qui repose une nuit).
 "peut_preparer_avance" / "precisions_avance" : à n'écrire (true + une phrase de 200 caractères au plus, ex. « Se garde 3 jours au frais, filmée au contact ») que pour une étape réellement préparable à l'avance, d'après la recette ; sinon OMETTRE les deux clés. À ne pas confondre avec "anticipation_jours" (jour prévu).
 "commentaire" (ingrédient, facultatif) : précision de la ligne (« mou », « tamisée », « à chauffer », « froide »), le nom restant l'ingrédient seul ; omettre sans précision.
-"ustensiles" : un objet par ustensile. "nom" = l'ustensile générique, sans dimension (« Cercle à entremet », « Cadre », « Douille unie ») ; "complement" = ce qui le précise : dimensions, contenance, numéro, matière (« 20 cm de diamètre », « 18 x 18 cm, 4 cm de haut », « n° 10 »). Omettre "complement" sans précision.
+"ustensiles" : un objet par ustensile. "nom" = l'ustensile générique, sans dimension (« Cercle à entremet », « Cadre », « Douille unie ») ; "complement" = ce qui le précise : rôle, contenance, numéro, matière, hauteur (« n° 10 », « 4,5 cm de haut », « en silicone »). JAMAIS la taille d'un moule, d'un cercle, d'un cadre ou d'une gouttière en cm (ni diamètre, ni « 18 x 18 cm ») : la recette s'adapte à d'autres formats et une taille écrite deviendrait fausse. Dire le rôle à la place, relatif au format final : { "nom": "Cercle à entremet", "complement": "Taille finale de l'entremets" }, { "nom": "Cercle", "complement": "2 cm plus petit que la taille finale" } (cercle d'insert). Omettre "complement" sans précision.
+Même règle dans "instructions", "conseils_etape" et "precisions_avance" : nommer le moule par son rôle (« le cercle à entremets », « le cercle de l'insert »), jamais par sa taille (« le cercle de 20 cm »). Les épaisseurs, hauteurs et écarts relatifs restent permis (« étaler sur 1 cm d'épaisseur », « 2 cm plus petit »). Le format de référence et ses mesures vivent seulement dans "rendement" et les « Utilisation — ».
 "temps_attente_minutes" : repos, refroidissement, prise au froid. null quand il n'y en a pas, comme pour les autres temps.
 "conseils_conservation" : durée au réfrigérateur et au congélateur, emballage, décongélation, et moment idéal pour l'utiliser dans un montage.
 "auteur_origine" : l'auteur si les précisions imposent une source précise, sinon null.
@@ -189,7 +190,8 @@ D. Format
 - Étape unique : son "nom_etape" est identique au "titre" de la recette (corrige sinon).
 - Noms d'ingrédients nus : ni état, ni quantité dans "nom" ; l'état ou le geste (« à chauffer », « froide ») est dans "commentaire".
 - Crème liquide : toujours "Crème liquide 30%", jamais 35 %.
-- Ustensiles : objets { "nom", "complement" } ; aucune dimension dans "nom" (« Cercle à entremet » + « 20 cm de diamètre »).
+- Ustensiles : objets { "nom", "complement" } ; aucune dimension dans "nom" ; aucune taille de moule en cm dans "complement", qui dit le rôle (« Cercle à entremet » + « Taille finale de l'entremets » ; « Cercle » + « 2 cm plus petit que la taille finale »).
+- Aucune taille de moule (diamètre, « 18 x 18 cm ») dans les instructions, conseils d'étape ou précisions d'avance : le moule y est nommé par son rôle. Épaisseurs et hauteurs restent permises. Le "rendement" et les « Utilisation — » gardent leurs mesures.
 - Chaque ustensile cité dans les instructions figure dans "ustensiles".
 - Conseils à leur place : tout conseil qui aide à RÉUSSIR une étape est dans le "conseils_etape" de cette étape (jamais vide) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — » (variantes de parfum, de texture, substitutions). Déplace ce qui est mal rangé.
 - JSON valide, clés exactes, aucune clé en plus.

@@ -17,6 +17,36 @@ CLES_ETAPE = {'nom_etape', 'page', 'temps_preparation_minutes', 'temps_attente_m
 CLES_ETAPE_FACULTATIVES = {'peut_preparer_avance', 'precisions_avance'}
 NOMBRE = r'(\d+(?:[.,]\d+)?)'
 
+# Taille d'un moule, cercle, cadre… : interdite dans les ustensiles et les
+# instructions (une fournée dans une autre taille la rendrait fausse). Restent
+# permises les épaisseurs, hauteurs et écarts relatifs (« 2 cm plus petit »).
+USTENSILE_MOULE = r'(cercle|moule|cadre|gouttière|gouttiere|plaque|empreinte|tapis|carré|rhodoïd|rhodoid|feuille|entremets?|insert|tarte|tartelette)'
+SUITE_PERMISE = re.compile(
+    r"\s*(de\s+haut|de\s+hauteur|d['’]\s*épaisseur|d['’]\s*epaisseur|de\s+profondeur|d['’]\s*écart|de\s+bord|"
+    r'plus\s+petit|plus\s+grand|de\s+moins|de\s+plus|environ\s+d)', re.I)
+
+
+def tailles_de_moule(texte):
+    """Mentions de diamètre ou de format de moule trouvées dans `texte`.
+
+    Jumeau TypeScript : lib/taille-moule.ts (`taillesDeMoule`), à garder aligné.
+    """
+    t = texte or ''
+    trouve = [m.group(0) for m in re.finditer(r'[ØøⲐ]\s*\d+', t)]
+    formats = list(re.finditer(r'\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?(?:\s*cm)?', t))
+    trouve += [m.group(0) for m in formats]
+    for m in re.finditer(r'\d+(?:[.,]\d+)?\s*cm\b', t):
+        if any(f.start() <= m.start() and m.end() <= f.end() for f in formats):
+            continue
+        if SUITE_PERMISE.match(t[m.end():]):
+            continue
+        apres = t[m.end():m.end() + 20]
+        avant = t[max(0, m.start() - 30):m.start()]
+        if re.match(r'\s*de\s+(diamètre|diametre|côté|cote|large|long)', apres, re.I) \
+                or re.search(USTENSILE_MOULE + r'\b[^.;:]*$', avant, re.I):
+            trouve.append(m.group(0))
+    return list(dict.fromkeys(trouve))
+
 
 def nombre(s):
     return float(s.replace(',', '.'))
@@ -38,7 +68,10 @@ def controler(d):
         if not isinstance(u, dict) or not u.get('nom') or set(u) - {'nom', 'complement'}:
             err.append(f'Ustensile mal formé (objet {{"nom", "complement"}} attendu) : {u}')
         elif re.search(r'\d', u['nom']):
-            err.append(f"Ustensile « {u['nom']} » : les dimensions vont dans \"complement\", pas dans \"nom\"")
+            err.append(f"Ustensile « {u['nom']} » : aucune dimension dans \"nom\"")
+        elif tailles_de_moule(u.get('complement')):
+            err.append(f"Ustensile « {u['nom']} » : complément « {u['complement']} » — pas de taille en cm, "
+                       "dire le rôle (« Taille finale de l'entremets », « 2 cm plus petit que la taille finale »)")
 
     total = 0.0
     for n, e in enumerate(etapes, 1):
@@ -50,6 +83,13 @@ def controler(d):
             err.append(f'Étape {n} : precisions_avance sans peut_preparer_avance')
         if len(e.get('precisions_avance') or '') > 200:
             err.append(f'Étape {n} : precisions_avance dépasse 200 caractères')
+        # Pas de taille de moule dans les gestes : l'adaptation à un autre format la rendrait fausse.
+        for champ in ('instructions', 'conseils_etape', 'precisions_avance'):
+            valeur = e.get(champ)
+            for texte in (valeur if isinstance(valeur, list) else [valeur]):
+                if tailles_de_moule(texte):
+                    err.append(f'Étape {n} {champ} : taille de moule « {", ".join(tailles_de_moule(texte))} » '
+                               f'— nommer le moule par son rôle (« le cercle à entremets », « le cercle de l\'insert »)')
         ni = len(e.get('instructions', []))
         if not 3 <= ni <= 8:
             err.append(f'Étape {n} : {ni} instructions (3 à 8)')
