@@ -1,0 +1,269 @@
+{
+  "ticket": "JEP-445",
+  "recette": {
+    "titre": "Entremet tiramisu",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Un entremets tiramisu pour 8 personnes (20 cm de diamètre)",
+    "rendement": "Un entremets tiramisu pour 8 personnes (20 cm de diamètre)",
+    "ustensiles": [
+      {
+        "nom": "Cercle à entremets",
+        "complement": "20 cm"
+      },
+      {
+        "nom": "Cercle",
+        "complement": "18 cm, pour l'insert"
+      },
+      {
+        "nom": "Fouet électrique"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermo-sonde"
+      },
+      {
+        "nom": "Balance de précision",
+        "complement": "pour les petites pesées"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Rhodoïd",
+        "complement": "bande de 6 cm de haut"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Papier cuisson"
+      },
+      {
+        "nom": "Passoire"
+      },
+      {
+        "nom": "Plaque perforée",
+        "complement": "facultative, pour l'effet de décor"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "La ganache au chocolat",
+        "page": null,
+        "temps_preparation_minutes": null,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30% de MG",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat noir",
+            "quantite": 127,
+            "unite": "g",
+            "commentaire": "Caraïbe de Valrhona (66 %)"
+          },
+          {
+            "nom": "Miel d'acacia",
+            "quantite": 6,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat (au micro-onde ou au bain-marie).",
+          "Chauffer en même temps la crème et le miel.",
+          "Verser un tiers de crème chaude sur le chocolat puis mélanger à l'aide d'une maryse.",
+          "Ajouter le second puis le dernier tiers de crème en mélangeant à chaque fois.",
+          "Terminer en mixant la ganache à l'aide d'un mixeur plongeant.",
+          "Filmer un cercle de 18 cm (afin que la ganache ne coule pas), puis verser la ganache dedans.",
+          "Réserver au congélateur."
+        ],
+        "conseils_etape": "Pourquoi ma ganache n'est pas lisse ? Versez bien la crème en 3 fois sur le chocolat pour réaliser une ganache bien lisse. Il est aussi important de la mixer, la texture n'en sera que meilleure."
+      },
+      {
+        "nom_etape": "Le biscuit cuillère",
+        "page": null,
+        "temps_preparation_minutes": null,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 12,
+        "temperature_cuisson_celsius": 180,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Œuf",
+            "quantite": 2,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 60,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Préchauffer votre four à 180°C chaleur tournante.",
+          "Séparer les blancs des jaunes d'œufs.",
+          "Monter les blancs en neige en ajoutant au fur et à mesure le sucre.",
+          "Une fois les blancs montés, ajouter les jaunes et fouetter quelques secondes.",
+          "Ajouter la farine et mélanger délicatement à l'aide d'une maryse.",
+          "Former deux disques de pâte d'environ 18 cm sur du papier cuisson (à l'aide d'une poche ou juste en l'étalant avec une spatule).",
+          "Enfourner immédiatement pendant 12 minutes à 180°C.",
+          "Laisser le biscuit refroidir avant de le décoller du papier cuisson."
+        ],
+        "conseils_etape": "Pourquoi mon biscuit cuillère n'a pas monté ? Cuisez immédiatement le biscuit cuillère dès que vous avez terminé de le réaliser (raison pour laquelle il faut préchauffer le four), sinon il risque de retomber et de ne pas être moelleux."
+      },
+      {
+        "nom_etape": "Le sirop d'imbibage",
+        "page": null,
+        "temps_preparation_minutes": null,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Espresso",
+            "quantite": 60,
+            "unite": "g",
+            "commentaire": "chaud"
+          },
+          {
+            "nom": "Amaretto",
+            "quantite": 20,
+            "unite": "g",
+            "commentaire": "ou d'espresso"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Mélanger simplement le café, l'amaretto et le sucre."
+        ],
+        "conseils_etape": "Quel café utilisé pour imbiber le biscuit cuillère ? Je vous conseille d'utiliser un café assez fort pour le sirop d'imbibage, pour que le goût du café soit assez présent à la dégustation."
+      },
+      {
+        "nom_etape": "La mousse mascarpone",
+        "page": null,
+        "temps_preparation_minutes": null,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": 84,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Gélatine",
+            "quantite": 4.6,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaune d'œuf",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 14,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème fleurette 30% de MG",
+            "quantite": 290,
+            "unite": "g",
+            "commentaire": "bien froide"
+          },
+          {
+            "nom": "Mascarpone",
+            "quantite": 200,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "S'assurer que votre insert de ganache au chocolat ait bien pris au congélateur, car il faudra passer immédiatement au montage une fois la mousse terminée.",
+          "Mettre la gélatine à tremper dans un grand bol d'eau froide.",
+          "Verser le sucre, l'eau et les jaunes dans un bol puis le placer sur un bain-marie d'eau chaude.",
+          "Mélanger en continu à l'aide d'un fouet et cuire le tout à 84°C (comme une crème anglaise).",
+          "Une fois la température atteinte, retirer du feu et ajouter la gélatine préalablement égouttée.",
+          "Monter le tout à l'aide d'un fouet électrique, la préparation doit blanchir et augmenter de volume, jusqu'à refroidissement (environ 30 °C).",
+          "Ajouter le mascarpone et fouetter à nouveau.",
+          "Monter la crème fleurette dans un autre récipient, comme une chantilly.",
+          "Verser la moitié de la crème montée dans votre préparation au mascarpone puis mélanger à l'aide d'une maryse.",
+          "Ajouter la seconde partie de chantilly puis mélanger à nouveau jusqu'à obtenir une mousse parfaitement lisse."
+        ],
+        "conseils_etape": "Je vous conseil de faire comme moi et de monter la préparation dans un verre doseur (haut et fin), ce sera beaucoup plus facile."
+      },
+      {
+        "nom_etape": "Montage de l'entremets tiramisu",
+        "page": null,
+        "temps_preparation_minutes": null,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [],
+        "instructions": [
+          "Préparer votre moule ou votre cercle à entremets de 20 cm de diamètre.",
+          "Si vous utilisez un cercle, étirer un morceau de papier film (de bonne qualité, sinon c'est impossible) sur votre cercle.",
+          "Si ça ne colle pas bien vous pouvez humidifier légèrement le cercle, puis tirer doucement sur le film pour bien le tendre.",
+          "Retourner votre cercle sur une plaque et placer une bande de rhodoïd de 6 cm de haut à l'intérieur pour faciliter le démoulage.",
+          "Imbiber les deux biscuits cuillère à l'aide du sirop au café. Imbiber uniquement le côté mie : il s'agit du dessous du biscuit, qui absorbe bien mieux le sirop.",
+          "Il s'agit d'un montage à l'envers, commencer pas verser la moitié de la mousse mascarpone dans votre cercle puis la remonter sur les bords à l'aide d'une maryse, afin d'éviter les bulles d'air.",
+          "Démouler le disque de ganache puis l'enfoncer légèrement dans la mousse.",
+          "Ajouter un biscuit cuillère (le sens n'a pas d'importance).",
+          "Verser le reste de mousse, lisser grossièrement puis ajouter le second biscuit. Cette fois la partie non imbibée (la croûte) doit être vers le dessus.",
+          "Appuyer légèrement et lisser si nécessaire.",
+          "Réserver l'entremets au congélateur pendant une nuit."
+        ],
+        "conseils_etape": null
+      },
+      {
+        "nom_etape": "Décor",
+        "page": null,
+        "temps_preparation_minutes": null,
+        "temps_attente_minutes": 360,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Cacao en poudre",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "non sucré"
+          }
+        ],
+        "instructions": [
+          "Démouler votre tiramisu.",
+          "Si vous ne voulez pas de trace de cacao sur votre plat, le déposer sur une grille puis le transférer sur votre plat une fois la décoration terminée. Sinon le déposer directement sur votre plat de service.",
+          "Saupoudrer du cacao (non sucré) à l'aide d'une passoire sur le dessus de votre entremets.",
+          "Si vous souhaitez le même effet que moi il faut d'abord le faire avec une plaque perforée, puis une seconde fois sans.",
+          "Laisser votre entremets tiramisu décongeler lentement au réfrigérateur (comptez au moins 6 heures) et penser à le sortir 30 minutes avant de le servir pour qu'il ne soit pas trop froid."
+        ],
+        "conseils_etape": null
+      }
+    ],
+    "astuces_recette": [
+      "Mes conseils pour l'organisation, vous pouvez bien entendu aller plus vite si vous maîtrisez le montage d'un entremets : J-2 : Réalisez la ganache puis faites-la prendre au congélateur. J-1 : Préparez le biscuit cuillère, le sirop et enfin la mousse mascarpone. Réalisez le montage de l'entremets et réservez-le pour la nuit au congélateur. Jour J : Démoulez l'entremets, décorez-le puis laissez-le décongeler au réfrigérateur pendant minimum 6 heures."
+    ],
+    "conseils_conservation": "Après décongélation, se conserve 48 heures au réfrigérateur. Ne pas recongeler."
+  }
+}
