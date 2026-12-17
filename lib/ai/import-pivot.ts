@@ -165,6 +165,13 @@ const CONVERSIONS: Record<string, { unite: string; facteur: number }> = {
   unite: { unite: 'piece', facteur: 1 },
   unité: { unite: 'piece', facteur: 1 },
   unités: { unite: 'piece', facteur: 1 },
+  // Forme du référentiel `units` (« unité(s) ») et sa variante sans accent :
+  // sans elles, une recette qui écrit déjà l'unité telle qu'en base n'était
+  // reconnue que par la correspondance directe, et « pièce(s) » pas du tout.
+  'unité(s)': { unite: 'piece', facteur: 1 },
+  'unite(s)': { unite: 'piece', facteur: 1 },
+  'pièce(s)': { unite: 'piece', facteur: 1 },
+  'piece(s)': { unite: 'piece', facteur: 1 },
   u: { unite: 'piece', facteur: 1 },
 };
 
@@ -175,7 +182,15 @@ const CONVERSIONS: Record<string, { unite: string; facteur: number }> = {
 const CANDIDATS: Record<string, string[]> = {
   g: ['g', 'gramme', 'grammes'],
   ml: ['ml', 'millilitre', 'millilitres'],
-  piece: ['pièce', 'pièces', 'piece', 'pieces', 'unité', 'unite', 'unités', 'unites', 'u'],
+  // « unité(s) » est le nom réel de l'unité de comptage en base : absent de
+  // cette liste, toute quantité en « unité » / « pièce » arrivait sans unité,
+  // à choisir à la main en relecture (alerte « unité non reconnue »).
+  // Ajoutées en fin de liste : l'ordre de préférence d'avant reste inchangé
+  // pour une base qui porterait aussi « pièce » ou « unité ».
+  piece: [
+    'pièce', 'pièces', 'piece', 'pieces', 'unité', 'unite', 'unités', 'unites', 'u',
+    'unité(s)', 'unite(s)', 'pièce(s)', 'piece(s)',
+  ],
 };
 
 // Cherche, parmi les unités réellement disponibles (table `units`), celle
