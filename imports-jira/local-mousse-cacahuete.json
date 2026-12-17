@@ -1,0 +1,112 @@
+{
+  "ticket": "local-mousse-cacahuete",
+  "recette": {
+    "titre": "Mousse cacahuète",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse aérienne et fondante au praliné cacahuète, au goût torréfié légèrement salé. Elle se marie parfaitement avec un insert caramel beurre salé et un glaçage ou un croustillant au chocolat au lait dans un entremets ou une bûche.",
+    "rendement": "1 cercle Ø 20 cm, 3 cm de hauteur — environ 570 g de mousse utilisable (632 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 4 cm de haut"
+      },
+      {
+        "nom": "Rhodoïd",
+        "complement": "bande de 4 cm de haut"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Thermomètre"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Mousse cacahuète",
+        "page": null,
+        "temps_preparation_minutes": 25,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 2 jours au réfrigérateur ou 1 mois au congélateur, coulée dans son moule et filmée au contact.",
+        "ingredients": [
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 4.5,
+            "unite": "g",
+            "commentaire": "200 Bloom"
+          },
+          {
+            "nom": "Eau d'hydratation",
+            "quantite": 27,
+            "unite": "g",
+            "commentaire": "froide"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 110,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Praliné cacahuète",
+            "quantite": 170,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 0.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 320,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine dans l'eau froide pendant 10 minutes.",
+          "Monter la crème très froide au batteur électrique jusqu'à une texture mi-montée, souple et formant un bec mou, puis la réserver au réfrigérateur.",
+          "Porter le lait à frémissement, retirer du feu et y dissoudre la gélatine hydratée.",
+          "Verser le lait chaud en trois fois sur le praliné cacahuète et la fleur de sel dans un cul-de-poule, en émulsionnant à la maryse.",
+          "Mixer au mixeur plongeant pour obtenir une base lisse et brillante, puis la laisser tiédir à 28-30 °C.",
+          "Incorporer un tiers de la crème mi-montée au fouet pour détendre la base, puis le reste délicatement à la maryse.",
+          "Couler aussitôt dans le moule ou le cercle de montage de l'entremets, lisser et laisser prendre 4 heures au congélateur ou 6 heures au réfrigérateur."
+        ],
+        "conseils_etape": "La crème doit rester mi-montée : trop ferme, la mousse devient granuleuse et perd son fondant. La base doit être à 28-30 °C au moment du mélange : plus chaude, elle fait retomber la crème ; plus froide, la gélatine fige et forme des grains. Couler sans attendre, la mousse commence à prendre en quelques minutes."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 3 cm de mousse : ≈ 365 g de mousse, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 3 cm de mousse : ≈ 570 g de mousse, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 3 cm de mousse : ≈ 820 g de mousse, soit ×1,44 de la recette.",
+      "Utilisation — Couche de mousse de 1,5 cm dans un entremets Ø 20 cm (avec insert caramel beurre salé) : ≈ 285 g de mousse, soit ×0,5 de la recette.",
+      "Utilisation — Individuels en cercles Ø 8 cm, 3 cm de haut : ≈ 90 g de mousse par pièce, soit 6 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, enveloppe de mousse remplissant la gouttière sans insert : ≈ 235 g de mousse, soit ×0,41 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 3 cm de mousse : ≈ 590 g de mousse, soit ×1,04 de la recette.",
+      "Variante — Cacahuète chocolat au lait : remplacer 40 g de praliné cacahuète par 40 g de chocolat au lait fondu, ajouté au praliné avant le lait chaud.",
+      "Variante — Version noisette : remplacer le praliné cacahuète par un praliné noisette 50 % et supprimer la fleur de sel."
+    ],
+    "conseils_conservation": "Se conserve 2 jours au réfrigérateur, filmée au contact. Se congèle 1 mois, bloquée dans son moule puis filmée. Décongeler 6 à 8 heures au réfrigérateur. Idéale montée la veille et congelée pour un démoulage net, puis glacée encore congelée."
+  }
+}
