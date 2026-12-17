@@ -1,0 +1,488 @@
+{
+  "ticket": "JEP-293",
+  "recette": {
+    "titre": "Le Tiramisu du Futur",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Tiramisu revisité sous forme d'entremets individuels, composé d'une mousse vanille aérienne au mascarpone, d'un biscuit cuillère moelleux fortement imbibé au café, d'un cœur praliné café croustillant, le tout recouvert d'un double glaçage miroir et rocher chocolat-amande.",
+    "rendement": "6 tiramisus individuels (pour 6 personnes)",
+    "ustensiles": [
+      {
+        "nom": "Culs-de-poule"
+      },
+      {
+        "nom": "Fouet et maryse"
+      },
+      {
+        "nom": "Robot pâtissier ou batteur électrique"
+      },
+      {
+        "nom": "Poches à douille"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Tapis en silicone ou papier sulfurisé"
+      },
+      {
+        "nom": "Moule dôme",
+        "complement": "en silicone, grande empreinte (pour l'insert praliné)"
+      },
+      {
+        "nom": "Moule dôme",
+        "complement": "en silicone, petite empreinte (pour le biscuit)"
+      },
+      {
+        "nom": "Moule à entremets individuel"
+      },
+      {
+        "nom": "Emporte-pièce circulaire",
+        "complement": "4 cm (biscuit)"
+      },
+      {
+        "nom": "Emporte-pièce circulaire",
+        "complement": "6 cm (décor chocolat)"
+      },
+      {
+        "nom": "Robot coupe ou mixeur"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Pichet"
+      },
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Plateau tournant"
+      },
+      {
+        "nom": "Pic en bois"
+      },
+      {
+        "nom": "Four à micro-ondes"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Biscuit cuillère",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 12,
+        "temperature_cuisson_celsius": 180,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule",
+            "quantite": 12,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaune d'œufs",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Blanc d'œufs",
+            "quantite": 75,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 62,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Fouetter les blancs d'oeufs à petite vitesse.",
+          "Ajouter un premier tiers du sucre dès que le mélange commence à mousser.",
+          "Ajouter le deuxième tiers à l'apparition des premières traces du fouet.",
+          "Incorporer le dernier tiers pour serrer les blancs jusqu'à obtenir un bec d'oiseau.",
+          "Incorporer délicatement les jaunes d'oeufs à la maryse, du centre vers les bords.",
+          "Tamiser la farine et la fécule, puis les incorporer avec le même mouvement délicat.",
+          "Remplir les moules dômes aux trois quarts à l'aide d'une poche à douille.",
+          "Pocher un serpentin de pâte sur la plaque de cuisson avec le reste de l'appareil.",
+          "Cuire l'ensemble au four pendant 12 minutes.",
+          "Détailler des cercles avec l'emporte-pièce de 4 cm dans le serpentin de biscuit refroidi.",
+          "Couper la base des dômes cuits pour obtenir des demi-sphères régulières."
+        ],
+        "conseils_etape": "Soyez particulièrement délicat lors de l'incorporation des poudres pour éviter de faire retomber l'air des blancs montés."
+      },
+      {
+        "nom_etape": "Sirop d'imbibage",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 2,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Eau",
+            "quantite": 25,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 25,
+            "unite": "g"
+          },
+          {
+            "nom": "Expresso",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "café + eau"
+          }
+        ],
+        "instructions": [
+          "Mélanger l'eau, le sucre et l'expresso dans une casserole.",
+          "Porter le liquide à ébullition.",
+          "Réserver dans un récipient et laisser refroidir à température ambiante.",
+          "Imbiber les cercles de biscuit avec le sirop encore chaud.",
+          "Plonger les demi-sphères de biscuit dans le sirop chaud pour les imbiber très fortement jusqu'à obtenir une texture de baba.",
+          "Placer les biscuits au congélateur."
+        ],
+        "conseils_etape": "L'imbibage doit se faire lorsque le sirop est chaud pour que le biscuit absorbe un maximum de liquide."
+      },
+      {
+        "nom_etape": "Praliné café",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Noisettes",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Amandes",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Café en grains",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Torréfier les noisettes et les amandes au four pendant 20 minutes à 150 degrés.",
+          "Réaliser un caramel blond foncé avec le sucre dans une casserole sur feu moyen.",
+          "Verser le caramel sur un tapis en silicone pour qu'il refroidisse et durcisse.",
+          "Mixer les fruits à coques, le café en grains et le caramel cassé en morceaux jusqu'à obtenir un praliné lisse.",
+          "Ajouter la fleur de sel au praliné et mélanger légèrement à la maryse.",
+          "Remplir les moules dômes de praliné jusqu'aux trois quarts.",
+          "Plonger les demi-sphères de biscuit imbibé dans chaque dôme de praliné.",
+          "Placer les moules au congélateur pour une nuit."
+        ],
+        "conseils_etape": "Ne mixez pas le praliné jusqu'à le rendre totalement liquide : conserver quelques petits grains de café entiers apporte un croustillant intéressant."
+      },
+      {
+        "nom_etape": "Mousse tiramisu",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": 121,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Gélatine poudre",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 48,
+            "unite": "g",
+            "commentaire": "pour gélatine"
+          },
+          {
+            "nom": "Mascarpone",
+            "quantite": 144,
+            "unite": "g"
+          },
+          {
+            "nom": "Cream cheese (Philadelphia)",
+            "quantite": 76,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre de vanille",
+            "quantite": 0.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 24,
+            "unite": "g",
+            "commentaire": "sirop jaune"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 26,
+            "unite": "g",
+            "commentaire": "sirop jaune"
+          },
+          {
+            "nom": "Jaune d'œufs",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 60,
+            "unite": "g",
+            "commentaire": "sirop blanc"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 20,
+            "unite": "g",
+            "commentaire": "sirop blanc"
+          },
+          {
+            "nom": "Blanc d'œufs",
+            "quantite": 60,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Hydrater la poudre de gélatine avec les 48 g d'eau froide pendant 15 minutes au réfrigérateur.",
+          "Monter la crème liquide pour obtenir une texture de mousse à raser, puis réserver au réfrigérateur.",
+          "Détendre le mascarpone, le cream cheese et la poudre de vanille à la maryse.",
+          "Fouetter les jaunes d'oeufs dans le bol du robot pour les aérer.",
+          "Chauffer les 24 g d'eau et les 26 g de sucre à 118 degrés, puis verser le sirop sur les jaunes tout en fouettant jusqu'à ce que le mélange triple de volume.",
+          "Incorporer un premier tiers de ce mélange au fouet dans les fromages, puis le reste délicatement à la maryse.",
+          "Incorporer la crème montée à la maryse et réserver au frais.",
+          "Fondre la gélatine hydratée au micro-ondes.",
+          "Monter les blancs d'oeufs progressivement au robot.",
+          "Chauffer les 20 g d'eau et les 60 g de sucre à 121 degrés, puis verser ce sirop en filet sur les blancs montés.",
+          "Ajouter la gélatine fondue dans les blancs pour finaliser la guimauve.",
+          "Incorporer délicatement la guimauve à la première préparation au fromage."
+        ],
+        "conseils_etape": "Utilisez une maryse avec des mouvements lents pour ne pas casser l'air de la guimauve ni de la crème montée."
+      },
+      {
+        "nom_etape": "Montage de l'entremets",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [],
+        "instructions": [
+          "Démouler les demi-sphères d'insert praliné et biscuit du congélateur.",
+          "Tiédir légèrement les faces planes des demi-sphères pour qu'elles adhèrent.",
+          "Fusionner deux demi-sphères l'une contre l'autre pour former une boule complète.",
+          "Pocher la mousse dans les moules à entremets jusqu'aux trois quarts.",
+          "Enfoncer la boule d'insert bien au centre.",
+          "Lisser la mousse à hauteur.",
+          "Déposer un cercle de biscuit imbibé à la base.",
+          "Placer l'ensemble au congélateur pendant toute une nuit."
+        ],
+        "conseils_etape": "Appuyez fermement sur la boule d'insert pour chasser les éventuelles bulles d'air au fond du moule."
+      },
+      {
+        "nom_etape": "Glaçage rocher",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Chocolat noir",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Huile de pépin de raisin",
+            "quantite": 20,
+            "unite": "g"
+          },
+          {
+            "nom": "Amandes",
+            "quantite": 75,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Torréfier les amandes pendant 20 minutes à 150 degrés.",
+          "Hacher finement les amandes au robot coupe.",
+          "Passer les amandes hachées au tamis pour ne conserver que les plus gros morceaux.",
+          "Fondre le chocolat noir.",
+          "Mélanger le chocolat fondu avec l'huile de pépin de raisin.",
+          "Ajouter les gros morceaux d'amandes hachées et réserver.",
+          "Utiliser le glaçage rocher entre 35 et 40 degrés."
+        ],
+        "conseils_etape": "L'ajout d'huile de pépin de raisin permet de fluidifier le glaçage tout en conservant un goût neutre."
+      },
+      {
+        "nom_etape": "Glaçage miroir neutre",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 20,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Eau",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 75,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Glucose",
+            "quantite": 75,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 25,
+            "unite": "g",
+            "commentaire": "mélange pectine"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine poudre",
+            "quantite": 3.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 21.5,
+            "unite": "g",
+            "commentaire": "hydratation gélatine"
+          },
+          {
+            "nom": "Poudre de vanille",
+            "quantite": 0.5,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Hydrater la poudre de gélatine dans les 21,5 g d'eau froide pendant 20 minutes au réfrigérateur.",
+          "Mélanger la pectine avec les 25 g de sucre.",
+          "Réaliser un sirop avec les 150 g d'eau, les 75 g de sucre, le glucose et la poudre de vanille.",
+          "Ajouter la première moitié du mélange pectine/sucre lorsque le sirop commence à chauffer.",
+          "Incorporer la seconde moitié lorsque le mélange est fumant.",
+          "Porter le tout à ébullition pendant 15 secondes.",
+          "Verser le mélange chaud sur la gélatine hydratée dans un pichet.",
+          "Homogénéiser au mixeur plongeant pendant 20 secondes.",
+          "Laisser redescendre la température à 25 degrés avant utilisation."
+        ],
+        "conseils_etape": "Mixez en gardant la tête du mixeur plongeant bien au fond du pichet pour éviter d'incorporer des bulles d'air."
+      },
+      {
+        "nom_etape": "Décor en chocolat",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": 45,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Chocolat noir",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao Mycryo",
+            "quantite": 1,
+            "unite": "g"
+          },
+          {
+            "nom": "Cacao en poudre",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quantité suffisante"
+          }
+        ],
+        "instructions": [
+          "Fondre le chocolat noir en veillant à ne pas dépasser 45 degrés.",
+          "Laisser refroidir le chocolat jusqu'à 35 degrés.",
+          "Ajouter le beurre de cacao Mycryo et bien mélanger.",
+          "Attendre que le chocolat descende à 31 degrés.",
+          "Mettre le chocolat dans une poche à douille avec un très petit trou.",
+          "Dessiner une spirale de 6 cm de diamètre sur un plateau tournant.",
+          "Saupoudrer immédiatement de cacao en poudre.",
+          "Placer au réfrigérateur pendant 15 minutes pour figer, puis démouler."
+        ],
+        "conseils_etape": "Respectez précisément la courbe de température pour que le chocolat fige correctement et soit bien net."
+      },
+      {
+        "nom_etape": "Finitions et glaçage",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [],
+        "instructions": [
+          "Démouler les entremets complètement congelés.",
+          "Glacer entièrement chaque entremets avec le glaçage miroir à 25 degrés.",
+          "Gratter la base de l'entremets avec un pic en bois pour retirer l'excédent de glaçage.",
+          "Tremper la moitié inférieure de l'entremets dans le glaçage rocher.",
+          "Racler le dessous et déposer l'entremets sur la base de service.",
+          "Déposer délicatement la spirale de chocolat sur le dessus en l'étirant légèrement."
+        ],
+        "conseils_etape": "Procédez rapidement pour le glaçage : l'entremets congelé va figer instantanément le glaçage rocher et miroir."
+      }
+    ],
+    "astuces_recette": [
+      "L'utilisation d'une balance de précision (au dixième de gramme) est indispensable pour les petites pesées comme la gélatine, la vanille ou le beurre Mycryo.",
+      "Le respect strict des températures des sirops et des cuissons est la clé de la réussite technique des mousses et des glaçages."
+    ],
+    "conseils_conservation": "Laissez décongeler les entremets au réfrigérateur pendant environ 3 à 4 heures avant la dégustation. Sortez les tiramisus du réfrigérateur 10 à 15 minutes avant le service pour que le praliné s'assouplisse et libère ses arômes. Les entremets se conservent 48 heures au réfrigérateur après décongélation."
+  }
+}
