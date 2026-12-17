@@ -96,11 +96,15 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
    en cohérence ; s'il persiste, le signaler à l'utilisateur tel quel.
 
 6. **Choix des ajustements — premier point d'arrêt.** Présenter :
-   - **en tête et en évidence**, chaque « À VÉRIFIER PAR UN HUMAIN » ;
+   - **en tête et en évidence**, les ajustements **[À VÉRIFIER]** (le doute
+     et la recommandation du chef, avant → après) et les éventuels points
+     « sans recommandation » ;
    - les ajustements numérotés, tels que la revue les rend (catégorie,
      avant → après, raison), sans les réécrire ni les adoucir, en séparant
-     les **corrections** (erreur, risque, incohérence) des **suggestions**
-     (préférence de chef, confort) ;
+     les **corrections** (erreur, risque, incohérence), les **suggestions**
+     (préférence de chef, confort) et les **à vérifier** (recommandation sur
+     un point incertain) — « les corrections seulement » ne retient pas les
+     à vérifier ;
    - le verdict du chef ;
    - un rappel d'une ligne : la recette reste celle de son auteur, rien n'est
      appliqué sans choix.
@@ -142,7 +146,7 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
     - <n°> <étape> : <avant> → <après> (<raison>)
     …
     Ajustements proposés mais non retenus : <numéros, ou « aucun »>.
-    Points à vérifier par un humain : <liste, ou « aucun »>.
+    Points à vérifier par un humain : <pour chaque ajustement [À VÉRIFIER] : n°, doute, recommandation, « retenue » ou « non retenue » ; points sans recommandation ; ou « aucun »>.
     ```
     Aucun ajustement retenu → « Aucun ajustement appliqué : la recette est
     importée telle que rédigée dans le ticket. » suivi des deux dernières
@@ -190,8 +194,8 @@ Rends d'abord la revue, en trois parties :
 
 1. « Contrôles » : une ligne par point ci-dessus, « Point — OK (justification ou calcul) » ou « Point — voir ajustement n° X ».
 2. « Ajustements proposés » : une liste numérotée, chaque entrée sous la forme
-   `n. [CORRECTION|SUGGESTION] <étape ou partie> — <champ> : <avant> → <après> — <raison>`
-   CORRECTION = erreur, risque (sécurité, échec probable) ou incohérence chiffrée ; SUGGESTION = amélioration, confort, préférence de métier. Un ajustement ne porte que sur un point, avec la valeur exacte à écrire. Aucune reformulation de style, aucune correction d'orthographe ou de ponctuation dans les instructions (la transcription est fidèle à la source). Pour tout point dont tu n'es pas certain, écris « À VÉRIFIER PAR UN HUMAIN : … » plutôt qu'un ajustement inventé. Aucun ajustement → « Aucun ajustement proposé ».
+   `n. [CORRECTION|SUGGESTION|À VÉRIFIER] <étape ou partie> — <champ> : <avant> → <après> — <raison>`
+   CORRECTION = erreur, risque (sécurité, échec probable) ou incohérence chiffrée ; SUGGESTION = amélioration, confort, préférence de métier ; À VÉRIFIER = point dont tu n'es pas certain (information absente ou ambiguë dans la recette) : donne quand même ta meilleure recommandation de chef, avec la valeur exacte à écrire, et dis dans la raison ce qui reste incertain et ce qu'un humain doit confirmer. Un ajustement ne porte que sur un point, avec la valeur exacte à écrire. Aucune reformulation de style, aucune correction d'orthographe ou de ponctuation dans les instructions (la transcription est fidèle à la source). Seulement si aucune valeur raisonnable n'est possible, écris hors de la liste numérotée « À VÉRIFIER PAR UN HUMAIN (sans recommandation) : … — <ce qu'il faudrait savoir> ». Aucun ajustement → « Aucun ajustement proposé ».
 3. Un verdict d'une ligne : « Recette validée », « Recette validée avec réserves : … » ou « Recette à revoir : … ».
 
 Puis rends, dans un unique bloc ```json, la recette avec TOUS les ajustements proposés appliqués, et rien d'autre : chaque différence avec la recette reçue doit correspondre à un ajustement numéroté. Sans ajustement, rends la recette reçue à l'identique.

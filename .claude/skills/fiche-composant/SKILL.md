@@ -56,7 +56,9 @@ de la changer là.
 6. **Livraison.** Écrire le JSON final dans `<slug>.json`, au même endroit
    que le brouillon (hors du dépôt), et l'envoyer avec SendUserFile. Dans la
    réponse : la revue de l'agent telle quelle (sans la réécrire ni
-   l'adoucir), puis le JSON final dans un unique bloc ```json. Pas de
+   l'adoucir), puis le JSON final dans un unique bloc ```json. Les
+   recommandations R1, R2… (points à vérifier) sont rappelées en tête, avec
+   la mention qu'elles ne sont **pas** appliquées au JSON. Pas de
    récapitulatif de la démarche.
    **Appelée par `/nouveau-composant`** : ce n'est pas la fin du tour —
    reprendre aussitôt son étape 3 (validation).
@@ -193,5 +195,9 @@ D. Format
 - JSON valide, clés exactes, aucune clé en plus.
 - Cohérence avec les règles de l'application fournies plus bas : elles priment. Un composant homogène reste en une seule étape et la cuisson n'est pas une étape à part ; si « une action par instruction » ferait dépasser 8 instructions, regrouper des gestes étroitement liés plutôt que de découper l'étape ; un temps sans objet vaut null, pas 0.
 
-Présente la revue en liste : « Point — OK » ou « Point — CORRIGÉ : avant → après (raison) ». Pour tout point dont tu n'es pas certain, écris « À VÉRIFIER PAR UN HUMAIN : … » plutôt que d'inventer. Termine par un verdict d'une ligne : « Fiche validée » ou « Fiche validée avec réserves : … ».
-Le JSON rendu ensuite intègre TOUTES les corrections de la revue.
+Présente la revue en liste : « Point — OK » ou « Point — CORRIGÉ : avant → après (raison) ».
+Pour tout point dont tu n'es pas certain, ne corrige pas : écris une recommandation numérotée, sous la forme
+`R<n>. À VÉRIFIER PAR UN HUMAIN : <le doute> — Recommandation : <champ> : <avant> → <après, valeur exacte à écrire> — <raison et ce qui reste incertain>`.
+Donne toujours ta meilleure proposition de chef, chiffrée et applicable telle quelle (taille de moule, geste à ajouter, type de produit…). Seulement si aucune valeur raisonnable n'est possible, écris « Recommandation : aucune — <ce qu'il faudrait savoir> ».
+Termine par un verdict d'une ligne : « Fiche validée » ou « Fiche validée avec réserves : … ».
+Le JSON rendu ensuite intègre TOUTES les corrections de la revue, et AUCUNE recommandation R<n> : c'est l'utilisateur qui décide de les appliquer.
