@@ -1,0 +1,159 @@
+{
+  "ticket": "local-pate-sucree-au-chocolat-v2",
+  "recette": {
+    "titre": "Pâte sucrée au chocolat",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Pâte friable et fondante au cacao, parfumée à la poudre d'amande, qui reste croustillante sous une garniture. Elle sert de fond aux tartes au chocolat, aux fruits rouges ou aux agrumes, et de semelle sablée sous un entremets ou une bûche.",
+    "rendement": "2 fonds de tarte Ø 22 cm, cercle de 2 cm de haut, abaisse de 3 mm — environ 550 g de pâte au chocolat utilisable (577 g d'ingrédients, perte ≈ 5 %)",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec la feuille"
+      },
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Corne"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Papier cuisson"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Cercle à tarte",
+        "complement": "22 cm de diamètre, 2 cm de haut (2 pièces)"
+      },
+      {
+        "nom": "Tapis de cuisson microperforé",
+        "complement": "idéal, posé sur une grille ou une plaque perforée"
+      },
+      {
+        "nom": "Plaque de cuisson",
+        "complement": "à défaut de tapis microperforé"
+      },
+      {
+        "nom": "Billes de cuisson",
+        "complement": "ou légumes secs, seulement sur plaque"
+      },
+      {
+        "nom": "Fourchette"
+      },
+      {
+        "nom": "Couteau d'office"
+      },
+      {
+        "nom": "Grille"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Pâte",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au réfrigérateur, filmée au contact, ou 2 mois au congélateur.",
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "pommade"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 95,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre d'amande",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 2,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "battus"
+          },
+          {
+            "nom": "Farine T55",
+            "quantite": 225,
+            "unite": "g",
+            "commentaire": "tamisée avec le cacao"
+          },
+          {
+            "nom": "Cacao en poudre non sucré",
+            "quantite": 25,
+            "unite": "g",
+            "commentaire": "tamisé avec la farine"
+          }
+        ],
+        "instructions": [
+          "Travailler le beurre pommade avec le sucre glace, la poudre d'amande et le sel dans la cuve du robot muni de la feuille, à vitesse lente, jusqu'à un mélange lisse, sans le faire blanchir.",
+          "Ajouter l'œuf battu en deux fois, en attendant que la première moitié soit absorbée avant de verser la seconde.",
+          "Tamiser la farine avec le cacao.",
+          "Ajouter la farine et le cacao tamisés en une fois et mélanger juste jusqu'à ce que la pâte se rassemble.",
+          "Fraser la pâte sur le plan de travail avec la paume de la main et la corne, deux fois au plus, pour l'homogénéiser.",
+          "Aplatir la pâte en un disque de 2 cm d'épaisseur et la filmer au contact.",
+          "Réfrigérer au moins 2 h, idéalement une nuit."
+        ],
+        "conseils_etape": "Méthode par crémage, attendue au CAP : le beurre doit être pommade, souple comme une crème épaisse mais jamais fondu, sinon la pâte devient grasse et collante. Ne pas faire blanchir le mélange et ne travailler la farine que le temps de la rassembler : une pâte trop travaillée devient élastique et se rétracte à la cuisson. Le repos au froid raffermit le beurre et détend le gluten, il ne se saute pas. Tamiser le cacao avec la farine : il forme sinon des grumeaux qui restent visibles dans la pâte."
+      },
+      {
+        "nom_etape": "Fonçage et cuisson à blanc",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 21,
+        "temperature_cuisson_celsius": 160,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": null,
+            "unite": "g",
+            "commentaire": "pour les cercles"
+          }
+        ],
+        "instructions": [
+          "Couper la pâte en deux et abaisser chaque moitié, bien froide, à 3 mm d'épaisseur entre deux feuilles de papier cuisson.",
+          "Beurrer légèrement les cercles et les poser sur un tapis de cuisson microperforé lui-même posé sur une grille ou une plaque perforée, ou à défaut sur une plaque recouverte de papier cuisson.",
+          "Foncer chaque cercle en laissant descendre la pâte dans l'angle entre le fond et la paroi, sans jamais l'étirer.",
+          "Ébarber l'excédent au couteau d'office au ras du cercle et piquer le fond à la fourchette.",
+          "Réfrigérer les fonds 30 min (ou 15 min au congélateur) pendant que le four préchauffe à 160 °C (chaleur tournante).",
+          "Sur plaque, garnir chaque fond d'un disque de papier cuisson rempli de billes de cuisson ; sur tapis microperforé, enfourner sans garniture.",
+          "Cuire 20 à 22 min jusqu'à ce que la pâte soit sèche et mate au toucher, fond compris, en retirant papier et billes après 15 min sur plaque.",
+          "Laisser tiédir 5 min, retirer les cercles et laisser refroidir sur grille."
+        ],
+        "conseils_etape": "Contre la rétraction : pâte peu travaillée et bien reposée, abaisse froide, fonçage sans étirer et 30 min de froid avant d'enfourner. La couleur ne renseigne pas sur la cuisson d'une pâte au cacao : se fier au toucher sec et mat et ne pas prolonger, le cacao brûlé devient amer. Sur tapis microperforé posé sur grille, les billes sont inutiles ; sur plaque pleine, elles sont indispensables les 15 premières minutes."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Tarte Ø 24 cm, cercle de 2 cm de haut : ≈ 320 g de pâte au chocolat, soit ×0,58 de la recette.",
+      "Utilisation — Tarte Ø 20 cm, cercle de 2 cm de haut : ≈ 235 g de pâte au chocolat, soit ×0,43 de la recette.",
+      "Utilisation — Tarte Ø 16 cm, cercle de 2 cm de haut : ≈ 160 g de pâte au chocolat, soit ×0,29 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, cercles de 2 cm de haut : ≈ 55 g de pâte au chocolat par pièce, soit 10 tartelettes avec la recette entière.",
+      "Utilisation — Entremets rond Ø 20 cm, disque sablé de 3 mm cuit seul en fond : ≈ 165 g de pâte au chocolat, soit ×0,30 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, semelle sablée de 3 mm en fond : ≈ 75 g de pâte au chocolat, soit ×0,14 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, fond sablé de 3 mm : ≈ 170 g de pâte au chocolat, soit ×0,31 de la recette.",
+      "Variante — Version chocolat-noisette : remplacer la poudre d'amande par la même quantité de poudre de noisette."
+    ],
+    "conseils_conservation": "Pâte crue : 3 jours au réfrigérateur filmée au contact, 2 mois au congélateur (décongeler une nuit au réfrigérateur). Fonds cuits : 3 jours dans une boîte hermétique à température ambiante, ou 1 mois au congélateur. Garnir le jour même pour garder le croustillant."
+  }
+}
