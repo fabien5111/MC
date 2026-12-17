@@ -1,0 +1,104 @@
+{
+  "ticket": "local-lemon-curd-au-citron-jaune",
+  "recette": {
+    "titre": "Lemon curd au citron jaune",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème d'agrume onctueuse et nappante, à l'acidité franche du citron jaune adoucie par le beurre. Elle garnit les tartes et tartelettes, ou se glisse en insert dans un entremets ou une bûche.",
+    "rendement": "1 tarte Ø 20 cm, 1,5 cm d'épaisseur de crème — environ 465 g de crème utilisable (531 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "fond épais"
+      },
+      {
+        "nom": "Râpe à zestes"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Thermomètre de cuisine"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Pichet",
+        "complement": "haut et étroit, pour le mixeur"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Lemon curd au citron jaune",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 4 jours au réfrigérateur, filmé au contact dans une boîte hermétique.",
+        "ingredients": [
+          {
+            "nom": "Zestes de citron jaune",
+            "quantite": 6,
+            "unite": "g",
+            "commentaire": "citrons non traités"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 125,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron jaune",
+            "quantite": 125,
+            "unite": "g",
+            "commentaire": "fraîchement pressé"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 125,
+            "unite": "g",
+            "commentaire": "froid, en dés"
+          }
+        ],
+        "instructions": [
+          "Frotter les zestes avec le sucre dans la casserole, du bout des doigts, pour libérer leurs huiles essentielles.",
+          "Ajouter le jus de citron et les œufs entiers, puis fouetter sans faire mousser jusqu'à un mélange homogène.",
+          "Cuire à feu moyen sans cesser de fouetter, en raclant le fond, jusqu'à 82-84 °C : la crème épaissit et nappe le fouet.",
+          "Passer aussitôt au chinois dans un pichet haut et étroit, pour retirer les zestes et les éventuels grumeaux d'œuf.",
+          "Laisser tiédir jusqu'à 40-45 °C.",
+          "Incorporer le beurre froid en dés au mixeur plongeant, lame immergée, jusqu'à une crème lisse et brillante.",
+          "Filmer au contact et réfrigérer au moins 2 h avant utilisation."
+        ],
+        "conseils_etape": "Ne jamais dépasser 85 °C ni laisser bouillir : les œufs coagulent et la crème graine. Le beurre s'incorpore sur une crème tiède, pas chaude, sinon il fond au lieu d'émulsionner et la crème perd sa tenue. Mixer sans incorporer d'air pour garder une texture lisse et sans bulles."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Tarte Ø 20 cm, 1,5 cm de crème : ≈ 465 g, soit la recette entière (×1).",
+      "Utilisation — Tarte Ø 24 cm, 1,5 cm de crème : ≈ 670 g, soit ×1,44 de la recette.",
+      "Utilisation — Tarte Ø 16 cm, 1,5 cm de crème : ≈ 300 g, soit ×0,65 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, 1,25 cm de crème : ≈ 60 g chacune, soit 7 tartelettes avec la recette entière (×0,13 par tartelette).",
+      "Utilisation — Insert Ø 16 cm, 1 cm d'épaisseur, coulé et congelé pour un entremets Ø 20 cm : ≈ 200 g, soit ×0,43 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 28 x 4 cm sur 2 cm, congelé : ≈ 220 g, soit ×0,47 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 3,5 cm sur 1,5 cm, congelé : ≈ 95 g, soit ×0,20 de la recette.",
+      "Utilisation — Cadre 18 x 18 cm, couche de 1 cm : ≈ 320 g, soit ×0,69 de la recette.",
+      "Variante — Citron vert ou yuzu : remplacer zestes et jus à poids égal.",
+      "Variante — Version plus tenue pour un insert démoulé : ajouter 3 g de gélatine en feuilles (soit 1,5 feuille) réhydratée et essorée, incorporée dans la crème chaude juste après le chinois."
+    ],
+    "conseils_conservation": "4 jours au réfrigérateur, filmé au contact dans une boîte hermétique. Se congèle 2 mois (en insert ou en boîte) ; décongeler une nuit au réfrigérateur et lisser au fouet avant usage. Idéalement préparé la veille du montage, pour une crème bien prise."
+  }
+}
