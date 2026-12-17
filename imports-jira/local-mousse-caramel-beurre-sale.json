@@ -1,0 +1,125 @@
+{
+  "ticket": "local-mousse-caramel-beurre-sale",
+  "recette": {
+    "titre": "Mousse caramel beurre salé",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse aérienne et fondante au goût franc de caramel ambré relevé de beurre salé. Elle sert d'enveloppe ou de couche principale d'un entremets, et s'associe naturellement à la pomme ou au chocolat.",
+    "rendement": "1 cercle Ø 20 cm, 2,5 cm de mousse — environ 475 g de mousse utilisable (537 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "à fond épais"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 4,5 cm de haut"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Caramel beurre salé",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 35,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 6,
+            "unite": "g",
+            "commentaire": "200 bloom"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Beurre demi-sel",
+            "quantite": 30,
+            "unite": "g",
+            "commentaire": "froid, en dés"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Réhydrater la gélatine 10 min dans un grand volume d'eau très froide.",
+          "Chauffer la crème jusqu'à frémissement.",
+          "Cuire le sucre à sec dans la casserole, en l'ajoutant en trois ou quatre fois, jusqu'à un caramel ambré foncé (175 à 180 °C).",
+          "Hors du feu, décuire le caramel en versant la crème chaude en trois fois, en mélangeant au fouet.",
+          "Remettre sur feu doux et porter à ébullition 1 min pour dissoudre les morceaux de caramel.",
+          "Hors du feu, ajouter le beurre demi-sel et la fleur de sel, laisser redescendre vers 70 °C, puis ajouter la gélatine bien essorée et mélanger jusqu'à dissolution complète.",
+          "Débarrasser dans le cul-de-poule et laisser tiédir à 30-35 °C."
+        ],
+        "conseils_etape": "La couleur du caramel fait tout le goût : trop clair il est simplement sucré, brûlé il devient amer, arrêtez-vous à l'ambré foncé. Versez toujours une crème chaude, jamais froide, pour éviter que le caramel ne fige en blocs et pour limiter les projections."
+      },
+      {
+        "nom_etape": "Mousse",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Monter la crème très froide au batteur en crème mousseuse souple, qui forme un bec mou.",
+          "Vérifier que le caramel est entre 30 et 35 °C.",
+          "Incorporer un tiers de la crème montée au caramel au fouet pour détendre l'appareil.",
+          "Ajouter le reste de la crème montée et mélanger délicatement à la maryse jusqu'à une mousse homogène.",
+          "Couler aussitôt dans le cercle ou sur le montage, puis lisser.",
+          "Laisser prendre au réfrigérateur au moins 4 h, ou bloquer au congélateur."
+        ],
+        "conseils_etape": "La température du caramel est décisive : au-dessus de 35 °C il fait retomber la crème, en dessous de 28 °C la gélatine commence à prendre et forme des grains. Montez la crème souple et non ferme, sinon la mousse devient granuleuse au mélange."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 2,5 cm de mousse : ≈ 305 g de mousse, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 2,5 cm de mousse : ≈ 475 g de mousse, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 2,5 cm de mousse : ≈ 685 g de mousse, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 3,5 cm de mousse sur un fond sablé : ≈ 80 g par pièce, soit 5 pièces avec la recette entière (×0,17 par pièce).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, mousse en enveloppe autour d'un insert (≈ 3/4 du volume) : ≈ 175 g de mousse, soit ×0,37 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, mousse en enveloppe autour d'un insert (≈ 3/4 du volume) : ≈ 340 g de mousse, soit ×0,72 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 2 cm de mousse : ≈ 390 g de mousse, soit ×0,82 de la recette.",
+      "Utilisation — Verrines sur un fond de pommes poêlées : ≈ 60 g de mousse par verrine, soit 7 verrines avec la recette entière (×0,13 par verrine).",
+      "Variante — Association pomme : monter la mousse sur un insert de pommes caramélisées ou de compotée de pommes et un sablé breton.",
+      "Variante — Caramel au chocolat : ajouter 40 g de chocolat noir 64 % haché au caramel avec le beurre, et réduire le sucre à 90 g."
+    ],
+    "conseils_conservation": "Se conserve 48 h au réfrigérateur une fois prise, à couvert. Se congèle 1 mois dans son cercle, filmée au contact ; décongeler 12 h au réfrigérateur. Elle se travaille à la sortie du congélateur pour glacer ou démouler net ; à couler dès qu'elle est réalisée, la gélatine prenant vite."
+  }
+}
