@@ -1,0 +1,125 @@
+{
+  "ticket": "local-mousse-pistache",
+  "recette": {
+    "titre": "Mousse pistache",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Mousse légère et fondante au goût franc de pistache, montée sur une crème anglaise collée à la gélatine. Elle se tient au démoulage et forme le corps d'un entremets, d'une bûche ou d'individuels, en particulier avec la griotte, la framboise ou le chocolat blanc.",
+    "rendement": "1 cercle Ø 20 cm, 3,5 cm de hauteur de mousse — environ 625 g de mousse utilisable (708 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre, 4,5 cm de haut"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Anglaise pistache",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 20,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 200,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Pâte de pistache pure",
+            "quantite": 80,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire tremper la gélatine dans un grand volume d'eau très froide pendant 10 minutes.",
+          "Porter le lait à frémissement dans la casserole.",
+          "Blanchir les jaunes avec le sucre au fouet dans le cul-de-poule.",
+          "Verser le lait chaud sur les jaunes en fouettant, puis reverser le tout dans la casserole.",
+          "Cuire à feu doux en remuant sans cesse à la maryse jusqu'à 83-84 °C, la crème nappant la maryse.",
+          "Hors du feu, ajouter la gélatine bien essorée et mélanger jusqu'à dissolution.",
+          "Verser l'anglaise chaude sur la pâte de pistache en trois fois, puis mixer au mixeur plongeant pour une émulsion lisse.",
+          "Laisser tiédir jusqu'à 28-30 °C en remuant de temps en temps."
+        ],
+        "conseils_etape": "Ne jamais dépasser 85 °C, sinon les jaunes coagulent et l'anglaise tranche. Mixer la tête du mixeur bien immergée pour ne pas incorporer de bulles, et ne pas laisser descendre sous 25 °C : la gélatine commencerait à prendre et la mousse ferait des grains."
+      },
+      {
+        "nom_etape": "Mousse",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Monter la crème bien froide au batteur électrique en chantilly souple, qui forme des pointes retombantes.",
+          "Incorporer un tiers de la crème montée à l'anglaise pistache tiède au fouet pour l'assouplir.",
+          "Ajouter le reste de la crème montée en deux fois à la maryse, en soulevant délicatement la masse.",
+          "Couler aussitôt la mousse dans le cercle à entremet ou le moule choisi et lisser.",
+          "Laisser prendre au moins 4 heures au réfrigérateur, ou congeler pour un démoulage net."
+        ],
+        "conseils_etape": "La crème doit rester souple : trop montée, elle donne une mousse granuleuse qui se lisse mal. L'anglaise doit être à 28-30 °C au moment du mélange, et la mousse se coule tout de suite car elle commence à prendre en quelques minutes."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, 3,5 cm de mousse : ≈ 400 g de mousse, soit ×0,64 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, 3,5 cm de mousse : ≈ 625 g de mousse, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, 3,5 cm de mousse : ≈ 900 g de mousse, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 3,5 cm de mousse : ≈ 75 g par pièce, soit 8 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, mousse en enveloppe autour d'un insert et d'un biscuit occupant un tiers du volume : ≈ 145 g de mousse, soit ×0,23 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, mousse en enveloppe autour d'un insert et d'un biscuit occupant un tiers du volume : ≈ 285 g de mousse, soit ×0,46 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 3 cm de mousse : ≈ 555 g de mousse, soit ×0,89 de la recette.",
+      "Utilisation — Verrines Ø 6 cm, 3 cm de mousse : ≈ 50 g par verrine, soit 12 verrines avec la recette entière.",
+      "Variante — Pistache-griotte : couler la moitié de la mousse, poser un insert de compotée de griottes congelé Ø 16 cm, puis recouvrir du reste de mousse.",
+      "Variante — Pistache-framboise : glisser des framboises fraîches ou un insert gélifié de framboise au cœur de la mousse, l'acidité équilibre le gras de la pistache.",
+      "Variante — Pistache-chocolat blanc : réduire le sucre à 30 g et verser l'anglaise chaude sur 60 g de chocolat blanc en même temps que la pâte de pistache."
+    ],
+    "conseils_conservation": "Se garde 48 heures au réfrigérateur, moulée et filmée au contact. Se congèle jusqu'à 1 mois dans son cercle, filmée : démouler encore congelée, puis décongeler 6 à 8 heures au réfrigérateur. Se prépare de préférence la veille du montage final, pour un démoulage et un glaçage sur mousse congelée."
+  }
+}
