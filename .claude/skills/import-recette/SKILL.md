@@ -54,8 +54,9 @@ Il manque l'un des trois → le demander, ne rien deviner.
      pour une fiche de composant, passer
      `python3 .claude/skills/fiche-composant/controle.py <json>` (masse
      utilisable, perte, conseils rangés dans les étapes) ;
-   - tout « À VÉRIFIER PAR UN HUMAIN » laissé par la revue du chef est
-     **remonté tel quel** à l'utilisateur ;
+   - tout point « À VÉRIFIER PAR UN HUMAIN » laissé par la revue du chef est
+     **remonté tel quel** à l'utilisateur, avec la recommandation du chef et
+     son état (retenue ou non) ;
    - aucune adresse e-mail nulle part dans le fichier (le test de corpus le
      refuserait).
 3. **Écrire** `imports-jira/<clé>.json` sous la forme :

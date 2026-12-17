@@ -41,16 +41,27 @@ qualifications à refaire.
      somme des ingrédients et perte (`rendement`), étapes avec leurs
      ingrédients en grammes et leurs conseils de réussite, utilisations
      (« Utilisation — ») et variantes (« Variante — ») ;
-   - **en tête et en évidence**, chaque « À VÉRIFIER PAR UN HUMAIN » de la
-     revue ;
+   - **en tête et en évidence**, chaque point à vérifier de la revue avec
+     la recommandation du chef (R1, R2… : le doute, puis avant → après et
+     la raison), en rappelant qu'aucune n'est appliquée à la fiche ;
    - la clé locale proposée : `local-` + slug du titre (minuscules, sans
      accents, tirets ; une lettre juste après `local-`). Si
      `imports-jira/<clé>.json` existe déjà, proposer `<clé>-v2`, `-v3`…
-   Puis demander : « Je valide cette fiche ? (ou dis-moi ce qu'il faut
-   corriger) ». **S'arrêter.**
+   Puis demander : « Je valide cette fiche ? Quelles recommandations
+   j'applique ? (toutes / aucune / numéros, ex. R1, R3 — ou dis-moi ce
+   qu'il faut corriger) ». Sans recommandation dans la revue, ne poser que
+   la première question. **S'arrêter.**
+   - Recommandations retenues → les appliquer **telles que formulées par le
+     chef** au JSON final (rien d'autre), relancer le contrôle mécanique
+     (`controle.py`), montrer en une ligne par recommandation ce qui a
+     changé, puis revenir à ce point d'arrêt pour la validation. « Aucune »
+     → la fiche reste telle quelle. Une recommandation sans valeur
+     (« Recommandation : aucune ») ne s'applique pas : demander la valeur à
+     l'utilisateur ou la traiter comme une correction.
    - Correction demandée → relancer `fiche-composant` en ajoutant la
      correction aux précisions (« — <précisions> ; <correction> »), puis
-     revenir à ce point d'arrêt.
+     revenir à ce point d'arrêt. Les recommandations déjà retenues sont
+     ajoutées aux précisions de la même façon, pour ne pas être perdues.
    - Clé différente demandée → la prendre, si elle a la forme d'une clé
      locale ou d'un ticket Jira (cf. `import-recette`).
 
