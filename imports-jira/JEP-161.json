@@ -1,0 +1,282 @@
+{
+  "ticket": "JEP-161",
+  "recette": {
+    "titre": "Galette des rois frangipane (inspiration Cyril Lignac)",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Une galette croustillante et brillante composée d'une pâte feuilletée classique réalisée maison et garnie d'une crème d'amande onctueuse parfumée au lait d'amande.",
+    "rendement": "1 galette de 26 cm de diamètre, pour 8 personnes",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "muni de la feuille ou du fouet"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Papier sulfurisé"
+      },
+      {
+        "nom": "Couteau",
+        "complement": "bien affûté"
+      },
+      {
+        "nom": "Règle graduée ou cercle",
+        "complement": "26 cm"
+      },
+      {
+        "nom": "Poche à douille",
+        "complement": "munie d'une douille lisse de 10 mm"
+      },
+      {
+        "nom": "Tapis de cuisson",
+        "complement": "en silicone"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Pinceau pâtissier"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "petite"
+      },
+      {
+        "nom": "Fouet"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "La détrempe et préparation du beurre",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 400,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 184,
+            "unite": "g"
+          },
+          {
+            "nom": "Vinaigre",
+            "quantite": 16,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre",
+            "quantite": 48,
+            "unite": "g",
+            "commentaire": "fondu"
+          },
+          {
+            "nom": "Beurre",
+            "quantite": 240,
+            "unite": "g",
+            "commentaire": "pour le tourage"
+          }
+        ],
+        "instructions": [
+          "Verser la farine et le sel dans la cuve du robot et commencer à mélanger en vitesse lente.",
+          "Ajouter l'eau, le vinaigre et le beurre fondu sans trop travailler la pâte afin d'éviter de développer le gluten.",
+          "Étaler la détrempe entre deux feuilles de papier sulfurisé pliées pour former un rectangle net de 40 x 20 cm avec des angles droits.",
+          "Placer la détrempe au réfrigérateur pendant 1 heure.",
+          "Taper et étaler les 240 g de beurre de tourage entre deux feuilles de papier sulfurisé pour former un carré régulier de 20 x 20 cm.",
+          "Placer le carré de beurre au réfrigérateur pendant 1 heure."
+        ],
+        "conseils_etape": "Ne pas travailler excessivement la détrempe : dès que le mélange est homogène, stopper le pétrissage."
+      },
+      {
+        "nom_etape": "Le tourage du feuilletage",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 480,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [],
+        "instructions": [
+          "Déposer la détrempe sur un plan de travail légèrement fariné, ajuster les dimensions si besoin et placer le beurre au centre.",
+          "Rabattre les deux extrémités de pâte sur le beurre en soudant bien les bords au centre pour emprisonner la matière grasse.",
+          "Étaler le pâton dans la longueur jusqu'à obtenir environ trois fois sa largeur.",
+          "Réaliser le premier tour simple : rabattre le tiers supérieur vers le milieu, puis le tiers inférieur par-dessus.",
+          "Tourner le pâton d'un quart de tour et réitérer l'opération pour effectuer le deuxième tour simple.",
+          "Envelopper le pâton et laisser reposer au moins 3 heures au réfrigérateur.",
+          "Donner deux nouveaux tours simples (tours 3 et 4) avec la même méthode, puis remettre au frais pendant 3 heures.",
+          "Réaliser le cinquième et dernier tour simple, puis réserver 1 heure au réfrigérateur.",
+          "Étaler la pâte sur 3 mm d'épaisseur, découper deux disques de 26 cm de diamètre, puis les laisser reposer 1 heure au réfrigérateur."
+        ],
+        "conseils_etape": "Veiller à toujours tourner le pâton dans le même sens entre chaque tour et fleurer modérément le plan de travail pour ne pas que le beurre perce la pâte."
+      },
+      {
+        "nom_etape": "La crème d'amande au lait d'amande",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 136,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre d'amandes",
+            "quantite": 170,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 136,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule de maïs",
+            "quantite": 20,
+            "unite": "g"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 102,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait d'amandes",
+            "quantite": 34,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Crémer le beurre pommade dans la cuve du robot à l'aide de la feuille.",
+          "Incorporer la poudre d'amandes, la fécule de maïs et le sucre glace jusqu'à homogénéité.",
+          "Ajouter progressivement les oeufs préalablement battus pour bien émulsionner la préparation.",
+          "Verser le lait d'amande et mélanger brièvement.",
+          "Verser la crème dans une poche munie d'une douille de 10 mm et réserver 2 heures au réfrigérateur."
+        ],
+        "conseils_etape": "Tous les ingrédients doivent impérativement être à température ambiante pour éviter que la crème ne tranche."
+      },
+      {
+        "nom_etape": "Montage, rayage et congélation",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Sucre roux / cassonade",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quantité suffisante pour chemiser la plaque"
+          },
+          {
+            "nom": "Fève",
+            "quantite": 1,
+            "unite": "unité",
+            "commentaire": "facultatif"
+          },
+          {
+            "nom": "Beurre",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quantité suffisante pour beurrer le tapis"
+          }
+        ],
+        "instructions": [
+          "Disposer le premier disque de pâte sur un plan de travail et pocher la crème d'amande en spirale en laissant 2 cm de bord libre.",
+          "Insérer la fève dans la garniture sur un bord extérieur.",
+          "Humidifier légèrement le bord libre au pinceau avec un peu d'eau.",
+          "Poser le deuxième disque de pâte et souder les bords avec la pulpe des doigts sans écraser le feuilletage.",
+          "Placer la galette montée 1 heure au congélateur.",
+          "Beurrer un tapis en silicone, le saupoudrer de sucre roux, tapoter pour retirer l'excédent et y retourner la galette congelée.",
+          "Réaliser le motif décoratif (hélice ou rosace) à l'aide de la pointe d'un couteau sans percer la pâte."
+        ],
+        "conseils_etape": "Le passage au congélateur facilite la manipulation, le retournement et permet un rayage net sans déchirer la pâte."
+      },
+      {
+        "nom_etape": "Dorure et cuisson",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 45,
+        "temperature_cuisson_celsius": 200,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Œuf entier",
+            "quantite": 1,
+            "unite": "unité"
+          },
+          {
+            "nom": "Jaune d'œuf",
+            "quantite": 1,
+            "unite": "unité"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 1,
+            "unite": "cuillère à soupe"
+          }
+        ],
+        "instructions": [
+          "Fouetter l'oeuf entier, le jaune d'oeuf et la cuillère à soupe d'eau pour obtenir une dorure fluide.",
+          "Appliquer délicatement la dorure au pinceau sur la surface rayée en évitant les bordures franches.",
+          "Percer un petit trou (cheminée) au centre pour laisser échapper la vapeur.",
+          "Enfourner à 200 °C pendant environ 45 minutes jusqu'à belle coloration dorée."
+        ],
+        "conseils_etape": "Ne pas faire couler de dorure sur la tranche de la pâte, cela collerait les feuillets et bloquerait le développement."
+      },
+      {
+        "nom_etape": "Sirop de lustrage",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 2,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Eau",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Porter à ébullition l'eau et le sucre semoule dans une petite casserole jusqu'à dissolution complète.",
+          "Retirer du feu et réserver.",
+          "Badigeonner le sirop chaud au pinceau sur la galette dès la sortie du four pendant qu'elle est encore bien tiède/chaude."
+        ],
+        "conseils_etape": "Appliquer une couche fine et uniforme pour donner une brillance miroir sans ramollir la croûte."
+      }
+    ],
+    "astuces_recette": [
+      "Respecter scrupuleusement les temps de repos au frais : le beurre doit rester ferme pour garantir un feuilletage développé et régulier.",
+      "L'ajout de vinaigre dans la détrempe sert d'antioxydant, évitant que la pâte ne noircisse lors des longs temps de repos au frais.",
+      "Le saupoudrage de sucre roux sur la face inférieure caramélise la base de la galette et garantit une croustillance durable.",
+      "La pâte feuilletée est prévue en quantité généreuse : après la découpe des deux disques de 26 cm, il en reste environ 500 g, qui se congèle pour une autre utilisation."
+    ],
+    "conseils_conservation": "Dégustation : À déguster de préférence tiède. Si elle a refroidi, réchauffez-la 8 à 10 minutes au four à 160 °C (ne jamais utiliser de four à micro-ondes). Conservation : Se conserve 48 heures à température ambiante dans un endroit sec, recouverte d'un linge propre ou d'une cloche. Éviter le réfrigérateur qui détruit le croustillant du feuilletage."
+  }
+}
