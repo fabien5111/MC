@@ -68,6 +68,11 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
    - film alimentaire au four : le **laisser tel quel** dans cette version
      (fidélité) — c'est la revue MOF qui propose le papier aluminium, en
      CORRECTION numérotée, tracée dans Jira à l'étape 10.
+   - taille d'un moule, d'un cercle, d'un cadre (« cercle de 20 cm », « Ø 18 »,
+     complément d'ustensile « 20 cm de diamètre ») : la **recopier telle
+     quelle** dans cette version (fidélité) — c'est la revue MOF qui propose de
+     la remplacer par le rôle du moule, en ajustements numérotés tracés dans
+     Jira.
    Rien de ce que le ticket ne dit pas n'est ajouté à cette version. Ne pas
    l'afficher à l'utilisateur ; dire en une phrase que la transcription est
    faite.
@@ -189,6 +194,7 @@ D. Format de l'application (les règles fournies plus bas priment)
 - Clés exactes, JSON valide, aucune clé en plus, structure inchangée.
 - Noms d'ingrédients nus (état ou geste dans "commentaire"), ustensiles en objets sans dimension dans "nom", chaque ustensile cité dans les instructions présent dans "ustensiles".
 - Un temps sans objet vaut null, pas 0 ; une étape de montage peut n'avoir aucun ingrédient.
+- Taille des moules : la recette s'adapte à d'autres formats, une taille écrite deviendrait fausse. Toute taille de moule, cercle, cadre ou gouttière en cm (diamètre, « Ø 20 », « 18 x 18 cm ») dans le "complement" d'un ustensile, dans une instruction, un conseil d'étape ou une précision d'avance est un ajustement [SUGGESTION] — un par champ concerné — qui la remplace par le rôle du moule, relatif au format final. Ustensiles : { "nom": "Cercle à entremet", "complement": "Taille finale de l'entremets" } ; cercle d'insert { "nom": "Cercle", "complement": "2 cm plus petit que la taille finale" } (écart calculé d'après la recette : si le ticket donne 20 et 16 cm, « 4 cm plus petit que la taille finale »). Instructions : « le cercle à entremets », « le cercle de l'insert », jamais « le cercle de 20 cm ». Les épaisseurs, hauteurs et écarts relatifs restent ; le "rendement" garde le format de la recette.
 
 Rends d'abord la revue, en trois parties :
 
