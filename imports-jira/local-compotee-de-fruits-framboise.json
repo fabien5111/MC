@@ -1,0 +1,100 @@
+{
+  "ticket": "local-compotee-de-fruits-framboise",
+  "recette": {
+    "titre": "Compotée de fruits framboise",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Compotée de framboises acidulée, gardant de beaux morceaux de fruit liés par une purée gélifiée à la pectine NH. Coulée en insert et congelée, elle apporte fraîcheur et peps au cœur d'un entremets ou d'une bûche.",
+    "rendement": "1 insert Ø 18 cm, 1,5 cm d'épaisseur — environ 390 g de compotée utilisable (435 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Fourchette"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "18 cm de diamètre"
+      },
+      {
+        "nom": "Plaque",
+        "complement": "recouverte de film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Compotée de fruits framboise",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 180,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 mois au congélateur, démoulée et filmée au contact.",
+        "ingredients": [
+          {
+            "nom": "Framboises (morceaux)",
+            "quantite": 250,
+            "unite": "g",
+            "commentaire": "surgelées, juste décongelées"
+          },
+          {
+            "nom": "Framboises (purée)",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "surgelées, décongelées et écrasées"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 70,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 5,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Mélanger à sec le sucre semoule et la pectine NH.",
+          "Écraser 100 g de framboises décongelées à la fourchette pour obtenir une purée.",
+          "Chauffer la purée, les framboises en morceaux et le jus de citron dans la casserole jusqu'à 40-45 °C en remuant délicatement.",
+          "Verser le mélange sucre-pectine en pluie en fouettant doucement pour éviter les grumeaux.",
+          "Porter à ébullition à la maryse puis maintenir 1 minute à petits bouillons sans écraser les morceaux.",
+          "Couler aussitôt dans le cercle, au fond filmé bien tendu et posé sur la plaque, sur 1,5 cm, et lisser.",
+          "Laisser tiédir puis congeler au moins 3 h avant de démouler."
+        ],
+        "conseils_etape": "La pectine NH doit toujours être mélangée au sucre et versée à 40-45 °C, jamais à froid ni à ébullition, sinon elle forme des grumeaux et ne gélifie pas. Remuer à la maryse et non au fouet une fois la pectine dissoute, pour garder des morceaux entiers. L'ébullition d'une minute est indispensable pour activer la prise."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert Ø 14 cm, 1 cm d'épaisseur (entremets Ø 16 cm) : ≈ 155 g de compotée, soit ×0,40 de la recette.",
+      "Utilisation — Insert Ø 16 cm, 1 cm d'épaisseur (entremets Ø 20 cm) : ≈ 205 g de compotée, soit ×0,53 de la recette.",
+      "Utilisation — Insert Ø 20 cm, 1 cm d'épaisseur (entremets Ø 24 cm) : ≈ 320 g de compotée, soit ×0,82 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 18 x 4 cm sur 1,5 cm : ≈ 110 g de compotée, soit ×0,28 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 28 x 4 cm sur 1,5 cm : ≈ 170 g de compotée, soit ×0,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, inserts Ø 5 cm sur 1 cm : ≈ 20 g par pièce, soit 19 inserts avec la recette entière.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 0,8 cm : ≈ 265 g de compotée, soit ×0,68 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, fond de compotée de 0,5 cm : ≈ 25 g par pièce, soit 15 tartelettes avec la recette entière.",
+      "Variante — Fruits rouges : remplacer 100 g de framboises (morceaux) par des fraises coupées en dés de 1 cm.",
+      "Variante — Sans pépins : passer la purée de framboises au chinois avant de la chauffer, en gardant le même poids."
+    ],
+    "conseils_conservation": "Se garde 3 jours au réfrigérateur filmée au contact, ou 1 mois au congélateur une fois démoulée et filmée au contact. Utiliser l'insert encore congelé au moment du montage, sans le décongeler, pour qu'il garde sa forme ; il dégèle dans l'entremets au réfrigérateur."
+  }
+}
