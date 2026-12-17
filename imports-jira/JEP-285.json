@@ -1,0 +1,230 @@
+{
+  "ticket": "JEP-285",
+  "recette": {
+    "titre": "Financiers Pistache-Framboise Revisités",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Un financier revisité sous forme de gâteau de voyage individuel, associant un biscuit moelleux à la pistache torréfiée et à l'huile d'olive, un insert coulant au confit de framboise, et un glaçage rocher croquant au chocolat blanc et éclats de pistache.",
+    "rendement": "Environ 6 à 8 financiers (selon le volume exact de vos moules)",
+    "ustensiles": [
+      {
+        "nom": "Tapis de cuisson"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Poches à douille",
+        "complement": "une sans douille, une avec douille lisse de 10 mm"
+      },
+      {
+        "nom": "Moules à financier"
+      },
+      {
+        "nom": "Bol"
+      },
+      {
+        "nom": "Planche à découper et couteau"
+      },
+      {
+        "nom": "Spatule"
+      },
+      {
+        "nom": "Thermomètre"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Préparation de la pâte à financier pistache",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "À réaliser la veille (ou minimum 2h à 12h avant).",
+        "ingredients": [
+          {
+            "nom": "Poudre de pistaches",
+            "quantite": 110,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 155,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 55,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre de vanille",
+            "quantite": 1,
+            "unite": "g"
+          },
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 155,
+            "unite": "g"
+          },
+          {
+            "nom": "Huile d'olive",
+            "quantite": 30,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Étaler la poudre de pistaches sur un tapis de cuisson et l'enfourner 20 minutes à 150°C pour la torréfier, puis la laisser refroidir.",
+          "Faire fondre le beurre dans une casserole et le laisser impérativement tiédir.",
+          "Dans un cul-de-poule, rassembler la poudre de pistaches refroidie, la farine, le sucre glace, la fleur de sel et la poudre de vanille, puis mélanger grossièrement à la maryse.",
+          "Ajouter la totalité des blancs d'oeufs et mélanger à la maryse jusqu'à obtention d'une texture homogène.",
+          "Verser l'huile d'olive tout en mélangeant pour créer une émulsion, de la même manière qu'une ganache.",
+          "Incorporer le beurre fondu tiédi et mélanger jusqu'à incorporation totale.",
+          "Filmer l'appareil au contact et le laisser reposer au réfrigérateur pendant au moins 12 heures."
+        ],
+        "conseils_etape": "Le beurre doit être tiède et non chaud lors de son incorporation pour éviter de faire trancher l'appareil. La poudre de pistache torréfiée maison laissera quelques morceaux, ce qui apportera de la texture."
+      },
+      {
+        "nom_etape": "Réalisation du confit de framboises",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "À réaliser la veille ou le jour J.",
+        "ingredients": [
+          {
+            "nom": "Framboises",
+            "quantite": 90,
+            "unite": "g",
+            "commentaire": "fraîches ou surgelées"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 27,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 2,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 4,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Mélanger à sec la pectine NH avec le sucre semoule dans un petit récipient.",
+          "Placer les framboises et le jus de citron dans une casserole, faire chauffer et écraser les fruits pour réduire les morceaux.",
+          "Dès que le mélange commence à fumer, ajouter la moitié du mélange sucre/pectine tout en remuant.",
+          "À ébullition, ajouter le reste du mélange sucre/pectine et maintenir l'ébullition pendant environ 1 minute.",
+          "Verser le confit dans un récipient, filmer au contact et laisser refroidir à température ambiante.",
+          "Une fois bien froid, placer le confit dans une poche munie d'une douille lisse de 10 mm."
+        ],
+        "conseils_etape": "Le prémélange à sec du sucre et de la pectine est indispensable pour éviter la formation de grumeaux au contact de l'humidité des fruits."
+      },
+      {
+        "nom_etape": "Garnissage et cuisson des financiers",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 45,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 0,
+        "ingredients": [],
+        "instructions": [
+          "Préchauffer le four à 170°C et graisser les moules à financier.",
+          "Placer la pâte à financier reposée dans une poche sans douille.",
+          "Garnir les moules de pâte à financier jusqu'aux trois quarts de leur hauteur.",
+          "Pocher un cordon de confit de framboise au centre de la pâte, sur la quasi-totalité de la longueur, en laissant environ 5 mm libres aux extrémités.",
+          "Recouvrir d'une très fine couche de pâte à financier par-dessus le confit.",
+          "Enfourner pour 40 à 45 minutes selon les fours.",
+          "Démouler dès la sortie du four et laisser refroidir complètement.",
+          "Parer les bords des financiers froids au couteau pour obtenir des rectangles bien nets."
+        ],
+        "conseils_etape": "La couche de pâte recouvrant le confit doit être fine et légère pour ne pas l'entraîner au fond du moule pendant la cuisson."
+      },
+      {
+        "nom_etape": "Glaçage rocher et montage final",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Huile de pépins de raisin",
+            "quantite": 20,
+            "unite": "g"
+          },
+          {
+            "nom": "Pistaches",
+            "quantite": 37,
+            "unite": "g",
+            "commentaire": "concassées"
+          },
+          {
+            "nom": "Framboises fraîches",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quelques, pour le décor"
+          },
+          {
+            "nom": "Éclats de pistaches",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quelques, pour le décor"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat blanc.",
+          "Incorporer l'huile de pépins de raisin et les pistaches concassées, puis mélanger jusqu'à obtention d'un glaçage homogène.",
+          "Ajuster la température du glaçage autour de 30°C.",
+          "Plonger chaque financier froid dans le glaçage (utiliser une maryse pour s'aider si le récipient est petit), puis lisser l'excédent contre le bord d'une planche à découper.",
+          "Laisser figer le glaçage.",
+          "Pocher un fin cordon de confit de framboise sur le dessus du financier et l'étaler à la spatule pour créer une surface lisse.",
+          "Couper des framboises fraîches en deux dans la longueur et les disposer en deux rangées droites sur le confit.",
+          "Appliquer des éclats de pistaches concassées sur les côtés des framboises."
+        ],
+        "conseils_etape": "Un passage des financiers au réfrigérateur pendant 30 minutes avant le glaçage permet un choc thermique qui fera figer le chocolat blanc instantanément."
+      }
+    ],
+    "astuces_recette": [
+      "Substitutions : L'huile d'olive apporte une dimension herbacée qui s'accorde bien avec la framboise, mais peut être remplacée par une huile neutre (comme l'huile de pépins de raisin). La pistache peut être substituée par de la poudre de noisette, de noix de cajou ou de cacahuète.",
+      "Gestion du temps : Le repos de 12 à 24 heures modifie la texture de la pâte, mais en cas d'urgence, un repos de 2 heures reste acceptable pour obtenir un résultat correct."
+    ],
+    "conseils_conservation": "Dégustation : Ces gâteaux doivent impérativement être dégustés à température ambiante pour que le glaçage ne soit pas trop dur et que l'insert framboise retrouve son côté coulant. Conservation : Conserver dans une boîte hermétique au réfrigérateur jusqu'à 2 jours, mais penser à les sortir 30 à 45 minutes avant le service."
+  }
+}
