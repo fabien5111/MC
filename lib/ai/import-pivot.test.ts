@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cleanPivotRecette, toPivotInterne, type RecetteIA } from './import-pivot';
+import { cleanPivotRecette, normaliseUnite, toPivotInterne, type RecetteIA } from './import-pivot';
 
 const UNITS = [{ name: 'g', abbreviation: 'g' }];
 
@@ -93,5 +93,38 @@ describe('ustensiles — nom et complément', () => {
     cleanPivotRecette(r);
     expect(r.ustensiles).toEqual([{ nom: 'Maryse' }]);
     expect(toPivotInterne(r, UNITS).materiel).toEqual([{ nom: 'Maryse', commentaire: '' }]);
+  });
+});
+
+describe('normaliseUnite — unité de comptage « unité(s) » du référentiel', () => {
+  const REF = [
+    { name: 'g', abbreviation: 'g' },
+    { name: 'unité(s)', abbreviation: null },
+  ];
+
+  it.each(['unité', 'unités', 'unite', 'pièce', 'pièces', 'u', 'unité(s)', 'Unité(s)', 'pièce(s)'])(
+    '« %s » est rattachée à « unité(s) »',
+    (saisie) => {
+      expect(normaliseUnite(2, saisie, REF)).toEqual({
+        quantite: 2,
+        unite: 'unité(s)',
+        categorie: 'piece',
+        reconnue: true,
+      });
+    },
+  );
+
+  it('garde la préférence d\'avant quand la base porte « pièce »', () => {
+    const base = [{ name: 'pièce', abbreviation: 'pc' }, { name: 'unité(s)', abbreviation: null }];
+    expect(normaliseUnite(1, 'unité', base).unite).toBe('pièce');
+  });
+
+  it('reste non reconnue sans aucune unité de comptage en base', () => {
+    expect(normaliseUnite(1, 'unité', [{ name: 'g', abbreviation: 'g' }])).toEqual({
+      quantite: 1,
+      unite: null,
+      categorie: null,
+      reconnue: false,
+    });
   });
 });
