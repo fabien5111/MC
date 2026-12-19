@@ -1,0 +1,105 @@
+{
+  "ticket": "local-coques-macaron-meringue-francaise",
+  "recette": {
+    "titre": "Coques de macaron à la meringue française",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Coques lisses et brillantes, croustillantes en surface et moelleuses à cœur, avec leur collerette. Elles se garnissent de ganache, de crème au beurre ou de confit pour des macarons, ou servent de décor et de base à un entremets.",
+    "rendement": "2 plaques 40 x 30 cm, environ 74 coques Ø 3,5 cm (37 macarons) — environ 450 g d'appareil utilisable (500 g d'ingrédients, perte ≈ 10 %)",
+    "ustensiles": [
+      {
+        "nom": "Mixeur"
+      },
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Batteur électrique"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Poche à douille"
+      },
+      {
+        "nom": "Douille unie",
+        "complement": "n° 10"
+      },
+      {
+        "nom": "Plaque à pâtisserie",
+        "complement": "40 x 30 cm, 2 pièces"
+      },
+      {
+        "nom": "Tapis en silicone",
+        "complement": "ou papier cuisson"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Coques de macaron à la meringue française",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 50,
+        "temps_cuisson_minutes": 28,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Les coques se gardent 3 jours en boîte hermétique au réfrigérateur, ou 1 mois au congélateur.",
+        "ingredients": [
+          {
+            "nom": "Poudre d'amande",
+            "quantite": 125,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 225,
+            "unite": "g"
+          },
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "à température ambiante"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Colorant alimentaire en poudre",
+            "quantite": null,
+            "unite": "g",
+            "commentaire": "facultatif"
+          }
+        ],
+        "instructions": [
+          "Mixer brièvement la poudre d'amande et le sucre glace par à-coups, puis tamiser le mélange (tant-pour-tant).",
+          "Monter les blancs au batteur à vitesse moyenne ; dès qu'ils moussent, ajouter le sucre semoule en trois fois et serrer jusqu'à une meringue ferme et brillante qui forme un bec d'oiseau, en ajoutant le colorant en fin de montage.",
+          "Verser le tant-pour-tant sur la meringue et macaronner à la maryse en raclant le fond et les bords, jusqu'à un appareil lisse qui retombe en ruban et dont les traces s'estompent en 20 à 30 secondes.",
+          "Garnir la poche munie de la douille unie n° 10 et pocher des disques de 3,5 cm en quinconce sur les plaques couvertes de tapis en silicone ou de papier cuisson.",
+          "Taper les plaques sur le plan de travail pour lisser les coques et chasser les bulles.",
+          "Laisser croûter 30 min à température ambiante, jusqu'à ce que la surface ne colle plus au doigt, en préchauffant pendant ce temps le four à 150 °C en chaleur tournante.",
+          "Cuire 14 min à 150 °C en chaleur tournante, une plaque à la fois.",
+          "Laisser refroidir complètement sur la plaque avant de décoller les coques."
+        ],
+        "conseils_etape": "Le macaronnage est le point critique : pas assez, les coques restent bombées et craquelées ; trop, l'appareil coule et la collerette ne se forme pas — vérifier souvent le ruban. Contrôler la température du four au thermomètre, et doubler la plaque si le dessous des coques colore. Une coque qui colle au tapis après refroidissement n'est pas assez cuite."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Macarons classiques Ø 3,5 cm : 6 g d'appareil par coque ; 24 macarons (48 coques) ≈ 290 g, soit ×0,64 de la recette.",
+      "Utilisation — Mini macarons Ø 2,5 cm : 3 g d'appareil par coque ; 40 mini macarons (80 coques) ≈ 240 g, soit ×0,53 de la recette (la recette entière donne environ 150 coques).",
+      "Utilisation — Gros macarons Ø 5 cm : 12 g d'appareil par coque ; 12 macarons (24 coques) ≈ 290 g, soit ×0,64 de la recette.",
+      "Utilisation — Macaron géant Ø 16 cm (2 disques) : ≈ 125 g par disque, soit 250 g, ×0,56 de la recette — cuire environ 20 à 25 min à 140 °C en chaleur tournante, un disque à la fois.",
+      "Utilisation — Macaron géant Ø 20 cm (2 disques) : ≈ 195 g par disque, soit 390 g, ×0,87 de la recette — cuire environ 20 à 25 min à 140 °C en chaleur tournante, un disque à la fois.",
+      "Utilisation — Macaron géant Ø 24 cm (2 disques) : ≈ 280 g par disque, soit 560 g, ×1,24 de la recette — cuire environ 20 à 25 min à 140 °C en chaleur tournante, un disque à la fois.",
+      "Utilisation — Décor d'entremets Ø 20 cm : couronne de 16 coques Ø 2,5 cm ≈ 50 g, soit ×0,11 de la recette.",
+      "Utilisation — Décor de bûche 30 x 8 cm : 10 mini macarons (20 coques Ø 2,5 cm) ≈ 60 g, soit ×0,13 de la recette.",
+      "Variante — Chocolat : remplacer 20 g de sucre glace par 20 g de cacao en poudre non sucré, tamisé avec le tant-pour-tant.",
+      "Variante — Pistache : remplacer 25 g de poudre d'amande par 25 g de poudre de pistache."
+    ],
+    "conseils_conservation": "Coques seules : 3 jours en boîte hermétique au réfrigérateur, 1 mois au congélateur, décongélation 30 min à température ambiante. Une fois garnis, laisser maturer les macarons 24 h au réfrigérateur en boîte hermétique : ils sont meilleurs entre le lendemain et le surlendemain, sortis 30 min avant la dégustation."
+  }
+}
