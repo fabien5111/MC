@@ -7,6 +7,10 @@
 // (`.print-step-photos > div`, app/globals.css) cible ce tag directement.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AiPhotoBadge } from '@/components/AiPhotoBadge';
+import { useDialog } from '@/components/Dialog';
+import { LoadingOverlay } from '@/components/LoadingOverlay';
+import { estAdresseDistante } from '@/lib/telechargement';
+import { telechargerPhoto } from '@/lib/telechargement-client';
 
 // `thumb_url` (vignette de la grille) et `legende` (sous la photo du
 // diaporama) : photos de réalisation d'une fournée (JEP-382), facultatifs.
@@ -37,6 +41,12 @@ export function StepPhotoGallery({
   surVignette,
   // Classes ajoutées à la cellule de la grille (mosaïque : première photo en grand).
   classeCellule,
+  // Bouton « Télécharger » dans le diaporama : à n'activer que pour les photos
+  // du membre connecté (« mes photos seulement », 19/12/2026) — la route le
+  // revérifie de toute façon. `nomTelechargement` : base du nom de fichier
+  // (titre de la recette), la légende de la photo prime.
+  telechargeable = false,
+  nomTelechargement,
 }: {
   photos: StepPhoto[];
   compact?: boolean;
@@ -46,8 +56,23 @@ export function StepPhotoGallery({
   propsVignette?: (index: number) => React.HTMLAttributes<HTMLDivElement>;
   surVignette?: (index: number) => ReactNode;
   classeCellule?: (index: number) => string;
+  telechargeable?: boolean;
+  nomTelechargement?: string | null;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [telechargement, setTelechargement] = useState(false);
+  const dialog = useDialog();
+
+  const telecharger = useCallback(
+    async (photo: StepPhoto, rang: number) => {
+      setTelechargement(true);
+      const base = photo.legende?.trim() || [nomTelechargement, photos.length > 1 ? String(rang + 1) : ''].filter(Boolean).join(' ');
+      const erreur = await telechargerPhoto(photo.url, base);
+      setTelechargement(false);
+      if (erreur) void dialog.alert(erreur);
+    },
+    [dialog, nomTelechargement, photos.length],
+  );
   // Glissement du doigt sur la photo : précédente / suivante (téléphone).
   const debutGlisse = useRef<number | null>(null);
 
@@ -134,6 +159,22 @@ export function StepPhotoGallery({
             <span className="material-symbols-outlined">close</span>
           </button>
 
+          {telechargeable && estAdresseDistante(photos[openIndex].url) && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                void telecharger(photos[openIndex], openIndex);
+              }}
+              disabled={telechargement}
+              title="Télécharger la photo"
+              aria-label="Télécharger la photo"
+              className={`absolute top-4 right-[4.25rem] z-10 ${overlayIconBtn}`}
+            >
+              <span className="material-symbols-outlined">download</span>
+            </button>
+          )}
+
           {photos.length > 1 && (
             <button
               type="button"
@@ -180,6 +221,8 @@ export function StepPhotoGallery({
           )}
         </div>
       )}
+      {/* Hors du diaporama : un clic sur le voile ne doit pas le fermer. */}
+      <LoadingOverlay visible={telechargement} label="Téléchargement de la photo" couche="z-[115]" />
     </>
   );
 }

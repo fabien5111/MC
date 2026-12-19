@@ -68,6 +68,8 @@ export function GalerieProprietaire({
           ) : (
             <StepPhotoGallery
               photos={portfolio}
+              telechargeable
+              nomTelechargement="realisation"
               grille={GRILLE}
               fin={tuileAjout}
               sousVignette={(i) => {

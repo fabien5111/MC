@@ -27,7 +27,7 @@ function ReviewPhotos({ photos }: { photos: ReviewPhoto[] }) {
   if (!photos.length) return null;
   return (
     <div className="w-40">
-      <StepPhotoGallery photos={photos} compact />
+      <StepPhotoGallery photos={photos} compact telechargeable nomTelechargement="avis" />
     </div>
   );
 }
