@@ -31,6 +31,8 @@ export function RecipeStep({
   retoursSousEtape,
   crayon,
   decalage = 'scroll-mt-28',
+  telechargeable = false,
+  nomTelechargement,
 }: {
   step: RecipeStepView;
   index: number;
@@ -68,6 +70,10 @@ export function RecipeStep({
   // Décalage de défilement de l'ancre (le mode projet porte un bandeau collant
   // sous l'en-tête du site).
   decalage?: string;
+  // Bouton « Télécharger » dans le diaporama des photos : auteur de la recette
+  // seulement (« mes photos seulement »). `nomTelechargement` : base du nom de fichier.
+  telechargeable?: boolean;
+  nomTelechargement?: string | null;
 }) {
   const ings = [...ingredients].sort((a, b) => (a.order_index || 0) - (b.order_index || 0));
   const photos = [...(s.step_photos || [])].sort((a, b) => (a.order_index || 0) - (b.order_index || 0));
@@ -162,7 +168,7 @@ export function RecipeStep({
           </div>
         </details>
       )}
-      {photosEdition ?? <StepPhotoGallery photos={photos} />}
+      {photosEdition ?? <StepPhotoGallery photos={photos} telechargeable={telechargeable} nomTelechargement={nomTelechargement} />}
       {s.video_url && <StepVideoPlayer url={s.video_url} />}
       {Array.isArray(s.sous_etapes) && s.sous_etapes.length > 0 ? (
         <ul className="flex flex-col gap-3 font-body-lg text-body-md leading-relaxed text-on-surface">

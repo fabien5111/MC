@@ -13,15 +13,19 @@ export function LoadingOverlay({
   // attentes longues où l'utilisateur a besoin de savoir où en est le
   // traitement (lecture de plusieurs photos, par exemple).
   showLabel = false,
+  // Couche de l'overlay : à relever quand l'attente part d'une fenêtre déjà
+  // plus haute (visionneuse de photos en z-[110], par exemple).
+  couche = 'z-[100]',
 }: {
   visible: boolean;
   label?: string;
   showLabel?: boolean;
+  couche?: string;
 }) {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-background/40 backdrop-blur-[2px] transition-opacity duration-200 ${
+      className={`fixed inset-0 ${couche} flex items-center justify-center bg-background/40 backdrop-blur-[2px] transition-opacity duration-200 ${
         visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >

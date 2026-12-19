@@ -57,6 +57,7 @@ import { PlanProvider } from '@/components/recipe/PlanContext';
 import { LancerFourneeButton } from '@/components/recipe/LancerFourneeButton';
 import { ShareButton } from '@/components/recipe/ShareButton';
 import { RecipeStep } from '@/components/recipe/RecipeStep';
+import { BoutonTelechargerPhoto } from '@/components/BoutonTelechargerPhoto';
 import { type TocSections } from '@/components/recipe/RecipeToc';
 import { RecetteToc } from '@/components/recipe/RecetteToc';
 import { RecipeComments } from '@/components/recipe/RecipeComments';
@@ -589,6 +590,14 @@ export default async function RecettePage({ params, searchParams }: Params) {
               {/* eslint-disable-next-line @next/next/no-img-element -- data-URL / cross-origin */}
               <img src={recipe.hero_image_url} alt={recipe.title} className="w-full h-full object-cover" />
               {recipe.hero_image_ai_retouched && <AiPhotoBadge />}
+              {/* Téléchargement de l'original (à défaut la photo affichée) : auteur seulement. */}
+              {isOwner && (
+                <BoutonTelechargerPhoto
+                  url={recipe.hero_image_original_url || recipe.hero_image_url}
+                  nom={recipe.title}
+                  className="absolute top-3 right-3"
+                />
+              )}
             </div>
           )}
 
@@ -867,6 +876,8 @@ export default async function RecettePage({ params, searchParams }: Params) {
                     retoursEtape={<RetoursEtape stepId={s.id} />}
                     retoursIngredient={(it) => <RetoursIngredient stepId={s.id} ingredientId={it.id} />}
                     retoursSousEtape={(t) => <RetoursSousEtape stepId={s.id} texte={t} />}
+                    telechargeable={isOwner}
+                    nomTelechargement={`${recipe.title} etape ${i + 1}`}
                   />
                 );
               })}

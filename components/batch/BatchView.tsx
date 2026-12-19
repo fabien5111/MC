@@ -1810,7 +1810,12 @@ function PreparerView({
                     ) : undefined
                   }
                 >
-                  <StepPhotoGallery photos={photos} />
+                  <StepPhotoGallery
+                    photos={photos}
+                    // Photos de la recette de base : téléchargeables par son auteur seulement.
+                    telechargeable={photosEtapesPermises(baseRecipe?.authorId, batch.user_id)}
+                    nomTelechargement={batch.recipe_title}
+                  />
                   {/* Photos de réalisation rattachées à l'étape (JEP-382). */}
                   <PhotosEtape stepId={s.id} />
                   {s.video_url && <StepVideoPlayer url={s.video_url} />}
