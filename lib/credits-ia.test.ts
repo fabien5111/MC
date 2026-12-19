@@ -96,6 +96,7 @@ describe('tarif affiché sur la page des plans', () => {
     const l = lignesCoutIA('mode_projet_ia_mensuel');
     expect(l?.[0].texte).toBe('1 à 5 crédits IA');
     expect(l?.[0].precision).toBe('1 par proposition de structure, 5 par préparation');
+    expect(l?.[1]).toMatchObject({ label: 'Relecture par un chef (MOF)', texte: '45 crédits IA' });
   });
 
   it('une fonctionnalité qui n’est pas une IA n’a pas de ligne de coût', () => {

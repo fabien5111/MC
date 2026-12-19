@@ -86,6 +86,7 @@ import { HelpBlockSlot } from '@/components/help/HelpBlockSlot';
 import { useHelpBlocks } from '@/components/help/useHelpBlocks';
 import type { VisibleHelpBlock } from '@/lib/help';
 import { ProjectTodo, allerA } from '@/components/projets/v2/ProjectTodo';
+import { RevueMof, type EtapeAnnotable } from '@/components/projets/v2/RevueMof';
 import { VerifCase } from '@/components/projets/v2/VerifCase';
 import { PointsAVerifier } from '@/components/projets/v2/PointsAVerifier';
 import { PhotosEtapeProjet } from '@/components/projets/v2/PhotosEtapeProjet';
@@ -731,6 +732,12 @@ export function ProjectV2({
   const noteDe = (st: RecipeStepView) => (st as RecipeStepView & { points_a_verifier?: string | null }).points_a_verifier ?? null;
   const notesDisponibles = steps.some((st) => 'points_a_verifier' in st);
 
+  // Étapes annotables par la revue MOF : celles d'une préparation, puis l'assemblage.
+  const etapesRevue: EtapeAnnotable[] = steps.map((st) => {
+    const comp = ordered.find((c) => c.id === componentOf(st));
+    return { id: st.id, libelle: `${comp ? comp.name : 'Assemblage'} — ${st.title || 'étape'}`, note: noteDe(st) };
+  });
+
   // ── Reste à faire ─────────────────────────────────────────────────────
   const todo = projectTodo({
     intent: project.intent,
@@ -1326,6 +1333,14 @@ export function ProjectV2({
           },
         ]
       : []),
+    {
+      id: 'revue-mof',
+      icon: 'workspace_premium',
+      label: 'Faire relire par un chef (MOF)',
+      variant: 'outline' as const,
+      onClick: () => allerA('revue-mof'),
+      disabled: busy || leaving,
+    },
     { id: 'quitter', icon: 'close', label: 'Quitter', variant: 'outline', onClick: () => void quitter(), disabled: busy || leaving },
     {
       id: 'brouillon',
@@ -1869,6 +1884,17 @@ export function ProjectV2({
                 {perimees.map((c) => c.name).join(', ')}.
               </p>
             )}
+            <RevueMof
+              projectId={project.id}
+              revueInitiale={project.derniereRevue}
+              acces={peutGenererIA}
+              quota={quotaProjetIA}
+              etapes={etapesRevue}
+              notesDisponibles={notesDisponibles}
+              pretARelire={ordered.some((c) => c.resolved)}
+              mutate={mutate}
+              busy={busy || leaving}
+            />
             {recipe && (
               <ProjectTrials
                 recipe={recipe}

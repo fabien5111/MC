@@ -28,6 +28,7 @@ export const ACTIONS_CREDITS = [
   'ajustement',
   'projet_structure',
   'projet_composant',
+  'projet_revue',
   'import_texte',
   'import_pdf',
   'import_photo_page',
@@ -42,6 +43,7 @@ export const DROIT_ACTION: Record<ActionCredits, string> = {
   ajustement: 'ajustement_ia_mensuel',
   projet_structure: 'mode_projet_ia_mensuel',
   projet_composant: 'mode_projet_ia_mensuel',
+  projet_revue: 'mode_projet_ia_mensuel',
   import_texte: 'import_ia_mensuel',
   import_pdf: 'import_ia_mensuel',
   import_photo_page: 'import_ia_mensuel',
@@ -56,6 +58,7 @@ export const LIBELLE_ACTION: Record<ActionCredits, string> = {
   ajustement: 'Ajustement des quantités par IA',
   projet_structure: 'Mode projet : proposition de structure',
   projet_composant: 'Mode projet : proposition d’une préparation',
+  projet_revue: 'Mode projet : relecture par un chef (MOF)',
   import_texte: 'Import d’un texte',
   import_pdf: 'Import d’un PDF',
   import_photo_page: 'Import photo : lecture d’une page',
@@ -75,6 +78,13 @@ export const COUT_PROJET_STRUCTURE = 1;
  * à recaler sur le p90 de `ai_usage` (`feature = 'projet_composant'`).
  */
 export const COUT_PROJET_COMPOSANT = 5;
+/**
+ * Relecture d'un projet par un chef « MOF » (19/12/2026) : un appel Opus sur le
+ * projet entier. Valeur PROVISOIRE, estimée au p90 (≈ 10 k jetons en entrée,
+ * 5 k en sortie, 5 $ / 25 $ par million ≈ 0,175 $ → 44, arrondi à 45) : à
+ * recaler sur le p90 de `ai_usage` (`feature = 'projet_revue'`).
+ */
+export const COUT_PROJET_REVUE = 45;
 export const COUT_PHOTO_PAGE = 3;
 export const COUT_PHOTO_STRUCTURATION = 2;
 
@@ -191,12 +201,17 @@ export function lignesCoutIA(featureKey: string): LigneCout[] | null {
     case 'mode_projet_ia_mensuel':
       return [
         {
-          label: null,
+          label: 'Propositions de l’IA',
           texte: fourchette(
             Math.min(COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT),
             Math.max(COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT),
           ),
           precision: `${COUT_PROJET_STRUCTURE} par proposition de structure, ${COUT_PROJET_COMPOSANT} par préparation`,
+        },
+        {
+          label: 'Relecture par un chef (MOF)',
+          texte: fourchette(COUT_PROJET_REVUE, COUT_PROJET_REVUE),
+          precision: 'par relecture du projet entier',
         },
       ];
     case 'redaction_ia':

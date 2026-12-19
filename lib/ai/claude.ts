@@ -34,6 +34,12 @@ export const PROJET_COMPOSANT_MODEL = process.env.PROJET_COMPOSANT_MODEL || 'cla
 // Modèle de la MODÉRATION de contenu (contrôle IA à la validation des
 // recettes, annexe A). Décision de modération : la reproductibilité prime
 // sur la créativité, d'où `claude-sonnet-5` par défaut (cf. annexe A.6).
+// Revue MOF d'un projet (19/12/2026) : relecture de tout le dessert par un
+// chef, un seul appel sur le projet entier. Opus : c'est le jugement (ratios,
+// cohérence de l'assemblage, sécurité) qui fait la valeur de la revue. Coût en
+// crédits : `COUT_PROJET_REVUE` (lib/credits-ia.ts), à recaler si le modèle change.
+export const PROJET_REVUE_MODEL = process.env.PROJET_REVUE_MODEL || 'claude-opus-5';
+
 export const MODERATION_MODEL = process.env.MODERATION_MODEL || 'claude-sonnet-5';
 
 // Modèle du contrôle des PSEUDOS à l'inscription. Haiku et non le modèle de
@@ -215,6 +221,10 @@ export async function callClaude(
   // défaut : les appels non instrumentés se comportent exactement comme
   // avant.
   sink?: UsageSink,
+  // Reçoit chaque fragment de texte au fil du flux (revue MOF : la route le
+  // relaie au navigateur pour tenir la connexion et montrer l'avancement).
+  // Absent par défaut : comportement inchangé.
+  onTexte?: (fragment: string) => void,
 ): Promise<ClaudeCall> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
@@ -290,6 +300,13 @@ export async function callClaude(
           } else if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') {
             if (!premierTokenMs) premierTokenMs = Date.now() - debut;
             text += ev.delta.text ?? '';
+            if (onTexte && ev.delta.text) {
+              try {
+                onTexte(ev.delta.text);
+              } catch {
+                // Un relais défaillant ne casse jamais l'appel qu'il observe.
+              }
+            }
           } else if (ev.type === 'message_delta' && ev.usage?.output_tokens != null) {
             // Décompte définitif des tokens produits.
             usage.outputTokens = ev.usage.output_tokens;
