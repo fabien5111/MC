@@ -38,11 +38,37 @@ export type EtapeRevue = {
 
 export type PreparationRevue = { nom: string; role: string | null; etapes: EtapeRevue[] };
 
+/** Une étape d'une fournée d'essai, telle que le chef la lit. */
+export type EtapeEssaiRevue = {
+  /** Repère de l'étape actuelle du projet (« P2E1 »), `null` si elle n'a pas été retrouvée. */
+  ref: string | null;
+  titre: string | null;
+  commentaire: string | null;
+  /** « Quantité obtenue » (`batch_steps.ecart_produit_g`) : > 0 en trop, < 0 manquante, en grammes. */
+  ecartG: number | null;
+  sousEtapes: { texte: string; commentaire: string }[];
+  /** Ingrédients dont la quantité réelle diffère de la prévue, ou commentés. */
+  ingredients: { nom: string; prevu: number | null; reel: number | null; unite: string | null; commentaire: string | null }[];
+};
+
+/** Une fournée d'essai du projet (`batches`), avec ses constats. */
+export type EssaiRevue = {
+  date: string | null;
+  statut: string;
+  verdict: string | null;
+  commentaireGlobal: string | null;
+  etapes: EtapeEssaiRevue[];
+};
+
 export type ProjetRevue = {
   titre: string;
   intention: string | null;
   format: string | null;
+  /** Moule en clair : forme, dimensions, nombre d'exemplaires (`null` hors moule). */
+  moule?: string | null;
   parts: number | null;
+  /** Fournées d'essai, la plus récente d'abord. */
+  essais?: EssaiRevue[];
   description: string | null;
   preparations: PreparationRevue[];
   /** Étapes hors préparation (assemblage final). */
@@ -85,11 +111,103 @@ function etapeEnTexte(e: EtapeRevue): string[] {
   return lignes;
 }
 
+const FORME_TEXTE: Record<string, string> = {
+  cylindre: 'rond',
+  pave: 'rectangulaire',
+  'demi-cylindre': 'bûche (demi-cylindre)',
+};
+
+/**
+ * Le moule en clair pour le chef : forme, dimensions avec leur nom (diamètre,
+ * hauteur…), nombre d'exemplaires. `null` si rien d'exploitable : le chef doit
+ * alors savoir que les dimensions sont inconnues, pas les deviner.
+ */
+export function mouleEnTexte(m: {
+  nom: string | null;
+  forme: string | null;
+  dims: unknown;
+  exemplaires: number | null;
+}): string | null {
+  const NOMS: Record<string, string> = {
+    diametre: 'diamètre',
+    hauteur: 'hauteur',
+    longueur: 'longueur',
+    largeur: 'largeur',
+  };
+  const dims =
+    m.dims && typeof m.dims === 'object' && !Array.isArray(m.dims)
+      ? Object.entries(m.dims as Record<string, unknown>)
+          .map(([k, v]) => [k, Number(v)] as const)
+          .filter(([, v]) => isFinite(v) && v > 0)
+          .map(([k, v]) => `${NOMS[k] ?? k} ${String(v).replace('.', ',')} cm`)
+      : [];
+  const morceaux = [
+    net(m.nom) || null,
+    m.forme ? FORME_TEXTE[m.forme] ?? m.forme : null,
+    dims.length ? dims.join(', ') : 'dimensions non renseignées',
+    m.exemplaires && m.exemplaires > 1 ? `${m.exemplaires} exemplaires` : null,
+  ].filter(Boolean);
+  return morceaux.length ? morceaux.join(' — ') : null;
+}
+
+const VERDICT_TEXTE: Record<string, string> = {
+  to_review: 'à revoir',
+  ok: 'correct',
+  validated: 'validé',
+};
+const STATUT_TEXTE: Record<string, string> = {
+  planifiee: 'en cours',
+  terminee: 'terminée',
+  abandonnee: 'abandonnée',
+};
+
+const nombre = (n: number) => String(Math.round(n * 100) / 100).replace('.', ',');
+
+/** Les fournées d'essai en texte : seulement ce qui a été constaté. */
+export function essaisEnTexte(essais: EssaiRevue[]): string[] {
+  const lignes: string[] = [];
+  essais.forEach((e, i) => {
+    const tete = [
+      `ESSAI ${i + 1}`,
+      e.date ? `du ${e.date}` : null,
+      `(fournée ${STATUT_TEXTE[e.statut] ?? e.statut}${e.verdict ? `, verdict de l'auteur : ${VERDICT_TEXTE[e.verdict] ?? e.verdict}` : ''})`,
+    ].filter(Boolean);
+    lignes.push('', tete.join(' '));
+    if (net(e.commentaireGlobal)) lignes.push(`  Bilan de l'auteur : ${net(e.commentaireGlobal)}`);
+    for (const et of e.etapes) {
+      const constats: string[] = [];
+      if (net(et.commentaire)) constats.push(`    Commentaire : ${net(et.commentaire)}`);
+      if (et.ecartG) {
+        constats.push(
+          `    Quantité obtenue : ${nombre(Math.abs(et.ecartG))} g ${et.ecartG > 0 ? 'EN TROP' : 'MANQUANTS'} par rapport au besoin`,
+        );
+      }
+      for (const s of et.sousEtapes) constats.push(`    Sous-étape « ${net(s.texte)} » : ${net(s.commentaire)}`);
+      for (const it of et.ingredients) {
+        const u = net(it.unite);
+        const ecart =
+          it.reel != null && it.prevu != null && it.reel !== it.prevu
+            ? `${nombre(it.reel)} ${u} utilisés au lieu de ${nombre(it.prevu)} ${u}`.replace(/\s+/g, ' ')
+            : it.prevu != null
+              ? `${nombre(it.prevu)} ${u} prévus`.replace(/\s+/g, ' ')
+              : null;
+        const com = net(it.commentaire);
+        constats.push(`    ${net(it.nom)} : ${[ecart, com].filter(Boolean).join(' — ')}`);
+      }
+      if (!constats.length) continue;
+      lignes.push(`  ${et.ref ? `[${et.ref}] ` : ''}${net(et.titre) || 'Étape sans titre'}${et.ref ? '' : " (étape qui n'existe plus dans le projet)"}`);
+      lignes.push(...constats);
+    }
+  });
+  return lignes;
+}
+
 /** Le projet en texte lisible, repères d'étape compris. */
 export function projetEnTexte(p: ProjetRevue): string {
   const lignes: string[] = [`Dessert : ${net(p.titre) || 'sans nom'}`];
   if (net(p.intention)) lignes.push(`Intention de l'auteur : ${net(p.intention)}`);
   if (net(p.format)) lignes.push(`Format : ${net(p.format)}`);
+  if (net(p.moule)) lignes.push(`Moule : ${net(p.moule)}`);
   if (p.parts) lignes.push(`Nombre de parts : ${p.parts}`);
   if (net(p.description)) lignes.push(`Description : ${net(p.description)}`);
   p.preparations.forEach((pr, i) => {
@@ -100,6 +218,10 @@ export function projetEnTexte(p: ProjetRevue): string {
   if (p.assemblage.length) {
     lignes.push('', 'ASSEMBLAGE');
     p.assemblage.forEach((e) => lignes.push(...etapeEnTexte(e)));
+  }
+  if (p.essais?.length) {
+    lignes.push('', 'FOURNÉES D’ESSAI DÉJÀ RÉALISÉES (constats de l’auteur, la plus récente d’abord ; les quantités sont celles de la fournée, la recette a pu changer depuis)');
+    lignes.push(...essaisEnTexte(p.essais));
   }
   return lignes.join('\n');
 }
@@ -236,7 +358,7 @@ export function lireRevueEnregistree(v: unknown): RevueEnregistree | null {
 export function texteAjustement(a: AjustementRevue): string {
   const champ = a.champ ? `${a.champ} : ` : '';
   const valeur = a.avant ? `${a.avant} → ${a.apres}` : a.apres;
-  return `Chef MOF n° ${a.numero} — ${champ}${valeur}${a.raison ? ` (${a.raison})` : ''}`;
+  return `Chef IA n° ${a.numero} — ${champ}${valeur}${a.raison ? ` (${a.raison})` : ''}`;
 }
 
 /**
@@ -265,4 +387,17 @@ export function ajustementsDansFlux(partiel: string): number {
   const i = partiel.indexOf('"ajustements"');
   if (i < 0) return 0;
   return (partiel.slice(i).match(/"numero"\s*:/g) ?? []).length;
+}
+
+/**
+ * Avancement estimé de la relecture, de 0 à 0,95 (1 n'est atteint qu'à la
+ * réponse). Pendant que le chef réfléchit, l'API n'envoie rien : la barre suit
+ * le temps écoulé et ralentit sans s'arrêter (≈ 60 % à 90 s). Dès qu'il rédige,
+ * elle repart du point atteint et avance avec les ajustements écrits.
+ */
+export function progressionRevue(ecouleMs: number, redaction: boolean, ajustements: number): number {
+  const lecture = 0.7 * (1 - Math.exp(-Math.max(0, ecouleMs) / 75_000));
+  if (!redaction) return lecture;
+  const depart = Math.max(lecture, 0.6);
+  return depart + (0.95 - depart) * (1 - Math.exp(-Math.max(0, ajustements) / 5));
 }

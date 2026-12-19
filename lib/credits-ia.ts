@@ -58,7 +58,7 @@ export const LIBELLE_ACTION: Record<ActionCredits, string> = {
   ajustement: 'Ajustement des quantités par IA',
   projet_structure: 'Mode projet : proposition de structure',
   projet_composant: 'Mode projet : proposition d’une préparation',
-  projet_revue: 'Mode projet : relecture par un chef (MOF)',
+  projet_revue: 'Mode projet : relecture par le chef IA',
   import_texte: 'Import d’un texte',
   import_pdf: 'Import d’un PDF',
   import_photo_page: 'Import photo : lecture d’une page',
@@ -209,7 +209,7 @@ export function lignesCoutIA(featureKey: string): LigneCout[] | null {
           precision: `${COUT_PROJET_STRUCTURE} par proposition de structure, ${COUT_PROJET_COMPOSANT} par préparation`,
         },
         {
-          label: 'Relecture par un chef (MOF)',
+          label: 'Relecture par le chef IA',
           texte: fourchette(COUT_PROJET_REVUE, COUT_PROJET_REVUE),
           precision: 'par relecture du projet entier',
         },

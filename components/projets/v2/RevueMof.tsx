@@ -1,6 +1,7 @@
 'use client';
 
-// Relecture du projet par un chef « meilleur ouvrier de France » (19/12/2026).
+// Relecture du projet par le « chef IA » (19/12/2026 ; l'invite lui fait tenir
+// le rôle d'un meilleur ouvrier de France, l'écran l'appelle « chef IA »).
 //
 // Le chef (Opus, un appel sur le projet entier) PROPOSE des ajustements
 // numérotés ; le membre coche ceux qu'il retient, qui deviennent des « points
@@ -11,7 +12,7 @@
 // La réponse de la route arrive en flux (NDJSON, cf. app/api/projet/revue) :
 // la relecture dure souvent plus d'une minute. La dernière revue est gardée sur
 // le projet (`recipe_projects.derniere_revue`) et relue gratuitement.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { LockedAction } from '@/components/LockedAction';
@@ -23,6 +24,7 @@ import {
   CATEGORIES_REVUE,
   LIBELLE_CATEGORIE,
   ajouterAuPoint,
+  progressionRevue,
   texteAjustement,
   type AjustementRevue,
   type RevueEnregistree,
@@ -81,6 +83,15 @@ export function RevueMof({
   const [enCours, setEnCours] = useState(false);
   const [avance, setAvance] = useState<{ ajustements: number; caracteres: number } | null>(null);
   const [consommes, setConsommes] = useState(0);
+  // Barre de progression : temps écoulé depuis le lancement, relu deux fois par seconde.
+  const debut = useRef(0);
+  const [ecoule, setEcoule] = useState(0);
+  const plusHaut = useRef(0);
+  useEffect(() => {
+    if (!enCours) return;
+    const t = setInterval(() => setEcoule(Date.now() - debut.current), 500);
+    return () => clearInterval(t);
+  }, [enCours]);
   // Cases cochées : corrections et points à vérifier d'office, pas les suggestions.
   const [choix, setChoix] = useState<Set<number>>(() => choixParDefaut(revueInitiale));
 
@@ -96,12 +107,21 @@ export function RevueMof({
   const aReporter = revue ? revue.ajustements.filter((a) => choix.has(a.numero) && reportable(a) && !dejaRetenu(a)) : [];
 
   async function lancer() {
-    if (revue) {
-      const ok = await dialog.confirm(
-        `Demander une nouvelle relecture ? Elle coûte ${libelleCredits(COUT_PROJET_REVUE)} IA et remplace la relecture affichée (les points déjà ajoutés aux étapes restent).`,
-      );
-      if (!ok) return;
-    }
+    const ok = await dialog.confirm(
+      [
+        `Le chef IA va relire tout votre projet. La relecture dure en général 2 à 3 minutes et coûte ${libelleCredits(COUT_PROJET_REVUE)} IA.`,
+        'Gardez cette page ouverte pendant la relecture.',
+        revue ? 'Elle remplacera la relecture affichée (les points déjà ajoutés aux étapes restent).' : null,
+        'Lancer la relecture ?',
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
+      { largeur: 'large', focus: 'annuler' },
+    );
+    if (!ok) return;
+    debut.current = Date.now();
+    plusHaut.current = 0;
+    setEcoule(0);
     setEnCours(true);
     setAvance(null);
     let erreur: string | null = null;
@@ -203,17 +223,24 @@ export function RevueMof({
     if (avertissements.length) await dialog.alert(avertissements.join('\n'));
   }
 
-  const libelleBouton = `${revue ? 'Demander une nouvelle relecture' : 'Faire relire par un chef'} · ${libelleCredits(COUT_PROJET_REVUE)} IA`;
+  const libelleBouton = `${revue ? 'Demander une nouvelle relecture' : 'Faire relire par le chef IA'} · ${libelleCredits(COUT_PROJET_REVUE)} IA`;
+
+  // Jamais de recul de la barre (passage de la lecture à la rédaction).
+  const redaction = !!avance && avance.caracteres > 0;
+  plusHaut.current = Math.max(plusHaut.current, progressionRevue(ecoule, redaction, avance?.ajustements ?? 0));
+  const minutes = Math.floor(ecoule / 60_000);
+  const secondes = Math.floor((ecoule % 60_000) / 1000);
+  const duree = `${minutes} min ${String(secondes).padStart(2, '0')} s`;
 
   return (
     <section id="revue-mof" className="scroll-mt-28 space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4 md:p-5">
       <div className="flex items-start gap-3">
         <span className="material-symbols-outlined text-[24px] text-primary">workspace_premium</span>
         <div className="flex-1">
-          <h3 className="text-titre-sous text-primary">Relecture par un chef (MOF)</h3>
+          <h3 className="text-titre-sous text-primary">Relecture par le chef IA</h3>
           <p className="mt-1 text-[13px] text-on-surface-variant">
-            Un chef « meilleur ouvrier de France » relit tout le dessert — proportions, cuissons, quantités pour le format,
-            montage, sécurité alimentaire — et propose des ajustements. Vous choisissez ceux qui deviennent des points à
+            Le chef IA relit tout le dessert — proportions, cuissons, quantités pour le format,
+            montage, sécurité alimentaire, en tenant compte de vos fournées d’essai — et propose des ajustements. Vous choisissez ceux qui deviennent des points à
             vérifier sur les étapes ; rien n’est modifié dans la recette.
           </p>
         </div>
@@ -237,8 +264,8 @@ export function RevueMof({
             {libelleBouton}
           </button>
         ) : (
-          <LockedAction message="La relecture par un chef n’est pas incluse dans votre formule." label="Faire relire par un chef">
-            Faire relire par un chef
+          <LockedAction message="La relecture par le chef IA n’est pas incluse dans votre formule." label="Faire relire par le chef IA">
+            Faire relire par le chef IA
           </LockedAction>
         )}
         {acces && restants != null && (
@@ -389,10 +416,11 @@ export function RevueMof({
       <LoadingOverlay
         visible={enCours}
         showLabel
+        progression={plusHaut.current}
         label={
-          avance && avance.caracteres > 0
-            ? `Le chef rédige sa relecture… ${avance.ajustements ? `${avance.ajustements} ajustement${avance.ajustements > 1 ? 's' : ''} pour l’instant` : 'contrôles en cours'}`
-            : 'Le chef relit votre projet… (une à deux minutes)'
+          redaction && avance
+            ? `Le chef IA rédige sa relecture… ${avance.ajustements ? `${avance.ajustements} ajustement${avance.ajustements > 1 ? 's' : ''} pour l’instant` : 'contrôles en cours'} · ${duree}`
+            : `Le chef IA lit votre projet et ses essais… ${duree} (2 à 3 minutes en général)`
         }
       />
     </section>

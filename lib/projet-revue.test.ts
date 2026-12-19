@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  essaisEnTexte,
+  mouleEnTexte,
+  progressionRevue,
   ajouterAuPoint,
   ajustementsDansFlux,
   etapeDeAjustement,
@@ -144,8 +147,8 @@ describe('points à vérifier', () => {
     raison: 'tenue au démoulage',
   };
   it('compose le texte d’un ajustement', () => {
-    expect(texteAjustement(a)).toBe('Chef MOF n° 4 — Gélatine : 2 feuilles → 3 feuilles (tenue au démoulage)');
-    expect(texteAjustement({ ...a, champ: '', avant: '', raison: '' })).toBe('Chef MOF n° 4 — 3 feuilles');
+    expect(texteAjustement(a)).toBe('Chef IA n° 4 — Gélatine : 2 feuilles → 3 feuilles (tenue au démoulage)');
+    expect(texteAjustement({ ...a, champ: '', avant: '', raison: '' })).toBe('Chef IA n° 4 — 3 feuilles');
   });
   it('ajoute sur une nouvelle ligne, sans doublon', () => {
     expect(ajouterAuPoint(null, 'B')).toEqual({ texte: 'B', tronque: false });
@@ -165,5 +168,68 @@ describe('ajustementsDansFlux', () => {
   it('compte les ajustements déjà écrits, pas avant leur liste', () => {
     expect(ajustementsDansFlux('{"controles":[{"point":"numero"}')).toBe(0);
     expect(ajustementsDansFlux('{"controles":[],"ajustements":[{"numero": 1},{"numero":2')).toBe(2);
+  });
+});
+
+describe('mouleEnTexte', () => {
+  it('nomme chaque dimension et le nombre d’exemplaires', () => {
+    expect(mouleEnTexte({ nom: 'Cercle à tarte', forme: 'cylindre', dims: { diametre: 24, hauteur: 2 }, exemplaires: 1 })).toBe(
+      'Cercle à tarte — rond — diamètre 24 cm, hauteur 2 cm',
+    );
+    expect(mouleEnTexte({ nom: null, forme: 'cylindre', dims: { diametre: 8 }, exemplaires: 6 })).toBe(
+      'rond — diamètre 8 cm — 6 exemplaires',
+    );
+  });
+  it('dit quand les dimensions manquent, plutôt que de laisser deviner', () => {
+    expect(mouleEnTexte({ nom: 'Cadre', forme: 'pave', dims: null, exemplaires: null })).toBe(
+      'Cadre — rectangulaire — dimensions non renseignées',
+    );
+  });
+});
+
+describe('essaisEnTexte', () => {
+  it('rend les constats (manque, quantités réelles, commentaires) et omet les étapes muettes', () => {
+    const t = essaisEnTexte([
+      {
+        date: '2026-12-10',
+        statut: 'terminee',
+        verdict: 'to_review',
+        commentaireGlobal: 'Pas assez de ganache.',
+        etapes: [
+          { ref: 'P2E1', titre: 'Ganache', commentaire: 'Trop juste', ecartG: -120, sousEtapes: [], ingredients: [] },
+          { ref: 'P1E1', titre: 'Pâte', commentaire: null, ecartG: null, sousEtapes: [], ingredients: [] },
+          {
+            ref: null,
+            titre: 'Ancienne étape',
+            commentaire: null,
+            ecartG: null,
+            sousEtapes: [{ texte: 'Pocher', commentaire: 'Douille trop grosse' }],
+            ingredients: [{ nom: 'Crème', prevu: 365, reel: 400, unite: 'g', commentaire: null }],
+          },
+        ],
+      },
+    ]).join('\n');
+    expect(t).toContain('ESSAI 1 du 2026-12-10 (fournée terminée, verdict de l\'auteur : à revoir)');
+    expect(t).toContain('Bilan de l\'auteur : Pas assez de ganache.');
+    expect(t).toContain('[P2E1] Ganache');
+    expect(t).toContain('120 g MANQUANTS');
+    expect(t).not.toContain('Pâte');
+    expect(t).toContain("Ancienne étape (étape qui n'existe plus dans le projet)");
+    expect(t).toContain('Sous-étape « Pocher » : Douille trop grosse');
+    expect(t).toContain('Crème : 400 g utilisés au lieu de 365 g');
+  });
+});
+
+describe('progressionRevue', () => {
+  it('avance avec le temps sans jamais atteindre la fin pendant la lecture', () => {
+    expect(progressionRevue(0, false, 0)).toBe(0);
+    expect(progressionRevue(90_000, false, 0)).toBeGreaterThan(0.45);
+    expect(progressionRevue(600_000, false, 0)).toBeLessThan(0.7);
+  });
+  it('repart du point atteint à la rédaction et plafonne sous 95 %', () => {
+    const lecture = progressionRevue(30_000, false, 0);
+    expect(progressionRevue(30_000, true, 0)).toBeGreaterThanOrEqual(lecture);
+    expect(progressionRevue(30_000, true, 12)).toBeLessThan(0.95);
+    expect(progressionRevue(30_000, true, 6)).toBeGreaterThan(progressionRevue(30_000, true, 2));
   });
 });

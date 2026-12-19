@@ -1336,7 +1336,7 @@ export function ProjectV2({
     {
       id: 'revue-mof',
       icon: 'workspace_premium',
-      label: 'Faire relire par un chef (MOF)',
+      label: 'Faire relire par le chef IA',
       variant: 'outline' as const,
       onClick: () => allerA('revue-mof'),
       disabled: busy || leaving,

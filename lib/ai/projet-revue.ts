@@ -11,7 +11,11 @@
 import { projetEnTexte, type ProjetRevue } from '@/lib/projet-revue';
 
 /** Version de l'invite, journalisée avec la revue. */
-export const VERSION_REVUE = 'v1';
+// v2 (19/12/2026) : fournées d'essai transmises et prioritaires sur le calcul,
+// moule en clair, interdiction de présenter une dimension supposée comme une
+// correction (une ganache pochée « sur 1 cm » avait été jugée 2,5 fois en
+// excès alors que l'essai en avait manqué), décors pochés en relief.
+export const VERSION_REVUE = 'v2';
 
 export function buildRevueMof(projet: ProjetRevue): string {
   return `Voici un projet de dessert de pâtisserie (assemblé à partir de plusieurs préparations), en cours de mise au point par un pâtissier amateur dans une application de recettes. Il a un auteur, qui n'est pas toi : tu ne le réécris pas, tu proposes des ajustements, que l'auteur choisira un par un et vérifiera lui-même lors de ses fournées d'essai.
@@ -27,7 +31,9 @@ A. Chaque préparation
 - Ordre des gestes, repères de texture, points critiques ; aucun geste manquant entre deux instructions.
 
 B. Le dessert entier
-- Quantités cohérentes avec le format et le nombre de parts annoncés (contenance du moule, épaisseur de chaque couche, masse par part) : écris le calcul. Signale une préparation en net excès ou en défaut.
+- Quantités cohérentes avec le format et le nombre de parts annoncés (contenance du moule, épaisseur de chaque couche, masse par part) : écris le calcul AVEC les dimensions que tu utilises. Signale une préparation en net excès ou en défaut.
+- Dimensions : n'utilise que celles écrites dans le projet (moule, rendement, étapes). Une dimension absente (épaisseur d'une couche, hauteur d'un décor, diamètre) n'est jamais à inventer pour conclure : si ton calcul en dépend, l'ajustement est "a_verifier" (jamais "correction"), tu écris l'hypothèse retenue (« si le pochage fait 2 cm de haut… ») et tu poses la question dans "humain".
+- Décor poché (douille St-Honoré, cannelée, quenelles, rosaces) : ce n'est pas une couche plate. Compte le relief réel du décor (souvent 2 à 3 cm de haut), les vides entre les motifs et la perte dans la poche (≈ 50 à 80 g).
 - Équilibre : sucre, textures, saveurs ; une préparation qui en écrase une autre ou qui fait double emploi.
 - Montage : chaque préparation est prête, à la bonne texture et à la bonne température quand elle sert ; temps de prise et de congélation suffisants ; ordre des couches logique.
 - Organisation : jours de réalisation cohérents entre eux et avec les temps de repos.
@@ -35,6 +41,11 @@ B. Le dessert entier
 C. Sécurité alimentaire
 - Œufs crus ou peu cuits, refroidissement, chaîne du froid, décongélation, durées de conservation réalistes.
 - Film alimentaire : jamais au four (cuisson, séchage, four éteint encore chaud) — toute mention de film alimentaire au four est une CORRECTION : « film alimentaire » → « papier aluminium ». Au froid (« filmé au contact »), il reste juste.
+
+D. Fournées d'essai (si le projet en contient)
+- Un constat d'essai est un FAIT mesuré : il l'emporte sur tout calcul théorique. Une préparation qui a manqué à l'essai (« quantité obtenue : … manquants », commentaire « pas assez ») ne peut pas être déclarée en excès ; si ton calcul contredit l'essai, dis-le dans le contrôle, cherche l'erreur dans ton hypothèse, et propose une correction dans le sens de l'essai.
+- Repère ce que les essais signalent (manque, excès, texture, cuisson) et vérifie que le projet actuel en tient compte ; sinon, propose l'ajustement chiffré qui corrige le problème constaté.
+- Les quantités d'une fournée sont celles du jour de l'essai : la recette a pu être modifiée depuis, compare avant de conclure.
 
 Une préparation marquée « pas encore de recette » n'est pas à juger : tiens-en seulement compte dans l'équilibre et le montage.
 
@@ -49,7 +60,7 @@ Réponds uniquement par un objet JSON, sans texte autour, de la forme :
   "humain": ["point qu'aucune valeur raisonnable ne permet de trancher — ce qu'il faudrait savoir"],
   "verdict": "Projet validé" | "Projet validé avec réserves : …" | "Projet à revoir : …"
 }
-"controles" : une entrée par point contrôlé (A, B, C), 12 au plus. "ajustements" vide s'il n'y a rien à proposer ; "humain" vide le plus souvent.
+"controles" : une entrée par point contrôlé (A, B, C, D), 12 au plus. "ajustements" vide s'il n'y a rien à proposer ; "humain" vide le plus souvent.
 
 LE PROJET :
 ${projetEnTexte(projet)}`;
