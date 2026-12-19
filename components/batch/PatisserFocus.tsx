@@ -20,6 +20,7 @@ import { EcartProduitChamp } from '@/components/batch/EcartProduitChamp';
 import { DerniereFoisEtape, RetoursIngredient, RetoursSousEtape, useLecons } from '@/components/batch/DerniereFois';
 import { PhotosEtapeVignettes } from '@/components/batch/PhotosFournee';
 import { PointsAVerifierFournee } from '@/components/batch/PointsAVerifierFournee';
+import type { PointsFournee } from '@/lib/projet-revue';
 import { gestesEtape } from '@/components/batch/gestes-etape';
 import { StepVideoPlayer } from '@/components/recipe/StepVideoPlayer';
 import { ReplieUneLigne } from '@/components/ReplieUneLigne';
@@ -292,7 +293,7 @@ function CarteEtape({
   conversions: ConversionRef[];
   units: UnitRef[];
   peutRacheter: boolean;
-  pointsAVerifier: string | null;
+  pointsAVerifier: PointsFournee | null;
   photosRecette: { url: string; ai_retouched: boolean }[];
   rappels: Rappels;
 }) {
@@ -348,7 +349,7 @@ function CarteEtape({
       </header>
 
       <NoteEtRetours stepId={s.id} note={s.user_note} />
-      <PointsAVerifierFournee texte={pointsAVerifier} />
+      <PointsAVerifierFournee points={pointsAVerifier} />
       <PhotosEtapeVignettes stepId={s.id} photosRecette={photosRecette} />
 
       {s.tips && (
@@ -481,7 +482,7 @@ export function PatisserFocus({
   conversions: ConversionRef[];
   units: UnitRef[];
   peutRacheter: boolean;
-  pointsAVerifier?: Record<number, string>;
+  pointsAVerifier?: Record<number, PointsFournee>;
   photosRecette?: Record<number, { url: string; ai_retouched: boolean }[]>;
   // Absent : fournée close ou verrouillée, pas de clôture proposée.
   onCloturer?: () => void;

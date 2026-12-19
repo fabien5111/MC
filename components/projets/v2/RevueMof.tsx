@@ -4,17 +4,22 @@
 // le rôle d'un meilleur ouvrier de France, l'écran l'appelle « chef IA »).
 //
 // Le chef (Opus, un appel sur le projet entier) PROPOSE des ajustements
-// numérotés ; le membre coche ceux qu'il retient, qui deviennent des « points
-// à vérifier » sur l'étape concernée (`recipe_steps.points_a_verifier`) —
-// comptés dans « Reste à faire », rappelés dans les fournées d'essai. Rien
+// numérotés ; le membre coche ceux qu'il retient, qui deviennent des « Conseils
+// du chef IA » affichés sous l'étape concernée (`recipe_projects.conseils_chef`,
+// cf. ConseilsChef.tsx) — comptés dans « Reste à faire » tant que leur toque est
+// pleine, rappelés dans les fournées d'essai. Sans la colonne, ils repartent
+// dans la note « points à vérifier » (`recipe_steps.points_a_verifier`). Rien
 // n'est réécrit dans la recette : le membre corrige lui-même.
+//
+// Pendant la relecture (2 à 3 minutes), pas de voile plein écran : un bandeau
+// flottant porte la progression et la page reste lisible (19/12/2026).
 //
 // La réponse de la route arrive en flux (NDJSON, cf. app/api/projet/revue) :
 // la relecture dure souvent plus d'une minute. La dernière revue est gardée sur
 // le projet (`recipe_projects.derniere_revue`) et relue gratuitement.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { LoadingOverlay } from '@/components/LoadingOverlay';
+import { Spinner } from '@/components/Spinner';
 import { LockedAction } from '@/components/LockedAction';
 import { useDialog } from '@/components/Dialog';
 import { createClient } from '@/lib/supabase/client';
@@ -25,16 +30,26 @@ import {
   CATEGORIES_REVUE,
   LIBELLE_CATEGORIE,
   ajouterAuPoint,
+  conseilDepuisAjustement,
+  idConseil,
   progressionRevue,
   texteAjustement,
   type AjustementRevue,
+  type ConseilChef,
   type RevueEnregistree,
 } from '@/lib/projet-revue';
 
 type Mutate = ReturnType<typeof useMutation>['mutate'];
 
 /** Une étape du projet, telle que la revue la montre et l'annote. */
-export type EtapeAnnotable = { id: number; libelle: string; note: string | null };
+export type EtapeAnnotable = {
+  id: number;
+  libelle: string;
+  note: string | null;
+  /** Nom de la préparation (`null` : assemblage) et titre : rattachement de secours d'un conseil. */
+  preparation: string | null;
+  titre: string | null;
+};
 
 const btnPrimary =
   'rounded-pill bg-primary px-6 py-3 font-label-md text-[13px] font-semibold text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:opacity-40';
@@ -62,6 +77,10 @@ export function RevueMof({
   etapes,
   notesDisponibles,
   pretARelire,
+  conseils,
+  conseilsDisponibles,
+  onRetenir,
+  conseilsSansEtape,
   mutate,
   busy,
 }: {
@@ -75,6 +94,14 @@ export function RevueMof({
   notesDisponibles: boolean;
   /** Au moins une préparation a sa recette. */
   pretARelire: boolean;
+  /** Conseils du chef IA déjà retenus sur le projet. */
+  conseils: ConseilChef[];
+  /** Colonne `conseils_chef` présente : les ajustements retenus deviennent des conseils. */
+  conseilsDisponibles: boolean;
+  /** Range les conseils retenus (et la revue mise à jour) ; `true` si l'écriture a réussi. */
+  onRetenir: (nouveaux: ConseilChef[], revue: RevueEnregistree) => Promise<boolean>;
+  /** Conseils retenus dont l'étape n'existe plus (bloc rendu par le parent). */
+  conseilsSansEtape?: ReactNode;
   mutate: Mutate;
   busy: boolean;
 }) {
@@ -103,8 +130,9 @@ export function RevueMof({
   })();
   const soldeInsuffisant = restants != null && restants < COUT_PROJET_REVUE;
 
-  const reportable = (a: AjustementRevue) => notesDisponibles && a.stepId != null && parId.has(a.stepId);
-  const dejaRetenu = (a: AjustementRevue) => !!revue?.retenus.includes(a.numero);
+  const reportable = (a: AjustementRevue) => (conseilsDisponibles || notesDisponibles) && a.stepId != null && parId.has(a.stepId);
+  const dejaRetenu = (a: AjustementRevue) =>
+    !!revue && (revue.retenus.includes(a.numero) || conseils.some((c) => c.id === idConseil(revue.date, a.numero)));
   const aReporter = revue ? revue.ajustements.filter((a) => choix.has(a.numero) && reportable(a) && !dejaRetenu(a)) : [];
 
   async function lancer() {
@@ -112,7 +140,11 @@ export function RevueMof({
       [
         `Le chef IA va relire tout votre projet. La relecture dure en général 2 à 3 minutes et coûte ${libelleCredits(COUT_PROJET_REVUE)} IA.`,
         'Gardez cette page ouverte pendant la relecture.',
-        revue ? 'Elle remplacera la relecture affichée (les points déjà ajoutés aux étapes restent).' : null,
+        revue
+          ? conseilsDisponibles
+            ? 'Elle remplacera la relecture affichée (les conseils déjà retenus restent sur les étapes).'
+            : 'Elle remplacera la relecture affichée (les points déjà ajoutés aux étapes restent).'
+          : null,
         'Lancer la relecture ?',
       ]
         .filter(Boolean)
@@ -180,6 +212,15 @@ export function RevueMof({
 
   async function reporter() {
     if (!revue || !aReporter.length) return;
+    if (conseilsDisponibles) {
+      const nouveaux = aReporter.map((a) => {
+        const e = parId.get(a.stepId as number);
+        return conseilDepuisAjustement(a, revue.date, e ? { id: e.id, preparation: e.preparation, titre: e.titre } : undefined);
+      });
+      const maj: RevueEnregistree = { ...revue, retenus: [...new Set([...revue.retenus, ...aReporter.map((a) => a.numero)])] };
+      if (await onRetenir(nouveaux, maj)) setRevue(maj);
+      return;
+    }
     // Une note par étape, enrichie ajustement après ajustement.
     const notes = new Map<number, string>();
     const tronques: number[] = [];
@@ -232,6 +273,10 @@ export function RevueMof({
   const minutes = Math.floor(ecoule / 60_000);
   const secondes = Math.floor((ecoule % 60_000) / 1000);
   const duree = `${minutes} min ${String(secondes).padStart(2, '0')} s`;
+  const libelleAttente =
+    redaction && avance
+      ? `Le chef IA rédige sa relecture… ${avance.ajustements ? `${avance.ajustements} ajustement${avance.ajustements > 1 ? 's' : ''} pour l’instant` : 'contrôles en cours'} · ${duree}`
+      : `Le chef IA lit votre projet et ses essais… ${duree} (2 à 3 minutes en général)`;
 
   return (
     <section id="revue-mof" className="scroll-mt-28 space-y-4 rounded-2xl border border-outline-variant bg-surface-container-low p-4 md:p-5">
@@ -241,8 +286,9 @@ export function RevueMof({
           <h3 className="text-titre-sous text-primary">Relecture par le chef IA</h3>
           <p className="mt-1 text-[13px] text-on-surface-variant">
             Le chef IA relit tout le dessert — proportions, cuissons, quantités pour le format,
-            montage, sécurité alimentaire, en tenant compte de vos fournées d’essai — et propose des ajustements. Vous choisissez ceux qui deviennent des points à
-            vérifier sur les étapes ; rien n’est modifié dans la recette.
+            montage, sécurité alimentaire, en tenant compte de vos fournées d’essai — et propose des ajustements. Vous choisissez ceux qui
+            deviennent des {conseilsDisponibles ? 'conseils du chef IA, affichés sous les étapes' : 'points à vérifier sur les étapes'} ; rien
+            n’est modifié dans la recette.
           </p>
         </div>
       </div>
@@ -284,6 +330,8 @@ export function RevueMof({
         )}
       </div>
       {!pretARelire && <p className="text-[12px] text-secondary">Disponible dès qu’une préparation a sa recette.</p>}
+
+      {conseilsSansEtape}
 
       {revue && (
         <div className="space-y-4">
@@ -366,12 +414,16 @@ export function RevueMof({
                                 <span className="font-semibold">{a.apres}</span>
                               </span>
                               {a.raison && <span className="block italic text-on-surface-variant">{a.raison}</span>}
-                              {retenu && <span className="block text-[12px] text-green-700">Ajouté aux points à vérifier de l’étape.</span>}
+                              {retenu && (
+                                <span className="block text-[12px] text-green-700">
+                                  {conseilsDisponibles ? 'Retenu : conseil affiché sous l’étape.' : 'Ajouté aux points à vérifier de l’étape.'}
+                                </span>
+                              )}
                               {!possible && !retenu && (
                                 <span className="block text-[12px] text-secondary">
-                                  {notesDisponibles
+                                  {conseilsDisponibles || notesDisponibles
                                     ? 'Étape introuvable (modifiée depuis la relecture ?) : à reporter vous-même.'
-                                    : 'Les points à vérifier ne sont pas encore disponibles sur ce site.'}
+                                    : 'Les conseils du chef IA ne sont pas encore disponibles sur ce site.'}
                                 </span>
                               )}
                             </span>
@@ -400,8 +452,10 @@ export function RevueMof({
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => void reporter()} disabled={busy || enCours || !aReporter.length} className={btnPrimary}>
                 {aReporter.length
-                  ? `Ajouter ${aReporter.length} ajustement${aReporter.length > 1 ? 's' : ''} aux points à vérifier`
-                  : 'Aucun ajustement à ajouter'}
+                  ? conseilsDisponibles
+                    ? `Retenir ${aReporter.length} ajustement${aReporter.length > 1 ? 's' : ''} comme conseil${aReporter.length > 1 ? 's' : ''} du chef IA`
+                    : `Ajouter ${aReporter.length} ajustement${aReporter.length > 1 ? 's' : ''} aux points à vérifier`
+                  : 'Aucun ajustement à retenir'}
               </button>
             </div>
           )}
@@ -414,16 +468,34 @@ export function RevueMof({
         </div>
       )}
 
-      <LoadingOverlay
-        visible={enCours}
-        showLabel
-        progression={plusHaut.current}
-        label={
-          redaction && avance
-            ? `Le chef IA rédige sa relecture… ${avance.ajustements ? `${avance.ajustements} ajustement${avance.ajustements > 1 ? 's' : ''} pour l’instant` : 'contrôles en cours'} · ${duree}`
-            : `Le chef IA lit votre projet et ses essais… ${duree} (2 à 3 minutes en général)`
-        }
-      />
+      {enCours && (
+        // Bandeau flottant au-dessus de la barre basse : visible où que l'on soit
+        // dans la page, sans la masquer (la page reste lisible et défilable).
+        <div
+          role="status"
+          className="no-print fixed inset-x-4 bottom-[calc(var(--mobile-nav-h,72px)+12px)] z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-primary/30 bg-surface-container-lowest p-3 shadow-lg lg:bottom-6"
+        >
+          <Spinner size={40} label={libelleAttente} />
+          <div className="min-w-0 flex-1 space-y-2">
+            <p aria-hidden="true" className="text-[13px] text-primary">
+              {libelleAttente}
+            </p>
+            <div
+              role="progressbar"
+              aria-label="Avancement de la relecture"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(Math.min(1, plusHaut.current) * 100)}
+              className="h-2 w-full overflow-hidden rounded-full bg-surface-container-high"
+            >
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"
+                style={{ width: `${Math.round(Math.min(1, plusHaut.current) * 100)}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

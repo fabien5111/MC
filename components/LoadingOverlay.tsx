@@ -13,15 +13,10 @@ export function LoadingOverlay({
   // attentes longues où l'utilisateur a besoin de savoir où en est le
   // traitement (lecture de plusieurs photos, par exemple).
   showLabel = false,
-  // Avancement de 0 à 1 : barre sous le libellé, pour une attente longue dont
-  // on peut estimer la progression (relecture d'un projet par le chef IA).
-  // Absent : pas de barre, comportement d'origine.
-  progression,
 }: {
   visible: boolean;
   label?: string;
   showLabel?: boolean;
-  progression?: number;
 }) {
   return (
     <div
@@ -39,20 +34,6 @@ export function LoadingOverlay({
             <p aria-hidden="true" className="text-body-md text-secondary text-center px-6">
               {label}
             </p>
-          ) : null}
-          {progression != null ? (
-            <div
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={Math.round(Math.min(1, Math.max(0, progression)) * 100)}
-              className="h-2 w-64 max-w-[80vw] overflow-hidden rounded-full bg-surface-container-high"
-            >
-              <div
-                className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"
-                style={{ width: `${Math.round(Math.min(1, Math.max(0, progression)) * 100)}%` }}
-              />
-            </div>
           ) : null}
         </div>
       ) : null}

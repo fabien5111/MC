@@ -28,6 +28,8 @@ import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { useDialog } from '@/components/Dialog';
 import type { PlanRecalculAmont } from '@/lib/batch-expansion-recalcul';
 import { LockedAction } from '@/components/LockedAction';
+import { PointsAVerifierFournee } from '@/components/batch/PointsAVerifierFournee';
+import type { PointsFournee } from '@/lib/projet-revue';
 import { FlechesSousEtape } from '@/components/FlechesSousEtape';
 import { useTactile } from '@/lib/use-tactile';
 import { fmtNum, batchDayLabel, stepDayMoved, stepComplete, type BatchIngredientRow, type BatchStepRow, type BatchSubstepRow } from '@/lib/recipe-plan';
@@ -130,7 +132,7 @@ export function BatchStepDonePanel({
   aideNote?: ReactNode;
   // « Points à vérifier » de l'étape du projet (essai d'un projet en cours) :
   // rappel en lecture seule, dans le bloc « Ma note ».
-  pointsAVerifier?: string | null;
+  pointsAVerifier?: PointsFournee | null;
   aideIngredients?: ReactNode;
   // Recalcul des sous-recettes quand l'étape passe « avant la fournée » (cf.
   // `lib/batch-expansion-recalcul.ts`) : fourni par BatchView, qui connaît toute
@@ -509,15 +511,7 @@ export function BatchStepDonePanel({
       ) : !pointsAVerifier ? (
         <p className="no-print font-body-md text-sm italic text-on-surface-variant">Aucune note.</p>
       ) : null}
-      {pointsAVerifier && (
-        <div className="rounded border border-amber-600/60 bg-amber-50 px-3 py-2">
-          <p className="mb-1 flex items-center gap-1.5 font-label-md text-[11px] uppercase tracking-widest text-amber-800">
-            <span className="material-symbols-outlined text-[18px]">flag</span>
-            Points à vérifier
-          </p>
-          <div className="font-body-md text-body-md whitespace-pre-line text-on-surface">{pointsAVerifier}</div>
-        </div>
-      )}
+      <PointsAVerifierFournee points={pointsAVerifier ?? null} compact />
     </div>
   );
 

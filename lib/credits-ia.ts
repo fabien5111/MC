@@ -79,12 +79,13 @@ export const COUT_PROJET_STRUCTURE = 1;
  */
 export const COUT_PROJET_COMPOSANT = 5;
 /**
- * Relecture d'un projet par un chef « MOF » (19/12/2026) : un appel Opus sur le
- * projet entier. Valeur PROVISOIRE, estimée au p90 (≈ 10 k jetons en entrée,
- * 5 k en sortie, 5 $ / 25 $ par million ≈ 0,175 $ → 44, arrondi à 45) : à
- * recaler sur le p90 de `ai_usage` (`feature = 'projet_revue'`).
+ * Relecture d'un projet par le chef IA (19/12/2026) : un appel Opus sur le
+ * projet entier. Recalé sur `ai_usage` le 19/12/2026 (`feature = 'projet_revue'`,
+ * trois relectures complètes : ≈ 6,3 k jetons en entrée, 9,6 à 12 k en sortie,
+ * 5 $ / 25 $ par million → 69, 82 et 83 crédits) : 90, petite marge pour les
+ * projets plus gros. À remesurer après une dizaine de relectures.
  */
-export const COUT_PROJET_REVUE = 45;
+export const COUT_PROJET_REVUE = 90;
 export const COUT_PHOTO_PAGE = 3;
 export const COUT_PHOTO_STRUCTURATION = 2;
 

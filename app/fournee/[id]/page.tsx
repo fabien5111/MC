@@ -15,6 +15,7 @@ import { getMyRecipeReview, recetteEstProjetEnCours } from '@/lib/reviews-data';
 import { getVisibleHelpBlocks } from '@/lib/help';
 import { createClient } from '@/lib/supabase/server';
 import { estFourneeEssai, isProjectDraft } from '@/lib/projects';
+import { changementConseil, lireConseils, rattacherConseils, type PointsFournee } from '@/lib/projet-revue';
 import { getRemarques } from '@/lib/batch-lecons-data';
 import { getPhotosFournee } from '@/lib/batch-photos-data';
 import { Footer } from '@/components/Footer';
@@ -43,9 +44,10 @@ type BaseRecipeInfo = {
   heroImageUrl: string | null;
   heroImageAiRetouched: boolean;
   stepPhotosBySourceStepId: Record<number, { url: string; ai_retouched: boolean }[]>;
-  // « Points à vérifier » des étapes du projet (JEP-403), lus en direct comme
-  // les photos : seulement pour l'essai d'un projet en cours, `{}` sinon.
-  pointsAVerifierBySourceStepId: Record<number, string>;
+  // « Points à vérifier » des étapes du projet (JEP-403) et conseils du chef IA
+  // à toque pleine (19/12/2026), lus en direct comme les photos : seulement pour
+  // l'essai d'un projet en cours, `{}` sinon.
+  pointsAVerifierBySourceStepId: Record<number, PointsFournee>;
   // Auteur de la recette de base — pour le lien « Voir la recette d'origine »
   // + signature affichés sur la fournée (même pattern que la fiche recette :
   // repli sur `author_id` si l'auteur n'a pas encore choisi de pseudo).
@@ -53,22 +55,39 @@ type BaseRecipeInfo = {
   author: { username: string | null; fullName: string | null; avatarUrl: string | null } | null;
 };
 
-// Notes « points à vérifier » d'un projet. Lecture À PART et best-effort : la
-// colonne est posée à la main (psql) — nommée dans la sélection principale,
-// son absence ferait échouer toute la recette de base.
-async function getPointsAVerifier(recipeId: string): Promise<Record<number, string>> {
+// Notes « points à vérifier » et conseils du chef IA d'un projet, par étape du
+// projet. Lectures À PART et best-effort : `points_a_verifier` et
+// `conseils_chef` sont posées à la main (psql) — nommées dans la sélection
+// principale, leur absence ferait échouer toute la recette de base.
+async function getPointsAVerifier(recipeId: string): Promise<Record<number, PointsFournee>> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from('recipe_steps')
-    .select('id, points_a_verifier' as never)
-    .eq('recipe_id', recipeId);
-  if (error || !data) return {};
-  const notes: Record<number, string> = {};
-  for (const n of data as unknown as { id: number; points_a_verifier: string | null }[]) {
-    const texte = (n.points_a_verifier ?? '').trim();
-    if (texte) notes[n.id] = texte;
+  const [etapesRes, notesRes, projetRes, compsRes] = await Promise.all([
+    supabase.from('recipe_steps').select('id, title, component_id' as never).eq('recipe_id', recipeId),
+    supabase.from('recipe_steps').select('id, points_a_verifier' as never).eq('recipe_id', recipeId),
+    supabase.from('recipe_projects').select('*').eq('recipe_id', recipeId).maybeSingle(),
+    supabase.from('recipe_project_components').select('id, name').eq('recipe_id', recipeId),
+  ]);
+  const out: Record<number, PointsFournee> = {};
+  const de = (id: number) => (out[id] ??= { note: null, conseils: [] });
+  if (!notesRes.error && notesRes.data) {
+    for (const n of notesRes.data as unknown as { id: number; points_a_verifier: string | null }[]) {
+      const texte = (n.points_a_verifier ?? '').trim();
+      if (texte) de(n.id).note = texte;
+    }
   }
-  return notes;
+  const conseils = lireConseils((projetRes.data as { conseils_chef?: unknown } | null)?.conseils_chef).filter((c) => c.actif);
+  if (conseils.length && !etapesRes.error && etapesRes.data) {
+    const noms = new Map(((compsRes.data ?? []) as { id: number; name: string }[]).map((c) => [c.id, c.name]));
+    const etapes = (etapesRes.data as unknown as { id: number; title: string | null; component_id: number | null }[]).map((e) => ({
+      id: e.id,
+      preparation: e.component_id != null ? noms.get(e.component_id) ?? null : null,
+      titre: e.title,
+    }));
+    for (const [id, liste] of rattacherConseils(conseils, etapes).parEtape) {
+      de(id).conseils = liste.map((c) => ({ numero: c.numero, changement: changementConseil(c), raison: c.raison }));
+    }
+  }
+  return out;
 }
 
 async function getBaseRecipeInfo(recipeId: string | null): Promise<BaseRecipeInfo | null> {

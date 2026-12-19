@@ -25,15 +25,22 @@ export function PointsAVerifier({
   busy,
   stepId,
   retours,
+  conseils,
+  aDesConseils = false,
 }: {
   valeur: string | null;
   onSave: (texte: string | null) => Promise<boolean>;
   busy: boolean;
   stepId: number;
   retours?: ReactNode;
+  // Conseils du chef IA retenus sur l'étape (`ConseilsChefListe`), posés dans
+  // le même cadre, au-dessus des retours de fournées. Comme eux, jamais la note.
+  conseils?: ReactNode;
+  aDesConseils?: boolean;
 }) {
   const v = useLecons();
-  const aDesRetours = !!retours && (v?.lecons.parEtape[stepId]?.remarques ?? []).some((r) => r.nature === 'etape');
+  const aDesRetours =
+    (!!retours && (v?.lecons.parEtape[stepId]?.remarques ?? []).some((r) => r.nature === 'etape')) || (!!conseils && aDesConseils);
   const [ouvert, setOuvert] = useState(!!valeur);
   const [texte, setTexte] = useState(valeur ?? '');
 
@@ -101,7 +108,12 @@ export function PointsAVerifier({
           Ajouter un point à vérifier
         </button>
       )}
-      {aDesRetours && <div className="border-t border-amber-600/30 pt-2">{retours}</div>}
+      {aDesRetours && (
+        <div className="flex flex-col gap-2 border-t border-amber-600/30 pt-2">
+          {aDesConseils && conseils}
+          {retours}
+        </div>
+      )}
     </div>
   );
 }

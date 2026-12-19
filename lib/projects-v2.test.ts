@@ -156,6 +156,23 @@ describe('projectTodo', () => {
     projectTodo({ intent: 'Une tarte', titleSet: true, measure_type: 'mold', formatKey: 'F1', verifsDispo, components: [c] });
   const etat = (items: ReturnType<typeof todo>, id: string) => items.find((i) => i.id === id)?.etat;
 
+  it('compte les conseils du chef IA à toque pleine, par étape, sur l’assemblage et sans étape', () => {
+    const t = projectTodo({
+      intent: 'Une tarte',
+      titleSet: true,
+      measure_type: 'mold',
+      formatKey: 'F1',
+      verifsDispo: true,
+      components: [base({ conseils: [{ stepId: 7, titre: 'Pâte', nombre: 2 }] })],
+      conseilsAssemblage: [{ stepId: 9, titre: 'Montage', nombre: 1 }],
+      conseilsSansEtape: 1,
+    });
+    const c = (id: string) => t.find((i) => i.id === id);
+    expect(c('conseil-7')).toMatchObject({ etat: 'afaire', libelle: '2 conseils du chef IA — Pâte', ancre: 'etape-7' });
+    expect(c('conseil-9')).toMatchObject({ groupe: 'Assemblage', ancre: 'etape-9' });
+    expect(c('conseils-sans-etape')).toMatchObject({ ancre: 'revue-mof' });
+    expect(pointsRestants(t).length).toBeGreaterThanOrEqual(3);
+  });
   it('constate seul intention, nom, format et recette choisie', () => {
     const t = todo(base());
     expect(['intention', 'nom', 'format', 'preparations', 'recette-1'].map((id) => etat(t, id))).toEqual(Array(5).fill('fait'));

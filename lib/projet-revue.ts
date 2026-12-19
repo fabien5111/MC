@@ -6,9 +6,11 @@
 // Même démarche que la revue MOF des compétences `recette-jira` et
 // `nouveau-composant` : le chef PROPOSE des ajustements numérotés, le membre
 // choisit. Ici, rien n'est réécrit dans la recette : un ajustement retenu
-// devient un « point à vérifier » sur l'étape qu'il concerne
-// (`recipe_steps.points_a_verifier`), compté dans « Reste à faire » et rappelé
-// dans les fournées d'essai. Le membre corrige lui-même.
+// devient un « Conseil du chef IA » sur l'étape qu'il concerne
+// (`recipe_projects.conseils_chef`, cf. plus bas), compté dans « Reste à
+// faire » tant que sa toque est pleine et rappelé dans les fournées d'essai.
+// Sans la colonne, il repart dans la note « points à vérifier »
+// (`recipe_steps.points_a_verifier`). Le membre corrige lui-même.
 //
 // Module sans accès base : lu par la route, la lecture serveur et l'écran.
 import { normSearch } from '@/lib/text-search';
@@ -405,3 +407,141 @@ export function progressionRevue(ecouleMs: number, redaction: boolean, ajustemen
   const depart = Math.max(lecture, 0.6);
   return depart + (0.95 - depart) * (1 - Math.exp(-Math.max(0, ajustements) / 5));
 }
+
+// ── Conseils du chef IA retenus ─────────────────────────────
+//
+// Un ajustement retenu devient un « Conseil du chef IA » rangé sur le projet
+// (`recipe_projects.conseils_chef`, jsonb posé par `psql`), et non plus une
+// ligne de la note « points à vérifier » (19/12/2026). Il est affiché sous
+// l'étape comme un retour de fournée, avec une toque : PLEINE = à prendre en
+// compte (compté dans « Reste à faire », rappelé dans les fournées d'essai),
+// VIDE = traité. Une nouvelle relecture ne touche pas aux conseils déjà
+// retenus : elle remplace `derniere_revue`, pas cette colonne.
+//
+// Les étapes d'une préparation sont réécrites par « Modifier cette
+// préparation » (nouveaux id) : un conseil se rattache donc à son étape par
+// l'id, à défaut par le nom de la préparation et le titre de l'étape ; sinon il
+// remonte « sans étape », jamais perdu.
+
+export type ConseilChef = {
+  /** `<date de la relecture>#<numéro>` : un même ajustement n'est jamais retenu deux fois. */
+  id: string;
+  numero: number;
+  dateRevue: string;
+  categorie: CategorieRevue;
+  stepId: number | null;
+  /** Nom de la préparation et titre de l'étape au moment du report (rattachement de secours). */
+  preparation: string | null;
+  etape: string | null;
+  champ: string;
+  avant: string;
+  apres: string;
+  raison: string;
+  /** Toque pleine : à prendre en compte. Vide : traité. */
+  actif: boolean;
+};
+
+/** Étape du projet, telle qu'un conseil peut s'y rattacher. */
+export type EtapeRattachable = { id: number; preparation: string | null; titre: string | null };
+
+export const idConseil = (dateRevue: string, numero: number) => `${dateRevue}#${numero}`;
+
+/** Le conseil né d'un ajustement retenu. */
+export function conseilDepuisAjustement(a: AjustementRevue, dateRevue: string, etape?: EtapeRattachable): ConseilChef {
+  return {
+    id: idConseil(dateRevue, a.numero),
+    numero: a.numero,
+    dateRevue,
+    categorie: a.categorie,
+    stepId: a.stepId,
+    preparation: etape?.preparation ?? null,
+    etape: etape?.titre ?? null,
+    champ: a.champ,
+    avant: a.avant,
+    apres: a.apres,
+    raison: a.raison,
+    actif: true,
+  };
+}
+
+/** Relit la colonne jsonb, sans jamais lever (entrée illisible écartée). */
+export function lireConseils(v: unknown): ConseilChef[] {
+  if (!Array.isArray(v)) return [];
+  const out: ConseilChef[] = [];
+  for (const x of v) {
+    if (!x || typeof x !== 'object') continue;
+    const o = x as Record<string, unknown>;
+    if (typeof o.id !== 'string' || (typeof o.apres !== 'string' && typeof o.raison !== 'string')) continue;
+    const s = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : '');
+    out.push({
+      id: o.id,
+      numero: typeof o.numero === 'number' ? o.numero : 0,
+      dateRevue: s('dateRevue'),
+      categorie: categorie(o.categorie),
+      stepId: typeof o.stepId === 'number' ? o.stepId : null,
+      preparation: s('preparation') || null,
+      etape: s('etape') || null,
+      champ: s('champ'),
+      avant: s('avant'),
+      apres: s('apres'),
+      raison: s('raison'),
+      actif: o.actif !== false,
+    });
+  }
+  return out;
+}
+
+/**
+ * Ajoute des conseils retenus à ceux du projet : un conseil déjà présent (même
+ * id) n'est pas dupliqué, mais il redevient actif s'il avait été traité.
+ */
+export function fusionnerConseils(existants: ConseilChef[], nouveaux: ConseilChef[]): ConseilChef[] {
+  const out = existants.map((c) => ({ ...c }));
+  for (const n of nouveaux) {
+    const deja = out.find((c) => c.id === n.id);
+    if (deja) deja.actif = true;
+    else out.push(n);
+  }
+  return out;
+}
+
+/** Bascule la toque d'un conseil. */
+export function basculerConseil(conseils: ConseilChef[], id: string): ConseilChef[] {
+  return conseils.map((c) => (c.id === id ? { ...c, actif: !c.actif } : c));
+}
+
+/**
+ * Rattache chaque conseil à une étape actuelle : par l'id, sinon par le nom de
+ * la préparation ET le titre de l'étape (sans casse ni accents). Le reste est
+ * « sans étape ». Ordre conservé.
+ */
+export function rattacherConseils(
+  conseils: ConseilChef[],
+  etapes: EtapeRattachable[],
+): { parEtape: Map<number, ConseilChef[]>; sansEtape: ConseilChef[] } {
+  const ids = new Set(etapes.map((e) => e.id));
+  const cle = (p: string | null, t: string | null) => `${normSearch(p ?? '')}|${normSearch(t ?? '')}`;
+  const parCle = new Map<string, number>();
+  for (const e of etapes) if (!parCle.has(cle(e.preparation, e.titre))) parCle.set(cle(e.preparation, e.titre), e.id);
+  const parEtape = new Map<number, ConseilChef[]>();
+  const sansEtape: ConseilChef[] = [];
+  for (const c of conseils) {
+    const id =
+      c.stepId != null && ids.has(c.stepId) ? c.stepId : c.etape ? parCle.get(cle(c.preparation, c.etape)) ?? null : null;
+    if (id == null) sansEtape.push(c);
+    else parEtape.set(id, [...(parEtape.get(id) ?? []), c]);
+  }
+  return { parEtape, sansEtape };
+}
+
+/** Ce qu'il faut changer, en une ligne : « Gélatine : 2 feuilles → 3 feuilles ». */
+export function changementConseil(c: Pick<ConseilChef, 'champ' | 'avant' | 'apres'>): string {
+  const valeur = c.avant ? `${c.avant} → ${c.apres}` : c.apres;
+  return `${c.champ ? `${c.champ} : ` : ''}${valeur}`;
+}
+
+/** Conseil rappelé dans une fournée d'essai (lecture seule, actifs seulement). */
+export type ConseilFournee = { numero: number; changement: string; raison: string };
+
+/** Ce qu'une étape d'une fournée d'essai rappelle du projet. */
+export type PointsFournee = { note: string | null; conseils: ConseilFournee[] };

@@ -1136,7 +1136,14 @@ export function projectTodo(input: {
     // Étapes portant une note « points à vérifier » (JEP-403) : chacune est un
     // point à faire, jusqu'à ce que la note soit effacée.
     notes?: { stepId: number; titre: string }[];
+    // Étapes portant des conseils du chef IA à toque pleine (19/12/2026) :
+    // un point à faire par étape, jusqu'à ce que chacun soit marqué traité.
+    conseils?: { stepId: number; titre: string; nombre: number }[];
   }[];
+  // Conseils actifs posés sur une étape d'assemblage (hors préparation).
+  conseilsAssemblage?: { stepId: number; titre: string; nombre: number }[];
+  // Conseils actifs dont l'étape n'existe plus (bloc de la relecture).
+  conseilsSansEtape?: number;
 }): TodoItem[] {
   const out: TodoItem[] = [];
   out.push({
@@ -1167,7 +1174,35 @@ export function projectTodo(input: {
     etat: input.components.length > 0 ? 'fait' : 'afaire',
     ancre: 'bloc-structure',
   });
+  const libelleConseils = (n: number) => `${n > 1 ? `${n} conseils` : 'Conseil'} du chef IA`;
+  if (input.conseilsSansEtape) {
+    out.push({
+      id: 'conseils-sans-etape',
+      groupe: 'Le projet',
+      libelle: `${libelleConseils(input.conseilsSansEtape)} dont l’étape a changé`,
+      etat: 'afaire',
+      ancre: 'revue-mof',
+    });
+  }
+  for (const k of input.conseilsAssemblage ?? []) {
+    out.push({
+      id: `conseil-${k.stepId}`,
+      groupe: 'Assemblage',
+      libelle: `${libelleConseils(k.nombre)} — ${k.titre}`,
+      etat: 'afaire',
+      ancre: `etape-${k.stepId}`,
+    });
+  }
   for (const c of input.components) {
+    for (const k of c.conseils ?? []) {
+      out.push({
+        id: `conseil-${k.stepId}`,
+        groupe: c.name,
+        libelle: `${libelleConseils(k.nombre)} — ${k.titre}`,
+        etat: 'afaire',
+        ancre: `etape-${k.stepId}`,
+      });
+    }
     for (const n of c.notes ?? []) {
       out.push({
         id: `note-${n.stepId}`,

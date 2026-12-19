@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  basculerConseil,
+  changementConseil,
+  conseilDepuisAjustement,
+  fusionnerConseils,
+  lireConseils,
+  rattacherConseils,
   essaisEnTexte,
   mouleEnTexte,
   progressionRevue,
@@ -231,5 +237,54 @@ describe('progressionRevue', () => {
     expect(progressionRevue(30_000, true, 0)).toBeGreaterThanOrEqual(lecture);
     expect(progressionRevue(30_000, true, 12)).toBeLessThan(0.95);
     expect(progressionRevue(30_000, true, 6)).toBeGreaterThan(progressionRevue(30_000, true, 2));
+  });
+});
+
+describe('conseils du chef IA', () => {
+  const aj = {
+    numero: 2,
+    categorie: 'correction' as const,
+    stepId: 10,
+    partie: 'Ganache',
+    champ: 'Crème',
+    avant: '200 g',
+    apres: '260 g',
+    raison: 'Pochage trop maigre à l’essai.',
+  };
+  const c = conseilDepuisAjustement(aj, '2026-12-19T20:00:00Z', { id: 10, preparation: 'Ganache montée', titre: 'Infusion' });
+
+  it('naît actif, avec un id stable et le changement en une ligne', () => {
+    expect(c).toMatchObject({ id: '2026-12-19T20:00:00Z#2', actif: true, preparation: 'Ganache montée', etape: 'Infusion' });
+    expect(changementConseil(c)).toBe('Crème : 200 g → 260 g');
+    expect(changementConseil({ champ: '', avant: '', apres: 'Pocher à 2 cm' })).toBe('Pocher à 2 cm');
+  });
+
+  it('fusionne sans doublon et réactive un conseil traité', () => {
+    const traite = basculerConseil([c], c.id);
+    expect(traite[0].actif).toBe(false);
+    const fus = fusionnerConseils(traite, [c, { ...c, id: 'x#3', numero: 3 }]);
+    expect(fus).toHaveLength(2);
+    expect(fus[0].actif).toBe(true);
+  });
+
+  it('se rattache par id, sinon par préparation + titre, sinon « sans étape »', () => {
+    const etapes = [
+      { id: 11, preparation: 'Ganache montee', titre: 'infusion' },
+      { id: 12, preparation: 'Pâte sucrée', titre: 'Crémage' },
+    ];
+    const autre = { ...c, id: 'y#5', stepId: 12 };
+    const perdu = { ...c, id: 'z#6', stepId: 99, etape: 'Disparue' };
+    const r = rattacherConseils([c, autre, perdu], etapes);
+    expect(r.parEtape.get(11)?.map((x) => x.id)).toEqual([c.id]);
+    expect(r.parEtape.get(12)?.map((x) => x.id)).toEqual(['y#5']);
+    expect(r.sansEtape.map((x) => x.id)).toEqual(['z#6']);
+  });
+
+  it('relit la colonne sans lever, et écarte une entrée illisible', () => {
+    expect(lireConseils(null)).toEqual([]);
+    const relus = lireConseils([JSON.parse(JSON.stringify(c)), { id: 3 }, 'x', { id: 'a#1', apres: 'B', actif: false }]);
+    expect(relus).toHaveLength(2);
+    expect(relus[0]).toEqual(c);
+    expect(relus[1]).toMatchObject({ id: 'a#1', actif: false, categorie: 'a_verifier', stepId: null });
   });
 });
