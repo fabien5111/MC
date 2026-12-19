@@ -34,8 +34,18 @@ import { enregistrerRevue, lireProjetPourRevue } from '@/lib/projet-revue-data';
 export const maxDuration = 300;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** Délai maximal de l'appel à l'IA. */
-const DELAI_IA_MS = 180_000;
+/**
+ * Délai maximal de l'appel à l'IA. Mesuré le 19/12/2026 : ~60 jetons/s, soit
+ * 134 s pour 8 000 jetons. La diffusion tient la connexion bien au-delà de
+ * 60 s (vérifié sur l'aperçu) : seul ce délai borne l'attente.
+ */
+const DELAI_IA_MS = 280_000;
+/**
+ * Plafond de jetons, RÉFLEXION COMPRISE (Opus réfléchit par défaut). À 8 000,
+ * la première relecture réelle a été coupée net : JSON incomplet, illisible.
+ * Le plafond n'est qu'un garde-fou : c'est l'effort qui règle la longueur.
+ */
+const JETONS_MAX = 32_000;
 const BATTEMENT_MS = 10_000;
 
 export async function POST(req: Request) {
@@ -100,9 +110,7 @@ export async function POST(req: Request) {
         const reponse = await callClaude(
           apiKey,
           buildRevueMof(projet),
-          // Contrôles + 12 ajustements au plus, une phrase chacun. La réflexion
-          // adaptative du modèle se décompte du même plafond.
-          8000,
+          JETONS_MAX,
           DELAI_IA_MS,
           PROJET_REVUE_MODEL,
           undefined,
@@ -118,7 +126,13 @@ export async function POST(req: Request) {
               envoyer({ t: 'avance', ajustements: n, caracteres: texte.length });
             }
           },
+          // Réflexion « moyenne » : la revue reste celle d'Opus, mais la
+          // réflexion ne mange plus tout le budget avant le premier mot du JSON.
+          'medium',
         );
+        if (reponse.stopReason === 'max_tokens') {
+          throw Object.assign(new Error(`réponse coupée à ${JETONS_MAX} jetons`), { code: 'TRONQUE' });
+        }
         const revue = normaliserRevue(parseStrictJson(reponse.text), projet);
         const enregistree: RevueEnregistree = {
           ...revue,
@@ -131,12 +145,15 @@ export async function POST(req: Request) {
       } catch (e) {
         await quota.rendre();
         console.error('projet/revue:', (e as Error).message);
-        const delai = (e as { code?: string }).code === 'TIMEOUT';
+        const code = (e as { code?: string }).code;
         envoyer({
           t: 'erreur',
-          message: delai
-            ? 'Le chef a mis trop de temps à répondre. Vos crédits ont été rendus, réessayez.'
-            : 'La relecture a échoué. Vos crédits ont été rendus, réessayez.',
+          message:
+            code === 'TIMEOUT'
+              ? 'Le chef a mis trop de temps à répondre. Vos crédits ont été rendus, réessayez.'
+              : code === 'TRONQUE'
+                ? 'La relecture était trop longue et a été coupée. Vos crédits ont été rendus, réessayez.'
+                : 'La relecture a échoué. Vos crédits ont été rendus, réessayez.',
         });
       } finally {
         clearInterval(battement);
