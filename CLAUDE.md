@@ -2739,6 +2739,12 @@ l'éditeur, entre lesquels s'intercalent les blocs « Atelier projet »
   restent donc vides. En donner un à toutes les recettes suppose de l'ajouter
   d'abord à `/creer` et à la relecture d'import.
 
+- **Relecture par un chef « MOF »** (19/12/2026, sans ticket ; `components/projets/v2/RevueMof.tsx`, logique pure et testée `lib/projet-revue.ts`, invite `lib/ai/projet-revue.ts`, lecture `lib/projet-revue-data.ts`, route `POST /api/projet/revue`). Section en tête du bloc « Essais et validation » (ancre `revue-mof`, action du rail « Faire relire par un chef (MOF) »). Même démarche que la revue MOF des compétences `recette-jira` / `nouveau-composant` : le chef **propose** des ajustements numérotés (correction / suggestion / à vérifier, avant → après, raison), des contrôles et un verdict ; **rien n'est réécrit dans la recette**. Les ajustements cochés (corrections et « à vérifier » d'office, pas les suggestions) deviennent des **points à vérifier** de l'étape concernée (`recipe_steps.points_a_verifier`, une ligne « Chef MOF n° X — … » ajoutée à la note, sans doublon, plafond de 500 caractères tenu par `ajouterAuPoint` : tronqué « … » ou refusé si la note est pleine), donc comptés dans « Reste à faire » et rappelés dans les fournées d'essai. Écriture par le navigateur sous la session (`mutate`).
+  - **Un seul appel sur le projet ENTIER** (arbitrage du 19/12/2026 : une revue par préparation ne verrait ni l'équilibre ni l'assemblage, et coûterait plus). Modèle `PROJET_REVUE_MODEL` (défaut `claude-opus-5`), droit `mode_projet_ia_mensuel`, **45 crédits** (`COUT_PROJET_REVUE`, provisoire, à recaler sur `ai_usage`, `feature = 'projet_revue'`), rendus si l'appel échoue. Le projet est relu par la route sous la session (RLS) : le navigateur n'envoie que l'identifiant. Chaque étape porte un repère (`P2E1`, `A1` pour l'assemblage) que le chef recopie ; repère inconnu → première étape de la préparation citée, sinon ajustement « à reporter vous-même ». Projet en cours (`wizard`) seulement, au moins une préparation résolue.
+  - **Réponse diffusée en continu (NDJSON)** : un appel Opus dépasse souvent les 60 s de l'équilibreur. La route envoie un battement toutes les 10 s et la progression (`avance`), puis `fin` ou `erreur` ; `X-Accel-Buffering: no` et `Cache-Control: no-transform` empêchent NGINX et la compression de retenir le flux (`proxy_read_timeout` ne compte que le silence entre deux lectures). **Vérifié sur l'aperçu le 19/12/2026** : une relecture de 134 s a traversé l'équilibreur. Première relecture réelle coupée à 8 000 jetons (Opus réfléchit par défaut, la réflexion compte dans le plafond) : plafond porté à 32 000, `output_config.effort` à `medium` (paramètre `effort` de `callClaude`), délai à 280 s, et une réponse arrêtée sur `max_tokens` le dit au membre au lieu d'un échec générique.
+  - **Dernière revue gardée** (`recipe_projects.derniere_revue`, jsonb posé par `psql`, nœud 216075 ; lue par `select('*')` dans `getProjectFull`, écrite sous la session par la route, `retenus` complété au report) : relue gratuitement au chargement ; une nouvelle relecture la remplace après confirmation. Colonne absente : la revue s'affiche pour la visite en cours, « non gardée ». Navigateur fermé pendant la relecture : la route va au bout et la garde.
+  - Avertissement sous la revue (IA, vérifier en fournée d'essai, l'auteur reste responsable). Migration préalable : ligne `projet_revue` dans `ai_features`, contrainte CHECK de `ai_credit_movements.action` (et `mc_debiter_credits` si elle borne les actions), colonne `derniere_revue`.
+
 ## Étape préparable à l'avance (JEP-19)
 
 Case « Peut être préparée à l'avance » sur chaque étape (`recipe_steps.can_prepare_ahead`,
@@ -3997,7 +4003,7 @@ principales :
 non plus un quota par fonction : fonctionnalité FLOW `credits_ia_mensuel` de la
 grille (PLUS 120, PRO 300, PRO_ESSAI 40, FREE sans accès). Grille pure et
 testée : `lib/credits-ia.ts`, **seul endroit où un coût est écrit** —
-ajustement 1, structure de projet 1, préparation de projet 5 (2 jusqu'au 11/12/2026, sous Haiku), import texte ou
+ajustement 1, structure de projet 1, préparation de projet 5 (2 jusqu'au 11/12/2026, sous Haiku), relecture MOF d'un projet 45 (Opus, provisoire), import texte ou
 PDF 3 / 6 / 9 selon la longueur du texte envoyé (seuils 8 000 et 20 000
 caractères, recalculés par la route), import photo 2 + 3 par page (8 pages au
 plus). Règle de chiffrage d'une nouvelle fonction : coût p90 ÷ 0,004 $, arrondi
@@ -4277,6 +4283,7 @@ par texte collé lui donne depuis toujours : du texte déjà linéarisé.
 | `IMPORT_MODEL` | Modèle de structuration (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `TRANSCRIBE_MODEL` | Modèle de lecture des photos (optionnel, défaut `claude-sonnet-5`) | Serveur uniquement |
 | `PROJET_COMPOSANT_MODEL` | Modèle de « Demander une proposition à l'IA » d'une préparation du mode projet (optionnel, défaut `claude-sonnet-5` ; `claude-haiku-4-5` pour revenir au modèle rapide) | Serveur uniquement |
+| `PROJET_REVUE_MODEL` | Modèle de la relecture d'un projet par un chef « MOF » (optionnel, défaut `claude-opus-5`). Le coût en crédits (`COUT_PROJET_REVUE`) est calculé pour Opus | Serveur uniquement |
 | `PSEUDO_MODERATION_MODEL` | Modèle du contrôle des pseudos à l'inscription (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `COMMENT_MODERATION_MODEL` | Modèle du score IA sur les avis d'une fournée terminée (optionnel, défaut `claude-haiku-4-5`) | Serveur uniquement |
 | `YOUTUBE_API_KEY` | Durée des tutos vidéo (JEP-439, optionnelle) : YouTube Data API v3, lecture publique. Absente : pas de durée, rien ne casse. Lue à l'exécution | Serveur uniquement |

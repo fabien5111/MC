@@ -34,6 +34,12 @@ export const PROJET_COMPOSANT_MODEL = process.env.PROJET_COMPOSANT_MODEL || 'cla
 // Modèle de la MODÉRATION de contenu (contrôle IA à la validation des
 // recettes, annexe A). Décision de modération : la reproductibilité prime
 // sur la créativité, d'où `claude-sonnet-5` par défaut (cf. annexe A.6).
+// Revue MOF d'un projet (19/12/2026) : relecture de tout le dessert par un
+// chef, un seul appel sur le projet entier. Opus : c'est le jugement (ratios,
+// cohérence de l'assemblage, sécurité) qui fait la valeur de la revue. Coût en
+// crédits : `COUT_PROJET_REVUE` (lib/credits-ia.ts), à recaler si le modèle change.
+export const PROJET_REVUE_MODEL = process.env.PROJET_REVUE_MODEL || 'claude-opus-5';
+
 export const MODERATION_MODEL = process.env.MODERATION_MODEL || 'claude-sonnet-5';
 
 // Modèle du contrôle des PSEUDOS à l'inscription. Haiku et non le modèle de
@@ -58,7 +64,9 @@ export type ClaudeUsage = {
   cacheWriteTokens: number;
 };
 
-export type ClaudeCall = { text: string; usage: ClaudeUsage };
+// `stopReason` : raison d'arrêt rendue par l'API (`end_turn`, `max_tokens`…),
+// `null` si le flux ne l'a pas donnée. `max_tokens` = réponse coupée.
+export type ClaudeCall = { text: string; usage: ClaudeUsage; stopReason?: string | null };
 
 // ── Journal de consommation (table `ai_usage`) ───────────────────────
 // Un appel = une ligne, y compris un appel EN ÉCHEC : Anthropic facture
@@ -109,7 +117,7 @@ export type BlocContenu =
 type SseEvent = {
   type?: string;
   message?: { id?: string; usage?: Record<string, number> };
-  delta?: { type?: string; text?: string };
+  delta?: { type?: string; text?: string; stop_reason?: string | null };
   usage?: Record<string, number>;
   error?: { type?: string; message?: string };
 };
@@ -215,6 +223,14 @@ export async function callClaude(
   // défaut : les appels non instrumentés se comportent exactement comme
   // avant.
   sink?: UsageSink,
+  // Reçoit chaque fragment de texte au fil du flux (revue MOF : la route le
+  // relaie au navigateur pour tenir la connexion et montrer l'avancement).
+  // Absent par défaut : comportement inchangé.
+  onTexte?: (fragment: string) => void,
+  // Profondeur de réflexion (`output_config.effort`). Absent par défaut : le
+  // modèle garde la sienne. La revue MOF la borne pour que réflexion ET
+  // réponse tiennent dans `maxTokens` et dans le délai de la route.
+  effort?: 'low' | 'medium' | 'high',
 ): Promise<ClaudeCall> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
@@ -225,6 +241,7 @@ export async function callClaude(
   const usage: ClaudeUsage = { ...EMPTY_USAGE };
   let requestId: string | null = null;
   let statut: 'success' | 'api_error' = 'api_error';
+  let stopReason: string | null = null;
   let codeErreur: string | null = null;
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -243,6 +260,7 @@ export async function callClaude(
         // dépasse alors le temps imparti sans qu'on puisse rien observer.
         stream: true,
         ...(thinking === 'disabled' ? { thinking: { type: 'disabled' } } : {}),
+        ...(effort ? { output_config: { effort } } : {}),
         ...(system ? { system } : {}),
         messages: [{ role: 'user', content: userContent }],
       }),
@@ -290,9 +308,17 @@ export async function callClaude(
           } else if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') {
             if (!premierTokenMs) premierTokenMs = Date.now() - debut;
             text += ev.delta.text ?? '';
-          } else if (ev.type === 'message_delta' && ev.usage?.output_tokens != null) {
+            if (onTexte && ev.delta.text) {
+              try {
+                onTexte(ev.delta.text);
+              } catch {
+                // Un relais défaillant ne casse jamais l'appel qu'il observe.
+              }
+            }
+          } else if (ev.type === 'message_delta') {
+            if (ev.delta?.stop_reason) stopReason = ev.delta.stop_reason;
             // Décompte définitif des tokens produits.
-            usage.outputTokens = ev.usage.output_tokens;
+            if (ev.usage?.output_tokens != null) usage.outputTokens = ev.usage.output_tokens;
           } else if (ev.type === 'error') {
             // La saturation du service arrive le plus souvent ICI, en cours
             // de flux, et non sur le statut HTTP initial.
@@ -312,7 +338,7 @@ export async function callClaude(
         `(1er token à ${premierTokenMs} ms)`,
     );
     statut = 'success';
-    return { text, usage };
+    return { text, usage, stopReason };
   } catch (e) {
     if ((e as Error).name === 'AbortError') {
       // `code` permet aux routes de distinguer ce cas et d'expliquer la panne
