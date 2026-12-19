@@ -413,8 +413,10 @@ export const COMPONENT_ROLES = [
 export const ROLE_ASSEMBLAGE = 'Assemblage';
 
 // À quoi sert le rôle : affiché en infobulle à côté de la liste (JEP-403).
-// Longueur maximale d'une note « points à vérifier » (JEP-403).
-export const NOTE_VERIF_MAX = 500;
+// Longueur maximale d'une note « points à vérifier » (JEP-403). Portée de 500 à
+// 2 000 le 19/12/2026 : les ajustements du chef IA remplissaient la note dès le
+// deuxième. La colonne est un `text` sans contrainte : seul le code borne.
+export const NOTE_VERIF_MAX = 2000;
 
 export const ROLE_AIDE =
   'Facultatif. Le rôle aide l’IA à proposer une recette de base et à ajuster les quantités (un insert, une garniture ne se dosent pas comme un fond). Il n’a pas d’autre effet.';

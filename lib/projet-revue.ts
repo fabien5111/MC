@@ -354,11 +354,15 @@ export function lireRevueEnregistree(v: unknown): RevueEnregistree | null {
 
 // ── Points à vérifier ───────────────────────────────────────
 
-/** Texte du point à vérifier né d'un ajustement retenu. */
+/**
+ * Texte du point à vérifier né d'un ajustement retenu : ce qu'il faut changer,
+ * sans la raison (19/12/2026). La note sert de liste de contrôle ; la raison
+ * complète reste dans la relecture gardée sur le projet, que la ligne cite.
+ */
 export function texteAjustement(a: AjustementRevue): string {
   const champ = a.champ ? `${a.champ} : ` : '';
   const valeur = a.avant ? `${a.avant} → ${a.apres}` : a.apres;
-  return `Chef IA n° ${a.numero} — ${champ}${valeur}${a.raison ? ` (${a.raison})` : ''}`;
+  return `Chef IA n° ${a.numero} — ${champ}${valeur}${a.raison ? ' (détail dans la relecture)' : ''}`;
 }
 
 /**

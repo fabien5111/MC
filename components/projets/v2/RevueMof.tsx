@@ -20,6 +20,7 @@ import { useDialog } from '@/components/Dialog';
 import { createClient } from '@/lib/supabase/client';
 import type { useMutation } from '@/lib/use-mutation';
 import { COUT_PROJET_REVUE, creditsRestants, libelleCredits } from '@/lib/credits-ia';
+import { NOTE_VERIF_MAX } from '@/lib/projects';
 import {
   CATEGORIES_REVUE,
   LIBELLE_CATEGORIE,
@@ -217,7 +218,7 @@ export function RevueMof({
     if (!ok) return;
     setRevue(nouvelle);
     const avertissements = [
-      tronques.length ? `Ajustement(s) n° ${tronques.join(', ')} raccourci(s) : la note d’une étape est limitée à 500 caractères.` : null,
+      tronques.length ? `Ajustement(s) n° ${tronques.join(', ')} raccourci(s) : la note d’une étape est limitée à ${NOTE_VERIF_MAX.toLocaleString('fr-FR')} caractères.` : null,
       sansPlace.length ? `Ajustement(s) n° ${sansPlace.join(', ')} non ajouté(s) : la note de l’étape est pleine.` : null,
     ].filter(Boolean);
     if (avertissements.length) await dialog.alert(avertissements.join('\n'));

@@ -147,7 +147,7 @@ describe('points à vérifier', () => {
     raison: 'tenue au démoulage',
   };
   it('compose le texte d’un ajustement', () => {
-    expect(texteAjustement(a)).toBe('Chef IA n° 4 — Gélatine : 2 feuilles → 3 feuilles (tenue au démoulage)');
+    expect(texteAjustement(a)).toBe('Chef IA n° 4 — Gélatine : 2 feuilles → 3 feuilles (détail dans la relecture)');
     expect(texteAjustement({ ...a, champ: '', avant: '', raison: '' })).toBe('Chef IA n° 4 — 3 feuilles');
   });
   it('ajoute sur une nouvelle ligne, sans doublon', () => {
