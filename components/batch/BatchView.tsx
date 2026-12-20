@@ -68,6 +68,7 @@ import { EcartProduitChamp } from '@/components/batch/EcartProduitChamp';
 import { PREFIXE_PROJET } from '@/lib/projects';
 import { gestesEtape } from '@/components/batch/gestes-etape';
 import { PointsAVerifierFournee } from '@/components/batch/PointsAVerifierFournee';
+import type { PointsFournee } from '@/lib/projet-revue';
 import { PatisserFocus } from '@/components/batch/PatisserFocus';
 import { etapeDuJalon, etapeInitiale, etapesOrdonnees } from '@/lib/patisser-focus';
 import {
@@ -184,7 +185,7 @@ type BaseRecipeInfo = {
   heroImageAiRetouched: boolean;
   stepPhotosBySourceStepId: Record<number, Photo[]>;
   // Notes « points à vérifier » du projet (essai d'un projet en cours seulement).
-  pointsAVerifierBySourceStepId?: Record<number, string>;
+  pointsAVerifierBySourceStepId?: Record<number, PointsFournee>;
   authorId: string | null;
   author: { username: string | null; fullName: string | null; avatarUrl: string | null } | null;
 } | null;
@@ -1848,7 +1849,7 @@ function PatisserView({
   photosRecette,
   help,
 }: {
-  pointsAVerifier?: Record<number, string>;
+  pointsAVerifier?: Record<number, PointsFournee>;
   // Photos d'étape de la recette de base, relues en direct (vue téléphone).
   photosRecette?: Record<number, Photo[]>;
   batch: BatchFull;
@@ -2222,7 +2223,7 @@ function PatisserBody({
   peutRacheter,
   pointsAVerifier,
 }: {
-  pointsAVerifier?: Record<number, string>;
+  pointsAVerifier?: Record<number, PointsFournee>;
   batch: BatchFull;
   jalons: BatchJalon[];
   readOnly: boolean;
@@ -2401,7 +2402,7 @@ function StepCookCard({
   peutRacheter,
   pointsAVerifier = null,
 }: {
-  pointsAVerifier?: string | null;
+  pointsAVerifier?: PointsFournee | null;
   step: BatchStepRow & { batch_substeps: BatchSubstepRow[] };
   ingredients: BatchIngredientRow[];
   readOnly: boolean;
@@ -2506,7 +2507,7 @@ function StepCookCard({
             <div className="font-body-md text-[16px] whitespace-pre-line">{s.user_note}</div>
           </div>
         )}
-        <PointsAVerifierFournee texte={pointsAVerifier} />
+        <PointsAVerifierFournee points={pointsAVerifier} />
         {/* Photos + bouton en tête quand l'étape est dépliée, et de nouveau en fin
             de bloc. Étape repliée : seule la fin de bloc les montre (pas de doublon). */}
         {open && <PhotosEtape stepId={s.id} sansMarge />}

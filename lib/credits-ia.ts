@@ -28,6 +28,7 @@ export const ACTIONS_CREDITS = [
   'ajustement',
   'projet_structure',
   'projet_composant',
+  'projet_revue',
   'import_texte',
   'import_pdf',
   'import_photo_page',
@@ -42,6 +43,7 @@ export const DROIT_ACTION: Record<ActionCredits, string> = {
   ajustement: 'ajustement_ia_mensuel',
   projet_structure: 'mode_projet_ia_mensuel',
   projet_composant: 'mode_projet_ia_mensuel',
+  projet_revue: 'mode_projet_ia_mensuel',
   import_texte: 'import_ia_mensuel',
   import_pdf: 'import_ia_mensuel',
   import_photo_page: 'import_ia_mensuel',
@@ -56,6 +58,7 @@ export const LIBELLE_ACTION: Record<ActionCredits, string> = {
   ajustement: 'Ajustement des quantités par IA',
   projet_structure: 'Mode projet : proposition de structure',
   projet_composant: 'Mode projet : proposition d’une préparation',
+  projet_revue: 'Mode projet : relecture par le chef IA',
   import_texte: 'Import d’un texte',
   import_pdf: 'Import d’un PDF',
   import_photo_page: 'Import photo : lecture d’une page',
@@ -75,6 +78,23 @@ export const COUT_PROJET_STRUCTURE = 1;
  * à recaler sur le p90 de `ai_usage` (`feature = 'projet_composant'`).
  */
 export const COUT_PROJET_COMPOSANT = 5;
+/**
+ * Relecture d'un projet par le chef IA (19/12/2026) : un appel Opus sur le
+ * projet entier. Recalé sur `ai_usage` le 19/12/2026 (`feature = 'projet_revue'`,
+ * trois relectures complètes : ≈ 6,3 k jetons en entrée, 9,6 à 12 k en sortie,
+ * 5 $ / 25 $ par million → 69, 82 et 83 crédits) : 90, petite marge pour les
+ * projets plus gros. À remesurer après une dizaine de relectures.
+ */
+export const COUT_PROJET_REVUE = 90;
+
+/**
+ * Plafond d'un débit par action, tenu par la BASE (`mc_debiter_credits` et la
+ * contrainte `ai_credit_movements_credits_check`, relevé à 200 le 20/12/2026 :
+ * il valait 50 et refusait la relecture du chef IA). Une action plus chère ne
+ * peut jamais être débitée : relever d'abord les deux en base (`psql`, nœud
+ * 216075). Le test vérifie que chaque coût de la grille reste dessous.
+ */
+export const PLAFOND_CREDITS_ACTION = 200;
 export const COUT_PHOTO_PAGE = 3;
 export const COUT_PHOTO_STRUCTURATION = 2;
 
@@ -191,12 +211,17 @@ export function lignesCoutIA(featureKey: string): LigneCout[] | null {
     case 'mode_projet_ia_mensuel':
       return [
         {
-          label: null,
+          label: 'Propositions de l’IA',
           texte: fourchette(
             Math.min(COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT),
             Math.max(COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT),
           ),
           precision: `${COUT_PROJET_STRUCTURE} par proposition de structure, ${COUT_PROJET_COMPOSANT} par préparation`,
+        },
+        {
+          label: 'Relecture par le chef IA',
+          texte: fourchette(COUT_PROJET_REVUE, COUT_PROJET_REVUE),
+          precision: 'par relecture du projet entier',
         },
       ];
     case 'redaction_ia':

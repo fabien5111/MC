@@ -5,6 +5,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { estFourneeEssai, type ComponentUtensil } from '@/lib/projects';
 import type { Json } from '@/lib/database.types';
+import { lireConseils, lireRevueEnregistree, type ConseilChef, type RevueEnregistree } from '@/lib/projet-revue';
 
 // Un composant tel que l'écran de dialogue en a besoin. `steps` n'est pas la
 // liste des étapes mais leur nombre : la liste des composants n'affiche pas le
@@ -87,6 +88,14 @@ export type ProjectFull = {
   // validé — pas de colonne dédiée.
   description: string | null;
   components: ProjectComponent[];
+  // Dernière relecture par un chef « MOF » (`recipe_projects.derniere_revue`,
+  // jsonb posé par `psql`) ; `null` si aucune, ou colonne absente.
+  derniereRevue: RevueEnregistree | null;
+  // Conseils du chef IA retenus (`recipe_projects.conseils_chef`, jsonb posé par
+  // `psql`). `conseilsDisponibles` faux : colonne absente, les ajustements
+  // retenus repartent dans la note « points à vérifier ».
+  conseilsChef: ConseilChef[];
+  conseilsDisponibles: boolean;
 };
 
 // Projet complet, ou `null` s'il est introuvable, hors périmètre RLS, ou si
@@ -104,7 +113,8 @@ export async function getProjectFull(recipeId: string): Promise<ProjectFull | nu
       )
       .eq('id', recipeId)
       .maybeSingle(),
-    supabase.from('recipe_projects').select('intent').eq('recipe_id', recipeId).maybeSingle(),
+    // `*` : `derniere_revue` (revue MOF) arrive par une migration séparée.
+    supabase.from('recipe_projects').select('*').eq('recipe_id', recipeId).maybeSingle(),
     supabase
       .from('recipe_project_components')
       // `*` et non une liste : `scaling_mode` (JEP-254) arrive par une
@@ -252,6 +262,9 @@ export async function getProjectFull(recipeId: string): Promise<ProjectFull | nu
     title: recipe.title,
     stage: recipe.project_stage,
     intent: projectRes.data?.intent ?? null,
+    derniereRevue: lireRevueEnregistree((projectRes.data as { derniere_revue?: unknown } | null)?.derniere_revue),
+    conseilsChef: lireConseils((projectRes.data as { conseils_chef?: unknown } | null)?.conseils_chef),
+    conseilsDisponibles: !!projectRes.data && 'conseils_chef' in (projectRes.data as object),
     measure_type: recipe.measure_type,
     mold_type_id: recipe.mold_type_id,
     mold_dims: recipe.mold_dims,

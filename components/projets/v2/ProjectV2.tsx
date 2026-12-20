@@ -86,8 +86,12 @@ import { HelpBlockSlot } from '@/components/help/HelpBlockSlot';
 import { useHelpBlocks } from '@/components/help/useHelpBlocks';
 import type { VisibleHelpBlock } from '@/lib/help';
 import { ProjectTodo, allerA } from '@/components/projets/v2/ProjectTodo';
+import { usePositionAuRechargement } from '@/components/projets/v2/usePositionAuRechargement';
+import { RevueMof, type EtapeAnnotable } from '@/components/projets/v2/RevueMof';
 import { VerifCase } from '@/components/projets/v2/VerifCase';
 import { PointsAVerifier } from '@/components/projets/v2/PointsAVerifier';
+import { ConseilsChefListe } from '@/components/projets/v2/ConseilsChef';
+import { basculerConseil, fusionnerConseils, rattacherConseils, type ConseilChef, type EtapeRattachable, type RevueEnregistree } from '@/lib/projet-revue';
 import { PhotosEtapeProjet } from '@/components/projets/v2/PhotosEtapeProjet';
 import { useTotalEtape } from '@/lib/use-total-etape';
 import { formatMasse, totalEtape } from '@/lib/total-etape';
@@ -574,6 +578,9 @@ export function ProjectV2({
     save: saveFormat,
   });
 
+  // Rechargement : revenir sur la préparation lue, pas sur la même hauteur en pixels.
+  usePositionAuRechargement(project.id);
+
   // Fermeture ou rechargement de l'onglet avec une saisie non écrite. Les clics
   // sur les liens de l'en-tête ne sont pas interceptables en App Router :
   // seul « Quitter » du rail protège la navigation interne.
@@ -731,6 +738,68 @@ export function ProjectV2({
   const noteDe = (st: RecipeStepView) => (st as RecipeStepView & { points_a_verifier?: string | null }).points_a_verifier ?? null;
   const notesDisponibles = steps.some((st) => 'points_a_verifier' in st);
 
+  // Étapes annotables par la revue MOF : celles d'une préparation, puis l'assemblage.
+  const etapesRevue: EtapeAnnotable[] = steps.map((st) => {
+    const comp = ordered.find((c) => c.id === componentOf(st));
+    return {
+      id: st.id,
+      libelle: `${comp ? comp.name : 'Assemblage'} — ${st.title || 'étape'}`,
+      note: noteDe(st),
+      preparation: comp?.name ?? null,
+      titre: st.title ?? null,
+    };
+  });
+
+  // Conseils du chef IA retenus (19/12/2026, cf. ConseilsChef.tsx). État local,
+  // écrit à chaque clic sur une toque : un conseil traité reste affiché, estompé,
+  // jusqu'au rechargement (`conseilsVus`), comme une remarque désépinglée.
+  const [conseils, setConseils] = useState<ConseilChef[]>(project.conseilsChef);
+  const cleConseilsServeur = JSON.stringify(project.conseilsChef);
+  useEffect(() => {
+    setConseils(project.conseilsChef);
+    // La valeur serveur seule compte (relue après une resynchronisation).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cleConseilsServeur]);
+  const conseilsVus = useRef<Set<string>>(new Set(project.conseilsChef.filter((c) => c.actif).map((c) => c.id)));
+  const etapesConseils: EtapeRattachable[] = etapesRevue.map((e) => ({ id: e.id, preparation: e.preparation, titre: e.titre }));
+  const conseilsAffiches = rattacherConseils(
+    conseils.filter((c) => c.actif || conseilsVus.current.has(c.id)),
+    etapesConseils,
+  );
+  const conseilsActifs = rattacherConseils(
+    conseils.filter((c) => c.actif),
+    etapesConseils,
+  );
+
+  async function ecrireConseils(suivants: ConseilChef[], options: { silencieux: boolean }): Promise<boolean> {
+    const precedents = conseils;
+    setConseils(suivants);
+    const ok = await mutate(
+      () => createClient().from('recipe_projects').update({ conseils_chef: suivants } as never).eq('recipe_id', project.id),
+      options.silencieux
+        ? { silent: true, onErreur: (m) => void dialog.alert(`Conseil du chef IA : ${m}`) }
+        : { errorLabel: 'Conseils du chef IA', refresh: false },
+    );
+    if (!ok) setConseils(precedents);
+    return ok;
+  }
+  const basculerToque = (id: string) => {
+    conseilsVus.current.add(id);
+    void ecrireConseils(basculerConseil(conseils, id), { silencieux: true });
+  };
+  const retenirConseils = async (nouveaux: ConseilChef[], revue: RevueEnregistree): Promise<boolean> => {
+    const ok = await ecrireConseils(fusionnerConseils(conseils, nouveaux), { silencieux: false });
+    if (!ok) return false;
+    for (const c of nouveaux) conseilsVus.current.add(c.id);
+    // Mémoire des ajustements retenus dans la revue : best-effort.
+    await createClient().from('recipe_projects').update({ derniere_revue: revue } as never).eq('recipe_id', project.id);
+    return true;
+  };
+  const conseilsDeEtape = (id: number) => conseilsAffiches.parEtape.get(id) ?? [];
+  const noeudConseils = (id: number) => (
+    <ConseilsChefListe conseils={conseilsDeEtape(id)} onBasculer={basculerToque} disabled={impersonation?.mode === 'read_only'} />
+  );
+
   // ── Reste à faire ─────────────────────────────────────────────────────
   const todo = projectTodo({
     intent: project.intent,
@@ -752,7 +821,18 @@ export function ProjectV2({
       notes: steps
         .filter((st) => componentOf(st) === c.id && (noteDe(st) ?? '').trim())
         .map((st) => ({ stepId: st.id, titre: st.title || `Étape ${steps.indexOf(st) + 1}` })),
+      conseils: steps
+        .filter((st) => componentOf(st) === c.id && conseilsActifs.parEtape.has(st.id))
+        .map((st) => ({
+          stepId: st.id,
+          titre: st.title || `Étape ${steps.indexOf(st) + 1}`,
+          nombre: conseilsActifs.parEtape.get(st.id)?.length ?? 0,
+        })),
     })),
+    conseilsAssemblage: steps
+      .filter((st) => componentOf(st) == null && conseilsActifs.parEtape.has(st.id))
+      .map((st) => ({ stepId: st.id, titre: st.title || 'Assemblage', nombre: conseilsActifs.parEtape.get(st.id)?.length ?? 0 })),
+    conseilsSansEtape: conseilsActifs.sansEtape.length,
   });
 
   // Filet de « cocher replie le volet » (JEP-403) : `basculerVerif` ferme le
@@ -1118,6 +1198,8 @@ export function ProjectV2({
               busy={busy}
               stepId={s.id}
               retours={<RetoursEtape stepId={s.id} ajustement={comp ? ajustementEcart(comp, s) : undefined} />}
+              conseils={noeudConseils(s.id)}
+              aDesConseils={conseilsDeEtape(s.id).length > 0}
               onSave={(texte) =>
                 mutate(
                   () => createClient().from('recipe_steps').update({ points_a_verifier: texte } as never).eq('id', s.id),
@@ -1127,7 +1209,14 @@ export function ProjectV2({
             />
           ) : undefined
         }
-        retoursEtape={comp && notesDisponibles ? undefined : <RetoursEtape stepId={s.id} ajustement={comp ? ajustementEcart(comp, s) : undefined} />}
+        retoursEtape={
+          comp && notesDisponibles ? undefined : (
+            <>
+              {noeudConseils(s.id)}
+              <RetoursEtape stepId={s.id} ajustement={comp ? ajustementEcart(comp, s) : undefined} />
+            </>
+          )
+        }
         retoursIngredient={(it) => <RetoursIngredient stepId={s.id} ingredientId={it.id} />}
         retoursSousEtape={(t) => <RetoursSousEtape stepId={s.id} texte={t} />}
         piedIngredients={comp ? piedTotal(s) : undefined}
@@ -1326,6 +1415,14 @@ export function ProjectV2({
           },
         ]
       : []),
+    {
+      id: 'revue-mof',
+      icon: 'workspace_premium',
+      label: 'Faire relire par le chef IA',
+      variant: 'outline' as const,
+      onClick: () => allerA('revue-mof'),
+      disabled: busy || leaving,
+    },
     { id: 'quitter', icon: 'close', label: 'Quitter', variant: 'outline', onClick: () => void quitter(), disabled: busy || leaving },
     {
       id: 'brouillon',
@@ -1614,6 +1711,7 @@ export function ProjectV2({
                   <div
                     key={c.id}
                     id={own.length ? undefined : `prep-${c.id}-etapes`}
+                    data-position={`prep-${c.id}`}
                     className={`scroll-mt-28 ${ci > 0 ? 'mt-4 border-t-2 border-primary pt-10' : ''}`}
                   >
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -1869,6 +1967,30 @@ export function ProjectV2({
                 {perimees.map((c) => c.name).join(', ')}.
               </p>
             )}
+            <RevueMof
+              projectId={project.id}
+              revueInitiale={project.derniereRevue}
+              acces={peutGenererIA}
+              quota={quotaProjetIA}
+              etapes={etapesRevue}
+              notesDisponibles={notesDisponibles}
+              pretARelire={ordered.some((c) => c.resolved)}
+              conseils={conseils}
+              conseilsDisponibles={project.conseilsDisponibles}
+              onRetenir={retenirConseils}
+              conseilsSansEtape={
+                conseilsAffiches.sansEtape.length > 0 ? (
+                  <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-3">
+                    <p className="mb-2 text-[12px] text-on-surface-variant">
+                      Conseils retenus dont l’étape n’existe plus (préparation modifiée depuis) :
+                    </p>
+                    <ConseilsChefListe conseils={conseilsAffiches.sansEtape} onBasculer={basculerToque} disabled={impersonation?.mode === 'read_only'} avecEtape />
+                  </div>
+                ) : undefined
+              }
+              mutate={mutate}
+              busy={busy || leaving}
+            />
             {recipe && (
               <ProjectTrials
                 recipe={recipe}
