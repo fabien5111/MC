@@ -2126,6 +2126,37 @@ pure : `lib/batch-photos.ts` (testée) ; lecture : `lib/batch-photos-data.ts` ;
   objets Swift sont effacés **sauf** ceux qu'un avis conservé reprend
   (`photosRealisationASupprimer`). Export : rubrique `photos_de_realisation`.
 
+## Télécharger ses photos (19/12/2026, sans ticket)
+
+Bouton « Télécharger » (picto `download`) dans le diaporama de `StepPhotoGallery`
+(prop `telechargeable`, `nomTelechargement`) et sur la photo d'en-tête de la fiche
+recette (`BoutonTelechargerPhoto`). **Mes photos seulement** (arbitrage du
+19/12/2026) : activé pour l'auteur sur les photos d'étape et l'en-tête de sa recette
+(fiche, et photos de la recette de base en fournée — `photosEtapesPermises`), pour
+le propriétaire sur ses photos de fournée, « Mes réalisations », la galerie de son
+profil (bande et portfolio) et son avis. Jamais sur la galerie publique, les avis des
+autres ni le back-office.
+
+- **Route `GET /api/stockage/telecharger?url=&nom=`** : rend la photo en
+  `Content-Disposition: attachment`. Un `<a download>` vers Swift (autre origine) est
+  ignoré par les navigateurs, et relire l'image dans le navigateur ramènerait le piège
+  CORS + cache (cf. « Repères »). Source restreinte aux objets `recettes/` et
+  `realisations/` de `jp-photos` (`cleTelechargeable`) : jamais `jp-contact`, jamais
+  une adresse libre (SSRF).
+- **La route revérifie la propriété** (`photoAppartientA`, `lib/telechargement-data.ts`,
+  clé service_role, chaque lecture refiltrée sur le membre) : `batch_photos` ou
+  `portfolio_photos` du membre, en-tête (`hero_*`) ou `step_photos` d'une de SES
+  recettes, `comments.photo_urls` de SES avis. La RLS ne suffit pas (elle laisse lire
+  les recettes publiées des autres). Lecture en échec = refus. Une nouvelle table qui
+  porte une photo du membre doit y entrer pour être téléchargeable.
+- Lecture seule : permise en session « en tant que » et sans `refusSiCompteBloque`
+  (droit d'accès, comme l'export). Le navigateur lit la route en Blob
+  (`telechargerPhoto`, `lib/telechargement-client.ts`) pour afficher un refus au lieu
+  de télécharger un fichier d'erreur. Nom de fichier : légende, sinon titre de la
+  recette (+ rang), nettoyé (`nomFichierTelechargement`, pur et testé). Une data-URL
+  pas encore déposée n'a pas de bouton. `LoadingOverlay` accepte une `couche` pour
+  passer au-dessus du diaporama (`z-[110]`).
+
 ## Stockages en ligne (JEP-408)
 
 Bouton **« Depuis… »** (`components/stockage/DepuisStockage.tsx`) : choisir une

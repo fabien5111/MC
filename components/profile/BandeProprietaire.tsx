@@ -53,6 +53,8 @@ export function BandeProprietaire({
       <LoadingOverlay visible={busy} />
       <StepPhotoGallery
         photos={photos}
+        telechargeable
+        nomTelechargement="realisation"
         grille={GRILLE_MOSAIQUE}
         classeCellule={cellulePremiere}
         fin={tuileAjout}

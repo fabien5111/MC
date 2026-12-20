@@ -502,7 +502,7 @@ export function PhotosFourneeBloc({
       {photos.length > 0 || !ctx.bloque ? (
         ctx.bloque ? (
           // Lecture seule : galerie, clic = diaporama.
-          <StepPhotoGallery photos={photos} grille="grid-cols-2" />
+          <StepPhotoGallery photos={photos} grille="grid-cols-2" telechargeable nomTelechargement="fournee" />
         ) : (
           // 4 photos au plus, en 2 lignes de 2 tuiles paysage (16:9, comme dans
           // « Mes réalisations ») — JEP-422. Même tuile que sous une étape :
@@ -624,7 +624,7 @@ export function PhotosEtapeVignettes({
   if (!recette.length && !etapesPermises) return null;
   return (
     <div className="no-print flex flex-col gap-2">
-      {recette.length > 0 && <StepPhotoGallery photos={recette} grille="grid-cols-4 sm:grid-cols-6" />}
+      {recette.length > 0 && <StepPhotoGallery photos={recette} grille="grid-cols-4 sm:grid-cols-6" telechargeable={etapesPermises} />}
       {etapesPermises && <PhotosEtape stepId={stepId} sansMarge />}
     </div>
   );

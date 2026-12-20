@@ -84,6 +84,8 @@ export function MesRealisationsRecette({ realisations }: { realisations: Realisa
             <StepPhotoGallery
               photos={g.photos}
               grille={GRILLE}
+              telechargeable
+              nomTelechargement={`realisation ${g.date ?? ''}`}
               sousVignette={(i) => (
                 <div className="flex items-start justify-between gap-1">
                   <span className="min-w-0 truncate text-[11px] text-on-surface-variant">{g.photos[i].legende}</span>
@@ -116,6 +118,8 @@ export function MesRealisationsCuisine({ realisations }: { realisations: Realisa
         <StepPhotoGallery
           photos={items}
           grille={GRILLE}
+          telechargeable
+          nomTelechargement="realisation"
           sousVignette={(i) => {
             const p = items[i];
             return (
