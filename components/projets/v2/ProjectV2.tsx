@@ -86,6 +86,7 @@ import { HelpBlockSlot } from '@/components/help/HelpBlockSlot';
 import { useHelpBlocks } from '@/components/help/useHelpBlocks';
 import type { VisibleHelpBlock } from '@/lib/help';
 import { ProjectTodo, allerA } from '@/components/projets/v2/ProjectTodo';
+import { usePositionAuRechargement } from '@/components/projets/v2/usePositionAuRechargement';
 import { RevueMof, type EtapeAnnotable } from '@/components/projets/v2/RevueMof';
 import { VerifCase } from '@/components/projets/v2/VerifCase';
 import { PointsAVerifier } from '@/components/projets/v2/PointsAVerifier';
@@ -576,6 +577,9 @@ export function ProjectV2({
     signature: empreinteFormat({ format, dims, moldTypeId, servings, count }),
     save: saveFormat,
   });
+
+  // Rechargement : revenir sur la préparation lue, pas sur la même hauteur en pixels.
+  usePositionAuRechargement(project.id);
 
   // Fermeture ou rechargement de l'onglet avec une saisie non écrite. Les clics
   // sur les liens de l'en-tête ne sont pas interceptables en App Router :
