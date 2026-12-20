@@ -60,18 +60,47 @@ export function usePositionAuRechargement(projetId: string) {
         const haut = el.getBoundingClientRect().top + window.scrollY - (Number.isFinite(decalage) ? decalage : 0);
         window.scrollTo({ top: Math.max(0, haut), behavior: 'instant' as ScrollBehavior });
       };
-      // Une fois au rendu, puis une seconde fois quand images et volets ont
-      // fini de prendre leur place.
-      requestAnimationFrame(replacer);
-      const t = setTimeout(() => {
-        replacer();
+      // Tenir la position tant que la page prend sa forme : les photos qui se
+      // chargent et les volets qui se replient au-dessus allongent ou raccourcissent
+      // la page après le premier rendu (une seconde replacée à 400 ms ne suffisait
+      // pas : on retombait sur la préparation d'avant). Chaque changement de taille
+      // et chaque image chargée replace la page, pendant 4 s au plus ; le premier
+      // geste du membre (molette, doigt, touche, clic) rend la main aussitôt.
+      let fini = false;
+      let image = 0;
+      const planifier = () => {
+        if (fini) return;
+        cancelAnimationFrame(image);
+        image = requestAnimationFrame(replacer);
+      };
+      const obs = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(planifier) : null;
+      obs?.observe(document.body);
+      const gestes = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+      const terminer = () => {
+        if (fini) return;
+        fini = true;
+        cancelAnimationFrame(image);
+        obs?.disconnect();
+        document.removeEventListener('load', planifier, true);
+        for (const g of gestes) window.removeEventListener(g, terminer, true);
+        clearTimeout(t);
         try {
           sessionStorage.removeItem(cle);
         } catch {
           /* rien */
         }
-      }, 400);
+      };
+      document.addEventListener('load', planifier, true); // images (l'évènement ne remonte pas : capture)
+      for (const g of gestes) window.addEventListener(g, terminer, { capture: true, passive: true });
+      planifier();
+      const t = setTimeout(terminer, 4000);
       return () => {
+        // Mode strict : la clé reste, le second passage la relit.
+        fini = true;
+        cancelAnimationFrame(image);
+        obs?.disconnect();
+        document.removeEventListener('load', planifier, true);
+        for (const g of gestes) window.removeEventListener(g, terminer, true);
         clearTimeout(t);
       };
     }
