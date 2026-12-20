@@ -158,6 +158,19 @@ export async function reserverCredits(
         ),
       };
     }
+    if (String(error.message ?? '').startsWith('MC_CREDITS_MONTANT')) {
+      // Plafond par action de la base (200 crédits, fonction ET contrainte du
+      // journal) : une action plus chère que lui ne peut jamais être débitée.
+      console.error('credits-ia/debiter : montant refusé par la base —', error.message);
+      return {
+        refus: NextResponse.json(
+          {
+            erreur: `Cette action coûte ${credits} crédits IA, au-delà du plafond par action accepté par le site. Rien n’a été débité ; signalez-le-nous par le formulaire de contact.`,
+          },
+          { status: 500 },
+        ),
+      };
+    }
     const echec = quotaFailure(error);
     if (echec) return { refus: await refus(userId, CLE_CREDITS_IA, echec, credits) };
     console.error('credits-ia/debiter :', error.message);

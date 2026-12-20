@@ -3,7 +3,11 @@ import {
   ACTIONS_CREDITS,
   COUT_AJUSTEMENT,
   COUT_PROJET_COMPOSANT,
+  COUT_PROJET_REVUE,
   COUT_PROJET_STRUCTURE,
+  ETAPES_MAX_COMPLETION,
+  PLAFOND_CREDITS_ACTION,
+  coutCompletion,
   DROIT_ACTION,
   LIBELLE_ACTION,
   coutImportPhoto,
@@ -45,6 +49,21 @@ describe('grille des crédits IA (JEP-405)', () => {
       // `redaction_ia` (JEP-414) : clé « oui / non » créée pour la fonction, sans suffixe.
       expect(DROIT_ACTION[a]).toMatch(/_ia(_mensuel)?$/);
       expect(LIBELLE_ACTION[a].length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('plafond par action de la base', () => {
+  it('chaque débit reste sous le plafond de mc_debiter_credits', () => {
+    const completionMax = coutCompletion([
+      'description',
+      'conseils',
+      'degustation',
+      'complement',
+      ...Array.from({ length: ETAPES_MAX_COMPLETION }, () => ['conseil_etape', 'avance_etape']).flat(),
+    ]);
+    for (const cout of [COUT_AJUSTEMENT, COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT, COUT_PROJET_REVUE, coutImportTexte(1e9), completionMax]) {
+      expect(cout).toBeLessThanOrEqual(PLAFOND_CREDITS_ACTION);
     }
   });
 });

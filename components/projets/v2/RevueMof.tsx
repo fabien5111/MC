@@ -469,16 +469,26 @@ export function RevueMof({
       )}
 
       {enCours && (
-        // Bandeau flottant au-dessus de la barre basse : visible où que l'on soit
-        // dans la page, sans la masquer (la page reste lisible et défilable).
+        // Voile plein écran : le site passe au second plan (flouté, assombri) et
+        // la carte de progression, opaque, se lit en premier. Exception assumée
+        // au spinner muet : 2 à 3 minutes d'attente, il faut savoir où l'on en est.
         <div
           role="status"
-          className="no-print fixed inset-x-4 bottom-[calc(var(--mobile-nav-h,72px)+12px)] z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-primary/30 bg-surface-container-lowest p-3 shadow-lg lg:bottom-6"
+          className="no-print fixed inset-0 z-[100] flex items-center justify-center bg-on-surface/45 p-4 backdrop-blur-md"
         >
-          <Spinner size={40} label={libelleAttente} />
-          <div className="min-w-0 flex-1 space-y-2">
-            <p aria-hidden="true" className="text-[13px] text-primary">
-              {libelleAttente}
+          <div className="w-full max-w-md rounded-3xl border border-primary/30 bg-surface-container-lowest p-6 text-center shadow-2xl md:p-8">
+            <div className="flex justify-center">
+              <Spinner size={84} label={libelleAttente} />
+            </div>
+            <p aria-hidden="true" className="mt-5 text-titre-sous text-primary">
+              {redaction ? 'Le chef IA rédige sa relecture' : 'Le chef IA lit votre projet'}
+            </p>
+            <p aria-hidden="true" className="mt-2 text-body-md text-on-surface">
+              {redaction && avance
+                ? avance.ajustements
+                  ? `${avance.ajustements} ajustement${avance.ajustements > 1 ? 's' : ''} rédigé${avance.ajustements > 1 ? 's' : ''} pour l’instant`
+                  : 'Contrôles en cours'
+                : 'Proportions, cuissons, quantités, montage, et vos fournées d’essai'}
             </p>
             <div
               role="progressbar"
@@ -486,13 +496,20 @@ export function RevueMof({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(Math.min(1, plusHaut.current) * 100)}
-              className="h-2 w-full overflow-hidden rounded-full bg-surface-container-high"
+              className="mt-5 h-3 w-full overflow-hidden rounded-full bg-surface-container-high"
             >
               <div
                 className="h-full rounded-full bg-primary transition-[width] duration-700 ease-out"
                 style={{ width: `${Math.round(Math.min(1, plusHaut.current) * 100)}%` }}
               />
             </div>
+            <div aria-hidden="true" className="mt-2 flex justify-between text-body-md font-semibold tabular-nums text-primary">
+              <span>{Math.round(Math.min(1, plusHaut.current) * 100)} %</span>
+              <span>{duree}</span>
+            </div>
+            <p className="mt-4 text-[13px] text-on-surface-variant">
+              Gardez cette page ouverte : la relecture prend 2 à 3 minutes.
+            </p>
           </div>
         </div>
       )}

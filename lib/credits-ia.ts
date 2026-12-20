@@ -86,6 +86,15 @@ export const COUT_PROJET_COMPOSANT = 5;
  * projets plus gros. À remesurer après une dizaine de relectures.
  */
 export const COUT_PROJET_REVUE = 90;
+
+/**
+ * Plafond d'un débit par action, tenu par la BASE (`mc_debiter_credits` et la
+ * contrainte `ai_credit_movements_credits_check`, relevé à 200 le 20/12/2026 :
+ * il valait 50 et refusait la relecture du chef IA). Une action plus chère ne
+ * peut jamais être débitée : relever d'abord les deux en base (`psql`, nœud
+ * 216075). Le test vérifie que chaque coût de la grille reste dessous.
+ */
+export const PLAFOND_CREDITS_ACTION = 200;
 export const COUT_PHOTO_PAGE = 3;
 export const COUT_PHOTO_STRUCTURATION = 2;
 
