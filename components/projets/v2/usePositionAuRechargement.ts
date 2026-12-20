@@ -12,23 +12,48 @@
 import { useEffect } from 'react';
 
 const CLE = 'projet-position:';
-// Ancres connues de la page, de la plus fine à la plus large.
+// Ancres connues de la page (`id`), plus les repères posés pour cet usage
+// seul (`data-position`, en-tête de chaque préparation du bloc « Étapes »).
 const MOTIF = /^(etape-\d+|prep-\d+-(etapes|quantites|recette)|bloc-[\w-]+|revue-mof|reste-a-faire)$/;
 // Ligne de lecture : juste sous l'en-tête du site et le bandeau collant.
 const LIGNE = 140;
 
-function ancreLue(): { ancre: string; decalage: number } | null {
-  let meilleure: { ancre: string; decalage: number; hauteur: number } | null = null;
-  for (const el of Array.from(document.querySelectorAll<HTMLElement>('[id]'))) {
-    if (!MOTIF.test(el.id)) continue;
+type Position = { ancre: string; bord: 'haut' | 'bas'; decalage: number; ouvert?: boolean };
+
+function cleDe(el: HTMLElement): string | null {
+  const repere = el.dataset.position;
+  if (repere) return 'pos:' + repere;
+  return MOTIF.test(el.id) ? el.id : null;
+}
+
+function trouver(ancre: string): HTMLElement | null {
+  if (ancre.startsWith('pos:')) return document.querySelector<HTMLElement>(`[data-position="${CSS.escape(ancre.slice(4))}"]`);
+  return document.getElementById(ancre);
+}
+
+// Le repère le plus PROCHE de la ligne de lecture : soit un élément qui la
+// contient (on retient son haut), soit un élément qui finit juste au-dessus
+// (on retient son bas). Un repère lointain — le haut du bloc « Étapes », des
+// milliers de pixels plus haut — ne vaut rien : tout ce qui change de hauteur
+// entre lui et la ligne (volets relus repliés au chargement, photos) décale
+// le retour, ce qui renvoyait sur une autre préparation.
+function positionLue(): Position | null {
+  let meilleure: (Position & { distance: number; hauteur: number }) | null = null;
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('[id], [data-position]'))) {
+    const ancre = cleDe(el);
+    if (!ancre) continue;
     const r = el.getBoundingClientRect();
     if (r.height === 0) continue; // volet replié, élément masqué
-    // L'élément qui contient la ligne de lecture ; le plus petit est le plus précis.
-    if (r.top <= LIGNE && r.bottom > LIGNE && (!meilleure || r.height < meilleure.hauteur)) {
-      meilleure = { ancre: el.id, decalage: r.top, hauteur: r.height };
-    }
+    let cand: Position & { distance: number; hauteur: number };
+    if (r.top <= LIGNE && r.bottom > LIGNE) cand = { ancre, bord: 'haut', decalage: r.top, distance: LIGNE - r.top, hauteur: r.height };
+    else if (r.bottom <= LIGNE) cand = { ancre, bord: 'bas', decalage: r.bottom, distance: LIGNE - r.bottom, hauteur: r.height };
+    else continue;
+    if (el instanceof HTMLDetailsElement) cand.ouvert = el.open;
+    if (!meilleure || cand.distance < meilleure.distance || (cand.distance === meilleure.distance && cand.hauteur < meilleure.hauteur)) meilleure = cand;
   }
-  return meilleure ? { ancre: meilleure.ancre, decalage: meilleure.decalage } : null;
+  if (!meilleure) return null;
+  const { distance: _d, hauteur: _h, ...pos } = meilleure;
+  return pos;
 }
 
 function estRechargement(): boolean {
@@ -41,7 +66,7 @@ export function usePositionAuRechargement(projetId: string) {
     const cle = CLE + projetId;
 
     // Retour après un rechargement.
-    let lu: { ancre: string; decalage: number } | null = null;
+    let lu: Position | null = null;
     try {
       // Effacée seulement après usage : en mode strict (dev), l'effet joue deux fois.
       const brut = sessionStorage.getItem(cle);
@@ -51,13 +76,18 @@ export function usePositionAuRechargement(projetId: string) {
       lu = null;
     }
     if (lu && typeof lu.ancre === 'string') {
-      const { ancre, decalage } = lu;
+      const { ancre, bord, decalage, ouvert } = lu;
+      // Le navigateur ne doit pas réappliquer ses pixels par-dessus.
+      history.scrollRestoration = 'manual';
       const replacer = () => {
-        const el = document.getElementById(ancre);
+        const el = trouver(ancre);
         if (!el) return;
-        if (el instanceof HTMLDetailsElement) el.open = true;
+        // Le volet retrouve l'état qu'il avait (pas plus : un volet fermé reste fermé).
+        if (el instanceof HTMLDetailsElement && ouvert !== undefined && el.open !== ouvert) el.open = ouvert;
         for (let d = el.parentElement?.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
-        const haut = el.getBoundingClientRect().top + window.scrollY - (Number.isFinite(decalage) ? decalage : 0);
+        const r = el.getBoundingClientRect();
+        const repere = bord === 'bas' ? r.bottom : r.top;
+        const haut = repere + window.scrollY - (Number.isFinite(decalage) ? decalage : 0);
         window.scrollTo({ top: Math.max(0, haut), behavior: 'instant' as ScrollBehavior });
       };
       // Tenir la position tant que la page prend sa forme : les photos qui se
@@ -110,7 +140,7 @@ export function usePositionAuRechargement(projetId: string) {
   useEffect(() => {
     const cle = CLE + projetId;
     const memoriser = () => {
-      const lu = ancreLue();
+      const lu = positionLue();
       try {
         if (lu) sessionStorage.setItem(cle, JSON.stringify(lu));
         else sessionStorage.removeItem(cle);

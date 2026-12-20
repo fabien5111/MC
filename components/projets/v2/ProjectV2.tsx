@@ -1711,6 +1711,7 @@ export function ProjectV2({
                   <div
                     key={c.id}
                     id={own.length ? undefined : `prep-${c.id}-etapes`}
+                    data-position={`prep-${c.id}`}
                     className={`scroll-mt-28 ${ci > 0 ? 'mt-4 border-t-2 border-primary pt-10' : ''}`}
                   >
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
