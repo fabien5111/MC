@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildContenu, normaliseResultat } from './scale-recipe';
+import { REGLES_COUCHES, buildContenu, estDessertACouches, normaliseEtapes, normaliseResultat } from './scale-recipe';
 
 describe('normaliseResultat — rendement ajusté', () => {
   it('reprend les propositions et le complément réécrits par l\'IA', () => {
@@ -76,5 +76,58 @@ describe('buildContenu — plusieurs exemplaires', () => {
     expect(c).toContain('vaut pour le CAS A comme pour le CAS B');
     expect(c).toContain("multiplie par le nombre d'exemplaires");
     expect(c).toContain('« × 2 bûches »');
+  });
+});
+
+describe('dessert à plusieurs couches', () => {
+  const etapesBrutes = [
+    { cle: '0', titre: 'La ganache', mode: 'simple', ingredients: [{ nom: 'Chocolat noir', quantite: '127', unite: 'g' }] },
+    { cle: '1', titre: 'Le biscuit', mode: 'simple', ingredients: [{ nom: 'Farine', quantite: 87, unite: 'g' }] },
+    { cle: '4', titre: 'Montage', texte: 'Biscuit au fond, mousse, ganache en insert au centre', ingredients: [] },
+  ];
+
+  it('normalise les étapes reçues (clés uniques, bornes)', () => {
+    const e = normaliseEtapes([...etapesBrutes, { cle: '0', titre: 'doublon' }, null, { titre: 'sans clé' }]);
+    expect(e.map((x) => x.cle)).toEqual(['0', '1', '4']);
+    expect(e[1].ingredients[0]).toEqual({ nom: 'Farine', quantite: '87', unite: 'g' });
+    expect(estDessertACouches(e)).toBe(true);
+    expect(estDessertACouches(e.slice(0, 1))).toBe(false);
+    expect(normaliseEtapes('n’importe quoi')).toEqual([]);
+  });
+
+  it('n’ajoute les règles et les étapes que pour un dessert à couches', () => {
+    const avec = buildContenu({ titre: 'Entremets' }, '2 bûches', [], normaliseEtapes(etapesBrutes));
+    expect(avec).toContain(REGLES_COUCHES);
+    expect(avec).toContain('[0] La ganache (mode : simple)');
+    expect(avec).toContain('Déroulé : Biscuit au fond, mousse, ganache en insert au centre');
+    const sans = buildContenu({ titre: 'Entremets' }, '2 bûches', []);
+    expect(sans).not.toContain('DESSERT À PLUSIEURS COUCHES');
+    expect(sans).not.toContain('Étapes de la recette');
+  });
+
+  it('ne garde que les coefficients des clés envoyées, valides et arrondis', () => {
+    const r = normaliseResultat(
+      {
+        coefficient: 1.38,
+        explication: 'x',
+        coefficients_etapes: [
+          { cle: '0', role: 'insert', coefficient: 2.234, raison: 'insert sur toute la longueur' },
+          { cle: '0', role: 'insert', coefficient: 9 },
+          { cle: '1', role: 'inconnu', coefficient: '1,72' },
+          { cle: '9', coefficient: 2 },
+          { cle: '4', coefficient: -1 },
+        ],
+      },
+      new Set(['0', '1']),
+    );
+    expect(r.coefficients_etapes).toEqual([
+      { cle: '0', role: 'insert', coefficient: 2.23, raison: 'insert sur toute la longueur' },
+      { cle: '1', role: null, coefficient: 1.72, raison: '' },
+    ]);
+  });
+
+  it('ignore les coefficients par étape quand aucune étape n’a été envoyée', () => {
+    const r = normaliseResultat({ coefficient: 1.38, coefficients_etapes: [{ cle: '0', coefficient: 2 }] });
+    expect(r.coefficients_etapes).toBeUndefined();
   });
 });

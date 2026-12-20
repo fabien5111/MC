@@ -93,6 +93,137 @@ et cible ET leur rapport ; déduis-en SEULEMENT ENSUITE le coefficient.
 Réponds UNIQUEMENT par un objet JSON valide, sans texte ni balises autour :
 {"calcul": "<surfaces/volumes chiffrés de départ et cible + le rapport, en une ligne>", "coefficient": <nombre ou null>, "explication": "<une phrase claire en français pour l'utilisateur, mentionnant la méthode employée>", "rendement_ajuste": {"propositions": ["<rendement actuel réécrit, une entrée par proposition>"], "complement": "<complément d'informations réécrit, ou null>"}}`;
 
+/**
+ * Règles des desserts à plusieurs couches (entremets, bûche, tarte garnie…).
+ * Ajoutées à l'invite SEULEMENT quand les étapes sont envoyées : sans elles,
+ * l'IA ne voit qu'une liste d'ingrédients et ne peut rendre qu'un coefficient
+ * global. Module partagé : le mode projet (lot 2) reprendra les mêmes règles.
+ *
+ * Pourquoi : l'enveloppe de mousse garde la même épaisseur (≈ 1 cm) quel que
+ * soit le moule ; un insert est ce qui reste au centre, un biscuit suit la
+ * surface au sol. Passer d'un cercle haut à des gouttières longues et étroites
+ * (ou changer la hauteur, ou passer à des individuels) déplace fortement ces
+ * proportions : constaté le 20/12/2026 sur un entremets Ø 20 × 6 passé en
+ * 2 bûches, où le rapport des volumes (×1,38) laissait l'insert de ganache
+ * court d'environ 60 %.
+ */
+export const REGLES_COUCHES = `DESSERT À PLUSIEURS COUCHES — les ÉTAPES de la recette sont fournies ci-dessous,
+chacune avec une CLÉ, son mode d'ajustement et ses ingrédients ; une étape sans
+ingrédient (montage, assemblage) décrit l'ordre des couches.
+- "coefficient" reste le rapport GLOBAL (volume total, ou nombre de parts) : il
+  sert au rendement affiché. Ne le change pas à cause des couches.
+- Décide d'abord si les PROPORTIONS entre couches changent. Elles ne changent PAS
+  quand la forme du moule est la même, la hauteur à ±15 % près et les dimensions
+  au sol entre ×0,8 et ×1,25 : renvoie alors "coefficients_etapes": [].
+  Elles CHANGENT quand la forme change (rond → bûche, gouttière, cadre), quand la
+  hauteur change nettement, ou quand la taille change beaucoup (grand entremets →
+  individuels, et inversement) : donne alors un coefficient PAR ÉTAPE qui porte
+  des ingrédients, en recopiant sa clé.
+- Rôle de chaque étape, d'après son titre, ses ingrédients et l'étape de montage :
+  • "fond" : couche d'épaisseur constante posée au fond ou au-dessus (biscuit,
+    dacquoise, croustillant, palet, glaçage ou nappage à plat). Suit la SURFACE AU
+    SOL (ouverture du moule) : rond π·(d/2)², cadre L·l, gouttière/bûche
+    longueur × largeur. Épaisseur identique.
+  • "insert" : préparation au centre, entourée de mousse. Suit le VOLUME
+    INTÉRIEUR : déduis ses dimensions d'origine de sa masse et du moule d'origine
+    (il laisse ≈ 1 cm de mousse sur les côtés), puis donne-lui la même place dans
+    le moule cible — dimensions intérieures du moule cible moins ≈ 1 cm de chaque
+    côté, même épaisseur. Dans une bûche, une gouttière ou un cadre long, l'insert
+    court sur TOUTE la longueur (moins ≈ 1 cm à chaque bout), pour figurer dans
+    chaque tranche.
+  • "remplissage" : préparation qui occupe le volume restant (mousse qui enveloppe,
+    appareil ou crème coulés). Suit le volume RESTANT : volume du moule cible moins
+    les autres couches, comparé au même calcul dans le moule d'origine.
+  • "foncage" : pâte abaissée qui tapisse le moule → CAS B ci-dessus.
+  • "accompagnement" : sirop d'imbibage (suit la couche qu'il imbibe), décor,
+    poudre (suit la surface du dessus).
+  Masses volumiques indicatives : mousse, crème montée 0,6 à 0,7 g/cm³ ; ganache,
+  crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
+  pâte crue ≈ 1,2.
+- Plusieurs exemplaires : chaque exemplaire a toutes ses couches (un insert par
+  bûche). N'ajoute AUCUNE perte : l'utilisateur la règle lui-même.
+- Une étape en mode « aucun » garde ses quantités : ne lui donne pas de
+  coefficient.
+- Arrondis chaque coefficient à 2 décimales. "raison" : une phrase chiffrée
+  (surfaces ou volumes de départ et cible), pour l'utilisateur.
+- Dans "calcul", donne aussi les surfaces ou volumes par couche.
+Ajoute au JSON la clé :
+"coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "raison": "<une phrase>"}]`;
+
+/** Étape envoyée par l'écran de fournée (dessert à plusieurs couches). */
+export type EtapeAjustement = {
+  cle?: unknown;
+  titre?: unknown;
+  mode?: unknown;
+  texte?: unknown;
+  ingredients?: unknown;
+};
+export type EtapeNormalisee = {
+  cle: string;
+  titre: string;
+  mode: string | null;
+  texte: string | null;
+  ingredients: { nom: string; quantite: string; unite: string }[];
+};
+
+/** Nombre d'étapes au plus, et d'ingrédients par étape, envoyés à l'IA. */
+export const ETAPES_AJUSTEMENT_MAX = 20;
+
+function chaine(v: unknown, max: number): string | null {
+  if (typeof v !== 'string' && typeof v !== 'number') return null;
+  const t = String(v).replace(/\s+/g, ' ').trim();
+  return t ? t.slice(0, max) : null;
+}
+
+/**
+ * Étapes reçues du navigateur, nettoyées et bornées. Le contrôle compte : le
+ * nombre d'étapes à ingrédients décide du modèle et du coût de l'appel.
+ */
+export function normaliseEtapes(v: unknown): EtapeNormalisee[] {
+  if (!Array.isArray(v)) return [];
+  const vues = new Set<string>();
+  const out: EtapeNormalisee[] = [];
+  for (const e of v.slice(0, ETAPES_AJUSTEMENT_MAX)) {
+    if (!e || typeof e !== 'object') continue;
+    const o = e as EtapeAjustement;
+    const cle = chaine(o.cle, 40);
+    if (!cle || vues.has(cle)) continue;
+    vues.add(cle);
+    const ingredients = (Array.isArray(o.ingredients) ? o.ingredients : [])
+      .slice(0, 30)
+      .map((i) => {
+        const x = (i ?? {}) as Record<string, unknown>;
+        const nom = chaine(x.nom, 80);
+        return nom ? { nom, quantite: chaine(x.quantite, 20) ?? '', unite: chaine(x.unite, 20) ?? '' } : null;
+      })
+      .filter((i): i is { nom: string; quantite: string; unite: string } => i !== null);
+    out.push({
+      cle,
+      titre: chaine(o.titre, 120) ?? 'Étape',
+      mode: chaine(o.mode, 20),
+      texte: chaine(o.texte, 600),
+      ingredients,
+    });
+  }
+  return out;
+}
+
+/** Un dessert « à couches » : au moins deux étapes portent des ingrédients. */
+export function estDessertACouches(etapes: EtapeNormalisee[]): boolean {
+  return etapes.filter((e) => e.ingredients.length > 0).length >= 2;
+}
+
+function etapesEnTexte(etapes: EtapeNormalisee[]): string {
+  return etapes
+    .map((e) => {
+      const tete = `[${e.cle}] ${e.titre}${e.mode ? ` (mode : ${e.mode})` : ''}`;
+      const ings = e.ingredients.map((i) => `  - ${i.nom}: ${i.quantite} ${i.unite}`.trimEnd()).join('\n');
+      const texte = !e.ingredients.length && e.texte ? `  Déroulé : ${e.texte}` : '';
+      return [tete, ings, texte].filter(Boolean).join('\n');
+    })
+    .join('\n');
+}
+
 type Ingredient = { nom?: string; name?: string; quantite?: unknown; quantity?: unknown; unite?: string; unit?: string };
 type Recette = { titre?: string; title?: string; rendement?: unknown; yield_notes?: string | null; ingredients?: Ingredient[] };
 type MouleRef = { nom?: string; personnes?: number | null };
@@ -101,6 +232,9 @@ export function buildContenu(
   recette: Recette | undefined,
   prompt: string,
   moulesReference: MouleRef[] | undefined,
+  // Étapes d'un dessert à couches (`estDessertACouches`) : ajoute les règles
+  // et la liste des étapes. Vide : invite inchangée.
+  etapes: EtapeNormalisee[] = [],
 ): string {
   const r = recette || {};
   const ings = Array.isArray(r.ingredients) ? r.ingredients : [];
@@ -112,14 +246,16 @@ export function buildContenu(
   const moulesTxt = moules.length
     ? `\nMoules de référence (nom → personnes) :\n${moules.slice(0, 60).map((m) => `- ${m.nom} : ${m.personnes} personnes`).join('\n')}\n`
     : '';
+  const couches = estDessertACouches(etapes);
+  const etapesTxt = couches ? `\nÉtapes de la recette :\n${etapesEnTexte(etapes)}\n` : '';
   return `${PROMPT}
-
+${couches ? `\n${REGLES_COUCHES}\n` : ''}
 Recette : ${r.titre || r.title || 'Sans titre'}
 Rendement actuel : ${r.rendement || '(non précisé)'}
 Complément d'informations sur les quantités : ${r.yield_notes || '(aucun)'}
 Ingrédients :
 ${liste || '(non fournis)'}
-${moulesTxt}
+${moulesTxt}${etapesTxt}
 Demande de l'utilisateur : "${String(prompt).slice(0, 1000)}"`;
 }
 
@@ -131,11 +267,40 @@ Demande de l'utilisateur : "${String(prompt).slice(0, 1000)}"`;
 // pièces et une dimension de moule (moule agrandi OU moules multipliés).
 export type RendementAjuste = { propositions: string[]; complement: string | null };
 
+export type CoefficientEtape = { cle: string; role: string | null; coefficient: number; raison: string };
+
 export type ResultatAjustement = {
   coefficient: number | null;
   explication: string;
   rendement_ajuste: RendementAjuste | null;
+  // Présent seulement pour un dessert à couches dont les proportions changent.
+  coefficients_etapes?: CoefficientEtape[];
 };
+
+const ROLES = ['remplissage', 'fond', 'insert', 'foncage', 'accompagnement'];
+
+/**
+ * Coefficients par étape rendus par l'IA : seules les clés ENVOYÉES sont
+ * gardées (une clé inventée ne doit rien toucher), une fois chacune, avec un
+ * coefficient strictement positif et raisonnable (≤ 50), arrondi à 2 décimales.
+ */
+export function normaliseCoefficientsEtapes(v: unknown, clesEnvoyees: Set<string>): CoefficientEtape[] {
+  if (!Array.isArray(v)) return [];
+  const vues = new Set<string>();
+  const out: CoefficientEtape[] = [];
+  for (const e of v) {
+    if (!e || typeof e !== 'object') continue;
+    const o = e as Record<string, unknown>;
+    const cle = chaine(o.cle, 40);
+    if (!cle || !clesEnvoyees.has(cle) || vues.has(cle)) continue;
+    const c = parseFloat(String(o.coefficient ?? '').replace(',', '.'));
+    if (!isFinite(c) || c <= 0 || c > 50) continue;
+    vues.add(cle);
+    const role = typeof o.role === 'string' && ROLES.includes(o.role) ? o.role : null;
+    out.push({ cle, role, coefficient: Math.round(c * 100) / 100, raison: chaine(o.raison, 300) ?? '' });
+  }
+  return out;
+}
 
 function texteCourt(v: unknown): string | null {
   if (typeof v !== 'string') return null;
@@ -154,7 +319,7 @@ function normaliseRendement(v: any): RendementAjuste | null {
   return propositions.length || complement ? { propositions, complement } : null;
 }
 
-export function normaliseResultat(obj: any): ResultatAjustement {
+export function normaliseResultat(obj: any, clesEtapes?: Set<string>): ResultatAjustement {
   const explication = typeof obj?.explication === 'string' ? obj.explication.slice(0, 400) : '';
   let coefficient = obj?.coefficient;
   if (coefficient === null || coefficient === undefined) {
@@ -164,5 +329,11 @@ export function normaliseResultat(obj: any): ResultatAjustement {
   if (!isFinite(coefficient) || coefficient <= 0) {
     return { coefficient: null, explication: explication || 'Coefficient non calculable pour cette demande.', rendement_ajuste: null };
   }
-  return { coefficient: Math.round(coefficient * 100) / 100, explication, rendement_ajuste: normaliseRendement(obj?.rendement_ajuste) };
+  const coefficientsEtapes = clesEtapes?.size ? normaliseCoefficientsEtapes(obj?.coefficients_etapes, clesEtapes) : [];
+  return {
+    coefficient: Math.round(coefficient * 100) / 100,
+    explication,
+    rendement_ajuste: normaliseRendement(obj?.rendement_ajuste),
+    ...(coefficientsEtapes.length ? { coefficients_etapes: coefficientsEtapes } : {}),
+  };
 }

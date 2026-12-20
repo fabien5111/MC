@@ -28,12 +28,13 @@ import { useWriteGuard } from '@/components/ImpersonationProvider';
 import { useDialog } from '@/components/Dialog';
 import { useSeuilsArrondi } from '@/components/SeuilsArrondiProvider';
 import type { SeuilsArrondi } from '@/lib/arrondi-unite';
-import { COUT_AJUSTEMENT, creditsRestants, libelleCredits } from '@/lib/credits-ia';
+import { COUT_AJUSTEMENT, COUT_AJUSTEMENT_COUCHES, creditsRestants, libelleCredits } from '@/lib/credits-ia';
+import { aPlusieursPreparations, empreinteCoefs, etapesDeFournee, etapesDeRecette, multiplierCoefs } from '@/lib/ajustement-couches';
 import { insertMaterializedBatch, recipeContentColumns } from '@/lib/batch-write';
 import { UNITS_LBL, moldMetrics, moldLbl, yieldInfo, MOLD_FORME_DIMS, DIM_LABELS } from '@/lib/recipe-view';
 import type { MergedIngredient } from '@/lib/recipe-view';
 import type { RecipeFull } from '@/lib/recipes';
-import { fmtNum, scalingCoef, scaleFromBase, type BatchFull } from '@/lib/recipe-plan';
+import { coefEtape, fmtNum, scaleFromBase, type BatchFull, type CoefsEtapes } from '@/lib/recipe-plan';
 import { usePlanCtx } from '@/components/recipe/PlanContext';
 import { LoadingOverlay } from '@/components/LoadingOverlay';
 import { translateQuotaError } from '@/lib/quota-message-client';
@@ -42,7 +43,18 @@ import { trackEvent } from '@/lib/analytics';
 import { HelpBlockSlot } from '@/components/help/HelpBlockSlot';
 import { useHelpBlocks } from '@/components/help/useHelpBlocks';
 import type { VisibleHelpBlock } from '@/lib/help';
-import { libelleAjustement, lireAjustementIA, lireAjustementIngredient, type AjustementIA } from '@/lib/batch-ai';
+import {
+  LIBELLE_ROLE,
+  coefficientsSignificatifs,
+  libelleAjustement,
+  libelleAvecPerte,
+  lireAjustementIA,
+  lireAjustementIngredient,
+  lirePerte,
+  multiplicateurPerte,
+  type AjustementIA,
+  type RoleCouche,
+} from '@/lib/batch-ai';
 import { ingredientKey } from '@/lib/ingredient-name';
 
 const num = (v: string | number | null | undefined): number | null => {
@@ -56,9 +68,16 @@ type Supabase = ReturnType<typeof createClient>;
 // Réapplique un nouveau facteur/coefficients moule aux lignes issues de la
 // recette (base_quantity connu) d'une fournée déjà matérialisée. Les lignes
 // ajoutées à la main dans l'éditeur d'ingrédients ne sont jamais touchées.
-async function rescaleBatchIngredients(supabase: Supabase, batch: BatchFull, factor: number, moldCoefs: { surface: number; volume: number } | null, seuils: SeuilsArrondi) {
+async function rescaleBatchIngredients(
+  supabase: Supabase,
+  batch: BatchFull,
+  factor: number,
+  moldCoefs: { surface: number; volume: number } | null,
+  seuils: SeuilsArrondi,
+  coefsEtapes: CoefsEtapes | null,
+) {
   for (const step of batch.batch_steps) {
-    const coef = scalingCoef(step.scaling_mode, factor, moldCoefs);
+    const coef = coefEtape(step.order_index, step.scaling_mode, factor, moldCoefs, coefsEtapes);
     const rows = batch.batch_ingredients.filter((it) => it.batch_step_id === step.id && !it.added);
     for (const it of rows) {
       const { quantity, quantity_text } = scaleFromBase(it.base_quantity, it.quantity_text, coef, it.unit, seuils);
@@ -147,6 +166,18 @@ export function BatchWidget({
   // sortie ; crédit épuisé, il n'y en a pas à proposer (il se renouvelle),
   // doctrine JEP-77 conservée.
   // Coût et solde annoncés AVANT le clic (JEP-405) : 1 crédit IA par ajustement.
+  // Dessert à plusieurs préparations (20/12/2026) : pour une recette en moule
+  // ou en dimensions, l'IA reçoit les étapes et peut rendre un coefficient par
+  // préparation (fond, insert, remplissage). Plus cher (modèle plus fort) :
+  // le coût affiché suit, et la route recompte les étapes elle-même.
+  const etapesIA = useMemo(() => {
+    if (recipe.measure_type !== 'mold' && recipe.measure_type !== 'dimensions') return [];
+    return editMode && existingBatch
+      ? etapesDeFournee(existingBatch.batch_steps, existingBatch.batch_ingredients)
+      : etapesDeRecette(recipe.recipe_steps, recipe.ingredient_groups);
+  }, [recipe, editMode, existingBatch]);
+  const couchesIA = aPlusieursPreparations(etapesIA);
+  const coutIA = couchesIA ? COUT_AJUSTEMENT_COUCHES : COUT_AJUSTEMENT;
   const soldeIA = creditsRestants({
     limite: quotaIA?.limit ?? null,
     utilises: quotaIA?.usage ?? null,
@@ -157,7 +188,7 @@ export function BatchWidget({
     ? 'Par IA (non inclus dans votre formule)'
     : iaEpuise
       ? 'Par IA (crédits IA épuisés ce mois-ci)'
-      : `Par IA · ${libelleCredits(COUT_AJUSTEMENT)} IA${soldeIA != null ? ` (il vous en reste ${soldeIA})` : ''}`;
+      : `Par IA · ${libelleCredits(coutIA)} IA${soldeIA != null ? ` (il vous en reste ${soldeIA})` : ''}`;
   const iaMessage = peutAjusterIA
     ? `Crédits IA épuisés ce mois-ci (${quotaIA?.usage ?? quotaIA?.limit}/${quotaIA?.limit}). Ils se renouvellent à la prochaine période.`
     : "L'ajustement des quantités par IA n'est pas inclus dans votre formule.";
@@ -200,6 +231,8 @@ export function BatchWidget({
     setAiCoef('');
     setAiMsg(null);
     setAiDetail(null);
+    setAiEtapes(null);
+    setPerte('');
     if (editMode && existingBatch) {
       setDate(existingBatch.planned_date || today);
       setNotes(existingBatch.notes || '');
@@ -209,8 +242,10 @@ export function BatchWidget({
         const y = num(recipe.yield_qty);
         if (y) setQty(String(Math.round(y * facteur * 100) / 100));
       }
-      // Reprend le mode d'origine de l'ajustement, d'après son libellé.
-      const label = existingBatch.adjust_label || '';
+      // Reprend le mode d'origine de l'ajustement, d'après son libellé (perte
+      // de réalisation en suffixe, relue puis retirée).
+      const { pct: perteExistante, label } = lirePerte(existingBatch.adjust_label);
+      if (perteExistante) setPerte(fr(perteExistante));
       const parIngredient = lireAjustementIngredient(label);
       const idx = parIngredient ? numeric.findIndex((m) => m.name.trim() === parIngredient.nom) : -1;
       if (recipe.measure_type === 'units' && parIngredient && idx >= 0) {
@@ -233,6 +268,7 @@ export function BatchWidget({
         setAiCoef(fr(facteur));
         setAiDetail(detail);
         setAiMsg(detail?.explication || '');
+        setAiEtapes(detail?.etapes ? detail.etapes.map((e) => ({ ...e, saisie: fr(e.coefficient) })) : null);
       } else if (label.startsWith('Coefficient :') && recipe.measure_type !== 'dimensions') {
         // Coefficient saisi à la main (libellé posé par `compute`).
         if (recipe.measure_type === 'units') setUMode('coef');
@@ -280,6 +316,14 @@ export function BatchWidget({
   // (`batches.adjust_ai`) pour être relue après le lancement. Le coefficient
   // proposé est gardé à part du champ, que l'utilisateur peut retoucher.
   const [aiDetail, setAiDetail] = useState<AjustementIA | null>(null);
+  // Coefficients par préparation rendus par l'IA (dessert à couches dont le
+  // moule change de proportions), retouchables avant le lancement. `null` :
+  // l'IA n'en a pas donné, ou ils ne s'écartent pas du coefficient global.
+  const [aiEtapes, setAiEtapes] = useState<
+    { cle: string; titre: string; role: RoleCouche | null; propose: number; saisie: string; raison: string }[] | null
+  >(null);
+  // Perte de réalisation (%), recettes en moule seulement (cf. lib/batch-ai.ts).
+  const [perte, setPerte] = useState('');
   const [aiBusy, setAiBusy] = useState(false);
   // Étapes déjà cochées de la fournée modifiée : un nouvel ajustement recalcule
   // aussi leurs ingrédients — signalé dans le panneau et à la confirmation.
@@ -293,6 +337,7 @@ export function BatchWidget({
     setAiBusy(true);
     setAiMsg(null);
     setAiDetail(null);
+    setAiEtapes(null);
     try {
       const resp = await fetch('/api/scale-recipe', {
         method: 'POST',
@@ -310,6 +355,7 @@ export function BatchWidget({
             })),
           },
           moules_reference: [],
+          ...(couchesIA ? { etapes: etapesIA } : {}),
         }),
       });
       const data = await resp.json().catch(() => ({ erreur: `HTTP ${resp.status}` }));
@@ -326,6 +372,24 @@ export function BatchWidget({
           propositions,
           complement: r?.complement ?? null,
         });
+        const titres = new Map(etapesIA.map((e) => [e.cle, e.titre]));
+        const recus: { cle: string; role: string | null; coefficient: number; raison: string }[] = Array.isArray(data.coefficients_etapes)
+          ? data.coefficients_etapes.filter((c: { cle?: unknown }) => titres.has(String(c?.cle)))
+          : [];
+        // Proportions inchangées (écart < 5 %) : le coefficient global suffit,
+        // rien de nouveau à l'écran.
+        if (recus.length && coefficientsSignificatifs(data.coefficient, recus)) {
+          setAiEtapes(
+            recus.map((c) => ({
+              cle: String(c.cle),
+              titre: titres.get(String(c.cle)) || 'Étape',
+              role: (c.role as RoleCouche) ?? null,
+              propose: c.coefficient,
+              saisie: fr(c.coefficient),
+              raison: c.raison || '',
+            })),
+          );
+        }
       }
     } catch (e) {
       setAiMsg((e as Error).message);
@@ -338,6 +402,7 @@ export function BatchWidget({
     factor: number;
     label: string | null;
     moldCoefs: { surface: number; volume: number } | null;
+    coefsEtapes: CoefsEtapes | null;
   } | null {
     // `silencieux` : appel de l'aperçu « Calcul » (à chaque rendu), qui ne
     // doit jamais ouvrir d'alerte — seul le lancement explique ce qui manque.
@@ -350,6 +415,20 @@ export function BatchWidget({
     let factor = 1;
     let label: string | null = null;
     let moldCoefs: { surface: number; volume: number } | null = null;
+    // Coefficients par préparation : seulement si le mode IA est celui appliqué.
+    let coefsEtapes: CoefsEtapes | null = null;
+    const modeIAApplique =
+      (recipe.measure_type === 'units' && uMode === 'ia') ||
+      (recipe.measure_type === 'mold' && mMode === 'ia') ||
+      (recipe.measure_type === 'dimensions' && dimensionsParIA);
+    if (modeIAApplique && aiEtapes?.length) {
+      coefsEtapes = {};
+      for (const e of aiEtapes) {
+        const v = num(e.saisie);
+        if (!(v && v > 0)) return echec(`Indiquez un coefficient supérieur à 0 pour « ${e.titre} ».`);
+        coefsEtapes[e.cle] = v;
+      }
+    }
 
     if (recipe.measure_type === 'units' && (num(recipe.yield_qty) || 0) > 0) {
       const unitLbl = UNITS_LBL[recipe.yield_unit || ''] || recipe.yield_unit || '';
@@ -438,8 +517,18 @@ export function BatchWidget({
     // visiblement de la quantité demandée (260 g de base × 1,538 → 399,88 g
     // au lieu des 400 g voulus). 6 décimales absorbe cet écart pour tout
     // rendement de base réaliste, une fois réaffiché arrondi à 2 décimales.
+    // Perte de réalisation (recettes en moule) : multiplie tous les coefficients.
+    const pctPerte = num(perte);
+    const mPerte = recipe.measure_type === 'mold' ? multiplicateurPerte(pctPerte) : null;
+    if (mPerte) {
+      factor *= mPerte;
+      if (moldCoefs) moldCoefs = { surface: Math.round(moldCoefs.surface * mPerte * 1000) / 1000, volume: Math.round(moldCoefs.volume * mPerte * 1000) / 1000 };
+      coefsEtapes = multiplierCoefs(coefsEtapes, mPerte);
+      label = libelleAvecPerte(label, pctPerte);
+    }
+
     factor = Math.round(factor * 1e6) / 1e6;
-    return { factor, label, moldCoefs };
+    return { factor, label, moldCoefs, coefsEtapes };
   }
 
   // Mode d'ajustement réellement appliqué, pour la mesure d'audience (JEP-89) :
@@ -455,7 +544,25 @@ export function BatchWidget({
   // Détail IA à conserver sur la fournée : seulement si l'ajustement appliqué
   // est bien celui de l'IA (un autre mode choisi après coup n'en garde rien).
   function detailIAApplique(res: { factor: number; moldCoefs: unknown }): AjustementIA | null {
-    return aiDetail && modeAjustement(res) === 'ia' ? aiDetail : null;
+    if (!aiDetail || modeAjustement(res) !== 'ia') return null;
+    const { etapes: _ancien, ...base } = aiDetail;
+    void _ancien;
+    if (!aiEtapes?.length) return base;
+    // Coefficients APPLIQUÉS (avant perte) et proposés, relus en modification.
+    return {
+      ...base,
+      etapes: aiEtapes.map((e) => ({ cle: e.cle, titre: e.titre, role: e.role, propose: e.propose, coefficient: num(e.saisie) || e.propose, raison: e.raison })),
+    };
+  }
+
+  // Coefficients par préparation déjà appliqués à la fournée modifiée (perte
+  // comprise), pour savoir si l'ajustement a changé.
+  function coefsExistants(): CoefsEtapes | null {
+    if (!existingBatch) return null;
+    const etapes = lireAjustementIA((existingBatch as { adjust_ai?: unknown }).adjust_ai)?.etapes;
+    if (!etapes?.length || !lirePerte(existingBatch.adjust_label).label.startsWith('IA :')) return null;
+    const m = multiplicateurPerte(lirePerte(existingBatch.adjust_label).pct) ?? 1;
+    return multiplierCoefs(Object.fromEntries(etapes.map((e) => [e.cle, e.coefficient])), m);
   }
 
   // `destination` (JEP-436) : mode d'ouverture de la fournée créée, choisi par
@@ -476,7 +583,11 @@ export function BatchWidget({
     const editing = editMode && existingBatch;
     // Rien à réajuster si l'ajustement n'a pas changé — évite d'écraser
     // pour rien les quantités individuellement modifiées dans l'éditeur.
-    const adjustmentChanged = !!editing && (res.factor !== (existingBatch.factor ?? 1) || libelleAjustement(res.label) !== libelleAjustement(existingBatch.adjust_label));
+    const adjustmentChanged =
+      !!editing &&
+      (res.factor !== (existingBatch.factor ?? 1) ||
+        libelleAjustement(res.label) !== libelleAjustement(existingBatch.adjust_label) ||
+        empreinteCoefs(res.coefsEtapes) !== empreinteCoefs(coefsExistants()));
 
     // JEP-436 : plus de confirmation au lancement — les deux boutons disent
     // ce qui va se passer, et le résumé « Calcul » montre le coefficient.
@@ -491,7 +602,8 @@ export function BatchWidget({
       });
       const lines = [`Modifier cette fournée de « ${recipe.title} » pour le ${dateTxt} ?`];
       if (res.label) lines.push(res.label);
-      if (res.factor !== 1) lines.push(`Les quantités seront multipliées par ${fmtNum(res.factor)}.`);
+      if (res.coefsEtapes) lines.push('Chaque préparation suit son propre coefficient (voir le détail ci-dessus).');
+      else if (res.factor !== 1) lines.push(`Les quantités seront multipliées par ${fmtNum(res.factor)}.`);
       lines.push('Les quantités individuellement modifiées dans le détail des ingrédients seront réinitialisées selon ce nouvel ajustement.');
       if (etapesCochees > 0)
         lines.push(
@@ -525,7 +637,7 @@ export function BatchWidget({
           .update({ adjust_ai: detailIAApplique(res) } as never)
           .eq('id', existingBatch.id);
         try {
-          await rescaleBatchIngredients(supabase, existingBatch, res.factor, res.moldCoefs, seuils);
+          await rescaleBatchIngredients(supabase, existingBatch, res.factor, res.moldCoefs, seuils, res.coefsEtapes);
         } catch (e) {
           dialog.alert('La date a été mise à jour, mais le nouvel ajustement des quantités a échoué : ' + (e as Error).message);
           setBusy(false);
@@ -572,7 +684,7 @@ export function BatchWidget({
       return;
     }
     try {
-      await insertMaterializedBatch(supabase, batchRow.id, recipe, res.factor, res.moldCoefs, seuils);
+      await insertMaterializedBatch(supabase, batchRow.id, recipe, res.factor, res.moldCoefs, seuils, res.coefsEtapes);
     } catch (e) {
       await supabase.from('batches').delete().eq('id', batchRow.id);
       dialog.alert('Erreur lors de la création de la fournée : ' + (e as Error).message);
@@ -709,10 +821,55 @@ export function BatchWidget({
           {aiCoef && (
             <div className="flex items-end gap-3">
               <div className="flex flex-col gap-2">
-                <label className={LBL}>Coefficient proposé</label>
+                <label className={LBL}>{aiEtapes ? 'Coefficient global' : 'Coefficient proposé'}</label>
                 <input type="number" min={0} step="any" value={aiCoef} onChange={(e) => setAiCoef(e.target.value)} className={INPUT} style={{ width: '8rem' }} />
               </div>
-              <span className="text-xs text-on-surface-variant pb-2">Vous pouvez l&apos;ajuster avant de valider.</span>
+              <span className="text-xs text-on-surface-variant pb-2">
+                {aiEtapes
+                  ? 'Sert au rendement affiché et aux étapes sans coefficient propre.'
+                  : 'Vous pouvez l’ajuster avant de valider.'}
+              </span>
+            </div>
+          )}
+          {aiEtapes && aiEtapes.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <span className={LBL}>Coefficient par préparation</span>
+              <p className="text-xs text-on-surface-variant">
+                Le moule change de proportions : chaque préparation suit sa propre géométrie (fond, insert, remplissage). Vous pouvez retoucher chaque coefficient avant de lancer.
+              </p>
+              <ul className="flex flex-col divide-y divide-outline-variant/50">
+                {aiEtapes.map((e, i) => (
+                  <li key={e.cle} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+                    <span className="min-w-0 flex-1 font-body-md text-on-surface">
+                      {e.titre}
+                      {e.role && <span className="ml-2 text-xs text-on-surface-variant">{LIBELLE_ROLE[e.role]}</span>}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="text-sm text-on-surface-variant">×</span>
+                      <input
+                        type="number"
+                        min={0}
+                        step="any"
+                        value={e.saisie}
+                        aria-label={`Coefficient de ${e.titre}`}
+                        onChange={(ev) => {
+                          const v = ev.target.value;
+                          setAiEtapes((prev) => prev && prev.map((x, j) => (j === i ? { ...x, saisie: v } : x)));
+                        }}
+                        className={INPUT}
+                        style={{ width: '6.5rem' }}
+                      />
+                    </span>
+                    {(e.raison || num(e.saisie) !== e.propose) && (
+                      <span className="w-full text-xs text-on-surface-variant">
+                        {e.raison}
+                        {num(e.saisie) !== e.propose ? ` (proposé par l’IA : ×${fmtNum(e.propose)})` : ''}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-on-surface-variant">Les étapes non listées suivent le coefficient global.</p>
             </div>
           )}
         </div>
@@ -778,7 +935,15 @@ export function BatchWidget({
         ) : (
           <>
             {apercu.label && <span className="text-on-surface">{apercu.label}</span>}
-            {apercu.moldCoefs ? (
+            {apercu.coefsEtapes ? (
+              <span>
+                Chaque préparation suit son coefficient :{' '}
+                {(aiEtapes || [])
+                  .map((e) => `${e.titre} ×${fmtNum(apercu.coefsEtapes?.[e.cle] ?? 0)}`)
+                  .join(' · ')}
+                .
+              </span>
+            ) : apercu.moldCoefs ? (
               <span>
                 Pâtes et glaçages suivent la surface (×
                 {fmtNum(apercu.moldCoefs.surface)}), appareils et crèmes le volume (×
@@ -1004,6 +1169,28 @@ export function BatchWidget({
                   </p>
                 </div>
               )}
+              <div className="flex flex-wrap items-end gap-3">
+                <div className="flex flex-col gap-2">
+                  <label className={LBL} htmlFor="plan-perte">
+                    Perte (%)
+                  </label>
+                  <input
+                    id="plan-perte"
+                    type="number"
+                    min={0}
+                    max={50}
+                    step="any"
+                    value={perte}
+                    onChange={(e) => setPerte(e.target.value)}
+                    className={INPUT}
+                    style={{ width: '6rem' }}
+                    placeholder="0"
+                  />
+                </div>
+                <span className="text-xs text-on-surface-variant pb-2" style={{ maxWidth: '28rem' }}>
+                  Facultatif : ce qui reste dans le bol, sur le fouet et dans la poche. Prévoyez-en davantage si vous remplissez plusieurs moules.
+                </span>
+              </div>
             </div>
           )}
 
