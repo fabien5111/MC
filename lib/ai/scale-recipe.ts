@@ -113,7 +113,8 @@ export const ROLES_GEOMETRIE = `Rôles possibles, avec la géométrie que suit c
   • "remplissage" : préparation qui occupe le volume restant (mousse qui enveloppe,
     appareil ou crème coulés). Suit le volume RESTANT : volume du moule cible moins
     les autres couches, comparé au même calcul dans le moule d'origine.
-  • "foncage" : pâte abaissée qui tapisse le moule → CAS B ci-dessus.
+  • "foncage" : pâte abaissée qui tapisse le moule. Suit la SURFACE abaissée
+    (fond + bords + marge de fonçage), épaisseur identique.
   • "accompagnement" : sirop d'imbibage (suit la couche qu'il imbibe), décor,
     poudre (suit la surface du dessus).
   • "fond" vaut aussi pour un décor poché ou un nappage du dessus : surface
