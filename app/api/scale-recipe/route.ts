@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { isReadOnlySession } from '@/lib/impersonation';
 import { AJUSTEMENT_COUCHES_MODEL, callClaude, parseStrictJson } from '@/lib/ai/claude';
-import { buildContenu, estDessertACouches, normaliseEtapes, normaliseResultat } from '@/lib/ai/scale-recipe';
+import { buildContenu, estDessertACouches, normaliseAssemblage, normaliseEtapes, normaliseResultat } from '@/lib/ai/scale-recipe';
 import { collecteurAppelsIa, enregistrerAppelsIa } from '@/lib/ai/usage-log';
 import { estRefusCredits, reserverCredits } from '@/lib/quota-route';
 import { COUT_AJUSTEMENT, COUT_AJUSTEMENT_COUCHES } from '@/lib/credits-ia';
@@ -50,22 +50,27 @@ export async function POST(req: Request) {
   // plus fort, coût propre. Le compte est refait ici, jamais pris au navigateur.
   const etapes = normaliseEtapes(body?.etapes);
   const couches = estDessertACouches(etapes);
+  // Mode projet : assemblage du dessert (au moins une autre préparation). Même
+  // modèle et même coût qu'un dessert à couches.
+  const assemblage = couches ? null : normaliseAssemblage(body?.assemblage);
+  const renforce = couches || assemblage != null;
 
   // Crédits IA (JEP-405) : débités avant l'appel, rendus s'il échoue.
-  const quota = await reserverCredits(user.id, 'ajustement', couches ? COUT_AJUSTEMENT_COUCHES : COUT_AJUSTEMENT);
+  const quota = await reserverCredits(user.id, 'ajustement', renforce ? COUT_AJUSTEMENT_COUCHES : COUT_AJUSTEMENT);
   if (estRefusCredits(quota)) return quota.refus;
 
   const { sink, appels } = collecteurAppelsIa();
   try {
-    // Ajustement simple : Haiku, 25 s. Dessert à couches : Sonnet, dont la
+    // Ajustement simple : Haiku, 25 s. Dessert à couches ou préparation d'un
+    // projet monté : Sonnet, dont la
     // réflexion se décompte du plafond de jetons, et 50 s pour rester sous le
     // délai de l'équilibreur (60 s).
     const raw = await callClaude(
       apiKey,
-      buildContenu(body.recette, prompt, body.moules_reference, couches ? etapes : []),
-      couches ? 6000 : 1000,
-      couches ? 50_000 : 25_000,
-      couches ? AJUSTEMENT_COUCHES_MODEL : undefined,
+      buildContenu(body.recette, prompt, body.moules_reference, couches ? etapes : [], assemblage),
+      renforce ? 6000 : 1000,
+      renforce ? 50_000 : 25_000,
+      renforce ? AJUSTEMENT_COUCHES_MODEL : undefined,
       undefined,
       undefined,
       sink,

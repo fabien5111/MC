@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { REGLES_COUCHES, buildContenu, estDessertACouches, normaliseEtapes, normaliseResultat } from './scale-recipe';
+import { REGLES_ASSEMBLAGE, REGLES_COUCHES, ROLES_GEOMETRIE, buildContenu, estDessertACouches, normaliseAssemblage, normaliseEtapes, normaliseResultat } from './scale-recipe';
 
 describe('normaliseResultat — rendement ajusté', () => {
   it('reprend les propositions et le complément réécrits par l\'IA', () => {
@@ -129,5 +129,43 @@ describe('dessert à plusieurs couches', () => {
   it('ignore les coefficients par étape quand aucune étape n’a été envoyée', () => {
     const r = normaliseResultat({ coefficient: 1.38, coefficients_etapes: [{ cle: '0', coefficient: 2 }] });
     expect(r.coefficients_etapes).toBeUndefined();
+  });
+});
+
+describe('préparation d’un projet monté (lot 2)', () => {
+  const brut = {
+    preparation: { nom: 'Ganache montée', role: 'Mousse' },
+    autres: [
+      { nom: 'Pâte sucrée', role: 'Fond', masse_g: 359.4 },
+      { nom: 'Insert poires', role: null, masse_g: 'x' },
+      { nom: '' },
+    ],
+    montage: 'Pocher la ganache sur la compotée',
+    intention: 'Pocher une ganache sur 1 cm',
+  };
+
+  it('normalise l’assemblage et le refuse sans autre préparation', () => {
+    const a = normaliseAssemblage(brut);
+    expect(a?.autres).toEqual([
+      { nom: 'Pâte sucrée', role: 'Fond', masse_g: 359 },
+      { nom: 'Insert poires', role: null, masse_g: null },
+    ]);
+    expect(normaliseAssemblage({ ...brut, autres: [] })).toBeNull();
+    expect(normaliseAssemblage({ autres: brut.autres })).toBeNull();
+    expect(normaliseAssemblage(null)).toBeNull();
+  });
+
+  it('ajoute les règles et l’assemblage à l’invite', () => {
+    const t = buildContenu({ titre: 'Ganache' }, 'Adapter', [], [], normaliseAssemblage(brut));
+    expect(t).toContain(REGLES_ASSEMBLAGE);
+    expect(t).toContain('- Pâte sucrée (Fond) : environ 359 g');
+    expect(t).toContain('Montage : Pocher la ganache sur la compotée');
+    expect(t).toContain('Intention du pâtissier : Pocher une ganache sur 1 cm');
+    expect(buildContenu({ titre: 'Ganache' }, 'Adapter', [])).not.toContain('DESSERT MONTÉ');
+  });
+
+  it('les règles des couches et de l’assemblage partagent la géométrie des rôles', () => {
+    expect(REGLES_COUCHES).toContain(ROLES_GEOMETRIE);
+    expect(REGLES_ASSEMBLAGE).toContain(ROLES_GEOMETRIE);
   });
 });

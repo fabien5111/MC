@@ -94,10 +94,43 @@ Réponds UNIQUEMENT par un objet JSON valide, sans texte ni balises autour :
 {"calcul": "<surfaces/volumes chiffrés de départ et cible + le rapport, en une ligne>", "coefficient": <nombre ou null>, "explication": "<une phrase claire en français pour l'utilisateur, mentionnant la méthode employée>", "rendement_ajuste": {"propositions": ["<rendement actuel réécrit, une entrée par proposition>"], "complement": "<complément d'informations réécrit, ou null>"}}`;
 
 /**
+ * Géométrie de chaque rôle dans un dessert monté (partagée par les fournées et
+ * le mode projet). Précédée, dans chaque invite, de la phrase qui dit à quoi
+ * s'applique le rôle (étape de fournée, préparation de projet).
+ */
+export const ROLES_GEOMETRIE = `Rôles possibles, avec la géométrie que suit chacun :
+  • "fond" : couche d'épaisseur constante posée au fond ou au-dessus (biscuit,
+    dacquoise, croustillant, palet, glaçage ou nappage à plat). Suit la SURFACE AU
+    SOL (ouverture du moule) : rond π·(d/2)², cadre L·l, gouttière/bûche
+    longueur × largeur. Épaisseur identique.
+  • "insert" : préparation au centre, entourée de mousse. Suit le VOLUME
+    INTÉRIEUR : déduis ses dimensions d'origine de sa masse et du moule d'origine
+    (il laisse ≈ 1 cm de mousse sur les côtés), puis donne-lui la même place dans
+    le moule cible — dimensions intérieures du moule cible moins ≈ 1 cm de chaque
+    côté, même épaisseur. Dans une bûche, une gouttière ou un cadre long, l'insert
+    court sur TOUTE la longueur (moins ≈ 1 cm à chaque bout), pour figurer dans
+    chaque tranche.
+  • "remplissage" : préparation qui occupe le volume restant (mousse qui enveloppe,
+    appareil ou crème coulés). Suit le volume RESTANT : volume du moule cible moins
+    les autres couches, comparé au même calcul dans le moule d'origine.
+  • "foncage" : pâte abaissée qui tapisse le moule → CAS B ci-dessus.
+  • "accompagnement" : sirop d'imbibage (suit la couche qu'il imbibe), décor,
+    poudre (suit la surface du dessus).
+  • "fond" vaut aussi pour un décor poché ou un nappage du dessus : surface
+    couverte × hauteur RÉELLE du décor. Une épaisseur donnée par le pâtissier est
+    un MINIMUM ; n'invente jamais une hauteur ni un taux de vide pour réduire une
+    quantité.
+  Masses volumiques indicatives : mousse, crème montée 0,6 à 0,7 g/cm³ ; ganache,
+  crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
+  pâte crue ≈ 1,2.
+`;
+
+/**
  * Règles des desserts à plusieurs couches (entremets, bûche, tarte garnie…).
  * Ajoutées à l'invite SEULEMENT quand les étapes sont envoyées : sans elles,
  * l'IA ne voit qu'une liste d'ingrédients et ne peut rendre qu'un coefficient
- * global. Module partagé : le mode projet (lot 2) reprendra les mêmes règles.
+ * global. La géométrie des rôles (`ROLES_GEOMETRIE`) sert aussi au mode projet
+ * (`REGLES_ASSEMBLAGE`).
  *
  * Pourquoi : l'enveloppe de mousse garde la même épaisseur (≈ 1 cm) quel que
  * soit le moule ; un insert est ce qui reste au centre, un biscuit suit la
@@ -119,28 +152,8 @@ ingrédient (montage, assemblage) décrit l'ordre des couches.
   hauteur change nettement, ou quand la taille change beaucoup (grand entremets →
   individuels, et inversement) : donne alors un coefficient PAR ÉTAPE qui porte
   des ingrédients, en recopiant sa clé.
-- Rôle de chaque étape, d'après son titre, ses ingrédients et l'étape de montage :
-  • "fond" : couche d'épaisseur constante posée au fond ou au-dessus (biscuit,
-    dacquoise, croustillant, palet, glaçage ou nappage à plat). Suit la SURFACE AU
-    SOL (ouverture du moule) : rond π·(d/2)², cadre L·l, gouttière/bûche
-    longueur × largeur. Épaisseur identique.
-  • "insert" : préparation au centre, entourée de mousse. Suit le VOLUME
-    INTÉRIEUR : déduis ses dimensions d'origine de sa masse et du moule d'origine
-    (il laisse ≈ 1 cm de mousse sur les côtés), puis donne-lui la même place dans
-    le moule cible — dimensions intérieures du moule cible moins ≈ 1 cm de chaque
-    côté, même épaisseur. Dans une bûche, une gouttière ou un cadre long, l'insert
-    court sur TOUTE la longueur (moins ≈ 1 cm à chaque bout), pour figurer dans
-    chaque tranche.
-  • "remplissage" : préparation qui occupe le volume restant (mousse qui enveloppe,
-    appareil ou crème coulés). Suit le volume RESTANT : volume du moule cible moins
-    les autres couches, comparé au même calcul dans le moule d'origine.
-  • "foncage" : pâte abaissée qui tapisse le moule → CAS B ci-dessus.
-  • "accompagnement" : sirop d'imbibage (suit la couche qu'il imbibe), décor,
-    poudre (suit la surface du dessus).
-  Masses volumiques indicatives : mousse, crème montée 0,6 à 0,7 g/cm³ ; ganache,
-  crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
-  pâte crue ≈ 1,2.
-- Plusieurs exemplaires : chaque exemplaire a toutes ses couches (un insert par
+- Rôle de chaque étape : d'après son titre, ses ingrédients et l'étape de montage.
+${ROLES_GEOMETRIE}- Plusieurs exemplaires : chaque exemplaire a toutes ses couches (un insert par
   bûche). N'ajoute AUCUNE perte : l'utilisateur la règle lui-même.
 - Une étape en mode « aucun » garde ses quantités : ne lui donne pas de
   coefficient.
@@ -149,6 +162,74 @@ ingrédient (montage, assemblage) décrit l'ordre des couches.
 - Dans "calcul", donne aussi les surfaces ou volumes par couche.
 Ajoute au JSON la clé :
 "coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "raison": "<une phrase>"}]`;
+
+/**
+ * Mode projet (lot 2, 20/12/2026) : « Ajuster avec l'IA » d'UNE préparation.
+ * L'IA ne recevait que le nom des autres préparations : impossible de calculer
+ * le volume qui reste pour une enveloppe de mousse, ni la place d'un insert ;
+ * elle comparait alors les moules comme si la préparation remplissait seule le
+ * dessert. Ajoutées quand l'écran envoie l'assemblage (au moins une autre
+ * préparation) : masses actuelles des autres, texte du montage, intention.
+ */
+export const REGLES_ASSEMBLAGE = `PRÉPARATION D'UN DESSERT MONTÉ — la préparation à ajuster n'est qu'une partie
+du dessert visé ; les autres préparations (avec leur masse actuelle), le montage et
+l'intention du pâtissier sont donnés ci-dessous.
+- Détermine d'abord le RÔLE de la préparation à ajuster, d'après son nom, son rôle
+  déclaré, ses ingrédients, le montage et l'intention.
+${ROLES_GEOMETRIE}- Coefficient = quantité nécessaire pour CE rôle dans le format visé ÷ quantité que
+  produit la recette d'origine (ses ingrédients ci-dessus). Ne compare JAMAIS le
+  moule d'origine au moule visé comme si la préparation remplissait seule le
+  dessert, sauf si elle est réellement la seule à le remplir.
+- Remplissage : volume du moule visé moins le volume des autres couches (masse ÷
+  masse volumique), comparé au volume que produit la recette d'origine.
+- Une précision du pâtissier (épaisseur, hauteur de pochage, nombre de couches)
+  prime ; si une dimension manque, suppose une valeur raisonnable et écris-la dans
+  l'explication.
+- N'ajoute AUCUNE perte : elle est réglée à part.
+- "explication" : le rôle retenu et le calcul chiffré, en une ou deux phrases.`;
+
+/** Assemblage envoyé par le mode projet. */
+export type AssemblageNormalise = {
+  preparation: { nom: string; role: string | null };
+  autres: { nom: string; role: string | null; masse_g: number | null }[];
+  montage: string | null;
+  intention: string | null;
+};
+
+/** Nettoie l'assemblage reçu ; `null` sans autre préparation (rien à répartir). */
+export function normaliseAssemblage(v: unknown): AssemblageNormalise | null {
+  if (!v || typeof v !== 'object') return null;
+  const o = v as Record<string, unknown>;
+  const prep = (o.preparation ?? {}) as Record<string, unknown>;
+  const nom = chaine(prep.nom, 120);
+  if (!nom) return null;
+  const autres = (Array.isArray(o.autres) ? o.autres : [])
+    .slice(0, 12)
+    .map((a) => {
+      const x = (a ?? {}) as Record<string, unknown>;
+      const n = chaine(x.nom, 120);
+      if (!n) return null;
+      const m = Number(x.masse_g);
+      return { nom: n, role: chaine(x.role, 40), masse_g: isFinite(m) && m > 0 ? Math.round(m) : null };
+    })
+    .filter((a): a is { nom: string; role: string | null; masse_g: number | null } => a !== null);
+  if (!autres.length) return null;
+  return { preparation: { nom, role: chaine(prep.role, 40) }, autres, montage: chaine(o.montage, 1200), intention: chaine(o.intention, 600) };
+}
+
+function assemblageEnTexte(a: AssemblageNormalise): string {
+  const autres = a.autres
+    .map((x) => `- ${x.nom}${x.role ? ` (${x.role})` : ''} : ${x.masse_g != null ? `environ ${x.masse_g} g` : 'masse inconnue'}`)
+    .join('\n');
+  return [
+    `Préparation à ajuster : ${a.preparation.nom}${a.preparation.role ? ` (rôle déclaré : ${a.preparation.role})` : ''}`,
+    `Autres préparations du dessert (masse actuelle) :\n${autres}`,
+    a.montage ? `Montage : ${a.montage}` : null,
+    a.intention ? `Intention du pâtissier : ${a.intention}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
 
 /** Étape envoyée par l'écran de fournée (dessert à plusieurs couches). */
 export type EtapeAjustement = {
@@ -235,6 +316,9 @@ export function buildContenu(
   // Étapes d'un dessert à couches (`estDessertACouches`) : ajoute les règles
   // et la liste des étapes. Vide : invite inchangée.
   etapes: EtapeNormalisee[] = [],
+  // Mode projet : assemblage du dessert (`normaliseAssemblage`). Absent :
+  // invite inchangée.
+  assemblage: AssemblageNormalise | null = null,
 ): string {
   const r = recette || {};
   const ings = Array.isArray(r.ingredients) ? r.ingredients : [];
@@ -248,14 +332,15 @@ export function buildContenu(
     : '';
   const couches = estDessertACouches(etapes);
   const etapesTxt = couches ? `\nÉtapes de la recette :\n${etapesEnTexte(etapes)}\n` : '';
+  const assemblageTxt = assemblage ? `\n${assemblageEnTexte(assemblage)}\n` : '';
   return `${PROMPT}
-${couches ? `\n${REGLES_COUCHES}\n` : ''}
+${couches ? `\n${REGLES_COUCHES}\n` : ''}${assemblage ? `\n${REGLES_ASSEMBLAGE}\n` : ''}
 Recette : ${r.titre || r.title || 'Sans titre'}
 Rendement actuel : ${r.rendement || '(non précisé)'}
 Complément d'informations sur les quantités : ${r.yield_notes || '(aucun)'}
 Ingrédients :
 ${liste || '(non fournis)'}
-${moulesTxt}${etapesTxt}
+${moulesTxt}${etapesTxt}${assemblageTxt}
 Demande de l'utilisateur : "${String(prompt).slice(0, 1000)}"`;
 }
 
