@@ -128,12 +128,18 @@ export const ROLES_GEOMETRIE = `Rôles possibles, avec la géométrie que suit c
     couverte × hauteur RÉELLE du décor. Une épaisseur donnée par le pâtissier est
     un MINIMUM ; n'invente jamais une hauteur ni un taux de vide pour réduire une
     quantité.
-  Masses volumiques indicatives : mousse, crème montée 0,6 à 0,8 g/cm³ ; ganache,
-  crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
-  pâte crue ≈ 1,2. Quand une masse volumique est incertaine, retiens la valeur
-  qui donne la quantité la PLUS GRANDE (pour une mousse : la plus élevée) —
-  manquer ruine le dessert, un surplus se jette. Écris dans la "raison" la masse
-  volumique retenue et le volume d'origine ainsi calculé.
+  Masses volumiques indicatives (lis les ingrédients pour choisir) : mousse
+  légère (crème montée, meringue, blancs montés dominants) 0,6 à 0,7 g/cm³ ;
+  mousse riche ou dense (mascarpone, fromage frais, bavaroise, mousse au
+  chocolat à base de ganache) 0,85 à 0,95 ; type de mousse incertain : 0,9 ;
+  ganache, crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
+  pâte crue ≈ 1,2. SENS DU CALCUL : volume d'origine = masse ÷ masse volumique,
+  donc une masse volumique PLUS HAUTE donne un volume d'origine PLUS PETIT et un
+  coefficient PLUS GRAND. Quand une masse volumique est incertaine, retiens la
+  valeur qui donne la quantité la PLUS GRANDE, c'est-à-dire la masse volumique la
+  PLUS HAUTE de la fourchette, jamais une valeur médiane — manquer ruine le
+  dessert, un surplus se jette. Écris dans la "raison" la masse volumique
+  retenue et le volume d'origine ainsi calculé.
 `;
 
 /**

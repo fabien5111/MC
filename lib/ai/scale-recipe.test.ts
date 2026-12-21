@@ -176,4 +176,12 @@ describe('préparation d’un projet monté (lot 2)', () => {
     expect(ROLES_GEOMETRIE).toContain('Ne calcule JAMAIS l\'origine');
     expect(ROLES_GEOMETRIE).toContain('la PLUS GRANDE');
   });
+
+  it('masse volumique incertaine : la plus haute, mousse au mascarpone dense', () => {
+    // Même cas, nouvel essai (21/12/2026) : 0,7 retenu (valeur médiane), ×1,64 ;
+    // la mousse au mascarpone (≈ 0,9) et la perte redonnaient le manque constaté (≈ ×2,3).
+    expect(ROLES_GEOMETRIE).toContain('masse volumique la\n  PLUS HAUTE de la fourchette');
+    expect(ROLES_GEOMETRIE).toContain('mascarpone');
+    expect(ROLES_GEOMETRIE).toContain('type de mousse incertain : 0,9');
+  });
 });
