@@ -160,7 +160,9 @@ ${ROLES_GEOMETRIE}- Plusieurs exemplaires : chaque exemplaire a toutes ses couch
   coefficient.
 - Arrondis chaque coefficient à 2 décimales. "raison" : une phrase chiffrée
   (surfaces ou volumes de départ et cible), pour l'utilisateur.
-- Dans "calcul", donne aussi les surfaces ou volumes par couche.
+- Raisonne PAR ÉCRIT dans "calcul", avant tout coefficient : pour chaque couche,
+  ses dimensions et son volume (ou sa surface) dans le moule d'origine, puis dans
+  le moule cible, puis le rapport. Sois concis (chiffres, pas de phrases).
 Ajoute au JSON la clé :
 "coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "raison": "<une phrase>"}]`;
 
@@ -187,6 +189,9 @@ ${ROLES_GEOMETRIE}- Coefficient = quantité nécessaire pour CE rôle dans le fo
   prime ; si une dimension manque, suppose une valeur raisonnable et écris-la dans
   l'explication.
 - N'ajoute AUCUNE perte : elle est réglée à part.
+- Raisonne PAR ÉCRIT dans "calcul", avant le coefficient : dimensions et volume
+  (ou surface) de la couche dans le format visé, quantité nécessaire, quantité que
+  produit la recette d'origine, rapport. Sois concis (chiffres, pas de phrases).
 - "explication" : le rôle retenu et le calcul chiffré, en une ou deux phrases.`;
 
 /** Assemblage envoyé par le mode projet. */

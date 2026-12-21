@@ -62,16 +62,19 @@ export async function POST(req: Request) {
   const { sink, appels } = collecteurAppelsIa();
   try {
     // Ajustement simple : Haiku, 25 s. Dessert à couches ou préparation d'un
-    // projet monté : Sonnet, dont la
-    // réflexion se décompte du plafond de jetons, et 50 s pour rester sous le
-    // délai de l'équilibreur (60 s).
+    // projet monté : Sonnet sans réflexion interne (calcul écrit dans le JSON),
+    // 50 s pour rester sous le délai de l'équilibreur (60 s).
     const raw = await callClaude(
       apiKey,
       buildContenu(body.recette, prompt, body.moules_reference, couches ? etapes : [], assemblage),
       renforce ? 6000 : 1000,
       renforce ? 50_000 : 25_000,
       renforce ? AJUSTEMENT_COUCHES_MODEL : undefined,
-      undefined,
+      // Réflexion interne coupée (21/12/2026) : laissée libre, Sonnet réfléchissait
+      // plus de 50 s sans écrire un mot (TIMEOUT, 2 jetons produits). Le modèle
+      // raisonne à la place, par écrit, dans le champ "calcul" du JSON : durée
+      // prévisible et raisonnement lisible.
+      renforce ? 'disabled' : undefined,
       undefined,
       sink,
     );
