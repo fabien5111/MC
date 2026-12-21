@@ -168,4 +168,12 @@ describe('préparation d’un projet monté (lot 2)', () => {
     expect(REGLES_COUCHES).toContain(ROLES_GEOMETRIE);
     expect(REGLES_ASSEMBLAGE).toContain(ROLES_GEOMETRIE);
   });
+
+  it('le remplissage d’origine part de la masse produite, jamais du moule supposé plein', () => {
+    // Entremets Ø 20 × 6 en 2 bûches (20/12/2026) : l'origine calculée « moule
+    // moins couches » (1 317 cm³) gonflait l'origine, mousse à ×1,25 au lieu de ×1,7 à ×2.
+    expect(ROLES_GEOMETRIE).toContain('masse de la préparation ÷ sa masse');
+    expect(ROLES_GEOMETRIE).toContain('Ne calcule JAMAIS l\'origine');
+    expect(ROLES_GEOMETRIE).toContain('la PLUS GRANDE');
+  });
 });

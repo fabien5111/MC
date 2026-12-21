@@ -111,8 +111,15 @@ export const ROLES_GEOMETRIE = `Rôles possibles, avec la géométrie que suit c
     court sur TOUTE la longueur (moins ≈ 1 cm à chaque bout), pour figurer dans
     chaque tranche.
   • "remplissage" : préparation qui occupe le volume restant (mousse qui enveloppe,
-    appareil ou crème coulés). Suit le volume RESTANT : volume du moule cible moins
-    les autres couches, comparé au même calcul dans le moule d'origine.
+    appareil ou crème coulés). CIBLE : volume du moule cible moins les autres
+    couches (le moule visé est rempli). ORIGINE : masse de la préparation ÷ sa masse
+    volumique — ce que la recette PRODUIT réellement. Ne calcule JAMAIS l'origine
+    comme « volume du moule d'origine moins les autres couches » : rien ne dit que
+    l'entremets d'origine remplissait son moule jusqu'en haut (un cercle de 6 cm
+    est souvent rempli à 4 ou 5 cm), ce qui gonfle l'origine et sous-estime la
+    quantité nécessaire.
+  • Toute couche dont l'épaisseur d'origine n'est pas écrite : son volume
+    d'origine se déduit de sa masse (masse ÷ masse volumique), jamais du moule.
   • "foncage" : pâte abaissée qui tapisse le moule. Suit la SURFACE abaissée
     (fond + bords + marge de fonçage), épaisseur identique.
   • "accompagnement" : sirop d'imbibage (suit la couche qu'il imbibe), décor,
@@ -121,9 +128,12 @@ export const ROLES_GEOMETRIE = `Rôles possibles, avec la géométrie que suit c
     couverte × hauteur RÉELLE du décor. Une épaisseur donnée par le pâtissier est
     un MINIMUM ; n'invente jamais une hauteur ni un taux de vide pour réduire une
     quantité.
-  Masses volumiques indicatives : mousse, crème montée 0,6 à 0,7 g/cm³ ; ganache,
+  Masses volumiques indicatives : mousse, crème montée 0,6 à 0,8 g/cm³ ; ganache,
   crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
-  pâte crue ≈ 1,2.
+  pâte crue ≈ 1,2. Quand une masse volumique est incertaine, retiens la valeur
+  qui donne la quantité la PLUS GRANDE (pour une mousse : la plus élevée) —
+  manquer ruine le dessert, un surplus se jette. Écris dans la "raison" la masse
+  volumique retenue et le volume d'origine ainsi calculé.
 `;
 
 /**

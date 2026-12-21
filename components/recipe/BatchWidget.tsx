@@ -268,7 +268,8 @@ export function BatchWidget({
         setAiCoef(fr(facteur));
         setAiDetail(detail);
         setAiMsg(detail?.explication || '');
-        setAiEtapes(detail?.etapes ? detail.etapes.map((e) => ({ ...e, saisie: fr(e.coefficient) })) : null);
+        // Point décimal : un <input type="number"> refuse « 1,64 » et s'affiche vide.
+        setAiEtapes(detail?.etapes ? detail.etapes.map((e) => ({ ...e, saisie: String(e.coefficient) })) : null);
       } else if (label.startsWith('Coefficient :') && recipe.measure_type !== 'dimensions') {
         // Coefficient saisi à la main (libellé posé par `compute`).
         if (recipe.measure_type === 'units') setUMode('coef');
@@ -385,7 +386,7 @@ export function BatchWidget({
               titre: titres.get(String(c.cle)) || 'Étape',
               role: (c.role as RoleCouche) ?? null,
               propose: c.coefficient,
-              saisie: fr(c.coefficient),
+              saisie: String(c.coefficient), // point décimal : champ numérique
               raison: c.raison || '',
             })),
           );
