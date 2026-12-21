@@ -119,3 +119,87 @@ export function empreinteCoefs(coefs: CoefsEtapes | null | undefined): string {
     .map((k) => `${k}:${Math.round(coefs[k] * 1000) / 1000}`)
     .join('|');
 }
+
+/**
+ * Couche telle que rendue par l'IA, avec ses volumes (cm³). Le coefficient du
+ * REMPLISSAGE n'est jamais pris tel quel : il est recalculé ici (21/12/2026).
+ * Deux appels de l'IA sur la même demande (entremets Ø 20 × 6 → 2 bûches) avaient
+ * rendu ×1,64 puis ×3,39 pour la mousse : la soustraction « volume du moule −
+ * toutes les autres couches », refaite de tête, oubliait une couche d'un appel à
+ * l'autre (le biscuit au second).
+ */
+export type CoucheIA = {
+  cle: string;
+  titre: string;
+  role: string | null;
+  coefficient: number;
+  raison: string;
+  volumeOrigine: number | null;
+  volumeCible: number | null;
+  masseG: number | null;
+  masseVolumique: number | null;
+};
+
+/** Rôles qui occupent du volume dans le moule (ce que le remplissage ne peut pas prendre). */
+const ROLES_OCCUPANTS = new Set(['fond', 'insert', 'foncage']);
+
+const arrondi2 = (n: number) => Math.round(n * 100) / 100;
+const cm3 = (n: number) => `${Math.round(n).toLocaleString('fr-FR')} cm³`;
+const nb = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+
+/**
+ * Coefficients finaux des couches :
+ * - fond, insert, fonçage dont les deux volumes sont connus : volume cible ÷
+ *   volume d'origine (cohérent avec le volume que le remplissage leur laisse) ;
+ * - remplissage : (volume du moule cible − volume cible de CHAQUE couche
+ *   occupante) ÷ volume d'origine, celui-ci = masse ÷ masse volumique quand l'IA
+ *   les donne. Plusieurs remplissages se partagent le volume au prorata de leur
+ *   volume d'origine. La raison écrit la soustraction en entier ;
+ * - accompagnement, ou donnée manquante : le coefficient de l'IA reste.
+ * Volume restant nul ou négatif, ou volume du moule inconnu : rien n'est
+ * recalculé pour le remplissage (le coefficient de l'IA reste).
+ */
+export function recalculerCouches(
+  couches: CoucheIA[],
+  volumeMouleCible: number | null,
+): { cle: string; role: string | null; coefficient: number; raison: string }[] {
+  const finales = couches.map((c) => {
+    if (c.role && ROLES_OCCUPANTS.has(c.role) && c.volumeOrigine && c.volumeCible) {
+      return { ...c, coefficient: arrondi2(c.volumeCible / c.volumeOrigine) };
+    }
+    return { ...c };
+  });
+
+  const remplissages = finales.filter((c) => c.role === 'remplissage');
+  const occupantes = finales.filter((c) => c.role && ROLES_OCCUPANTS.has(c.role) && c.volumeCible);
+  const origineDe = (c: CoucheIA) =>
+    c.masseG && c.masseVolumique ? c.masseG / c.masseVolumique : c.volumeOrigine;
+
+  if (volumeMouleCible && remplissages.length && remplissages.every((c) => origineDe(c))) {
+    const occupe = occupantes.reduce((s, c) => s + (c.volumeCible as number), 0);
+    const reste = volumeMouleCible - occupe;
+    const origineTotale = remplissages.reduce((s, c) => s + (origineDe(c) as number), 0);
+    if (reste > 0 && origineTotale > 0) {
+      const soustraction = [
+        cm3(volumeMouleCible),
+        ...occupantes.map((c) => `${cm3(c.volumeCible as number)} (${c.titre})`),
+      ].join(' − ');
+      for (const r of remplissages) {
+        const origine = origineDe(r) as number;
+        const part = remplissages.length > 1 ? (reste * origine) / origineTotale : reste;
+        const coef = arrondi2(part / origine);
+        if (!(coef > 0 && coef <= 50)) continue;
+        r.coefficient = coef;
+        const detailOrigine =
+          r.masseG && r.masseVolumique
+            ? `${nb(r.masseG)} g ÷ ${nb(r.masseVolumique)} = ${cm3(origine)}`
+            : cm3(origine);
+        r.raison =
+          `Volume à remplir : ${soustraction} = ${cm3(reste)}` +
+          (remplissages.length > 1 ? ` (part de cette préparation : ${cm3(part)})` : '') +
+          ` ; origine ${detailOrigine} ; coefficient ${nb(part)} ÷ ${nb(Math.round(origine))} = ×${nb(coef)}.`;
+      }
+    }
+  }
+  return finales.map(({ cle, role, coefficient, raison }) => ({ cle, role, coefficient, raison }));
+}

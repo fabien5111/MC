@@ -126,6 +126,25 @@ describe('dessert à plusieurs couches', () => {
     ]);
   });
 
+  it('recalcule le remplissage à partir des volumes rendus, jamais le coefficient de l’IA', () => {
+    const r = normaliseResultat(
+      {
+        coefficient: 1.38,
+        explication: 'x',
+        volume_moule_cible_cm3: '2 600',
+        coefficients_etapes: [
+          { cle: '0', role: 'insert', coefficient: 1.38, volume_origine_cm3: 257, volume_cible_cm3: 400 },
+          { cle: '1', role: 'fond', coefficient: 1.72, volume_origine_cm3: 400, volume_cible_cm3: 688 },
+          { cle: '3', role: 'remplissage', coefficient: 3.39, masse_g: 628.6, masse_volumique: 0.95 },
+        ],
+      },
+      new Set(['0', '1', '3']),
+      new Map([['0', 'La ganache'], ['1', 'Le biscuit'], ['3', 'La mousse']]),
+    );
+    expect(r.coefficients_etapes?.find((c) => c.cle === '3')?.coefficient).toBe(2.29);
+    expect(r.coefficients_etapes?.find((c) => c.cle === '0')?.coefficient).toBe(1.56);
+  });
+
   it('ignore les coefficients par étape quand aucune étape n’a été envoyée', () => {
     const r = normaliseResultat({ coefficient: 1.38, coefficients_etapes: [{ cle: '0', coefficient: 2 }] });
     expect(r.coefficients_etapes).toBeUndefined();

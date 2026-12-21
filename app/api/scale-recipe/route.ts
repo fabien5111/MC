@@ -80,7 +80,8 @@ export async function POST(req: Request) {
     );
 
     const cles = couches ? new Set(etapes.filter((e) => e.ingredients.length > 0).map((e) => e.cle)) : undefined;
-    return NextResponse.json(normaliseResultat(parseStrictJson(raw.text), cles));
+    const titres = new Map(etapes.map((e) => [e.cle, e.titre]));
+    return NextResponse.json(normaliseResultat(parseStrictJson(raw.text), cles, titres));
   } catch {
     await quota.rendre();
     return NextResponse.json(

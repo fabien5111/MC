@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { coefficientsSignificatifs, libelleAvecPerte, lireAjustementIA, lirePerte, multiplicateurPerte } from './batch-ai';
-import { aPlusieursPreparations, empreinteCoefs, etapesDeFournee, etapesDeRecette, multiplierCoefs } from './ajustement-couches';
+import { aPlusieursPreparations, empreinteCoefs, etapesDeFournee, etapesDeRecette, multiplierCoefs, recalculerCouches, type CoucheIA } from './ajustement-couches';
 import { coefEtape, materializeBatch } from './recipe-plan';
 
 describe('étapes envoyées à l’IA', () => {
@@ -95,5 +95,60 @@ describe('seuil d’affichage et perte', () => {
     });
     expect(d?.etapes).toEqual([{ cle: '0', titre: 'Ganache', role: 'insert', propose: 2.2, coefficient: 2.3, raison: 'x' }]);
     expect(lireAjustementIA({ coefficient: 1.38 })?.etapes).toBeUndefined();
+  });
+});
+
+describe('recalculerCouches — le remplissage est calculé par le code', () => {
+  // Entremets Ø 20 × 6 passé en 2 bûches 27 × 10 (2 600 cm³ en tout) : le second
+  // appel de l'IA avait oublié le biscuit (mousse à ×3,39), le premier avait sorti ×1,64.
+  const couche = (o: Partial<CoucheIA> & { cle: string; titre: string; role: string | null; coefficient: number }): CoucheIA => ({
+    raison: 'raison IA',
+    volumeOrigine: null,
+    volumeCible: null,
+    masseG: null,
+    masseVolumique: null,
+    ...o,
+  });
+  const couches = [
+    couche({ cle: '0', titre: 'La ganache au chocolat', role: 'insert', coefficient: 1.38, volumeOrigine: 257, volumeCible: 400 }),
+    couche({ cle: '1', titre: 'Le biscuit cuillère', role: 'fond', coefficient: 1.72, volumeOrigine: 400, volumeCible: 688 }),
+    couche({ cle: '2', titre: "Le sirop d'imbibage", role: 'accompagnement', coefficient: 1.72 }),
+    couche({ cle: '3', titre: 'La mousse mascarpone', role: 'remplissage', coefficient: 3.39, masseG: 628.6, masseVolumique: 0.95 }),
+  ];
+
+  it('soustrait CHAQUE couche occupante du volume du moule', () => {
+    const r = recalculerCouches(couches, 2600);
+    const mousse = r.find((c) => c.cle === '3')!;
+    // (2 600 − 400 − 688) ÷ (628,6 ÷ 0,95 = 661,7) = 2,285…
+    expect(mousse.coefficient).toBe(2.29);
+    expect(mousse.raison).toContain('Le biscuit cuillère');
+    expect(mousse.raison).toContain('La ganache au chocolat');
+    expect(mousse.raison).toMatch(/1\s512 cm³/);
+  });
+
+  it('fond et insert suivent leurs volumes, l’accompagnement garde le coefficient de l’IA', () => {
+    const r = recalculerCouches(couches, 2600);
+    expect(r.find((c) => c.cle === '0')!.coefficient).toBe(1.56);
+    expect(r.find((c) => c.cle === '1')!.coefficient).toBe(1.72);
+    expect(r.find((c) => c.cle === '2')!.coefficient).toBe(1.72);
+  });
+
+  it('sans volume du moule, ou volume restant nul, garde le coefficient de l’IA', () => {
+    expect(recalculerCouches(couches, null).find((c) => c.cle === '3')!.coefficient).toBe(3.39);
+    expect(recalculerCouches(couches, 1000).find((c) => c.cle === '3')!.coefficient).toBe(3.39);
+  });
+
+  it('deux remplissages se partagent le volume au prorata de leur origine', () => {
+    const r = recalculerCouches(
+      [
+        couche({ cle: 'a', titre: 'Fond', role: 'fond', coefficient: 1, volumeOrigine: 100, volumeCible: 200 }),
+        couche({ cle: 'b', titre: 'Mousse 1', role: 'remplissage', coefficient: 1, volumeOrigine: 300 }),
+        couche({ cle: 'c', titre: 'Mousse 2', role: 'remplissage', coefficient: 1, volumeOrigine: 100 }),
+      ],
+      1000,
+    );
+    // 800 cm³ partagés 600 / 200 → ×2 chacune.
+    expect(r.find((c) => c.cle === 'b')!.coefficient).toBe(2);
+    expect(r.find((c) => c.cle === 'c')!.coefficient).toBe(2);
   });
 });

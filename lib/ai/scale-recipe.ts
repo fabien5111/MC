@@ -1,5 +1,6 @@
 // Logique d'ajustement d'une recette par IA (coefficient multiplicateur).
 // Porté depuis api/scale-recipe.js — fonctions pures.
+import { recalculerCouches, type CoucheIA } from '@/lib/ajustement-couches';
 
 export const PROMPT = `Tu es un assistant de pâtisserie expert en calcul de quantités. On te donne le
 rendement actuel d'une recette, ses ingrédients, et la demande d'adaptation d'un
@@ -179,8 +180,17 @@ ${ROLES_GEOMETRIE}- Plusieurs exemplaires : chaque exemplaire a toutes ses couch
 - Raisonne PAR ÉCRIT dans "calcul", avant tout coefficient : pour chaque couche,
   ses dimensions et son volume (ou sa surface) dans le moule d'origine, puis dans
   le moule cible, puis le rapport. Sois concis (chiffres, pas de phrases).
-Ajoute au JSON la clé :
-"coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "raison": "<une phrase>"}]`;
+- VOLUMES, obligatoires quand les proportions changent : "volume_moule_cible_cm3"
+  = volume TOTAL des moules visés (tous les exemplaires ; s'il est donné dans la
+  demande, reprends-le tel quel). Pour CHAQUE étape fond, insert ou fonçage :
+  "volume_origine_cm3" et "volume_cible_cm3" (tous les exemplaires). Pour le
+  remplissage : "masse_g" (somme de ses ingrédients) et "masse_volumique" ; son
+  coefficient est RECALCULÉ par l'application (volume du moule cible moins le
+  volume cible de chaque autre couche, divisé par masse ÷ masse volumique) : ne
+  l'oublie dans aucune couche, c'est ce qui fixe la quantité de remplissage.
+Ajoute au JSON les clés :
+"volume_moule_cible_cm3": <nombre ou null>,
+"coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "volume_origine_cm3": <nombre ou null>, "volume_cible_cm3": <nombre ou null>, "masse_g": <nombre ou null>, "masse_volumique": <nombre ou null>, "raison": "<une phrase>"}]`;
 
 /**
  * Mode projet (lot 2, 20/12/2026) : « Ajuster avec l'IA » d'UNE préparation.
@@ -391,10 +401,26 @@ const ROLES = ['remplissage', 'fond', 'insert', 'foncage', 'accompagnement'];
  * gardées (une clé inventée ne doit rien toucher), une fois chacune, avec un
  * coefficient strictement positif et raisonnable (≤ 50), arrondi à 2 décimales.
  */
-export function normaliseCoefficientsEtapes(v: unknown, clesEnvoyees: Set<string>): CoefficientEtape[] {
+function nombrePositif(v: unknown, max: number): number | null {
+  if (v === null || v === undefined) return null;
+  const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+  return isFinite(n) && n > 0 && n <= max ? n : null;
+}
+
+/**
+ * Couches rendues par l'IA avec leurs volumes, puis coefficients finaux : celui
+ * du remplissage est recalculé par `recalculerCouches` (jamais pris tel quel).
+ * `titres` : titre de chaque clé envoyée, pour écrire la soustraction en clair.
+ */
+export function normaliseCoefficientsEtapes(
+  v: unknown,
+  clesEnvoyees: Set<string>,
+  volumeMouleCible?: unknown,
+  titres?: Map<string, string>,
+): CoefficientEtape[] {
   if (!Array.isArray(v)) return [];
   const vues = new Set<string>();
-  const out: CoefficientEtape[] = [];
+  const out: CoucheIA[] = [];
   for (const e of v) {
     if (!e || typeof e !== 'object') continue;
     const o = e as Record<string, unknown>;
@@ -404,9 +430,23 @@ export function normaliseCoefficientsEtapes(v: unknown, clesEnvoyees: Set<string
     if (!isFinite(c) || c <= 0 || c > 50) continue;
     vues.add(cle);
     const role = typeof o.role === 'string' && ROLES.includes(o.role) ? o.role : null;
-    out.push({ cle, role, coefficient: Math.round(c * 100) / 100, raison: chaine(o.raison, 300) ?? '' });
+    out.push({
+      cle,
+      titre: titres?.get(cle) ?? `étape ${cle}`,
+      role,
+      coefficient: Math.round(c * 100) / 100,
+      raison: chaine(o.raison, 300) ?? '',
+      volumeOrigine: nombrePositif(o.volume_origine_cm3, 1e6),
+      volumeCible: nombrePositif(o.volume_cible_cm3, 1e6),
+      masseG: nombrePositif(o.masse_g, 1e6),
+      // Bornée aux valeurs plausibles d'une préparation de pâtisserie.
+      masseVolumique: (() => {
+        const m = nombrePositif(o.masse_volumique, 2);
+        return m !== null && m >= 0.2 ? m : null;
+      })(),
+    });
   }
-  return out;
+  return recalculerCouches(out, nombrePositif(volumeMouleCible, 1e6));
 }
 
 function texteCourt(v: unknown): string | null {
@@ -426,7 +466,7 @@ function normaliseRendement(v: any): RendementAjuste | null {
   return propositions.length || complement ? { propositions, complement } : null;
 }
 
-export function normaliseResultat(obj: any, clesEtapes?: Set<string>): ResultatAjustement {
+export function normaliseResultat(obj: any, clesEtapes?: Set<string>, titres?: Map<string, string>): ResultatAjustement {
   const explication = typeof obj?.explication === 'string' ? obj.explication.slice(0, 400) : '';
   let coefficient = obj?.coefficient;
   if (coefficient === null || coefficient === undefined) {
@@ -436,7 +476,7 @@ export function normaliseResultat(obj: any, clesEtapes?: Set<string>): ResultatA
   if (!isFinite(coefficient) || coefficient <= 0) {
     return { coefficient: null, explication: explication || 'Coefficient non calculable pour cette demande.', rendement_ajuste: null };
   }
-  const coefficientsEtapes = clesEtapes?.size ? normaliseCoefficientsEtapes(obj?.coefficients_etapes, clesEtapes) : [];
+  const coefficientsEtapes = clesEtapes?.size ? normaliseCoefficientsEtapes(obj?.coefficients_etapes, clesEtapes, obj?.volume_moule_cible_cm3, titres) : [];
   return {
     coefficient: Math.round(coefficient * 100) / 100,
     explication,
