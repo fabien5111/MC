@@ -141,6 +141,13 @@ Possibilités d'utilisation — champ "astuces_recette"
 5 à 8 entrées commençant par "Utilisation — ". Chacune donne : le format, l'épaisseur ou la hauteur visée, la masse de préparation nécessaire en grammes, et le coefficient par rapport à la recette (masse nécessaire ÷ N). Exemple de forme : "Utilisation — Entremets rond Ø 20 cm, fond de 1 cm : ≈ 120 g de pâte, soit ×0,26 de la recette."
 Couvrir au minimum, quand le composant s'y prête : • entremets ronds Ø 16, 20 et 24 cm ; • individuels en cercles Ø 7 ou 8 cm : nombre de pièces obtenues avec la recette entière ; • bûche en gouttière 20 x 7 cm (et 30 x 8 cm si pertinent), en précisant le rôle : fond, insert ou enveloppe ; • cadre carré 18 x 18 ou 24 x 24 cm ; • tout usage typique de ce composant (biscuit roulé, tartelettes Ø 8 cm, insert Ø 16 cm, macarons…).
 Calcul : à la SURFACE pour un biscuit, une pâte ou un fond (cercle = π × r²) ; au VOLUME pour une crème, une mousse, un insert ou un glaçage (surface × hauteur, masse volumique ≈ 1 g/cm³, ≈ 0,6 g/cm³ pour une mousse aérée). Partir de la masse UTILISABLE N au cm² (ou au cm³) du format de référence, jamais de la somme des ingrédients. Arrondir à 5 g près.
+Rôle dans un montage (bûche, entremets, cadre) — chaque rôle suit SA géométrie, jamais un simple rapport de moules :
+• fond (biscuit, dacquoise, croustillant, palet) : surface AU SOL du moule × épaisseur ; dans une gouttière, longueur × largeur d'ouverture.
+• insert (crémeux, ganache, compotée, gélifié, posé au centre) : dimensions INTÉRIEURES du moule moins ≈ 1 cm d'enveloppe de chaque côté, × son épaisseur propre (souvent 1 à 1,5 cm). Dans une bûche ou un cadre long, l'insert court sur TOUTE la longueur (moins ≈ 1 cm à chaque bout) pour figurer dans chaque tranche ; une gouttière 20 x 7 cm demande donc un insert d'environ 18 x 5 cm, pas une fraction du volume du moule.
+• enveloppe ou remplissage (mousse, crème coulée) : volume du moule MOINS les autres couches (fond et insert), jamais le volume total.
+• fonçage (pâte abaissée) : surface du fond + des bords + marge de fonçage, × épaisseur.
+• décor poché ou nappage du dessus : surface couverte × hauteur RÉELLE ; une épaisseur visée est un MINIMUM — n'applique aucun taux de vide pour réduire, et compte ≈ 15 % de perte en poche (ce qui reste dans la poche et la douille).
+Écris pour chaque utilisation de montage les dimensions retenues (ex. « insert 18 x 5 x 1,5 cm ≈ 135 cm³ »). Masses volumiques : mousse, crème montée 0,6 à 0,7 g/cm³ ; ganache, crémeux, compotée, insert gélifié ≈ 1,1 ; pâte crue ≈ 1,2.
 Ajouter ensuite 0 à 3 entrées commençant par "Variante — " : variantes de parfum, de texture ou substitutions (ex. version cacao). Rien d'autre dans "astuces_recette" : les conseils de réussite vont dans "conseils_etape".
 
 Autres champs
@@ -155,7 +162,7 @@ Une recette éprouvée, aux proportions classiques ; aucune invention.
 Jamais de film alimentaire au four (cuisson, séchage, four éteint encore chaud, plaque ou moule qui y entre) : il fond et peut migrer dans l'aliment. Au four, couvrir avec du papier aluminium. Le film alimentaire reste réservé au froid (« filmé au contact » au réfrigérateur ou au congélateur).
 
 VÉRIFICATION AVANT DE RÉPONDRE
-JSON valide ; au plus 3 étapes ; toutes les unités en "g" ; "conseils_etape" rempli sur chaque étape ; somme des ingrédients = S ; N = S × (1 − P/100) ; utilisations calculées sur N et cohérentes entre elles (un Ø 24 cm demande plus qu'un Ø 20 cm, dans le rapport des surfaces ou des volumes) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — ».
+JSON valide ; au plus 3 étapes ; toutes les unités en "g" ; "conseils_etape" rempli sur chaque étape ; somme des ingrédients = S ; N = S × (1 − P/100) ; utilisations calculées sur N et cohérentes entre elles (un Ø 24 cm demande plus qu'un Ø 20 cm, dans le rapport des surfaces ou des volumes) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — » ; chaque utilisation de montage (fond, insert, enveloppe, décor) suit la géométrie de son rôle, dimensions écrites.
 
 ## REVUE DU CHEF
 
@@ -183,6 +190,7 @@ C. Utilisations
 - Écris la masse UTILISABLE N par cm² (ou par cm³) du format de référence, puis refais le calcul complet d'au moins trois utilisations, dont l'entremets Ø 20 cm et la bûche. Une utilisation calculée sur S au lieu de N est fausse.
 - Contrôle les rapports entre formats (surfaces : Ø 24 / Ø 20 = 1,44 ; Ø 16 / Ø 20 = 0,64).
 - Chaque usage est-il réaliste pour ce composant ? Retire ceux qui ne le sont pas.
+- Utilisations de montage : chaque rôle suit SA géométrie (fond = surface au sol ; insert = intérieur du moule moins ≈ 1 cm d'enveloppe, sur toute la longueur d'une bûche ; enveloppe = volume du moule moins les autres couches ; décor poché = surface × hauteur réelle, épaisseur visée = minimum, ≈ 15 % de perte en poche). Recalcule au moins un insert de bûche. Un insert calculé comme une fraction du volume du moule, ou un taux de vide appliqué pour réduire, est faux.
 
 D. Format
 - 3 étapes au plus, 3 à 8 instructions chacune, une action par instruction.

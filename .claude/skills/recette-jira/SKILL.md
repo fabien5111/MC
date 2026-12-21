@@ -178,6 +178,8 @@ A. Chaque préparation
 
 B. Le dessert entier
 - Quantités cohérentes avec le format et le nombre de parts annoncés (contenance du moule, épaisseur de chaque couche, masse par part) : écris le calcul. Signale une préparation en net excès ou en défaut.
+- Géométrie de chaque couche selon son rôle : fond = surface au sol × épaisseur ; insert = dimensions intérieures du moule moins ≈ 1 cm d'enveloppe de chaque côté, × son épaisseur (dans une bûche, sur toute la longueur moins ≈ 1 cm à chaque bout) ; enveloppe ou remplissage = volume du moule MOINS les autres couches ; fonçage = fond + bords + marge ; décor poché ou nappage = surface couverte × hauteur RÉELLE. Masses volumiques : mousse 0,6 à 0,7 g/cm³ ; ganache, crémeux, insert gélifié ≈ 1,1 ; pâte crue ≈ 1,2.
+- Prudence sur les quantités : une épaisseur ou une hauteur écrite par l'auteur est un MINIMUM ; n'invente jamais une dimension absente, une hauteur de pochage ni un taux de vide ; compte ≈ 15 % de perte en poche pour un décor poché. Manquer d'une préparation ruine le dessert, un surplus se jette : une RÉDUCTION n'est une CORRECTION que si elle repose sur les dimensions écrites dans la recette et un calcul complet ; sinon c'est un « À VÉRIFIER » qui nomme la dimension manquante. Une augmentation pour un défaut avéré peut être une CORRECTION.
 - Montage : chaque préparation est prête, à la bonne texture et à la bonne température quand elle sert ; temps de prise et de congélation suffisants ; ordre des couches logique.
 - Organisation : jours de réalisation (anticipation_jours) cohérents entre eux et avec les temps de repos.
 
