@@ -1,0 +1,350 @@
+{
+  "ticket": "JEP-135",
+  "recette": {
+    "titre": "L'Équinoxe Noisette & Gianduja, entremets de 20 cm (Inspiré du Noisette de Cyril Lignac)",
+    "auteur_origine": "Chaîne YouTube de Charles et Ava (recette de fingers, adaptée en entremets de 20 cm)",
+    "video_url": "https://www.youtube.com/@charlesava8242",
+    "description": "Entremets rond associant le croustillant d'un sablé noisette, le moelleux d'un biscuit Joconde, la légèreté d'une bavaroise au gianduja, l'enrobage croquant d'un glaçage rocher au chocolat au lait et la gourmandise d'une ganache montée au gianduja.",
+    "rendement": "1 entremets rond de 20 cm de diamètre et 6 cm de haut, pour 12 à 14 parts",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "feuille et fouet"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Papier sulfurisé ou toile de cuisson",
+        "complement": "type Silpat"
+      },
+      {
+        "nom": "Plaque à génoise ou plaque de cuisson"
+      },
+      {
+        "nom": "Cercle à entremets",
+        "complement": "20 cm de diamètre, 6 cm de haut"
+      },
+      {
+        "nom": "Cercle ou emporte-pièce rond",
+        "complement": "18 cm de diamètre"
+      },
+      {
+        "nom": "Rhodoïd",
+        "complement": "6 cm de haut"
+      },
+      {
+        "nom": "Casseroles"
+      },
+      {
+        "nom": "Culs-de-poule"
+      },
+      {
+        "nom": "Fouet à main"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson / sonde"
+      },
+      {
+        "nom": "Tamis ou passoire fine"
+      },
+      {
+        "nom": "Râpe Microplane"
+      },
+      {
+        "nom": "Grille à pâtisserie",
+        "complement": "avec bac de récupération"
+      },
+      {
+        "nom": "Poches à douille"
+      },
+      {
+        "nom": "Spatule",
+        "complement": "grande, coudée de préférence"
+      },
+      {
+        "nom": "Douille Saint-Honoré",
+        "complement": "facultative"
+      },
+      {
+        "nom": "Film alimentaire"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Ganache montée au gianduja",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 3,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Gélatine",
+            "quantite": 1,
+            "unite": "feuille"
+          },
+          {
+            "nom": "Crème liquide entière 30% MG",
+            "quantite": 70,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Gianduja lait noisette",
+            "quantite": 110,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide entière 30% MG",
+            "quantite": 190,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Réhydrater la feuille de gélatine dans un bol d'eau bien froide pendant 10 minutes.",
+          "Faire fondre doucement le gianduja au bain-marie ou au micro-ondes dans un cul-de-poule.",
+          "Porter à ébullition les 70 g de crème liquide avec le glucose dans une casserole.",
+          "Verser la crème chaude en trois fois sur le gianduja fondu en frictionnant énergiquement au centre avec une maryse pour créer une émulsion bien lisse.",
+          "Incorporer la gélatine essorée dans le mélange encore chaud et mélanger jusqu'à dissolution complète.",
+          "Ajouter les 190 g de crème liquide très froide en une seule fois et homogénéiser la préparation.",
+          "Filmer au contact et réserver au réfrigérateur pendant au moins 4 heures (idéalement une nuit)."
+        ],
+        "conseils_etape": "Ne zappez pas l'émulsion en trois fois pour éviter que les matières grasses du gianduja et de la crème ne déphasent."
+      },
+      {
+        "nom_etape": "Sablé noisette",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": 165,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "à température ambiante"
+          },
+          {
+            "nom": "Poudre de noisette",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine T55",
+            "quantite": 50,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Crémer le beurre pommade dans la cuve du robot munie de la feuille.",
+          "Mélanger la poudre de noisette et le sucre glace, puis les incorporer au beurre crémé jusqu'à homogénéisation.",
+          "Ajouter la farine petit à petit et mélanger brièvement dès que la pâte s'agglomère, sans corser la pâte.",
+          "Étaler la pâte entre deux feuilles de papier sulfurisé sur 4 mm d'épaisseur.",
+          "Placer la plaque de pâte au congélateur pendant 15 minutes pour la raffermir.",
+          "Détailler un disque de 18 cm de diamètre et le disposer sur une plaque couverte de papier cuisson ou d'une toile siliconée.",
+          "Enfourner à 165°C pendant 15 à 20 minutes jusqu'à coloration dorée.",
+          "Dès la sortie du four, redétailler immédiatement le disque encore chaud avec le cercle de 18 cm pour une bordure parfaitement nette, puis laisser refroidir."
+        ],
+        "conseils_etape": "Si le sablé dépasse légèrement après cuisson et refroidissement, égalisez le bord à sec avec une râpe fine Microplane pour faciliter l'insertion dans le cercle."
+      },
+      {
+        "nom_etape": "Biscuit Joconde",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 9,
+        "temperature_cuisson_celsius": 210,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Poudre d'amandes",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 95,
+            "unite": "g",
+            "commentaire": "environ 2 petits œufs"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 15,
+            "unite": "g"
+          },
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 90,
+            "unite": "g",
+            "commentaire": "environ 3 œufs"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 15,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire fondre les 15 g de beurre doux dans une petite casserole ou au micro-ondes, puis laisser tiédir.",
+          "Fouetter les œufs entiers avec le sucre glace et la poudre d'amandes au robot muni du fouet jusqu'à ce que le mélange double de volume et blanchisse (ruban).",
+          "Monter les blancs d'œufs en neige dans un autre cul-de-poule en serrant avec les 15 g de sucre semoule versés en deux fois, jusqu'à consistance souple (bec d'oiseau).",
+          "Ajouter délicatement le beurre fondu tiède au mélange œufs/amandes à l'aide d'une maryse.",
+          "Tamiser la farine sur l'appareil et l'incorporer délicatement à la maryse.",
+          "Incorporer enfin les blancs montés délicatement en soulevant la masse par le fond pour conserver le volume d'air.",
+          "Étaler la pâte sur une plaque à génoise graissée ou recouverte de papier cuisson sur environ 1 cm d'épaisseur, en un rectangle d'environ 40 x 20 cm.",
+          "Cuire au four préchauffé à 210°C pendant 7 à 9 minutes, jusqu'à ce que le biscuit soit blond et souple au toucher.",
+          "Débarrasser immédiatement la feuille hors de la plaque chaude pour stopper la cuisson, laisser tiédir et détailler deux disques de 18 cm de diamètre."
+        ],
+        "conseils_etape": "Les blancs doivent impérativement rester souples ; des blancs trop fermes rendraient le biscuit cassant et difficile à mélanger sans faire retomber la pâte."
+      },
+      {
+        "nom_etape": "Bavaroise au gianduja et montage",
+        "page": null,
+        "temps_preparation_minutes": 35,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": 84,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Avant glaçage et décor, l'entremets monté dans son cercle se conserve jusqu'à 1 mois au congélateur hermétiquement filmé.",
+        "ingredients": [
+          {
+            "nom": "Gélatine",
+            "quantite": 5,
+            "unite": "feuille"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 250,
+            "unite": "g"
+          },
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 2,
+            "unite": "unité"
+          },
+          {
+            "nom": "Jaune d'œuf",
+            "quantite": 90,
+            "unite": "g",
+            "commentaire": "environ 5 jaunes"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 70,
+            "unite": "g"
+          },
+          {
+            "nom": "Gianduja lait noisette",
+            "quantite": 325,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide entière 30% MG",
+            "quantite": 325,
+            "unite": "g",
+            "commentaire": "très froide"
+          }
+        ],
+        "instructions": [
+          "Réhydrater les 5 feuilles de gélatine dans de l'eau froide pendant 10 minutes.",
+          "Faire fondre doucement les 325 g de gianduja dans un cul-de-poule.",
+          "Fendre et gratter les 2 gousses de vanille dans le lait, porter à ébullition dans une casserole, couvrir d'un film et laisser infuser 10 minutes.",
+          "Blanchir rapidement au fouet les jaunes d'œufs avec le sucre semoule pendant 20 secondes.",
+          "Passer le lait infusé au tamis pour retirer les gousses, le verser chaud sur les jaunes sucrés tout en fouettant, puis reverser le tout dans la casserole.",
+          "Cuire la crème anglaise à feu doux/moyen en remuant constamment à la maryse jusqu'à atteindre 83-84°C (cuisson à la nappe).",
+          "Verser la crème anglaise chaude sur le gianduja fondu en 2 ou 3 fois en créant une émulsion au fouet ou à la maryse.",
+          "Ajouter les 5 feuilles de gélatine essorées dans l'émulsion chaude et mélanger jusqu'à dissolution complète, puis laisser tiédir à température ambiante (environ 30-35°C).",
+          "Monter les 325 g de crème liquide bien froide en texture mousseuse (aspect mousse à raser, non serrée).",
+          "Détendre la base gianduja avec un tiers de crème fouettée au fouet, puis incorporer délicatement le reste à la maryse.",
+          "Chemiser le cercle de 20 cm de rhodoïd et le poser sur une plaque recouverte de papier sulfurisé.",
+          "Déposer le disque de sablé noisette au centre du cercle.",
+          "Couler un tiers de la bavaroise au gianduja en la faisant descendre autour du sablé, puis déposer un premier disque de biscuit Joconde au centre.",
+          "Couler un deuxième tiers de bavaroise, déposer le second disque de biscuit Joconde, puis recouvrir du reste de bavaroise jusqu'à hauteur du cercle et lisser.",
+          "Bloquer au congélateur pendant au moins 1 nuit complète."
+        ],
+        "conseils_etape": "Surveillez attentivement la texture de la crème fouettée : une crème montée trop ferme donnerait une bavaroise grumeleuse et alourdirait la texture finale."
+      },
+      {
+        "nom_etape": "Glaçage rocher, finition et dressage",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 3,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Chocolat au lait",
+            "quantite": 315,
+            "unite": "g"
+          },
+          {
+            "nom": "Huile neutre",
+            "quantite": 68,
+            "unite": "g",
+            "commentaire": "pépin de raisin ou tournesol"
+          },
+          {
+            "nom": "Amandes hachées",
+            "quantite": 60,
+            "unite": "g",
+            "commentaire": "torréfiées de préférence"
+          },
+          {
+            "nom": "Feuilles d'or alimentaire",
+            "quantite": null,
+            "unite": null
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat au lait au bain-marie ou au micro-ondes.",
+          "Ajouter l'huile neutre, mélanger pour obtenir un liquide fluide, puis incorporer les amandes hachées.",
+          "Laisser redescendre la température du glaçage rocher autour de 30°C - 35°C.",
+          "Retirer le cercle et le rhodoïd de l'entremets congelé et le disposer, sablé vers le bas, sur une grille posée sur un plat creux.",
+          "Verser généreusement le glaçage sur l'entremets encore gelé pour recouvrir le dessus et les côtés de manière homogène ; le glaçage fige presque instantanément au contact du froid.",
+          "Transférer immédiatement l'entremets glacé sur un plat de service à l'aide d'une grande spatule.",
+          "Sortir la ganache montée du réfrigérateur et la monter au robot avec le fouet à vitesse lente puis moyenne jusqu'à obtention d'une texture crémeuse tenant au bec d'oiseau.",
+          "Garnir une poche à douille (coupée en biseau ou munie d'une douille Saint-Honoré) de ganache montée.",
+          "Pocher des rubans ondulés réguliers sur toute la surface de l'entremets.",
+          "Déposer délicatement quelques éclats de feuille d'or sur la ganache.",
+          "Placer au réfrigérateur pendant 10 à 12 heures avant le service pour permettre une décongélation à cœur complète."
+        ],
+        "conseils_etape": "Ne battez jamais la ganache montée à pleine vitesse, au risque de la faire grainer en quelques secondes sous l'action du gras du gianduja. À réaliser le jour de la dégustation, tôt le matin pour un service le soir, ou la veille au soir pour un service à midi. Température d'utilisation du glaçage : 30°C - 35°C (préparé vers 40°C)."
+      }
+    ],
+    "astuces_recette": [
+      "Si vous n'avez pas de gianduja du commerce, réalisez-le vous-même en mixant 160 g de noisettes torréfiées avec 160 g de sucre glace jusqu'à formation d'un praliné lisse, puis ajoutez 160 g de chocolat au lait fondu.",
+      "Respectez scrupuleusement les températures de glaçage : un glaçage rocher trop chaud ferait fondre la bavaroise superficiellement, tandis qu'un glaçage trop froid serait trop épais et formerait une coque dure difficile à découper.",
+      "L'utilisation d'une huile neutre (pépin de raisin) apporte la fluidité nécessaire au glaçage sans altérer la saveur des fruits secs."
+    ],
+    "conseils_conservation": "Dégustation : À servir frais mais après 10 à 12 heures de décongélation lente au réfrigérateur. Sortir 5 à 10 minutes avant de servir pour apprécier le fondant de la bavaroise et le croustillant de la coque rocher. Conservation : L'entremets fini se conserve 48 heures maximum au réfrigérateur à l'abri des odeurs. Avant glaçage et décor, l'entremets monté dans son cercle se conserve jusqu'à 1 mois au congélateur hermétiquement filmé."
+  }
+}
