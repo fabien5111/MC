@@ -1,0 +1,263 @@
+{
+  "ticket": "JEP-143",
+  "recette": {
+    "titre": "Financiers 100% Pistache",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": "https://www.youtube.com/@charlesava8242",
+    "description": "Des financiers généreux et fondants à la pistache, surmontés d'une ganache montée soyeuse à la pistache, garnis d'un coeur de praliné pur pistache coulant et décorés d'éclats torréfiés.",
+    "rendement": "10 financiers individuels",
+    "ustensiles": [
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Batteur"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Spatule / Maryse"
+      },
+      {
+        "nom": "Moules à financiers",
+        "complement": "ou moules individuels hauts, environ 100 ml par empreinte"
+      },
+      {
+        "nom": "Couteau à génoise",
+        "complement": "ou couteau d'office"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Robot mixeur / hachoir"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Tapis silicone",
+        "complement": "ou papier sulfurisé"
+      },
+      {
+        "nom": "Récipient plat / plat large"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Cuillère à pomme parisienne"
+      },
+      {
+        "nom": "Poches à douille"
+      },
+      {
+        "nom": "Douille unie ronde",
+        "complement": "20 mm"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Crème ganache à la pistache",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 3,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "La veille ou au moins 4 heures avant le montage",
+        "ingredients": [
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 2,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 12,
+            "unite": "g",
+            "commentaire": "pour réhydratation"
+          },
+          {
+            "nom": "Crème liquide entière",
+            "quantite": 175,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 138,
+            "unite": "g"
+          },
+          {
+            "nom": "Pâte de pistache pure",
+            "quantite": 63,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide entière",
+            "quantite": 175,
+            "unite": "g",
+            "commentaire": "froide"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine en poudre dans l'eau très froide pendant 10 minutes au réfrigérateur.",
+          "Chauffer les 175 g de crème liquide dans une casserole jusqu'à légère ébullition.",
+          "Verser la crème chaude sur le chocolat blanc, la pâte de pistache et la gélatine hydratée.",
+          "Mixer l'ensemble au mixeur plongeant jusqu'à émulsion lisse et homogène.",
+          "Verser les 175 g de crème liquide froide restante et mixer à nouveau au mixeur plongeant.",
+          "Transvaser dans un récipient large, filmer au contact avec du film alimentaire et réserver au réfrigérateur pendant 4 heures minimum."
+        ],
+        "conseils_etape": "Ne pas essorer la gélatine en poudre réhydratée, elle s'incorpore avec son eau de gonflement. Si des feuilles sont utilisées à la place, bien les essorer."
+      },
+      {
+        "nom_etape": "Appareil et cuisson des financiers",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 30,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 235,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre de pistache",
+            "quantite": 85,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre roux",
+            "quantite": 230,
+            "unite": "g"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 3,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 2,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 87,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 125,
+            "unite": "g",
+            "commentaire": "à fondre"
+          },
+          {
+            "nom": "Pâte de pistache",
+            "quantite": 15,
+            "unite": "g"
+          },
+          {
+            "nom": "Pistaches entières",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "décortiquées, non salées"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le beurre doux et le laisser tiédir.",
+          "Mélanger au fouet dans un cul-de-poule les blancs d'oeufs, la poudre de pistache, le sucre roux, la levure chimique, la fleur de sel et la farine jusqu'à obtention d'une pâte homogène.",
+          "Ajouter progressivement le beurre fondu tiédi tout en fouettant sans excès.",
+          "Incorporer les 15 g de pâte de pistache et homogénéiser.",
+          "Beurrer les moules s'ils ne sont pas en silicone.",
+          "Répartir les pistaches entières au fond des empreintes de moules.",
+          "Couler l'appareil à financiers jusqu'aux trois quarts de la hauteur des moules.",
+          "Enfourner à 170 °C pendant 30 minutes.",
+          "Retirer immédiatement de la plaque chaude à la sortie du four, laisser tiédir puis démouler.",
+          "Araser le chapeau bombé de chaque financier à l'aide d'un couteau pour obtenir une base plane et régulière.",
+          "Laisser refroidir complètement les financiers avant le montage."
+        ],
+        "conseils_etape": "Ne jamais incorporer le beurre chaud aux blancs d'oeufs afin de ne pas altérer la texture de la pâte. Les pistaches déposées au fond remontent naturellement lors du développement de la pâte au four."
+      },
+      {
+        "nom_etape": "Praliné pistache",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 50,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Le jour même ou la veille",
+        "ingredients": [
+          {
+            "nom": "Pistaches",
+            "quantite": 125,
+            "unite": "g",
+            "commentaire": "décortiquées, non salées"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Disposer les 125 g de pistaches sur une plaque munie d'un tapis silicone et torréfier au four à 150 °C pendant 15 minutes, puis laisser refroidir.",
+          "Réaliser un caramel à sec dans une casserole à feu moyen/doux avec le sucre semoule jusqu'à coloration ambrée.",
+          "Couler le caramel chaud sur une feuille de cuisson et laisser figer jusqu'à complet durcissement.",
+          "Placer les pistaches torréfiées et le caramel concassé dans le robot mixeur.",
+          "Mixer pendant 5 à 10 minutes jusqu'à extraction complète de l'huile et obtention d'une texture semi-liquide.",
+          "Ajouter la fleur de sel, donner une dernière impulsion pour homogénéiser et débarrasser en poche à douille.",
+          "Laisser revenir le praliné à température ambiante avant le montage."
+        ],
+        "conseils_etape": "Attendre que le caramel et les pistaches soient totalement froids avant de mixer pour ne pas surchauffer le bol du mixeur et préserver le goût des fruits secs. Si le praliné reste épais après 10 minutes de mixage, ajouter 5 à 10 g d'huile neutre. Il reste environ 50 à 80 g de praliné après le garnissage : le conserver en boîte hermétique, à l'abri de la chaleur."
+      },
+      {
+        "nom_etape": "Montage et finitions",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Pistaches",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "torréfiées, en éclats, pour le décor, quelques pincées"
+          }
+        ],
+        "instructions": [
+          "Monter la ganache pistache bien froide au fouet ou au batteur jusqu'à consistance pochable.",
+          "Pocher une généreuse boule de ganache sur chaque financier à l'aide d'une douille ronde de 20 mm.",
+          "Creuser le centre de la boule de ganache avec le dos d'une cuillère à pomme parisienne (légèrement tiédie si besoin) pour former un puits.",
+          "Garnir généreusement le puits avec le praliné pistache coulant.",
+          "Parsemer la surface d'éclats de pistaches concassées."
+        ],
+        "conseils_etape": "Tiédir la cuillère parisienne sous l'eau chaude puis l'essuyer permet de creuser la ganache nettement sans la faire s'affaisser."
+      }
+    ],
+    "astuces_recette": [
+      "Sélectionner une pâte de pistache 100% pure (sans arôme ajouté ni colorant) pour obtenir une saveur authentique et une teinte vert olive naturelle.",
+      "La recette est déclinable en remplaçant l'ensemble des éléments pistache par de la noisette, de l'amande ou de la noix de cajou selon les mêmes proportions.",
+      "Pour une ganache montée réussie, respecter scrupuleusement le temps de prise au froid de 4 heures minimum avant foisonnement."
+    ],
+    "conseils_conservation": "Conserver au réfrigérateur (4 °C maximum) et consommer dans les 48 heures. Sortir 15 minutes avant la dégustation."
+  }
+}
