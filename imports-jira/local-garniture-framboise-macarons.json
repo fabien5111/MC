@@ -1,0 +1,98 @@
+{
+  "ticket": "local-garniture-framboise-macarons",
+  "recette": {
+    "titre": "Garniture framboise pour macarons",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Ganache fondante à la purée de framboise et au chocolat blanc, acidulée et bien fruitée. Elle garnit les macarons, dont elle assouplit les coques pendant la maturation, et peut servir de couche fine dans un entremets.",
+    "rendement": "45 macarons Ø 3,5 cm, environ 8 g de garniture chacun — environ 360 g de ganache utilisable (390 g d'ingrédients, perte ≈ 8 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Poche à douille"
+      },
+      {
+        "nom": "Douille unie",
+        "complement": "n° 10"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Garniture framboise pour macarons",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 180,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 2 jours au réfrigérateur, filmée au contact ; la ramener à 18-20 °C avant de la pocher.",
+        "ingredients": [
+          {
+            "nom": "Purée de framboise",
+            "quantite": 110,
+            "unite": "g",
+            "commentaire": "sans pépins, non sucrée"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 5,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 240,
+            "unite": "g",
+            "commentaire": "de couverture, haché"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 35,
+            "unite": "g",
+            "commentaire": "mou, en dés"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat blanc dans un cul-de-poule au bain-marie, sans dépasser 45 °C.",
+          "Porter la purée de framboise et le jus de citron à ébullition dans une casserole, maintenir 1 minute en remuant, puis laisser redescendre à 75-80 °C.",
+          "Verser la purée en trois fois sur le chocolat fondu, en mélangeant à la maryse depuis le centre jusqu'à obtenir une ganache lisse et brillante.",
+          "Laisser descendre la ganache à 35-40 °C, puis ajouter le beurre mou.",
+          "Mixer 1 minute au mixeur plongeant, sans incorporer d'air.",
+          "Filmer au contact et réfrigérer environ 3 heures, jusqu'à une texture souple mais ferme, qui se tient à la maryse.",
+          "Mettre en poche avec une douille unie et pocher environ 8 g au centre d'une coque sur deux, à 5 mm du bord."
+        ],
+        "conseils_etape": "Le chocolat blanc craint la chaleur : au-delà de 45 °C il graine. Si la ganache tranche au premier ajout de purée, c'est normal : elle redevient lisse au troisième, ou au mixeur. Ne la fouettez pas, elle perdrait sa tenue ; trop ferme à la sortie du froid, laissez-la 15 à 20 minutes à température ambiante."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Macarons Ø 5 cm, garniture de 8 mm : ≈ 15 g par pièce, soit 24 macarons avec la recette entière (≈ 360 g, ×1).",
+      "Utilisation — Macarons individuels Ø 8 cm, garniture de 1 cm : ≈ 50 g par pièce, soit 7 pièces avec la recette entière (≈ 350 g, ×0,97).",
+      "Utilisation — Grand macaron à partager Ø 20 cm, garniture de 1 cm : ≈ 315 g de ganache, soit ×0,88 de la recette.",
+      "Utilisation — Entremets rond Ø 16 cm, couche de 5 mm : ≈ 100 g de ganache, soit ×0,28 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, couche de 5 mm : ≈ 155 g de ganache, soit ×0,43 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, couche de 5 mm : ≈ 225 g de ganache, soit ×0,63 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert en bande de 18 x 5 cm sur 1 cm : ≈ 90 g de ganache, soit ×0,25 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 5 mm : ≈ 160 g de ganache, soit ×0,44 de la recette.",
+      "Variante — Framboise-passion : remplacer 30 g de purée de framboise par 30 g de purée de fruit de la passion et supprimer le jus de citron.",
+      "Variante — Framboise-rose : ajouter 2 g d'eau de rose alimentaire en même temps que le beurre."
+    ],
+    "conseils_conservation": "Ganache seule : 2 jours au réfrigérateur, filmée au contact, ou 2 mois au congélateur en boîte hermétique ; la décongeler une nuit au réfrigérateur. Macarons garnis : les laisser maturer 24 heures au réfrigérateur en boîte hermétique, les consommer dans les 4 jours et les sortir 20 à 30 minutes avant dégustation ; ils se congèlent aussi 2 mois."
+  }
+}
