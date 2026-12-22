@@ -1,0 +1,127 @@
+{
+  "ticket": "local-cremeux-citron-macarons",
+  "recette": {
+    "titre": "Crémeux citron pour macarons",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème de citron au beurre et à la poudre d'amande, lisse, acidulée et assez ferme pour se pocher sans couler. Elle garnit les macarons au citron et contrebalance le sucre des coques.",
+    "rendement": "42 macarons Ø 4 cm, garniture de 8 mm (10 g par macaron) — environ 420 g de crémeux utilisable (480 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "à fond épais"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Zesteur",
+        "complement": "râpe fine"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Tamis",
+        "complement": "fin"
+      },
+      {
+        "nom": "Récipient haut",
+        "complement": "pour mixeur plongeant"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Plat",
+        "complement": "peu profond"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Poche à douille"
+      },
+      {
+        "nom": "Douille unie",
+        "complement": "n° 10"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Crémeux citron pour macarons",
+        "page": null,
+        "temps_preparation_minutes": 25,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": 84,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au réfrigérateur, filmé au contact, avant de garnir les coques.",
+        "ingredients": [
+          {
+            "nom": "Sucre semoule",
+            "quantite": 105,
+            "unite": "g"
+          },
+          {
+            "nom": "Zestes de citron jaune",
+            "quantite": 5,
+            "unite": "g",
+            "commentaire": "finement râpés, citrons non traités"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron jaune",
+            "quantite": 70,
+            "unite": "g",
+            "commentaire": "fraîchement pressé, filtré"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 155,
+            "unite": "g",
+            "commentaire": "en dés, à température ambiante"
+          },
+          {
+            "nom": "Poudre d'amande",
+            "quantite": 45,
+            "unite": "g",
+            "commentaire": "tamisée"
+          }
+        ],
+        "instructions": [
+          "Frotter les zestes avec le sucre dans la casserole, hors du feu, jusqu'à obtenir un sucre humide et parfumé.",
+          "Ajouter les œufs et fouetter sans faire mousser, puis verser le jus de citron.",
+          "Cuire à feu doux en fouettant sans arrêt jusqu'à 83-84 °C : la crème épaissit et nappe la maryse.",
+          "Passer aussitôt la crème au tamis fin au-dessus d'un récipient haut.",
+          "Laisser redescendre la crème à 55-60 °C, environ 10 minutes, en remuant de temps en temps.",
+          "Ajouter le beurre en trois fois en mixant au mixeur plongeant, puis mixer encore 3 minutes, jusqu'à une crème lisse et pâle.",
+          "Incorporer la poudre d'amande à la maryse, débarrasser sur 2 à 3 cm d'épaisseur dans un plat, filmer au contact et réserver 12 heures au réfrigérateur.",
+          "Lisser rapidement la crème froide à la maryse, puis la mettre en poche avec la douille unie pour garnir les coques."
+        ],
+        "conseils_etape": "Ne pas dépasser 85 °C, sinon les œufs coagulent en grains. Le beurre s'ajoute entre 55 et 60 °C : plus chaud, il fond et la crème reste molle ; un long mixage donne une émulsion lisse et ferme. Ne pas fouetter la crème froide, elle se relâcherait ; laisser les macarons garnis 24 heures au réfrigérateur avant de les déguster."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Macarons Ø 4 cm, garniture de 8 mm : ≈ 10 g par macaron, soit 42 macarons (84 coques) avec la recette entière (×1).",
+      "Utilisation — Macarons individuels Ø 7 cm, garniture de 8 mm : ≈ 30 g par pièce, soit 14 pièces avec la recette entière (×1).",
+      "Utilisation — Macaron à partager ou entremets rond Ø 16 cm, couche de 8 mm : ≈ 160 g de crémeux, soit ×0,38 de la recette.",
+      "Utilisation — Macaron à partager ou entremets rond Ø 20 cm, couche de 8 mm : ≈ 250 g de crémeux, soit ×0,60 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, couche de 8 mm : ≈ 360 g de crémeux, soit ×0,86 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert demi-cylindrique de 20 cm de long et 4 cm de diamètre : ≈ 125 g de crémeux, soit ×0,30 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 8 mm : ≈ 260 g de crémeux, soit ×0,62 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, garniture de 1 cm : ≈ 50 g par pièce, soit 8 tartelettes avec la recette entière (×1).",
+      "Variante — Citron vert : remplacer le jus et les zestes de citron jaune par la même masse de citron vert.",
+      "Variante — Citron-yuzu : remplacer 20 g de jus de citron par 20 g de jus de yuzu."
+    ],
+    "conseils_conservation": "3 jours au réfrigérateur, filmé au contact. 1 mois au congélateur en boîte hermétique ; décongeler une nuit au réfrigérateur puis lisser à la maryse. À pocher bien froid, après 12 heures de repos ; les macarons garnis se gardent 3 jours au réfrigérateur en boîte hermétique, sans dépasser 5 jours depuis la fabrication de la crème."
+  }
+}
