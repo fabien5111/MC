@@ -1,0 +1,7 @@
+{ "fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp", "kicker_chapitre": "Mon carnet de recettes",
+  "cartes": [
+    { "nom": "garde", "type": "garde", "kicker": "Partie 3 sur 7", "titre": "Mon carnet de recettes",
+      "sous_titre": "Favoris et listes de recettes", "points": ["Le cœur des favoris", "Ranger une recette dans une liste", "Gérer ses listes"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Le cœur des favoris" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Ranger une recette dans une liste" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Gérer ses listes" } ] }
