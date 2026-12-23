@@ -1,0 +1,27 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+const ID = fs.readFileSync('copie-id.txt', 'utf8').trim();
+(async () => {
+  const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 1920, height: 1080 }, storageState: 'state.json' }); const p = await c.newPage();
+  await p.goto(`https://dev.jepatisse.com/creer?id=${ID}`, { waitUntil: 'networkidle' });
+  await p.getByRole('button', { name: 'Refuser' }).click({ timeout: 1500 }).catch(()=>{});
+  const T = () => p.locator('input[placeholder^="Titre de l\'étape"]');
+  console.log('étapes avant:', await T().count());
+  await p.getByRole('button', { name: /AJOUTER UNE ÉTAPE/i }).click(); await p.waitForTimeout(1200);
+  const n = await T().count(); console.log('étapes après ajout:', n);
+  const last = T().last(); await last.scrollIntoViewIfNeeded(); await last.fill('Décoration');
+  await p.getByText('Tout replier').click(); await p.waitForTimeout(600);
+  await p.locator('button[title="Replier / déplier l\'étape"]').last().click(); await p.waitForTimeout(800);
+  await p.locator('input[placeholder="Ingrédient"]:visible').first().fill('Zestes de citron');
+  await p.locator('input[placeholder="Qté"]:visible').first().fill('5');
+  await p.locator('select:visible').filter({ hasText: 'unité(s)' }).first().selectOption({ label: 'g' });
+  await p.locator('select:visible').filter({ hasText: "Pas d'ajustement" }).first().selectOption('aucun');
+  await p.locator('textarea[placeholder*="gestes techniques"]:visible').first().fill('Parsemer de zestes de citron.');
+  await p.waitForTimeout(500);
+  await p.screenshot({ path: 'addstep.png' });
+  await p.getByRole('button', { name: /Enregistrer en brouillon/ }).first().click(); await p.waitForTimeout(12000);
+  await p.goto(`https://dev.jepatisse.com/creer?id=${ID}`, { waitUntil: 'networkidle' });
+  console.log('titres enregistrés:', JSON.stringify(await T().evaluateAll(e => e.map(x => x.value))));
+  const sels = await p.$$eval('select', els => els.map(e => e.options[e.selectedIndex]?.text).filter(t => /ajustement|surface|moule \(volume\)/i.test(t)));
+  console.log('méthodes:', JSON.stringify(sels));
+  await b.close();
+})();
