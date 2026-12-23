@@ -1,0 +1,99 @@
+{
+  "ticket": "local-croustillant-feuillantine-speculoos",
+  "recette": {
+    "titre": "Croustillant feuillantine spéculoos",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Une fine couche croquante et fondante à la fois, aux notes caramélisées et épicées du spéculoos, portée par les éclats de feuillantine. Elle apporte le contraste de texture sous une mousse ou un crémeux d'entremets.",
+    "rendement": "1 cercle Ø 20 cm, environ 6 mm d'épaisseur — environ 190 g de croustillant utilisable (200 g d'ingrédients, perte ≈ 5 %)",
+    "ustensiles": [
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "pour le bain-marie"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Spatule coudée",
+        "complement": "petite"
+      },
+      {
+        "nom": "Papier cuisson"
+      },
+      {
+        "nom": "Plaque"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Croustillant feuillantine spéculoos",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 mois au congélateur, filmé, ou 3 jours au réfrigérateur dans une boîte hermétique.",
+        "ingredients": [
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 40,
+            "unite": "g",
+            "commentaire": "à fondre"
+          },
+          {
+            "nom": "Pâte de spéculoos",
+            "quantite": 70,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "fondu"
+          },
+          {
+            "nom": "Biscuits spéculoos",
+            "quantite": 35,
+            "unite": "g",
+            "commentaire": "concassés"
+          },
+          {
+            "nom": "Feuillantine",
+            "quantite": 45,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat blanc au bain-marie, sans dépasser 40 °C.",
+          "Ajouter la pâte de spéculoos et le beurre fondu, puis mélanger à la maryse jusqu'à obtenir un mélange lisse.",
+          "Concasser les biscuits spéculoos en morceaux de 3 à 4 mm.",
+          "Incorporer les biscuits concassés et la feuillantine, en enrobant délicatement sans écraser les éclats.",
+          "Poser le cercle sur une feuille de papier cuisson, sur une plaque, et y étaler le mélange sur environ 6 mm, en tassant légèrement à la spatule coudée.",
+          "Placer 30 min au congélateur jusqu'à ce que le croustillant soit dur, puis décercler et réserver au froid jusqu'au montage."
+        ],
+        "conseils_etape": "Un chocolat trop chaud ramollit la feuillantine : laisser tiédir sous 35-40 °C avant d'ajouter les éclats. Incorporer la feuillantine en dernier et sans insister pour garder son croquant. Étaler en couche fine et régulière : trop épais, le croustillant devient dur à la découpe."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, fond d'environ 6 mm : ≈ 120 g de croustillant, soit ×0,63 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, fond d'environ 6 mm : ≈ 190 g de croustillant, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, fond d'environ 6 mm : ≈ 275 g de croustillant, soit ×1,45 de la recette.",
+      "Utilisation — Individuels en cercles Ø 8 cm, fond d'environ 6 mm : ≈ 30 g par pièce, soit 6 pièces avec la recette entière (8 pièces en cercles Ø 7 cm, ≈ 23 g chacune).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, semelle d'environ 6 mm : ≈ 85 g de croustillant, soit ×0,45 de la recette (30 x 8 cm : ≈ 145 g, ×0,76).",
+      "Utilisation — Cadre carré 18 x 18 cm, fond d'environ 6 mm : ≈ 195 g de croustillant, soit ×1,03 de la recette (24 x 24 cm : ≈ 350 g, ×1,84).",
+      "Variante — Remplacer le chocolat blanc par du chocolat au lait, pour un croustillant moins sucré.",
+      "Variante — Remplacer 20 g de pâte de spéculoos par 20 g de praliné noisette, pour une note plus torréfiée."
+    ],
+    "conseils_conservation": "Se garde 3 jours au réfrigérateur dans une boîte hermétique, à l'abri de l'humidité, ou 1 mois au congélateur, bien filmé. Pas de décongélation : l'utiliser directement congelé au montage de l'entremet. Une fois au contact d'une mousse, il garde son croquant environ 48 h : consommer l'entremet dans ce délai."
+  }
+}
