@@ -4303,6 +4303,7 @@ structurer en même temps — deux tâches difficiles à la fois, qui faisaient 
 une page à deux colonnes en travers et fusionner des sous-préparations
 indépendantes. La transcription rend au modèle de structuration ce que l'import
 par texte collé lui donne depuis toujours : du texte déjà linéarisé.
+- **Taille des moules (17/12/2026, sans ticket)** : l'import n'écrit plus la taille d'un cercle, d'un moule ou d'un cadre ni dans les ustensiles ni dans les étapes (règle « TAILLE DES MOULES » du `PROMPT`, seule exception à la fidélité) — le complément dit le rôle (« Taille finale de l'entremets », « 4 cm plus petit que la taille finale »), les gestes nomment le moule par son rôle, et le format d'origine reste dans le rendement. Même règle dans les compétences `fiche-composant` (contrôlée par `controle.py`) et `recette-jira` (proposée par la revue MOF, la transcription restant fidèle). Pour les recettes saisies à la main ou déjà en base, une fournée ajustée (coefficient ≠ 1) dont les textes citent une taille de moule affiche un bandeau, dans les deux modes : ces tailles sont celles du format d'origine (`taillesDeMoule`, `lib/taille-moule.ts`, pur et testé, jumeau Python dans `controle.py`).
 - Clé `ANTHROPIC_API_KEY` **côté serveur uniquement** ; modèle configurable
   via `IMPORT_MODEL` (défaut `claude-haiku-4-5`). Les appels sont en
   **streaming** : en mode bloquant, une extraction de plusieurs milliers de

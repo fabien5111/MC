@@ -70,6 +70,7 @@ import { gestesEtape } from '@/components/batch/gestes-etape';
 import { PointsAVerifierFournee } from '@/components/batch/PointsAVerifierFournee';
 import type { PointsFournee } from '@/lib/projet-revue';
 import { PatisserFocus } from '@/components/batch/PatisserFocus';
+import { taillesDansTextes } from '@/lib/taille-moule';
 import { etapeDuJalon, etapeInitiale, etapesOrdonnees } from '@/lib/patisser-focus';
 import {
   fmtNum,
@@ -479,6 +480,22 @@ export function BatchView({
   // prise et le rappeler n'aide plus, seulement distrait.
   const baseModifiedSince = !!(baseRecipe?.updatedAt && new Date(baseRecipe.updatedAt) > new Date(batch.created_at || 0));
 
+  // Fournée ajustée dont les textes citent une taille de moule (« cercle de
+  // 20 cm ») : ces textes sont copiés de la recette et ne suivent pas le
+  // coefficient. Le bandeau le dit, dans les deux modes (en Pâtisser, c'est là
+  // qu'on lit les gestes). Rien à ×1 ni sans taille écrite.
+  const facteurFournee = Number(batch.factor) || 1;
+  const taillesEcrites = useMemo(
+    () =>
+      facteurFournee === 1
+        ? []
+        : taillesDansTextes([
+            ...batch.batch_steps.flatMap((st) => [st.title, st.description, st.tips, ...st.batch_substeps.map((su) => su.texte)]),
+            ...batch.batch_utensils.map((u) => u.comment),
+          ]),
+    [facteurFournee, batch.batch_steps, batch.batch_utensils],
+  );
+
   async function enterPatisser() {
     setMode('patisser');
     if (!batch.date_debut && batch.status === 'planifiee' && !readOnly) {
@@ -796,6 +813,17 @@ export function BatchView({
               <span className="material-symbols-outlined text-[18px]">restart_alt</span>
               {batch.status === 'planifiee' ? 'Modifier cette fournée' : 'Reprendre cette fournée'}
             </button>
+          </div>
+        )}
+
+        {taillesEcrites.length > 0 && (
+          <div className="no-print mb-6 border border-secondary/50 bg-secondary/5 rounded-lg px-4 py-3 flex items-start gap-3">
+            <span className="material-symbols-outlined text-secondary text-[20px] shrink-0">straighten</span>
+            <p className="font-body-md text-sm text-on-surface">
+              Cette fournée est ajustée à ×{fmtNum(facteurFournee)} : les tailles de moule écrites dans la recette (
+              {taillesEcrites.slice(0, 3).map((t) => `« ${t} »`).join(', ')}
+              {taillesEcrites.length > 3 ? '…' : ''}) sont celles du format d&apos;origine, pas celles de cette fournée.
+            </p>
           </div>
         )}
 
