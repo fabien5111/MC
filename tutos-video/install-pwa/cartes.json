@@ -1,0 +1,10 @@
+{
+  "fond": "../../.claude/skills/tuto-video/assets/fond-garde.webp",
+  "kicker_chapitre": "Prise en main",
+  "cartes": [
+    { "nom": "garde", "type": "garde", "kicker": "Prise en main", "titre": "Installer l'application", "sous_titre": "Sur l'écran d'accueil de votre téléphone", "points": ["Android, avec Chrome", "Samsung Internet", "iPhone, avec Safari"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Android, avec Chrome" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Samsung Internet" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "iPhone, avec Safari" }
+  ]
+}
