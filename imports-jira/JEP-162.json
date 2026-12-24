@@ -1,0 +1,369 @@
+{
+  "ticket": "JEP-162",
+  "recette": {
+    "titre": "Galette des Rois Façon Maxence Barbot",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Galette des rois gastronomique alliant une pâte feuilletée inversée classique, une frangipane onctueuse à l'amande brute et vanille, surmontée d'un décor croustillant en pâte feuilletée classique caramélisée.",
+    "rendement": "1 galette de 20 cm de diamètre (environ 6 personnes)",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec feuille et pétrin"
+      },
+      {
+        "nom": "Robot coupe",
+        "complement": "mixeur"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Papier sulfurisé"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Plaque de cuisson",
+        "complement": "lourde"
+      },
+      {
+        "nom": "Cales/emporte-pièces",
+        "complement": "4 cm de haut"
+      },
+      {
+        "nom": "Cercles à pâtisserie",
+        "complement": "16 cm, 20 cm, 24 cm"
+      },
+      {
+        "nom": "Poche à douille"
+      },
+      {
+        "nom": "Douille",
+        "complement": "16 mm"
+      },
+      {
+        "nom": "Spatule/palette"
+      },
+      {
+        "nom": "Couteau"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Tapis",
+        "complement": "en silicone"
+      },
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Planche à découper"
+      },
+      {
+        "nom": "Pinceau"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Pâte feuilletée inversée",
+        "page": null,
+        "temps_preparation_minutes": 45,
+        "temps_attente_minutes": 480,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 360,
+            "unite": "g",
+            "commentaire": "pour beurre manié"
+          },
+          {
+            "nom": "Farine T55",
+            "quantite": 144,
+            "unite": "g",
+            "commentaire": "pour beurre manié"
+          },
+          {
+            "nom": "Farine T55",
+            "quantite": 336,
+            "unite": "g",
+            "commentaire": "pour détrempe"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 135,
+            "unite": "g"
+          },
+          {
+            "nom": "Vinaigre blanc",
+            "quantite": 3,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 12,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 108,
+            "unite": "g",
+            "commentaire": "pour détrempe"
+          }
+        ],
+        "instructions": [
+          "Mélanger 360g de beurre pommade et 144g de farine dans le robot muni de la feuille jusqu'à obtenir une crème.",
+          "Diviser le beurre manié en deux parts égales et étaler chacune dans du papier sulfurisé plié en rectangle de 20x15 cm.",
+          "Placer 10 minutes au congélateur pour durcir, filmer au contact, puis réserver 2 heures au réfrigérateur.",
+          "Préparer la détrempe : mélanger l'eau, le vinaigre, le sel, la farine et 108g de beurre très mou avec le pétrin, sans trop travailler la pâte.",
+          "Étaler la détrempe en rectangle de 20x15 cm dans du papier sulfurisé, filmer et réserver 2 heures au réfrigérateur.",
+          "Sur un plan de travail fariné, superposer le premier beurre manié, la détrempe, puis le deuxième beurre manié.",
+          "Abaisser au rouleau à 7-8 mm d'épaisseur (fariner légèrement et régulièrement) et réaliser un tour double. Filmer et réserver 2 heures au réfrigérateur.",
+          "Sortir la pâte 15 minutes avant, tourner d'un quart de tour, abaisser et réaliser un deuxième tour double. Filmer et réserver 2 heures au réfrigérateur.",
+          "Attendre 30 minutes à température ambiante, abaisser et réaliser un tour simple. Filmer et réserver 2 heures au réfrigérateur.",
+          "Sortir la pâte 30 minutes avant, l'abaisser à 4 mm d'épaisseur et détailler deux cercles de 24 cm de diamètre.",
+          "Filmer les deux cercles et les réserver au réfrigérateur jusqu'au montage."
+        ],
+        "conseils_etape": "Éviter de trop travailler la détrempe. Fleurer régulièrement le plan de travail lors du tourage pour éviter que la pâte n'accroche, mais retirer l'excédent de farine."
+      },
+      {
+        "nom_etape": "Pâte feuilletée classique (Décor)",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 510,
+        "temps_cuisson_minutes": 20,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Eau",
+            "quantite": 188,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 498,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel",
+            "quantite": 12,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "pour détrempe"
+          },
+          {
+            "nom": "Beurre",
+            "quantite": 275,
+            "unite": "g",
+            "commentaire": "pour tourage"
+          }
+        ],
+        "instructions": [
+          "Dans le bol du robot, mélanger l'eau, la farine, le sel et les 150g de beurre pommade au pétrin pour former une boule.",
+          "Étaler cette détrempe dans un papier sulfurisé de 20x30 cm et placer 2 heures au réfrigérateur.",
+          "Enfermer le beurre de tourage dans un rectangle de papier de 15x20 cm, l'étaler uniformément et réserver au réfrigérateur pour qu'il soit à la même texture que la détrempe.",
+          "Placer le beurre au centre de la détrempe et l'emprisonner.",
+          "Abaisser la pâte et réaliser un tour double. Filmer et réserver 2 heures au réfrigérateur.",
+          "Sortir la pâte 30 minutes avant, abaisser et réaliser un deuxième tour double. Filmer et réserver 2 heures au réfrigérateur.",
+          "Sortir la pâte 30 minutes avant, abaisser et réaliser un tour simple. Filmer et réserver 2 heures au réfrigérateur (ou idéalement une nuit).",
+          "Abaisser la pâte à 1 cm d'épaisseur sur au moins 22 cm de long, puis la placer 30 minutes au congélateur.",
+          "Découper des bandes de 5 mm de large sur au moins 22 cm de long.",
+          "Disposer les bandes couchées sur leur face coupée (feuillets visibles sur le dessus) en les espaçant d'1,5 cm et emporte-piécer le tout avec un cercle de 20 cm.",
+          "Cuire 20 minutes à 170°C.",
+          "Laisser refroidir, puis conserver en boîte hermétique à température ambiante jusqu'au montage."
+        ],
+        "conseils_etape": "Le beurre de tourage et la détrempe doivent impérativement avoir la même texture avant de commencer le tourage."
+      },
+      {
+        "nom_etape": "Crème pâtissière",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 45,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Lait",
+            "quantite": 120,
+            "unite": "g"
+          },
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 0.5,
+            "unite": "unité"
+          },
+          {
+            "nom": "Fécule",
+            "quantite": 16,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 20,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 2,
+            "unite": "unité"
+          }
+        ],
+        "instructions": [
+          "Fendre et gratter la demi-gousse de vanille.",
+          "Chauffer le lait avec la vanille jusqu'à légère ébullition, couper le feu, couvrir et laisser infuser 15 minutes.",
+          "Fouetter vivement les jaunes d'œufs et le sucre pendant 20 secondes, puis ajouter la fécule.",
+          "Retirer la gousse, verser la moitié du lait infusé sur le mélange, fouetter, et remettre le tout dans la casserole.",
+          "Chauffer à feu moyen en fouettant sans cesse. Dès épaississement, prolonger la cuisson d'une minute.",
+          "Débarrasser dans un bol, filmer au contact et réfrigérer au moins 30 minutes."
+        ],
+        "conseils_etape": "Ne pas cesser de fouetter pendant la cuisson pour éviter que la crème n'attache au fond de la casserole."
+      },
+      {
+        "nom_etape": "Frangipane",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 0.5,
+            "unite": "unité"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 1,
+            "unite": "unité"
+          },
+          {
+            "nom": "Pâte d'amandes",
+            "quantite": 17,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Rhum",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "quantité à la discrétion, mentionné en vidéo"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 45,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre d'amandes brutes",
+            "quantite": 60,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Fendre et gratter la deuxième demi-gousse de vanille.",
+          "Dans le robot coupe, mixer l'œuf, les grains de vanille, la crème pâtissière (préparée à l'étape 3), la pâte d'amandes, la fécule et le rhum jusqu'à obtenir un liquide homogène.",
+          "Dans le bol du robot pâtissier avec la feuille, crémer le beurre pommade, la poudre d'amandes brutes et le sucre glace.",
+          "Incorporer le mélange liquide précédent et mélanger jusqu'à l'obtention d'une frangipane lisse.",
+          "Transvaser la quasi-totalité dans une poche à douille munie d'une douille de 16 mm (réserver environ 45 g pour le montage final).",
+          "Filmer la poche et le reste de frangipane, réserver au réfrigérateur jusqu'au montage et sortir 30 minutes avant de pocher."
+        ],
+        "conseils_etape": "Utiliser du beurre bien pommade pour faciliter l'incorporation avec les poudres."
+      },
+      {
+        "nom_etape": "Façonnage et Cuisson de la base",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 65,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Œuf",
+            "quantite": 1,
+            "unite": "unité",
+            "commentaire": "battu (pour la dorure)"
+          }
+        ],
+        "instructions": [
+          "Déposer un cercle de pâte feuilletée inversée de 24 cm. Marquer le centre en posant légèrement un cercle de 16 cm.",
+          "Dorer les bords extérieurs au pinceau avec l'œuf battu.",
+          "Pocher la frangipane à l'intérieur de la marque de 16 cm et lisser à la palette si nécessaire.",
+          "Glisser la fève dans la frangipane, près du bord.",
+          "Retirer le cercle de 16 cm et superposer le deuxième cercle de pâte feuilletée inversée.",
+          "Appuyer fermement sur les bords pour chasser l'air et souder les pâtes.",
+          "Poser un cercle de 20 cm bien centré pour marquer la pâte, puis couper net au couteau (pas à l'emporte-pièce) le long de ce cercle.",
+          "Placer la galette 30 minutes au congélateur.",
+          "Percer 4 ou 5 petits trous sur le dessus à la pointe du couteau.",
+          "Déposer la galette sur une plaque avec papier sulfurisé. Disposer des cales de 4 cm de haut autour, placer un papier sulfurisé dessus, et recouvrir d'une plaque lourde.",
+          "Cuire 50 minutes à 170°C. Retirer la plaque du dessus et prolonger la cuisson de 10 à 15 minutes pour colorer."
+        ],
+        "conseils_etape": "La coupe au couteau garantit un développement optimal du feuilletage, contrairement à l'emporte-pièce qui écrase les bords."
+      },
+      {
+        "nom_etape": "Finitions et Décor",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": 13,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "pour le caramel"
+          }
+        ],
+        "instructions": [
+          "Réaliser un caramel à sec dans une casserole avec le sucre.",
+          "Couler le caramel sur un tapis en silicone et laisser totalement refroidir.",
+          "Mixer le caramel froid et cassant au robot coupe pour obtenir une fine poudre.",
+          "Retourner la galette cuite.",
+          "Étaler finement le reste de frangipane crue sur le dessus (désormais plat).",
+          "Déposer le disque de pâte feuilletée classique (cuit à l'étape 2) sur la frangipane, qui servira de colle.",
+          "Cuire 10 minutes à 170°C.",
+          "Sortir la galette et saupoudrer généreusement la poudre de caramel au tamis sur le décor.",
+          "Remettre au four 2 à 3 minutes à 200°C pour faire fondre et briller le caramel."
+        ],
+        "conseils_etape": "Surveiller attentivement la dernière cuisson à 200°C, le caramel en poudre brûle très vite."
+      }
+    ],
+    "astuces_recette": [
+      "L'anticipation est la clé : les temps de repos de la pâte feuilletée inversée imposent de commencer la recette idéalement 48 heures à l'avance.",
+      "Si le temps manque, il est possible de tout réaliser avec uniquement la pâte feuilletée classique en adaptant les quantités.",
+      "La cuisson sous presse (avec plaque lourde) permet un développement régulier du feuilletage et évite que la galette ne se déforme.",
+      "Les quantités donnent environ 1,1 kg de chaque pâte feuilletée, bien plus que pour une galette : prélever environ 550 g de pâte inversée et 250 g de pâte classique après le dernier repos, puis filmer et congeler le reste (1 mois maximum).",
+      "Les températures s'entendent en chaleur tournante, four préchauffé ; en chaleur statique, ajouter 15°C."
+    ],
+    "conseils_conservation": "Déguster la galette tiède pour profiter du contraste entre le croustillant du feuilletage et le fondant de la frangipane. Pour la réchauffer, la passer quelques minutes au four à 150°C. Ne jamais utiliser de micro-ondes, qui ramollirait instantanément le feuilletage. Elle se conserve 2 jours au réfrigérateur, emballée."
+  }
+}
