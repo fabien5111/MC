@@ -1,0 +1,338 @@
+{
+  "ticket": "JEP-209",
+  "recette": {
+    "titre": "La Merveille (façon Yann Couvreur)",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": "https://www.youtube.com/@charlesava8242",
+    "description": "La version du Merveilleux du chef Yann Couvreur. Un entremets individuel composé d'une meringue croquante, d'une ganache montée au chocolat au lait, d'un cœur coulant praliné/noisette, d'une coque en chocolat craquante et d'un glaçage gourmand.",
+    "rendement": "Environ 8 entremets individuels (selon la taille des moules à muffins utilisés)",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "ou batteur électrique"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Culs de poule",
+        "complement": "bols de préparation"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Thermomètre de cuisine"
+      },
+      {
+        "nom": "Moules",
+        "complement": "en silicone (type moules à muffins)"
+      },
+      {
+        "nom": "Pinceau alimentaire"
+      },
+      {
+        "nom": "Grille"
+      },
+      {
+        "nom": "Pichet"
+      },
+      {
+        "nom": "Poches à douille"
+      },
+      {
+        "nom": "Robot coupe"
+      },
+      {
+        "nom": "Papier cuisson"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Pâte de noisettes",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 20,
+        "temps_cuisson_minutes": 12,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Plusieurs jours avant ou la veille.",
+        "ingredients": [
+          {
+            "nom": "Noisettes",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 170°C.",
+          "Étaler les noisettes sur une plaque et les faire torréfier pendant 12 min.",
+          "Laisser refroidir totalement.",
+          "Mixer au robot coupe avec la fleur de sel jusqu'à obtenir une pâte lisse et liquide."
+        ],
+        "conseils_etape": "Il est crucial de bien laisser refroidir les noisettes avant de les mixer pour éviter que l'huile ne se sépare et ne chauffe excessivement le moteur du mixeur."
+      },
+      {
+        "nom_etape": "Meringue et Imperméabilisation",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 150,
+        "temperature_cuisson_celsius": 90,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 2,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao",
+            "quantite": 20,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat noir",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 90°C.",
+          "Dans le bol du robot, commencer à fouetter les blancs avec un premier tiers du sucre semoule à vitesse moyenne.",
+          "Quand le mélange commence à mousser, ajouter le deuxième tiers de sucre semoule et augmenter légèrement la vitesse.",
+          "Quand la meringue se resserre, ajouter le dernier tiers de sucre semoule, mettre à vitesse maximale et laisser tourner 10 secondes pour serrer les blancs.",
+          "Incorporer délicatement le sucre glace à la maryse sans faire retomber la meringue.",
+          "Pocher des petits serpentins plats d'environ 3 à 4 cm de diamètre sur une plaque recouverte de papier cuisson.",
+          "Cuire au four pendant 2h30 à 90°C, puis laisser refroidir.",
+          "Faire fondre le beurre de cacao et le chocolat noir ensemble.",
+          "Au pinceau, badigeonner les deux faces des meringues refroidies avec ce mélange pour les imperméabiliser.",
+          "Conserver au sec, à température ambiante, jusqu'au montage."
+        ],
+        "conseils_etape": "Prenez grand soin lors de l'incorporation du sucre glace à ne pas casser les blancs ; la meringue doit conserver une texture bien dense. L'imperméabilisation est indispensable pour éviter que la meringue ne ramollisse au contact de la crème."
+      },
+      {
+        "nom_etape": "Ganache montée chocolat au lait",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 8,
+            "unite": "cl",
+            "commentaire": "pour chauffer"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 5,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat au lait",
+            "quantite": 125,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 20,
+            "unite": "cl",
+            "commentaire": "froide"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat au lait au préalable.",
+          "Dans une casserole, faire chauffer les 8cl de crème liquide avec le sirop de glucose jusqu'à ébullition.",
+          "Verser la crème chaude en trois fois sur le chocolat fondu.",
+          "Mélanger énergiquement au centre avec une maryse en faisant de petits cercles pour créer une émulsion.",
+          "Ajouter la crème liquide froide et mélanger jusqu'à ce que la préparation soit homogène.",
+          "Filmer au contact et placer au réfrigérateur pendant au moins 4 heures (idéalement toute la nuit)."
+        ],
+        "conseils_etape": "La crème doit être très froide pour monter correctement lors de l'assemblage. L'étape de l'émulsion (le mélange en cercles au centre) est indispensable pour la texture."
+      },
+      {
+        "nom_etape": "Glaçage",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Gélatine",
+            "quantite": 1.5,
+            "unite": "feuille",
+            "commentaire": "feuilles de 2 g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 2,
+            "unite": "cl"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 55,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 55,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait concentré non sucré",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat au lait",
+            "quantite": 55,
+            "unite": "g"
+          },
+          {
+            "nom": "Pâte de noisettes",
+            "quantite": 20,
+            "unite": "g",
+            "commentaire": "réalisée à l'étape 1"
+          }
+        ],
+        "instructions": [
+          "Réhydrater la gélatine dans un grand bol d'eau bien froide pendant au moins 10 min.",
+          "Mettre le chocolat au lait préalablement fondu et la pâte de noisette dans un grand cul de poule.",
+          "Dans une casserole, chauffer l'eau, le glucose et le sucre semoule à 103°C (forte ébullition).",
+          "Hors du feu, incorporer le lait concentré non sucré et la gélatine essorée dans la casserole.",
+          "Verser ce mélange chaud en trois fois sur le mélange chocolat/noisette en émulsionnant (petits gestes concentriques).",
+          "Transvaser dans un pichet et mixer au mixeur plongeant pour lisser le tout.",
+          "Filmer au contact et réserver au frais jusqu'au lendemain."
+        ],
+        "conseils_etape": "Lors de l'utilisation du mixeur plongeant, veillez à ne pas le soulever pour ne pas incorporer de bulles d'air dans le glaçage. Attendre qu'il atteigne 30-33°C lors de l'utilisation."
+      },
+      {
+        "nom_etape": "Coques en chocolat",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Jour J (ou la veille pour le montage).",
+        "ingredients": [
+          {
+            "nom": "Chocolat noir",
+            "quantite": 500,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao Mycryo",
+            "quantite": 5,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat noir pour qu'il dépasse les 40°C.",
+          "Le laisser redescendre en température entre 34°C et 35°C.",
+          "Ajouter le Mycryo, bien mélanger pour l'incorporer totalement.",
+          "Utiliser le chocolat lorsqu'il est entre 31°C et 32°C.",
+          "Verser le chocolat tempéré jusqu'aux 3/4 des moules à muffins.",
+          "Retourner les moules au-dessus du récipient pour vider l'excédent de chocolat, racler les bords, puis laisser les moules retournés sur une grille pour créer une coque très fine.",
+          "Laisser figer."
+        ],
+        "conseils_etape": "L'utilisation du beurre de cacao Mycryo simplifie le tempérage, mais le respect strict des paliers de températures est la seule garantie pour que les coques soient brillantes et se démoulent sans casser."
+      },
+      {
+        "nom_etape": "Montage",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Jour J (ou la veille).",
+        "ingredients": [],
+        "instructions": [
+          "Sortir la ganache du réfrigérateur et la monter au batteur (comme une chantilly) pour obtenir la \"ganache montée\".",
+          "Déposer un fond de ganache montée au fond des coques en chocolat figées.",
+          "Insérer un premier disque de meringue imperméabilisée.",
+          "Remettre une fine couche de ganache montée.",
+          "Pocher un petit serpentin de pâte de noisette pure au centre.",
+          "Recouvrir avec un peu de ganache montée.",
+          "Refermer l'entremets avec un dernier disque de meringue en appuyant fermement pour faire remonter la crème sur les bords, puis lisser à ras.",
+          "Placer les moules au congélateur pendant 4 heures minimum."
+        ],
+        "conseils_etape": "Le passage au congélateur est indispensable pour pouvoir démouler l'entremets sans abîmer les coques fines et pour permettre au glaçage de figer net lors de l'étape suivante."
+      },
+      {
+        "nom_etape": "Finition et Glaçage",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 180,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Feuillantine",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Noisettes",
+            "quantite": 40,
+            "unite": "g",
+            "commentaire": "concassées (caramélisées si possible)"
+          },
+          {
+            "nom": "Grué de cacao",
+            "quantite": 10,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Réchauffer doucement le glaçage (bain-marie ou micro-ondes) jusqu'à ce qu'il atteigne 33°C (mixez-le un petit coup si besoin pour le lisser).",
+          "Démouler les entremets tout juste sortis du congélateur.",
+          "Les déposer sur des supports surélevés (ex: verres retournés ou grille de glaçage).",
+          "Verser le glaçage uniformément sur les entremets.",
+          "Décorer immédiatement la base et le dessus des entremets avec la feuillantine, le grué de cacao et les noisettes concassées avant que le glaçage ne fige.",
+          "Laisser décongeler les entremets au réfrigérateur avant de servir (environ 2 à 3 heures)."
+        ],
+        "conseils_etape": "Le glaçage ne doit s'appliquer que sur des entremets extra-froids (d'où la sortie directe du congélateur) pour qu'il s'accroche correctement sans faire fondre les coques ou la crème. Réaliser quelques heures avant dégustation."
+      }
+    ],
+    "astuces_recette": [
+      "L'organisation est la clé de cet entremets. Réaliser la pâte de noisette, la meringue, la base de la ganache et le glaçage la veille (ou sur plusieurs jours) permet de répartir le travail et d'assurer les bonnes textures.",
+      "Les temps de repos ne sont pas optionnels pour la chimie des émulsions (ganache et glaçage)."
+    ],
+    "conseils_conservation": "Conservez les Merveilles au réfrigérateur une fois décongelées et glacées. Pour profiter pleinement des arômes du chocolat et du jeu de textures (le coulant de la noisette et le croquant de la meringue), sortez-les 10 minutes à température ambiante avant de les déguster. À consommer dans les 48h en raison de la crème."
+  }
+}
