@@ -1,0 +1,201 @@
+{
+  "ticket": "JEP-289",
+  "recette": {
+    "titre": "Pain d'épices de Marie Wucher",
+    "auteur_origine": "Marie Wucher (Chaîne Youtube de Charles et Ava)",
+    "video_url": "https://www.youtube.com/@charlesava8242",
+    "description": "Un pain d'épices de fête extrêmement moelleux et parfumé, à la mie humide et caramélisée. Une recette simple et rapide qui ne produit pas un biscuit sec, idéale pour la période de Noël.",
+    "rendement": "1 cake de 25 cm (environ 8 à 10 personnes)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Film plastique alimentaire"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Micro-ondes"
+      },
+      {
+        "nom": "Tamis",
+        "complement": "ou petite passoire"
+      },
+      {
+        "nom": "Moule à cake",
+        "complement": "25 cm"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "L'infusion du lait",
+        "page": null,
+        "temps_preparation_minutes": 2,
+        "temps_attente_minutes": 10,
+        "temps_cuisson_minutes": 2,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Lait",
+            "quantite": 90,
+            "unite": "g"
+          },
+          {
+            "nom": "Badiane",
+            "quantite": 6,
+            "unite": "g",
+            "commentaire": "anis étoilé"
+          }
+        ],
+        "instructions": [
+          "Verser le lait et la badiane dans une casserole.",
+          "Porter le mélange à ébullition.",
+          "Retirer du feu, couvrir immédiatement avec un film plastique et laisser infuser."
+        ],
+        "conseils_etape": "Filmer la casserole de manière hermétique permet de conserver un maximum d'arômes volatils de l'anis étoilé."
+      },
+      {
+        "nom_etape": "Le mélange des poudres",
+        "page": null,
+        "temps_preparation_minutes": 3,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 175,
+            "unite": "g"
+          },
+          {
+            "nom": "Maïzena",
+            "quantite": 25,
+            "unite": "g",
+            "commentaire": "fécule de maïs"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Cassonade",
+            "quantite": 12,
+            "unite": "g"
+          },
+          {
+            "nom": "Cannelle en poudre",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "4 épices",
+            "quantite": 3,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 160 °C.",
+          "Regrouper tous les ingrédients secs dans le cul-de-poule.",
+          "Mélanger intimement l'ensemble à l'aide d'un fouet pour obtenir une poudre homogène."
+        ],
+        "conseils_etape": "Vous pouvez tamiser la farine et la maïzena si elles présentent des grumeaux, bien que le coup de fouet suffise généralement à aérer les poudres."
+      },
+      {
+        "nom_etape": "L'ajout des sucres humides",
+        "page": null,
+        "temps_preparation_minutes": 3,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 1,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Marmelade d'orange",
+            "quantite": 200,
+            "unite": "g"
+          },
+          {
+            "nom": "Miel de fleurs",
+            "quantite": 200,
+            "unite": "g"
+          },
+          {
+            "nom": "Glucose",
+            "quantite": 80,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Faire fondre légèrement le miel et tiédir le glucose au micro-ondes (faible puissance).",
+          "Ajouter la marmelade d'orange, le miel fondu et le glucose tiédi dans le cul-de-poule contenant les poudres.",
+          "Mélanger vigoureusement au fouet."
+        ],
+        "conseils_etape": "Chauffer légèrement le miel et le glucose détend leur structure, ce qui facilite grandement leur incorporation sans créer de paquets dans la pâte."
+      },
+      {
+        "nom_etape": "L'ajout des corps gras et liquides",
+        "page": null,
+        "temps_preparation_minutes": 4,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Beurre",
+            "quantite": 80,
+            "unite": "g",
+            "commentaire": "texture pommade"
+          },
+          {
+            "nom": "Œufs",
+            "quantite": 2,
+            "unite": "unité(s)",
+            "commentaire": "entiers"
+          },
+          {
+            "nom": "Sel",
+            "quantite": 5,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Ajouter le beurre pommade dans l'appareil et mélanger pour commencer à lisser la pâte.",
+          "Incorporer les œufs entiers et le sel, puis mélanger à nouveau.",
+          "Passer le lait infusé (réalisé à l'étape 1) à travers un tamis au-dessus du cul-de-poule pour retirer la badiane.",
+          "Mélanger une dernière fois jusqu'à obtenir un appareil lisse et parfaitement homogène."
+        ],
+        "conseils_etape": "Le beurre doit être impérativement pommade (très mou mais non fondu) pour s'émulsionner correctement avec le reste de la pâte."
+      },
+      {
+        "nom_etape": "La cuisson",
+        "page": null,
+        "temps_preparation_minutes": 2,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 55,
+        "temperature_cuisson_celsius": 160,
+        "anticipation_jours": 0,
+        "ingredients": [],
+        "instructions": [
+          "Graisser et fariner le moule à cake de 25 cm (inutile si le moule est en silicone).",
+          "Couler l'appareil à pain d'épices dans le moule.",
+          "Enfourner pour 55 minutes à 160 degrés Celsius (chaleur tournante).",
+          "Laisser tiédir le cake 10 minutes dans le moule, puis le démouler et le laisser refroidir complètement."
+        ],
+        "conseils_etape": "Vérifier la cuisson en plantant la lame d'un couteau au centre du cake ; elle doit ressortir propre."
+      }
+    ],
+    "astuces_recette": [
+      "Il n'y a pas de difficulté technique majeure, de montage ou d'insert complexe dans cette recette. Tout se joue sur la pesée précise des nombreux ingrédients. Préparez toutes vos pesées à l'avance pour gagner en fluidité."
+    ],
+    "conseils_conservation": "Dégustation : Se consomme aussi bien en version sucrée pour le goûter qu'en version salée, par exemple en accompagnement d'un foie gras (ou d'une alternative végétale) lors des repas de fêtes. Conservation : Ce pain d'épices est naturellement riche en agents conservateurs (miel, glucose) qui lui confèrent une texture très humide. Il se conservera parfaitement une dizaine de jours, s'il est, une fois complètement refroidi, bien emballé dans un film alimentaire ou placé dans une boîte hermétique à température ambiante."
+  }
+}
