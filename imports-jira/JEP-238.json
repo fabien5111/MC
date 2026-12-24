@@ -1,0 +1,411 @@
+{
+  "ticket": "JEP-238",
+  "recette": {
+    "titre": "Cake marbré citron et sésame noir",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": "https://www.youtube.com/@charlesava8242",
+    "description": "Cake de voyage marbré associant l'acidité du citron et la puissance du sésame noir. Il renferme un insert au praliné sésame et est recouvert d'un glaçage miroir jaune ainsi que d'une ganache montée au citron.",
+    "rendement": "1 cake (6 à 8 personnes)",
+    "ustensiles": [
+      {
+        "nom": "Culs-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Poches à douille",
+        "complement": "sans douille"
+      },
+      {
+        "nom": "Moule à cake",
+        "complement": "18 x 8 x 8 cm, avec insert tubulaire (ou arrache-trognon)"
+      },
+      {
+        "nom": "Robot coupe ou mixeur"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Tapis silicone"
+      },
+      {
+        "nom": "Thermomètre"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Douille unie",
+        "complement": "16 mm"
+      },
+      {
+        "nom": "Douille cannelée",
+        "complement": "petite"
+      },
+      {
+        "nom": "Cuillère à pomme parisienne"
+      },
+      {
+        "nom": "Chalumeau"
+      },
+      {
+        "nom": "Grille"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Praliné sésame-citron",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 30,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Sésame noir",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Zeste de citron jaune",
+            "quantite": 1,
+            "unite": "unité"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Huile de sésame",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Torréfier les graines de sésame noir au four à 150°C pendant environ 20 minutes.",
+          "Réaliser un caramel à sec avec le sucre dans une grande casserole sur feu moyen.",
+          "Ne mélanger que lorsque le sucre commence à fondre.",
+          "Couler le caramel ambré sur une feuille de silicone et laisser refroidir.",
+          "Mixer le sésame torréfié et le caramel cassé en morceaux au robot coupe jusqu'à obtention d'un praliné bien lisse.",
+          "Incorporer le zeste de citron, la fleur de sel et l'huile de sésame.",
+          "Mélanger."
+        ],
+        "conseils_etape": "Étaler le caramel finement sur le tapis silicone pour faciliter son refroidissement et son broyage ultérieur."
+      },
+      {
+        "nom_etape": "Ganache montée citron",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 735,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 0.7,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 5,
+            "unite": "g",
+            "commentaire": "d'hydratation"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 66,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 35,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 66,
+            "unite": "g",
+            "commentaire": "froide"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Zeste de citron jaune",
+            "quantite": 1,
+            "unite": "unité"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine en poudre avec l'eau pendant 15 minutes au réfrigérateur.",
+          "Chauffer la première partie de la crème liquide.",
+          "Verser la crème chaude en deux à trois fois sur le chocolat blanc préalablement fondu, en émulsionnant à la maryse par petits cercles au centre.",
+          "Ajouter la gélatine hydratée dans le mélange chaud et mélanger jusqu'à dissolution complète.",
+          "Incorporer la crème liquide froide, le jus de citron (qui va épaissir le mélange) et le zeste de citron.",
+          "Filmer au contact dans un récipient large et réserver au réfrigérateur pendant 12 heures."
+        ],
+        "conseils_etape": "Le film plastique doit toucher directement la surface du liquide pour éviter la formation d'une pellicule."
+      },
+      {
+        "nom_etape": "Appareils à cake citron et sésame noir (Marbrage)",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 45,
+        "temperature_cuisson_celsius": 160,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Zeste de citron jaune",
+            "quantite": 1,
+            "unite": "unité",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 75,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 4,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 2,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Jus de citron jaune",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 95,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Crème liquide",
+            "quantite": 47,
+            "unite": "g",
+            "commentaire": "appareil citron"
+          },
+          {
+            "nom": "Beurre",
+            "quantite": 33,
+            "unite": "g",
+            "commentaire": "fondu, appareil citron"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 75,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Poudre de sésame noir",
+            "quantite": 35,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Poudre de charbon végétal",
+            "quantite": 5,
+            "unite": "g",
+            "commentaire": "alimentaire (E153), appareil sésame"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 4,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Sel",
+            "quantite": 2,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Crème liquide",
+            "quantite": 47,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 60,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          },
+          {
+            "nom": "Beurre",
+            "quantite": 33,
+            "unite": "g",
+            "commentaire": "fondu (refroidi), appareil sésame"
+          },
+          {
+            "nom": "Jus de citron jaune",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "appareil sésame"
+          }
+        ],
+        "instructions": [
+          "Préparer l'appareil citron : mélanger le sucre et le zeste.",
+          "Ajouter l'oeuf.",
+          "Incorporer la levure, le sel et le jus de citron.",
+          "Ajouter progressivement la farine, puis la crème liquide et le beurre fondu.",
+          "Mettre en poche.",
+          "Préparer l'appareil sésame : mélanger le sucre et l'oeuf.",
+          "Ajouter la poudre de sésame et le charbon.",
+          "Incorporer la levure, le sel et la crème.",
+          "Ajouter la farine, le beurre fondu et le jus de citron.",
+          "Mettre en poche.",
+          "Beurrer et fariner le moule à cake.",
+          "Pocher des filets des deux préparations en alternant de manière hétérogène.",
+          "Insérer le tube graissé au centre, rajouter un filet de pâte par-dessus et fermer le moule.",
+          "Cuire le cake à 160°C pendant environ 45 minutes (95°C à coeur, entre le tube et la paroi), puis démouler tiède et retirer le tube délicatement."
+        ],
+        "conseils_etape": "À défaut de moule avec insert, utilisez un moule classique et évidez le centre avec un arrache-trognon de pomme une fois le cake complètement froid."
+      },
+      {
+        "nom_etape": "Fourrage du cake",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [],
+        "instructions": [
+          "Pocher le praliné sésame-citron au coeur du cake refroidi, dans la cavité laissée par le tube.",
+          "Filmer hermétiquement les deux extrémités du cake pour retenir le praliné.",
+          "Filmer le cake entier et le placer au congélateur."
+        ],
+        "conseils_etape": "Le cake doit être parfaitement froid avant l'insertion pour ne pas liquéfier la matière grasse du praliné."
+      },
+      {
+        "nom_etape": "Glaçage miroir jaune",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 3,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 18,
+            "unite": "g"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 190,
+            "unite": "g"
+          },
+          {
+            "nom": "Nappage neutre",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Colorant jaune",
+            "quantite": null,
+            "unite": null
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine avec l'eau pendant 15 minutes.",
+          "Porter la crème liquide à ébullition, puis la retirer du feu.",
+          "Verser la crème en trois fois sur le chocolat blanc pour créer l'émulsion.",
+          "Incorporer la gélatine dans le mélange chaud.",
+          "Ajouter le nappage neutre légèrement chauffé au micro-ondes (pour le fluidifier).",
+          "Ajouter le colorant jaune et mixer longuement au mixeur plongeant.",
+          "Filmer au contact et laisser refroidir jusqu'à 30°C avant utilisation."
+        ],
+        "conseils_etape": "Lors du mixage, maintenir la tête du mixeur sous la surface pour ne pas incorporer de bulles d'air. Le glaçage s'utilise à 30°C."
+      },
+      {
+        "nom_etape": "Montage et finitions",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 360,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Graines de sésame noir",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "pour le décor"
+          }
+        ],
+        "instructions": [
+          "Sortir le cake congelé, retirer le film, le poser sur une grille au-dessus d'une plaque et verser le glaçage jaune à 30°C pour l'enrober.",
+          "Parsemer immédiatement des graines de sésame noir sur les flancs du cake.",
+          "Monter la ganache citron au fouet jusqu'à l'obtention d'un bec d'oiseau.",
+          "Pocher des boules de ganache sur le dessus du cake à l'aide d'une douille unie de 16 mm, et quelques touches avec la douille cannelée.",
+          "Chauffer la cuillère à pomme parisienne au chalumeau et creuser le centre de certaines boules de ganache.",
+          "Remplir ces cratères avec le reste de praliné sésame."
+        ],
+        "conseils_etape": "Le choc thermique entre le glaçage à 30°C et le cake congelé est impératif pour que le glaçage fige instantanément et uniformément. Temps d'attente : Décongélation au réfrigérateur (environ 6 heures)."
+      }
+    ],
+    "astuces_recette": [
+      "Préparez et pesez l'ensemble de vos ingrédients en avance.",
+      "La gestion des températures (glaçage à 30°C, crème chaude pour l'émulsion, crème froide pour la ganache) est le point technique central de cette recette.",
+      "Le moule avec couvercle et tube garantit une forme parfaitement rectangulaire et un insert régulier."
+    ],
+    "conseils_conservation": "Sortez le cake du réfrigérateur 20 à 30 minutes avant la dégustation afin que la mie retrouve son moelleux et que le praliné libère ses arômes et sa texture fondante. Ce cake se conserve jusqu'à 2 jours au réfrigérateur dans une boîte hermétique pour le protéger de l'humidité et des odeurs. Ne pas recongeler le cake après décongélation."
+  }
+}
