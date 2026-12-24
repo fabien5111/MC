@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ACTIONS_CREDITS,
   COUT_AJUSTEMENT,
+  COUT_AJUSTEMENT_COUCHES,
   COUT_PROJET_COMPOSANT,
   COUT_PROJET_REVUE,
   COUT_PROJET_STRUCTURE,
@@ -62,7 +63,7 @@ describe('plafond par action de la base', () => {
       'complement',
       ...Array.from({ length: ETAPES_MAX_COMPLETION }, () => ['conseil_etape', 'avance_etape']).flat(),
     ]);
-    for (const cout of [COUT_AJUSTEMENT, COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT, COUT_PROJET_REVUE, coutImportTexte(1e9), completionMax]) {
+    for (const cout of [COUT_AJUSTEMENT, COUT_AJUSTEMENT_COUCHES, COUT_PROJET_STRUCTURE, COUT_PROJET_COMPOSANT, COUT_PROJET_REVUE, coutImportTexte(1e9), completionMax]) {
       expect(cout).toBeLessThanOrEqual(PLAFOND_CREDITS_ACTION);
     }
   });
@@ -105,9 +106,9 @@ describe('tarif affiché sur la page des plans', () => {
     expect(l?.[2].precision).toBe('2 + 3 par page, 8 pages au plus');
   });
 
-  it('ajustement : un seul coût, libellé de la grille conservé', () => {
+  it('ajustement : 1 crédit, 2 pour un dessert à plusieurs préparations', () => {
     expect(lignesCoutIA('ajustement_ia_mensuel')).toEqual([
-      { label: null, texte: '1 crédit IA', precision: 'par ajustement' },
+      { label: null, texte: '1 à 2 crédits IA', precision: '1 par ajustement, 2 pour un dessert à plusieurs préparations' },
     ]);
   });
 

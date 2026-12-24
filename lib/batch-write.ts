@@ -7,7 +7,7 @@
 // que celle d'une recette ordinaire.
 import type { SeuilsArrondi } from '@/lib/arrondi-unite';
 import type { createClient } from '@/lib/supabase/client';
-import { materializeBatch } from '@/lib/recipe-plan';
+import { materializeBatch, type CoefsEtapes } from '@/lib/recipe-plan';
 import type { RecipeFull } from '@/lib/recipes';
 
 type Supabase = ReturnType<typeof createClient>;
@@ -24,8 +24,10 @@ export async function insertMaterializedBatch(
   moldCoefs: { surface: number; volume: number } | null,
   // Seuils d'arrondi à l'unité des quantités calculées (JEP-389).
   seuils?: SeuilsArrondi | null,
+  // Coefficients par préparation (ajustement IA d'un dessert à couches).
+  coefsEtapes?: CoefsEtapes | null,
 ) {
-  const mat = materializeBatch(recipe, { factor, moldCoefs, seuils });
+  const mat = materializeBatch(recipe, { factor, moldCoefs, seuils, coefsEtapes });
   for (const step of mat.steps) {
     const { data: stepRow, error: stepErr } = await supabase
       .from('batch_steps')

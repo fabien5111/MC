@@ -3,14 +3,15 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { isReadOnlySession } from '@/lib/impersonation';
-import { callClaude, parseStrictJson } from '@/lib/ai/claude';
-import { buildContenu, normaliseResultat } from '@/lib/ai/scale-recipe';
+import { AJUSTEMENT_COUCHES_MODEL, callClaude, parseStrictJson } from '@/lib/ai/claude';
+import { buildContenu, estDessertACouches, normaliseAssemblage, normaliseEtapes, normaliseResultat } from '@/lib/ai/scale-recipe';
 import { collecteurAppelsIa, enregistrerAppelsIa } from '@/lib/ai/usage-log';
 import { estRefusCredits, reserverCredits } from '@/lib/quota-route';
-import { COUT_AJUSTEMENT } from '@/lib/credits-ia';
+import { COUT_AJUSTEMENT, COUT_AJUSTEMENT_COUCHES } from '@/lib/credits-ia';
 import { refusSiCompteBloque } from '@/lib/moderation-route';
 
-export const maxDuration = 30;
+// Directive Vercel, inerte sur Infomaniak (c'est l'équilibreur, 60 s, qui borne).
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -44,26 +45,43 @@ export async function POST(req: Request) {
   const prompt = typeof body?.prompt === 'string' ? body.prompt.trim() : '';
   if (prompt.length < 3) return NextResponse.json({ erreur: "Décrivez l'ajustement souhaité." }, { status: 400 });
 
+  // Dessert à plusieurs couches (20/12/2026) : l'écran de fournée envoie ses
+  // étapes ; au moins deux portent des ingrédients → règles des couches, modèle
+  // plus fort, coût propre. Le compte est refait ici, jamais pris au navigateur.
+  const etapes = normaliseEtapes(body?.etapes);
+  const couches = estDessertACouches(etapes);
+  // Mode projet : assemblage du dessert (au moins une autre préparation). Même
+  // modèle et même coût qu'un dessert à couches.
+  const assemblage = couches ? null : normaliseAssemblage(body?.assemblage);
+  const renforce = couches || assemblage != null;
+
   // Crédits IA (JEP-405) : débités avant l'appel, rendus s'il échoue.
-  const quota = await reserverCredits(user.id, 'ajustement', COUT_AJUSTEMENT);
+  const quota = await reserverCredits(user.id, 'ajustement', renforce ? COUT_AJUSTEMENT_COUCHES : COUT_AJUSTEMENT);
   if (estRefusCredits(quota)) return quota.refus;
 
   const { sink, appels } = collecteurAppelsIa();
   try {
-    // 25 s : la route déclare `maxDuration = 30`, l'appel doit rendre la main
-    // avant que l'hébergeur ne coupe la fonction.
+    // Ajustement simple : Haiku, 25 s. Dessert à couches ou préparation d'un
+    // projet monté : Sonnet sans réflexion interne (calcul écrit dans le JSON),
+    // 50 s pour rester sous le délai de l'équilibreur (60 s).
     const raw = await callClaude(
       apiKey,
-      buildContenu(body.recette, prompt, body.moules_reference),
-      1000,
-      25_000,
-      undefined,
-      undefined,
+      buildContenu(body.recette, prompt, body.moules_reference, couches ? etapes : [], assemblage),
+      renforce ? 6000 : 1000,
+      renforce ? 50_000 : 25_000,
+      renforce ? AJUSTEMENT_COUCHES_MODEL : undefined,
+      // Réflexion interne coupée (21/12/2026) : laissée libre, Sonnet réfléchissait
+      // plus de 50 s sans écrire un mot (TIMEOUT, 2 jetons produits). Le modèle
+      // raisonne à la place, par écrit, dans le champ "calcul" du JSON : durée
+      // prévisible et raisonnement lisible.
+      renforce ? 'disabled' : undefined,
       undefined,
       sink,
     );
 
-    return NextResponse.json(normaliseResultat(parseStrictJson(raw.text)));
+    const cles = couches ? new Set(etapes.filter((e) => e.ingredients.length > 0).map((e) => e.cle)) : undefined;
+    const titres = new Map(etapes.map((e) => [e.cle, e.titre]));
+    return NextResponse.json(normaliseResultat(parseStrictJson(raw.text), cles, titres));
   } catch {
     await quota.rendre();
     return NextResponse.json(
