@@ -1,0 +1,167 @@
+{
+  "ticket": "JEP-223",
+  "recette": {
+    "titre": "Les Crêpes Façon Yann Couvreur",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Une recette de crêpes ultra gourmande signée par le grand chef Yann Couvreur, idéale pour la chandeleur et parfaite pour accompagner une pâte à tartiner.",
+    "rendement": "10 crêpes",
+    "ustensiles": [
+      {
+        "nom": "Cul de poule",
+        "complement": "saladier"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Passoire",
+        "complement": "pour tamiser"
+      },
+      {
+        "nom": "Poêle à crêpes",
+        "complement": "24 à 26 cm de diamètre"
+      },
+      {
+        "nom": "Louche"
+      },
+      {
+        "nom": "Sopalin"
+      },
+      {
+        "nom": "Spatule"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Préparation de la base et des œufs",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Sucre glace",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaune d'œuf",
+            "quantite": 1,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 1,
+            "unite": "unité(s)",
+            "commentaire": "entier"
+          }
+        ],
+        "instructions": [
+          "Tamiser le sucre glace dans le cul de poule pour éviter les grumeaux.",
+          "Verser le jaune d'œuf et l'œuf entier sur le sucre glace tamisé.",
+          "Fouetter le tout vivement jusqu'à ce qu'il n'y ait plus aucun grumeau de sucre glace."
+        ],
+        "conseils_etape": "Bien tamiser le sucre glace en amont garantit une base parfaitement lisse sans agglomérats."
+      },
+      {
+        "nom_etape": "Incorporation de la farine et du lait",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 120,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 1,
+            "unite": "g",
+            "commentaire": "à mélanger à la farine"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 30,
+            "unite": "cl",
+            "commentaire": "à température ambiante, divisé en plusieurs ajouts"
+          }
+        ],
+        "instructions": [
+          "Ajouter la farine (idéalement tamisée) à la préparation précédente et mélanger.",
+          "Ajouter une première partie du lait pour obtenir une pâte assez épaisse, ce qui évite la formation de grumeaux, puis fouetter jusqu'à ce que ce soit lisse.",
+          "Verser le deuxième tiers de lait et fouetter tranquillement jusqu'à l'obtention d'un mélange bien lisse.",
+          "Verser le dernier tiers de lait."
+        ],
+        "conseils_etape": "Procéder par ajouts successifs de liquide sur une pâte épaisse est la technique clé pour obtenir une consistance homogène sans grumeaux."
+      },
+      {
+        "nom_etape": "Ajout du beurre et repos de la pâte",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": 1440,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Jusqu'à 24 h avant, couverte au réfrigérateur",
+        "ingredients": [
+          {
+            "nom": "Beurre",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "préalablement fondu, tiédi"
+          },
+          {
+            "nom": "Grand Marnier",
+            "quantite": 0.6,
+            "unite": "cl",
+            "commentaire": "optionnel, à ajouter après le beurre"
+          }
+        ],
+        "instructions": [
+          "Ajouter le beurre préalablement fondu dans la préparation et bien mélanger.",
+          "Laisser reposer la pâte au réfrigérateur, couverte (1 heure à 24 heures) pour permettre à la farine d'épaissir."
+        ],
+        "conseils_etape": "Le chef préconise un repos de 24 heures pour un résultat optimal, bien qu'un repos d'une heure reste acceptable si le temps manque."
+      },
+      {
+        "nom_etape": "Cuisson des crêpes",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 30,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Beurre",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "une noisette, pour la cuisson"
+          }
+        ],
+        "instructions": [
+          "Sortir la pâte du réfrigérateur 30 minutes avant la cuisson et la fouetter pour la rendre homogène.",
+          "Mettre une noisette de beurre dans la poêle, l'étaler bien et enlever le surplus avec un sopalin.",
+          "Laisser bien chauffer la première phase pour avoir une poêle très chaude (feu vif), puis baisser à feu moyen-vif pour la cuisson.",
+          "Verser une bonne louche de pâte à crêpes, boucher les trous et laisser cuire la première face (1 à 2 minutes par face).",
+          "Retourner la crêpe et cuire l'autre face.",
+          "Répéter l'opération pour le reste de la pâte."
+        ],
+        "conseils_etape": "Ne négligez pas l'étape de la poêle bien chaude avant de verser la première louche pour éviter de rater la première crêpe."
+      }
+    ],
+    "astuces_recette": [
+      "Tamiser les poudres (sucre glace et farine) permet d'éliminer définitivement les risques de grumeaux dès le début du mélange.",
+      "Respecter le temps de repos indiqué permet à la pâte d'obtenir la structure idéale pour la cuisson."
+    ],
+    "conseils_conservation": "À déguster chaud, idéalement accompagné d'une pâte à tartiner généreuse (comme une pâte à tartiner à la vanille). Les crêpes cuites se gardent 2 jours au réfrigérateur, bien emballées."
+  }
+}
