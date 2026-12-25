@@ -1,0 +1,138 @@
+{
+  "ticket": "local-banana-bread-healthy",
+  "recette": {
+    "titre": "Banana bread healthy",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Cake moelleux sans matière grasse ajoutée, sucré surtout par des bananes bien mûres, la compote apportant l'humidité et les flocons d'avoine un goût rustique. Il se sert seul au petit-déjeuner ou au goûter, ou en base d'un dessert rustique.",
+    "rendement": "1 moule à cake 24 x 10 cm, 7 cm de haut — environ 875 g de pâte utilisable (923 g d'ingrédients, perte ≈ 5 %)",
+    "ustensiles": [
+      {
+        "nom": "Moule à cake",
+        "complement": "24 x 10 cm, 7 cm de haut"
+      },
+      {
+        "nom": "Papier cuisson"
+      },
+      {
+        "nom": "Fourchette"
+      },
+      {
+        "nom": "Saladier",
+        "complement": "2"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Couteau"
+      },
+      {
+        "nom": "Papier aluminium"
+      },
+      {
+        "nom": "Grille"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Banana bread healthy",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 55,
+        "temperature_cuisson_celsius": 170,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au réfrigérateur, bien emballé ; il est souvent meilleur le lendemain.",
+        "ingredients": [
+          {
+            "nom": "Bananes",
+            "quantite": 350,
+            "unite": "g",
+            "commentaire": "très mûres, épluchées"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Compote de pommes sans sucre ajouté",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop d'érable",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine complète T150",
+            "quantite": 120,
+            "unite": "g"
+          },
+          {
+            "nom": "Flocons d'avoine",
+            "quantite": 80,
+            "unite": "g",
+            "commentaire": "dont 15 g gardés pour le dessus"
+          },
+          {
+            "nom": "Poudre d'amande",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 8,
+            "unite": "g"
+          },
+          {
+            "nom": "Bicarbonate de soude",
+            "quantite": 2,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 1,
+            "unite": "g"
+          },
+          {
+            "nom": "Cannelle en poudre",
+            "quantite": 2,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 170 °C (160 °C en chaleur tournante) et chemiser le moule de papier cuisson.",
+          "Écraser les bananes à la fourchette en purée, en gardant quelques morceaux.",
+          "Fouetter les œufs avec le sirop d'érable et la compote, puis ajouter la purée de bananes.",
+          "Mélanger dans un second saladier la farine, le reste des flocons d'avoine, la poudre d'amande, la levure, le bicarbonate, le sel et la cannelle.",
+          "Incorporer les poudres à la maryse, juste jusqu'à ce qu'il ne reste plus de farine visible.",
+          "Verser dans le moule, lisser et parsemer des 15 g de flocons gardés de côté.",
+          "Cuire 55 à 60 min, jusqu'à ce que la lame d'un couteau ressorte sèche ; couvrir de papier aluminium à mi-cuisson si le dessus colore trop.",
+          "Laisser tiédir 10 min dans le moule, démouler puis laisser refroidir complètement sur grille avant de trancher."
+        ],
+        "conseils_etape": "Prendre des bananes tachetées de noir : ce sont elles qui sucrent le cake. Arrêter de mélanger dès que la farine a disparu, sinon le cake devient caoutchouteux. Sans matière grasse, la pâte est humide : une compote épaisse donne un meilleur résultat, et le cake doit refroidir entièrement pour se tenir à la découpe."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Cake 18 x 8 cm, 6 cm de haut, même hauteur de pâte (≈ 3,6 cm) : ≈ 525 g de pâte, soit ×0,60 de la recette ; cuisson ≈ 40 min.",
+      "Utilisation — Cake 30 x 11 cm, 8 cm de haut, même hauteur de pâte : ≈ 1205 g de pâte, soit ×1,38 de la recette ; cuisson ≈ 65 min.",
+      "Utilisation — Muffins : 12 pièces d'environ 70 g avec la recette entière, soit ×0,08 de la recette par muffin ; cuisson ≈ 20 min à 180 °C.",
+      "Utilisation — Mini cakes 9 x 5 cm, 3 cm de pâte : 6 pièces d'environ 135 g, soit ×0,15 de la recette par pièce ; cuisson ≈ 25 min.",
+      "Utilisation — Moule rond Ø 16 cm, 2,5 cm de pâte : ≈ 505 g de pâte, soit ×0,58 de la recette.",
+      "Utilisation — Moule rond Ø 20 cm, 2,5 cm de pâte : ≈ 785 g de pâte, soit ×0,90 de la recette ; cuisson ≈ 35 min.",
+      "Utilisation — Moule rond Ø 24 cm, 2,5 cm de pâte : ≈ 1130 g de pâte, soit ×1,29 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 2,5 cm de pâte, à détailler en carrés : ≈ 810 g de pâte, soit ×0,93 de la recette ; cuisson ≈ 35 min.",
+      "Variante — Chocolat : ajouter 60 g de pépites de chocolat noir avec les poudres.",
+      "Variante — Fruits secs : ajouter 60 g de raisins secs ou d'abricots secs en dés.",
+      "Variante — Remplacer la compote de pommes par une compote pomme-poire sans sucre ajouté."
+    ],
+    "conseils_conservation": "Se conserve 3 jours au réfrigérateur, filmé au contact ou dans une boîte hermétique. Se congèle jusqu'à 2 mois, de préférence en tranches emballées une à une ; décongeler 2 h au réfrigérateur ou passer la tranche au grille-pain. Meilleur le lendemain de la cuisson, une fois bien rassis à cœur."
+  }
+}
