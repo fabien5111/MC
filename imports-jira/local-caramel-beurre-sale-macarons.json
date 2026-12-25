@@ -1,0 +1,106 @@
+{
+  "ticket": "local-caramel-beurre-sale-macarons",
+  "recette": {
+    "titre": "Caramel beurre salé pour macarons",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Caramel au beurre salé lisse et fondant, assez ferme une fois froid pour se pocher et tenir entre deux coques sans couler. Son goût intense, légèrement salé, équilibre le sucre des coques de macarons et réveille aussi un entremets ou une tartelette.",
+    "rendement": "50 macarons Ø 4 cm, garnis de 8 g chacun — environ 400 g de caramel utilisable (482 g d'ingrédients, perte ≈ 17 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole à fond épais",
+        "complement": "2 litres au moins"
+      },
+      {
+        "nom": "Petite casserole"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Maryse",
+        "complement": "résistante à la chaleur"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Récipient haut"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Poche à douille"
+      },
+      {
+        "nom": "Douille unie",
+        "complement": "n° 8 à 10"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Caramel beurre salé pour macarons",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 285,
+        "temps_cuisson_minutes": 15,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 7 jours au réfrigérateur, filmé au contact dans une boîte hermétique.",
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 160,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 160,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop de glucose",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre demi-sel",
+            "quantite": 120,
+            "unite": "g",
+            "commentaire": "mou, en petits dés"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 2,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Chauffer la crème dans la petite casserole jusqu'au frémissement, puis la garder chaude.",
+          "Faire fondre le sirop de glucose à feu moyen dans la casserole à fond épais, puis ajouter le sucre en trois fois, en attendant qu'il soit fondu entre chaque ajout.",
+          "Cuire jusqu'à un caramel ambré soutenu, 175 à 180 °C, puis retirer du feu.",
+          "Verser la crème chaude en filet, en plusieurs fois, en remuant à la maryse (attention : le caramel monte et projette de la vapeur).",
+          "Remettre sur feu moyen et cuire à 108 °C en remuant sans arrêt.",
+          "Débarrasser dans le récipient haut et laisser tiédir à 45 °C.",
+          "Ajouter le beurre et la fleur de sel, puis mixer au mixeur plongeant sans incorporer d'air, jusqu'à une texture lisse et brillante.",
+          "Filmer au contact et réserver 4 h au réfrigérateur, puis pocher à la douille unie quand le caramel est souple mais se tient."
+        ],
+        "conseils_etape": "La cuisson à 108 °C décide de la tenue : en dessous, le caramel coule entre les coques ; au-delà de 110 °C, il devient collant et dur au froid. Verser une crème bien chaude limite les projections et évite que le sucre ne fige en morceaux. Ajouter le beurre à 45 °C, jamais dans un caramel brûlant : il s'émulsionne au lieu de fondre en huile, et le caramel reste crémeux."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Macarons Ø 4 cm, garniture d'environ 6 mm : ≈ 8 g par macaron, soit 50 pièces avec la recette entière (×1) ; 30 macarons : ≈ 240 g, soit ×0,60.",
+      "Utilisation — Mini-macarons Ø 3 cm, garniture d'environ 6 mm : ≈ 4 g par macaron, soit 100 pièces avec la recette entière (×1).",
+      "Utilisation — Macarons individuels Ø 8 cm, disque de caramel Ø 7 cm sur 8 mm : ≈ 30 g par pièce, soit 13 pièces avec la recette entière (×1).",
+      "Utilisation — Entremets rond, couche de caramel de 5 mm : Ø 16 cm ≈ 100 g, soit ×0,25 ; Ø 20 cm ≈ 155 g, soit ×0,39 ; Ø 24 cm ≈ 225 g, soit ×0,56 de la recette.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, bande de caramel en insert de 18 x 4 cm sur 8 mm : ≈ 60 g, soit ×0,15 de la recette ; gouttière 30 x 8 cm, bande de 28 x 4 cm sur 8 mm : ≈ 90 g, soit ×0,23.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 5 mm : ≈ 160 g, soit ×0,40 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, fond de caramel de 5 mm sous une ganache : ≈ 20 g par tartelette, soit 20 pièces avec la recette entière (×1).",
+      "Variante — Vanille : infuser 1 gousse de vanille fendue et grattée 20 minutes dans la crème chaude, puis la retirer et réchauffer la crème jusqu'au frémissement avant de la verser."
+    ],
+    "conseils_conservation": "7 jours au réfrigérateur, filmé au contact dans une boîte hermétique ; 2 mois au congélateur. Décongeler une nuit au réfrigérateur, puis laisser revenir 30 minutes à température ambiante et lisser à la maryse avant de pocher. Garnir les macarons la veille : après 24 h au réfrigérateur, les coques sont moelleuses."
+  }
+}
