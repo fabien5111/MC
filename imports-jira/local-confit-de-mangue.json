@@ -1,0 +1,102 @@
+{
+  "ticket": "local-confit-de-mangue",
+  "recette": {
+    "titre": "Confit de mangue",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Couche de mangue gélifiée à la pectine NH, ferme à la coupe, fondante en bouche et brillante. Son goût de fruit franc et légèrement acidulé apporte fraîcheur et couleur en insert d'entremets, en bûche ou en fond de tarte.",
+    "rendement": "1 cercle Ø 20 cm, 8 mm d'épaisseur — environ 250 g de confit utilisable (284 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "1 litre"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Balance de précision",
+        "complement": "au dixième de gramme"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      },
+      {
+        "nom": "Plaque"
+      },
+      {
+        "nom": "Film alimentaire",
+        "complement": "résistant à la chaleur, 100 °C au moins"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Confit de mangue",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au réfrigérateur, filmé au contact, ou 2 mois au congélateur, bien emballé.",
+        "ingredients": [
+          {
+            "nom": "Purée de mangue",
+            "quantite": 230,
+            "unite": "g",
+            "commentaire": "non sucrée, lisse, à température ambiante"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 4,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 10,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Filmer le fond du cercle en tendant bien le film, puis le poser sur une plaque bien plane.",
+          "Mélanger soigneusement à sec le sucre et la pectine NH.",
+          "Chauffer la purée de mangue à 40 °C dans la casserole.",
+          "Verser le mélange sucre-pectine en pluie, en fouettant sans arrêt.",
+          "Porter à franche ébullition et la maintenir 1 à 2 minutes sans cesser de remuer.",
+          "Hors du feu, ajouter le jus de citron et mixer sans incorporer d'air.",
+          "Couler aussitôt le confit dans le cercle, sur 8 mm d'épaisseur, et l'égaliser en inclinant la plaque.",
+          "Laisser tiédir, filmer au contact, puis laisser prendre 2 heures au réfrigérateur."
+        ],
+        "conseils_etape": "Mélanger la pectine au sucre et la verser en pluie dans une purée à 40 °C au plus : dans une purée plus chaude, elle forme des grumeaux. L'ébullition franche est indispensable, sinon le confit ne prend pas. Couler sans attendre, car la prise commence dès que la température baisse ; un confit figé trop tôt se refond doucement à la casserole."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert ou couche d'entremets rond Ø 20 cm, 8 mm d'épaisseur : ≈ 250 g de confit, soit ×1 de la recette.",
+      "Utilisation — Insert rond Ø 16 cm pour un entremets de 18 à 20 cm, 8 mm d'épaisseur : ≈ 160 g de confit, soit ×0,64 de la recette.",
+      "Utilisation — Couche d'entremets rond Ø 24 cm, 8 mm d'épaisseur : ≈ 360 g de confit, soit ×1,44 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, 5 mm d'épaisseur : ≈ 20 g de confit par pièce, soit ×0,08 de la recette ; 12 pièces avec la recette entière.",
+      "Utilisation — Insert de bûche en gouttière 20 x 7 cm, bande de 20 x 5 cm sur 8 mm d'épaisseur : ≈ 80 g de confit, soit ×0,32 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 5 mm : ≈ 160 g de confit, soit ×0,64 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, fond de 5 mm : ≈ 25 g de confit par pièce, soit ×0,1 de la recette ; 10 pièces avec la recette entière.",
+      "Variante — À la gélatine : remplacer la pectine NH par 6 g de gélatine en feuilles 200 Bloom, réhydratée dans l'eau froide et essorée. Porter la purée et le sucre à ébullition, laisser redescendre à 60 °C, ajouter la gélatine et le citron, puis laisser prendre 4 heures au réfrigérateur ; texture plus souple et élastique.",
+      "Variante — Mangue-passion : remplacer 60 g de purée de mangue et les 10 g de jus de citron par 70 g de purée de fruit de la passion."
+    ],
+    "conseils_conservation": "3 jours au réfrigérateur, filmé au contact. 2 mois au congélateur, à plat, bien emballé. Pour un montage en insert, le congeler au moins 3 heures puis le démouler et le poser encore congelé ; il décongèle dans l'entremets, une nuit au réfrigérateur."
+  }
+}
