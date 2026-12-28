@@ -1,0 +1,200 @@
+{
+  "ticket": "JEP-108",
+  "recette": {
+    "titre": "Cookies à la cacahuète de la finale du Meilleur Pâtissier",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": "https://www.youtube.com/channel/UC_HB_9xV_oV9v-2-K67x4gA",
+    "description": "Cookies crousti-moelleux au beurre de cacahuète, surmontés d'éclats de cacahuètes caramélisées et d'un praliné cacahuète onctueux.",
+    "rendement": "Environ 8 à 10 cookies individuels (selon le calibrage des boules).",
+    "ustensiles": [
+      {
+        "nom": "Cul-de-poule",
+        "complement": "ou bol de robot muni de la feuille"
+      },
+      {
+        "nom": "Spatule ou maryse"
+      },
+      {
+        "nom": "Petite fourchette ou fouet",
+        "complement": "pour battre l'œuf"
+      },
+      {
+        "nom": "Balance de précision"
+      },
+      {
+        "nom": "Poêle"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Toile de cuisson silicone (Silpat) ou papier sulfurisé"
+      },
+      {
+        "nom": "Mixeur / robot cutter",
+        "complement": "pour le praliné"
+      },
+      {
+        "nom": "Poche à douille ou cuillère"
+      },
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Assiette ou plateau"
+      },
+      {
+        "nom": "Récipient hermétique"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Préparation du praliné cacahuète",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Peut être réalisé la veille ou le jour même.",
+        "ingredients": [
+          {
+            "nom": "Cacahuètes",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "déjà grillées et salées"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 75,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Déposer les cacahuètes grillées et salées avec le sucre glace dans la cuve d'un mixeur.",
+          "Mixer par impulsions régulières, en raclant les parois et en laissant reposer la masse quelques minutes si elle chauffe, jusqu'à obtention d'une texture liquide, lisse et onctueuse.",
+          "Réserver à température ambiante dans un récipient hermétique ou une poche à douille."
+        ],
+        "conseils_etape": "Ne pas ajouter de sel, les cacahuètes en contiennent déjà suffisamment. Environ la moitié du praliné suffit pour garnir les cookies ; le surplus se conserve en bocal fermé."
+      },
+      {
+        "nom_etape": "Appareil à cookies et façonnage",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 15,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Le jour même, juste avant la cuisson (ou pâte préparée à l'avance, en boules légèrement aplaties, 1 mois au congélateur en sac hermétique ; laisser 20 min à température ambiante avant cuisson).",
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 60,
+            "unite": "g",
+            "commentaire": "pommade"
+          },
+          {
+            "nom": "Pâte de cacahuètes",
+            "quantite": 35,
+            "unite": "g",
+            "commentaire": "100 % cacahuètes, sans sucre ajouté"
+          },
+          {
+            "nom": "Sucre cassonade",
+            "quantite": 95,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 70,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 2,
+            "unite": "g"
+          },
+          {
+            "nom": "Œuf entier",
+            "quantite": 47,
+            "unite": "g",
+            "commentaire": "battu"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 185,
+            "unite": "g"
+          },
+          {
+            "nom": "Bicarbonate de soude",
+            "quantite": 4,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Crémer à la spatule (ou à la feuille du robot) le beurre pommade avec la pâte de cacahuète, la cassonade, le sucre semoule et le sel jusqu'à texture homogène.",
+          "Incorporer l'œuf préalablement battu et mélanger pour lier l'appareil.",
+          "Tamiser ensemble la farine et le bicarbonate de soude, puis les incorporer en deux fois sans corser la pâte.",
+          "Bouler des portions de pâte de taille égale à la main (50 à 60 g).",
+          "Déposer les boules sur une assiette ou un plateau et placer au congélateur pendant environ 15 minutes."
+        ],
+        "conseils_etape": "Le beurre doit être impérativement bien pommade pour faciliter l'émulsion sans chauffer la pâte. Il doit rester souple et mat, jamais fondu."
+      },
+      {
+        "nom_etape": "Cacahuètes caramélisées",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": 10,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Cacahuètes",
+            "quantite": 40,
+            "unite": "g",
+            "commentaire": "déjà grillées et salées"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 20,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Chauffer une poêle à feu moyen et verser simultanément les cacahuètes et le sucre glace.",
+          "Remuer en continu pour bien enrober les fruits secs et laisser le sucre fondre jusqu'à caramélisation dorée.",
+          "Débarrasser immédiatement sur une plaque ou une assiette, laisser refroidir, puis casser grossièrement en éclats à la main."
+        ],
+        "conseils_etape": "Surveiller attentivement la poêle car le sucre glace caramélise très rapidement et peut brûler. À réaliser pendant les 15 minutes de repos des boules de pâte au congélateur."
+      },
+      {
+        "nom_etape": "Cuisson et finition",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": 10,
+        "temps_cuisson_minutes": 12,
+        "temperature_cuisson_celsius": 165,
+        "anticipation_jours": 0,
+        "ingredients": [],
+        "instructions": [
+          "Préchauffer le four à 165 °C dès la mise au congélateur des boules.",
+          "Disposer les boules de cookies refroidies sur une plaque recouverte d'un tapis silicone ou de papier cuisson en les espaçant bien.",
+          "Aplatir légèrement le sommet de chaque boule avec la paume de la main.",
+          "Répartir les cacahuètes caramélisées sur le dessus en les enfonçant délicatement.",
+          "Enfourner pendant 12 minutes à 165 °C (chaleur tournante).",
+          "Laisser tiédir à la sortie du four, puis pocher ou déposer une généreuse pointe de praliné cacahuète sur le dessus de chaque cookie."
+        ],
+        "conseils_etape": "Les cookies doivent sortir encore légèrement mous au centre ; ils raffermiront en refroidissant. À réaliser juste avant la dégustation."
+      }
+    ],
+    "astuces_recette": [
+      "L'utilisation du robot avec l'accessoire feuille limite l'effort mécanique et évite de trop chauffer la pâte avec les mains.",
+      "Le passage au congélateur avant cuisson est crucial pour éviter que les cookies ne s'étalent excessivement et ne deviennent trop plats.",
+      "L'équilibre sucré-salé repose sur des cacahuètes déjà grillées et salées du commerce."
+    ],
+    "conseils_conservation": "Dégustation : Déguster tiède ou à température ambiante, quand le biscuit est croquant sur les bords, fondant à cœur et que le praliné reste coulant. Conservation : Conserver jusqu'à 3 jours dans une boîte métallique hermétique non exposée à la chaleur. Le praliné peut être conservé plusieurs semaines en bocal fermé à température ambiante."
+  }
+}
