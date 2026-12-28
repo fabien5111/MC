@@ -1,0 +1,235 @@
+{
+  "ticket": "JEP-148",
+  "recette": {
+    "titre": "Flan Noisettes & Praliné",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": "https://www.youtube.com/watch?v=F018x_YVq8s",
+    "description": "Un flan pâtissier ultra-gourmand 100% noisette associant une pâte sucrée croustillante à la noisette, un crémeux parfumé à la pâte de noisette et un insert de praliné pur noisette coulant au centre.",
+    "rendement": "1 flan de 20 cm de diamètre (hauteur 4,5 cm), 8 personnes",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec feuille"
+      },
+      {
+        "nom": "Robot coupe / hachoir puissant"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Casseroles"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Cercle à entremets",
+        "complement": "20 cm de diamètre (hauteur 4,5 cm)"
+      },
+      {
+        "nom": "Cercle",
+        "complement": "16 cm de diamètre"
+      },
+      {
+        "nom": "Tapis de cuisson",
+        "complement": "en silicone"
+      },
+      {
+        "nom": "Plaque de cuisson"
+      },
+      {
+        "nom": "Rouleau à pâtisserie"
+      },
+      {
+        "nom": "Couteau d'office",
+        "complement": "bien aiguisé"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Récipient haut"
+      },
+      {
+        "nom": "Bol"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "La pâte sucrée noisette",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 420,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Beurre doux",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "à température ambiante"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 65,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre de noisettes",
+            "quantite": 20,
+            "unite": "g"
+          },
+          {
+            "nom": "Vanille en poudre",
+            "quantite": 0.7,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Œuf",
+            "quantite": 40,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 165,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Dans le bol du robot muni de la feuille, crémer le beurre à température ambiante avec le sucre glace à vitesse lente puis moyenne.",
+          "Ajouter la vanille en poudre, la poudre de noisettes et la fleur de sel, puis mélanger.",
+          "Incorporer les œufs battus sans chercher une homogénéité complète immédiate.",
+          "Ajouter la farine progressivement en mélangeant à vitesse lente afin de ne pas corser la pâte, puis stopper dès l'obtention d'une boule homogène.",
+          "Filmer la pâte au contact et réserver au réfrigérateur pendant au moins 4 heures.",
+          "Étaler environ la moitié de la pâte en un rectangle de 3 mm d'épaisseur, d'environ 35 × 12 cm, puis la placer au réfrigérateur pendant 1 heure.",
+          "Sur un plan de travail fariné, découper des bandes de pâte d'environ 5 cm de largeur (légèrement plus hautes que le cercle) et foncer les bords intérieurs du cercle de 20 cm de diamètre préalablement posé sur plaque. Réserver au frais.",
+          "Étaler la seconde moitié de pâte sur 3 mm d'épaisseur sur un plan de travail bien fariné, puis poser le cercle par-dessus pour emporte-piécer directement le fond.",
+          "Transférer l'ensemble sur la plaque de cuisson et souder le fond aux bandes en pressant la jointure du bout des doigts.",
+          "Araser l'excédent de pâte sur le bord supérieur avec un couteau aiguisé en coupant de l'intérieur vers l'extérieur.",
+          "Placer l'ensemble foncé au congélateur pendant au moins 2 heures avant cuisson."
+        ],
+        "conseils_etape": "Ne travaillez pas trop la farine pour éviter que la pâte ne se rétracte à la cuisson. Le passage prolongé au grand froid permet une tenue impeccable des parois sans affaissement. Il restera environ 165 g de pâte, chutes comprises : elle se congèle ou se cuit en petits sablés."
+      },
+      {
+        "nom_etape": "Le praliné noisette maison",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 270,
+        "temps_cuisson_minutes": 30,
+        "temperature_cuisson_celsius": 150,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Noisettes",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 75,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 1.5,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 150°C et torréfier les noisettes étalées sur un tapis silicone pendant 30 minutes. Laisser tiédir (conserver éventuellement quelques éclats de noisettes torréfiées de côté pour le décor final).",
+          "Réaliser un caramel à sec dans une casserole avec le sucre jusqu'à l'obtention d'une couleur ambrée, puis le couler sur un tapis silicone et laisser refroidir totalement.",
+          "Casser le caramel durci et le placer dans le bol du robot coupe avec les noisettes torréfiées.",
+          "Mixer par impulsions jusqu'à l'obtention d'une texture pralinée fluide et lisse.",
+          "Débarrasser le praliné dans un bol et incorporer la fleur de sel.",
+          "Couler la majorité du praliné (en réservant l'équivalent de 25 g pour l'étape 3 et 1 à 2 cuillères pour le décor) dans le cercle de 16 cm chemisé de film alimentaire en dessous.",
+          "Placer le disque au congélateur jusqu'à prise totale (au moins 4 heures, idéalement une nuit)."
+        ],
+        "conseils_etape": "Veillez à bien laisser refroidir le caramel avant de le mixer avec les fruits à coque pour éviter de faire surchauffer le bol du robot."
+      },
+      {
+        "nom_etape": "L'appareil à flan noisette, montage et cuisson",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 255,
+        "temps_cuisson_minutes": 40,
+        "temperature_cuisson_celsius": 180,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Lait entier",
+            "quantite": 650,
+            "unite": "g"
+          },
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 1,
+            "unite": "unité(s)"
+          },
+          {
+            "nom": "Cassonade",
+            "quantite": 105,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 130,
+            "unite": "g"
+          },
+          {
+            "nom": "Fécule de maïs",
+            "quantite": 65,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 65,
+            "unite": "g",
+            "commentaire": "froid"
+          },
+          {
+            "nom": "Pâte de noisettes",
+            "quantite": 65,
+            "unite": "g",
+            "commentaire": "ou purée de noisettes 100%"
+          },
+          {
+            "nom": "Praliné noisettes",
+            "quantite": 25,
+            "unite": "g",
+            "commentaire": "prélevé de l'étape 2"
+          }
+        ],
+        "instructions": [
+          "Fendre et gratter la gousse de vanille dans le lait entier au sein d'une casserole, porter à ébullition, couper le feu, couvrir et laisser infuser 15 minutes.",
+          "Dans un cul-de-poule, blanchir les œufs avec le sucre cassonade, puis ajouter la fécule de maïs.",
+          "Préchauffer le four à 180°C.",
+          "Retirer la gousse de vanille du lait, reporter le liquide à ébullition et en verser la moitié sur le mélange d'œufs en fouettant vivement.",
+          "Reverser l'appareil dans la casserole et cuire à feu moyen jusqu'au premier bouillon en fouettant sans discontinuer, puis retirer immédiatement du feu dès épaississement (sans prolonger la cuisson).",
+          "Transvaser la crème chaude dans un récipient haut, ajouter le beurre froid coupé en morceaux, la pâte de noisettes ainsi que les 25 g de praliné noisette, puis émulsionner au mixeur plongeant.",
+          "Sortir le fond de tarte congelé et y couler la moitié de la crème encore chaude.",
+          "Déposer au centre le disque de praliné congelé, démoulé et débarrassé de son film alimentaire, en l'enfonçant légèrement, puis recouvrir avec le reste de crème pâtissière chaude.",
+          "Enfourner immédiatement à 180°C pendant 40 minutes.",
+          "Laisser refroidir entièrement le flan à température ambiante, 2 heures maximum (le centre doit rester tremblotant à la sortie du four), décercler délicatement, puis placer au réfrigérateur pendant au moins 2 heures.",
+          "Napper le dessus avec le restant de praliné fluide et parsemer de quelques éclats de noisettes torréfiées et d'une pointe de fleur de sel avant de servir."
+        ],
+        "conseils_etape": "Pour éviter que l'insert de praliné ne remonte ou ne se déforme excessivement sous la chaleur, enfoncez-le bien au tiers inférieur de la crème avant de couler le reste de l'appareil."
+      }
+    ],
+    "astuces_recette": [
+      "Privilégier une purée pure noisette sans sucres ajoutés (magasin bio) plutôt qu'une pâte de noisette sucrée pour un goût torréfié plus puissant et un équilibre en sucre optimal.",
+      "Ne prolongez pas la cuisson de la crème pâtissière au-delà de la première ébullition : le passage au four terminera la liaison de la fécule sans assécher l'appareil.",
+      "Le fonçage en deux parties (bandes puis fond découpé à l'emporte-pièce directement avec le cercle) garantit des parois régulières et un angle droit net sans plis."
+    ],
+    "conseils_conservation": "Dégustation : À servir de préférence au goûter en portions raisonnables, le dessert étant riche et dense en matière grasse. Déguster frais mais non glacé (sortir 10 minutes avant pour libérer les arômes de praliné). Conservation : Conserver au réfrigérateur entre 2°C et 4°C sous cloche ou filmé pendant 48 heures maximum. Ne pas recongeler le produit fini (l'insert praliné ayant déjà subi une congélation)."
+  }
+}
