@@ -60,6 +60,10 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
      l'instruction ;
    - « Aucun ingrédient » → `"ingredients": []` (étape de montage) ;
    - « oeuf » → « œuf » dans les noms d'ingrédients ;
+   - « feuilletine » → « feuillantine » **partout** (noms d'ingrédients,
+     titres, instructions, conseils), casse et pluriel gardés : vocabulaire du
+     site, seule exception à la fidélité avec « œuf » — pas un ajustement à
+     numéroter ;
    - « Conseils et astuces de la recette » → `astuces_recette` ;
      « Conseils de dégustation et de conservation » → `conseils_conservation`
      (une seule chaîne) ;
@@ -195,7 +199,7 @@ Rends d'abord la revue, en trois parties :
 1. « Contrôles » : une ligne par point ci-dessus, « Point — OK (justification ou calcul) » ou « Point — voir ajustement n° X ».
 2. « Ajustements proposés » : une liste numérotée, chaque entrée sous la forme
    `n. [CORRECTION|SUGGESTION|À VÉRIFIER] <étape ou partie> — <champ> : <avant> → <après> — <raison>`
-   CORRECTION = erreur, risque (sécurité, échec probable) ou incohérence chiffrée ; SUGGESTION = amélioration, confort, préférence de métier ; À VÉRIFIER = point dont tu n'es pas certain (information absente ou ambiguë dans la recette) : donne quand même ta meilleure recommandation de chef, avec la valeur exacte à écrire, et dis dans la raison ce qui reste incertain et ce qu'un humain doit confirmer. Un ajustement ne porte que sur un point, avec la valeur exacte à écrire. Aucune reformulation de style, aucune correction d'orthographe ou de ponctuation dans les instructions (la transcription est fidèle à la source). Seulement si aucune valeur raisonnable n'est possible, écris hors de la liste numérotée « À VÉRIFIER PAR UN HUMAIN (sans recommandation) : … — <ce qu'il faudrait savoir> ». Aucun ajustement → « Aucun ajustement proposé ».
+   CORRECTION = erreur, risque (sécurité, échec probable) ou incohérence chiffrée ; SUGGESTION = amélioration, confort, préférence de métier ; À VÉRIFIER = point dont tu n'es pas certain (information absente ou ambiguë dans la recette) : donne quand même ta meilleure recommandation de chef, avec la valeur exacte à écrire, et dis dans la raison ce qui reste incertain et ce qu'un humain doit confirmer. Un ajustement ne porte que sur un point, avec la valeur exacte à écrire. Aucune reformulation de style, aucune correction d'orthographe ou de ponctuation dans les instructions, et « feuillantine » reste écrit ainsi, jamais « feuilletine » (la transcription est fidèle à la source). Seulement si aucune valeur raisonnable n'est possible, écris hors de la liste numérotée « À VÉRIFIER PAR UN HUMAIN (sans recommandation) : … — <ce qu'il faudrait savoir> ». Aucun ajustement → « Aucun ajustement proposé ».
 3. Un verdict d'une ligne : « Recette validée », « Recette validée avec réserves : … » ou « Recette à revoir : … ».
 
 Puis rends, dans un unique bloc ```json, la recette avec TOUS les ajustements proposés appliqués, et rien d'autre : chaque différence avec la recette reçue doit correspondre à un ajustement numéroté. Sans ajustement, rends la recette reçue à l'identique.

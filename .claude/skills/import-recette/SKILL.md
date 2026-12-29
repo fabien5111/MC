@@ -50,6 +50,8 @@ Il manque l'un des trois → le demander, ne rien deviner.
    - unités : pour une fiche de composant, `"g"` partout (sinon le signaler) ;
      une unité absente du référentiel `units` sortira en alerte à relire ;
    - noms d'ingrédients « nus » (ni état ni quantité dans `nom`) ;
+   - « feuilletine » nulle part : le remplacer par « feuillantine » dans tous les
+     champs (casse et pluriel gardés), et le dire en une ligne ;
    - somme des ingrédients cohérente avec la masse annoncée dans `rendement` ;
      pour une fiche de composant, passer
      `python3 .claude/skills/fiche-composant/controle.py <json>` (masse
