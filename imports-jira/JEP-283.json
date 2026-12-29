@@ -1,0 +1,232 @@
+{
+  "ticket": "JEP-283",
+  "recette": {
+    "titre": "Napolitain Vegan",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Pâtisserie végétale moelleuse composée de deux couches de génoise vanille, d'une couche de génoise cacao, garnies d'une ganache chocolat-coco et recouvertes d'un glaçage à l'eau aux vermicelles.",
+    "rendement": "2 petits napolitains",
+    "ustensiles": [
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Bols"
+      },
+      {
+        "nom": "Moule à génoise",
+        "complement": "ou tapis de cuisson avec rebords, environ 24 x 14 cm pour la vanille et 13 x 13 cm pour le cacao"
+      },
+      {
+        "nom": "Emporte-pièces",
+        "complement": "rectangulaires, environ 11 x 6 cm"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Cuillère"
+      },
+      {
+        "nom": "Four"
+      },
+      {
+        "nom": "Micro-ondes"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Génoises vanille et cacao",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 30,
+        "temps_cuisson_minutes": 12,
+        "temperature_cuisson_celsius": 180,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Le jour même ou la veille",
+        "ingredients": [
+          {
+            "nom": "Farine",
+            "quantite": 75,
+            "unite": "g"
+          },
+          {
+            "nom": "Maïzena",
+            "quantite": 18,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre d'amande",
+            "quantite": 32.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 5,
+            "unite": "g"
+          },
+          {
+            "nom": "Vanille en poudre",
+            "quantite": 1,
+            "unite": "pincée"
+          },
+          {
+            "nom": "Sel",
+            "quantite": 1,
+            "unite": "pincée",
+            "commentaire": "bonne pincée"
+          },
+          {
+            "nom": "Bicarbonate",
+            "quantite": 1,
+            "unite": "pincée",
+            "commentaire": "bonne pincée"
+          },
+          {
+            "nom": "Sucre blond",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Vinaigre de cidre",
+            "quantite": 0.75,
+            "unite": "cuillère à café"
+          },
+          {
+            "nom": "Purée d'amande",
+            "quantite": 33,
+            "unite": "g"
+          },
+          {
+            "nom": "Compote de pommes",
+            "quantite": 2,
+            "unite": "cuillère à soupe",
+            "commentaire": "rases"
+          },
+          {
+            "nom": "Lait d'amande",
+            "quantite": 150,
+            "unite": "ml",
+            "commentaire": "+ quelques gouttes pour le cacao"
+          },
+          {
+            "nom": "Cacao en poudre",
+            "quantite": 2,
+            "unite": "cuillère à café"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 180 degrés.",
+          "Mélanger tous les produits secs (farine, poudre d'amande, sucre blond, maïzena, levure chimique, vanille, sel, bicarbonate) au fouet dans un bol.",
+          "Ajouter les liquides (compote de pommes, purée d'amande, vinaigre de cidre, lait d'amande) et mélanger au fouet jusqu'à obtenir une pâte onctueuse.",
+          "Prélever environ un tiers de cette pâte et le placer dans un petit bol.",
+          "Ajouter le cacao en poudre et quelques gouttes de lait d'amande dans ce tiers, puis mélanger pour réajuster la texture.",
+          "Etaler la pâte à la vanille sur un moule préalablement graissé.",
+          "La laisser s'étaler seule pour qu'elle ne soit pas trop fine.",
+          "Cuire au four pendant 12 minutes à 180 degrés, jusqu'à ce que la lame d'un couteau ressorte sèche.",
+          "Etaler et cuire la pâte au cacao selon le même procédé (12 minutes à 180 degrés), en même temps que la pâte à la vanille.",
+          "Laisser refroidir totalement les biscuits à la sortie du four avant de les détailler en rectangles à l'aide des emporte-pièces."
+        ],
+        "conseils_etape": "L'odeur du vinaigre avant cuisson est normale et disparaît ensuite. Laisser la pâte s'étaler d'elle-même permet d'obtenir des génoises suffisamment épaisses pour le montage."
+      },
+      {
+        "nom_etape": "Ganache chocolat",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 45,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Chocolat noir",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "vegan, sans beurre ni poudre de lait"
+          },
+          {
+            "nom": "Crème végétale de coco",
+            "quantite": 43,
+            "unite": "g"
+          },
+          {
+            "nom": "Sirop d'agave",
+            "quantite": 1,
+            "unite": "cuillère à café"
+          }
+        ],
+        "instructions": [
+          "Faire fondre le chocolat noir.",
+          "Verser le sirop d'agave dans la crème de coco et mélanger à la maryse.",
+          "Faire chauffer la crème de coco au micro-ondes.",
+          "Verser la moitié de la crème de coco chaude sur le chocolat et émulsionner à la maryse.",
+          "Ajouter la seconde moitié de la crème de coco et terminer l'émulsion jusqu'à obtenir une texture lisse et brillante.",
+          "Réserver à température ambiante."
+        ],
+        "conseils_etape": "Créer l'émulsion en plusieurs fois (minimum deux) est indispensable pour obtenir un noyau élastique et une belle brillance."
+      },
+      {
+        "nom_etape": "Glaçage",
+        "page": null,
+        "temps_preparation_minutes": 5,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Sucre glace",
+            "quantite": 50,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 7,
+            "unite": "g",
+            "commentaire": "environ, à ajouter goutte à goutte"
+          }
+        ],
+        "instructions": [
+          "Verser quelques gouttes d'eau sur le sucre glace.",
+          "Mélanger grossièrement à la cuillère jusqu'à obtenir une pâte légèrement onctueuse qui forme un petit ruban."
+        ],
+        "conseils_etape": "Ajouter l'eau avec une extrême précaution (au goutte à goutte) car le glaçage devient très vite liquide."
+      },
+      {
+        "nom_etape": "Montage",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Vermicelles en chocolat vegan",
+            "quantite": null,
+            "unite": null,
+            "commentaire": "quantité suffisante"
+          }
+        ],
+        "instructions": [
+          "Prendre un premier rectangle de génoise à la vanille et étaler le glaçage blanc dessus à l'aide des doigts, en égalisant les bords.",
+          "Parsemer immédiatement les vermicelles en chocolat sur ce glaçage et réserver ce \"chapeau\".",
+          "Prendre un second rectangle de génoise à la vanille et étaler grossièrement une première couche de ganache au chocolat, en laissant 5 mm de marge sur les bords.",
+          "Déposer le rectangle de génoise au cacao par-dessus et presser légèrement.",
+          "Etaler une seconde couche de ganache sur la génoise au cacao, toujours en gardant 5 mm de marge.",
+          "Déposer délicatement le premier rectangle de génoise vanille glacé sur le dessus du gâteau.",
+          "Procéder de même pour le second napolitain.",
+          "Laisser prendre 1 heure à température ambiante avant de déguster."
+        ],
+        "conseils_etape": "Le respect de la marge de 5 mm lors de l'application de la ganache évite que celle-ci ne déborde sur les côtés lors de la superposition des biscuits."
+      }
+    ],
+    "astuces_recette": [
+      "L'association de la compote de pommes et du vinaigre de cidre agit comme substitut direct de l'oeuf pour la réaction chimique et la texture.",
+      "Ces ingrédients n'apportent aucun goût résiduel au produit fini.",
+      "L'utilisation d'une balance de précision au gramme près est requise pour les agents levants (bicarbonate, levure)."
+    ],
+    "conseils_conservation": "Conserver à température ambiante (20 °C maximum) dans une boîte hermétique, 2 jours au plus. Un passage au réfrigérateur ferait durcir la crème de coco (rendant la ganache compacte), assécherait les génoises vegan et ferait fondre le glaçage à l'eau. Déguster à température ambiante pour profiter de tout le moelleux."
+  }
+}
