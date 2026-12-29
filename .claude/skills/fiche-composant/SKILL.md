@@ -151,6 +151,7 @@ Autres champs
 "temps_attente_minutes" : repos, refroidissement, prise au froid. null quand il n'y en a pas, comme pour les autres temps.
 "conseils_conservation" : durée au réfrigérateur et au congélateur, emballage, décongélation, et moment idéal pour l'utiliser dans un montage.
 "auteur_origine" : l'auteur si les précisions imposent une source précise, sinon null.
+Vocabulaire : écrire TOUJOURS "feuillantine" ("Feuillantine" en nom d'ingrédient), jamais "feuilletine", dans tous les champs, même si la source l'écrit autrement.
 Une recette éprouvée, aux proportions classiques ; aucune invention.
 Jamais de film alimentaire au four (cuisson, séchage, four éteint encore chaud, plaque ou moule qui y entre) : il fond et peut migrer dans l'aliment. Au four, couvrir avec du papier aluminium. Le film alimentaire reste réservé au froid (« filmé au contact » au réfrigérateur ou au congélateur).
 
@@ -189,6 +190,7 @@ D. Format
 - Étape unique : son "nom_etape" est identique au "titre" de la recette (corrige sinon).
 - Noms d'ingrédients nus : ni état, ni quantité dans "nom" ; l'état ou le geste (« à chauffer », « froide ») est dans "commentaire".
 - Crème liquide : toujours "Crème liquide 30%", jamais 35 %.
+- « feuillantine », jamais « feuilletine », dans tous les champs.
 - Ustensiles : objets { "nom", "complement" } ; aucune dimension dans "nom" (« Cercle à entremet » + « 20 cm de diamètre »).
 - Chaque ustensile cité dans les instructions figure dans "ustensiles".
 - Conseils à leur place : tout conseil qui aide à RÉUSSIR une étape est dans le "conseils_etape" de cette étape (jamais vide) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — » (variantes de parfum, de texture, substitutions). Déplace ce qui est mal rangé.

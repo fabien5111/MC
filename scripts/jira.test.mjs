@@ -4,7 +4,7 @@
 // c'est justement ce qui justifie de la tester ici aussi, sinon les deux
 // versions divergeraient sans que rien ne le signale.
 import { describe, expect, it } from 'vitest';
-import { adfVersTexte, resoudreTransition, texteVersAdf, verifierConfigADeployer } from './jira.mjs';
+import { adfVersTexte, remplacerDansAdf, resoudreTransition, texteVersAdf, verifierConfigADeployer } from './jira.mjs';
 
 describe('adfVersTexte', () => {
   it('aplatit paragraphes, sauts de ligne et listes', () => {
@@ -119,3 +119,33 @@ describe('verifierConfigADeployer', () => {
   });
 });
 
+
+describe('remplacerDansAdf', () => {
+  const texte = (text, marks) => ({ type: 'text', text, ...(marks ? { marks } : {}) });
+
+  it('remplace dans les textes seuls, casse et mise en forme gardées', () => {
+    const doc = {
+      type: 'doc',
+      version: 1,
+      content: [
+        { type: 'heading', attrs: { level: 2 }, content: [texte('Feuilletine pralinée', [{ type: 'strong' }])] },
+        { type: 'mediaSingle', content: [{ type: 'media', attrs: { id: 'feuilletine' } }] },
+        { type: 'paragraph', content: [texte('50 g de feuilletine, FEUILLETINE')] },
+      ],
+    };
+    const original = structuredClone(doc);
+    const { document, nombre } = remplacerDansAdf(doc, 'feuilletine', 'feuillantine');
+    const attendu = structuredClone(doc);
+    attendu.content[0].content[0].text = 'Feuillantine pralinée';
+    attendu.content[2].content[0].text = '50 g de feuillantine, FEUILLANTINE';
+    expect(nombre).toBe(3);
+    expect(document).toEqual(attendu);
+    expect(doc).toEqual(original);
+  });
+
+  it('ne trouve rien sans erreur, description absente comprise', () => {
+    expect(remplacerDansAdf(null, 'a', 'b')).toEqual({ document: null, nombre: 0 });
+    // Le mot cherché n'est pas une expression régulière.
+    expect(remplacerDansAdf(texte('abc'), 'a.c', 'x').nombre).toBe(0);
+  });
+});

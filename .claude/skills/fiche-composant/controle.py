@@ -27,6 +27,9 @@ def controler(d):
     if set(d) != CLES:
         err.append(f'Clés racine : en trop {set(d) - CLES}, manquantes {CLES - set(d)}')
 
+    if re.search('feuilletine', json.dumps(d, ensure_ascii=False), re.I):
+        err.append('« feuilletine » trouvé : écrire « feuillantine » partout')
+
     etapes = d.get('etapes', [])
     if not 1 <= len(etapes) <= 3:
         err.append(f'{len(etapes)} étapes (1 à 3 attendues)')

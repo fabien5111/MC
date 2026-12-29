@@ -1,7 +1,7 @@
 // Accès Jira en ligne de commande, pour lire une spec ou un bug depuis
 // Claude Code (lot 1 de l'outillage Jira — cf. `docs/outillage-jira.md`).
 //
-// Sept verbes : `lire`, `chercher`, `commenter`, `decrire`, et trois verbes de
+// Huit verbes : `lire`, `chercher`, `commenter`, `decrire`, `remplacer`, et trois verbes de
 // transition étroitement bornés, `demarrer`, `envoyer-en-test` et
 // `a-deployer`. Toujours pas de passe-plat REST générique : un besoin
 // nouveau s'ajoute au script, avec son garde-fou, plutôt que de se
@@ -96,6 +96,31 @@ export function texteVersAdf(texte) {
   // Jira refuse un `content` vide.
   if (paragraphes.length === 0) paragraphes.push({ type: 'paragraph', content: [{ type: 'text', text: '—' }] });
   return { type: 'doc', version: 1, content: paragraphes };
+}
+
+/**
+ * Remplace un mot dans les seuls nœuds `text` d'un document ADF, sans toucher
+ * à la structure (titres, listes, gras, pièces jointes) — là où `decrire`
+ * réécrit tout en paragraphes simples. Insensible à la casse, qui est
+ * reportée : capitale initiale ou mot tout en capitales.
+ * Rend un nouveau document et le nombre d'occurrences remplacées.
+ */
+export function remplacerDansAdf(noeud, ancien, nouveau) {
+  const motif = new RegExp(ancien.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  let nombre = 0;
+  const casse = (trouve) => {
+    nombre += 1;
+    if (trouve.length > 1 && trouve === trouve.toUpperCase() && trouve !== trouve.toLowerCase()) return nouveau.toUpperCase();
+    if (trouve[0] !== trouve[0].toLowerCase()) return nouveau[0].toUpperCase() + nouveau.slice(1);
+    return nouveau;
+  };
+  const visiter = (n) => {
+    if (n == null || typeof n !== 'object') return n;
+    if (Array.isArray(n)) return n.map(visiter);
+    if (n.type === 'text' && typeof n.text === 'string') return { ...n, text: n.text.replace(motif, casse) };
+    return n.content ? { ...n, content: visiter(n.content) } : n;
+  };
+  return { document: visiter(noeud), nombre };
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -204,6 +229,33 @@ async function decrire(cle, texte) {
   console.log(`── Ancienne description de ${cle} ──\n${ancienne || '(vide)'}\n`);
   await appelJira(config, `/rest/api/3/issue/${encodeURIComponent(cle)}`, 'PUT', { fields: { description: texteVersAdf(texte) } });
   console.log(`Description mise à jour sur ${cle} — ${config.baseUrl}/browse/${cle}`);
+}
+
+/**
+ * Remplace un mot dans la DESCRIPTION d'un ticket, mise en forme conservée.
+ * Simulation par défaut (lignes avant → après) ; n'écrit qu'avec
+ * `--appliquer`. Les commentaires ne sont jamais touchés.
+ */
+async function remplacer(cle, ancien, nouveau, appliquer) {
+  const config = lireConfig();
+  const chemin = `/rest/api/3/issue/${encodeURIComponent(cle)}`;
+  const issue = await appelJira(config, `${chemin}?fields=description`);
+  const avant = issue.fields?.description;
+  const { document, nombre } = remplacerDansAdf(avant, ancien, nouveau);
+  if (nombre === 0) {
+    console.log(`${cle} : « ${ancien} » absent de la description, rien à faire.`);
+    return;
+  }
+  const lignesApres = adfVersTexte(document).split('\n');
+  adfVersTexte(avant).split('\n').forEach((ligne, i) => {
+    if (ligne !== lignesApres[i]) console.log(`  - ${ligne}\n  + ${lignesApres[i]}`);
+  });
+  if (!appliquer) {
+    console.log(`${cle} : ${nombre} remplacement(s) SIMULÉ(S) — relancer avec --appliquer pour écrire.`);
+    return;
+  }
+  await appelJira(config, chemin, 'PUT', { fields: { description: document } });
+  console.log(`${cle} : ${nombre} remplacement(s) écrit(s) — ${config.baseUrl}/browse/${cle}`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -318,6 +370,7 @@ Exemples :
   node scripts/jira.mjs lire MC-123
   node scripts/jira.mjs chercher "project = MC AND statusCategory != Done ORDER BY updated DESC"
   node scripts/jira.mjs commenter MC-123 "Corrigé sur la branche claude/… — PR #42."
+  node scripts/jira.mjs remplacer MC-123 "ancien" "nouveau" [--appliquer]
   node scripts/jira.mjs demarrer MC-123
   node scripts/jira.mjs envoyer-en-test MC-123
   node scripts/jira.mjs a-deployer MC-123`;
@@ -380,6 +433,15 @@ async function main(argv) {
     const reste = args.join(' ').trim();
     if (!cle || !reste) echouer(`Clé de ticket ou texte manquant.\n\n${USAGE}`);
     await decrire(cle, reste === '-' ? await lireEntreeStandard() : reste);
+    return;
+  }
+
+  if (verbe === 'remplacer') {
+    const i = args.indexOf('--appliquer');
+    if (i !== -1) args.splice(i, 1);
+    const [cle, ancien, nouveau] = args;
+    if (args.length !== 3 || !ancien.trim() || !nouveau.trim()) echouer(`Attendu : clé, ancien mot, nouveau mot.\n\n${USAGE}`);
+    await remplacer(cle, ancien, nouveau, i !== -1);
     return;
   }
 
