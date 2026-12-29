@@ -1,0 +1,110 @@
+{
+  "ticket": "local-insert-mangue-morceaux",
+  "recette": {
+    "titre": "Insert mangue avec morceaux",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Insert fondant et très fruité, où des dés de mangue sont pris dans une compotée gélifiée à la pectine NH. Il apporte fraîcheur, acidité et mâche au cœur d'un entremets, d'une bûche ou d'un dessert individuel.",
+    "rendement": "1 disque Ø 16 cm, 2 cm d'épaisseur — environ 405 g de compotée utilisable (460 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Cercle à entremet",
+        "complement": "16 cm de diamètre, 2 cm de haut minimum"
+      },
+      {
+        "nom": "Plaque"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Balance",
+        "complement": "précise à 0,1 g"
+      },
+      {
+        "nom": "Couteau d'office"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Insert mangue avec morceaux",
+        "page": null,
+        "temps_preparation_minutes": 25,
+        "temps_attente_minutes": 270,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 mois au congélateur, démoulé et bien filmé.",
+        "ingredients": [
+          {
+            "nom": "Mangue (à mixer)",
+            "quantite": 220,
+            "unite": "g",
+            "commentaire": "chair fraîche épluchée, ou surgelée décongelée avec son jus"
+          },
+          {
+            "nom": "Mangue (en dés)",
+            "quantite": 190,
+            "unite": "g",
+            "commentaire": "chair fraîche épluchée, ou surgelée à peine décongelée"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 5,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron vert",
+            "quantite": 15,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Filmer le fond du cercle et le poser sur une plaque.",
+          "Tailler 190 g de chair de mangue en dés réguliers de 8 mm et les réserver au frais.",
+          "Mixer finement les 220 g de chair restants, avec le jus rendu si la mangue est surgelée.",
+          "Mélanger soigneusement à sec le sucre semoule et la pectine NH.",
+          "Tiédir la mangue mixée à 40 °C dans la casserole, puis y verser le mélange sucre-pectine en pluie en fouettant.",
+          "Porter à ébullition sans cesser de fouetter et maintenir 1 minute à petits bouillons.",
+          "Ajouter les dés à la maryse, reprendre l'ébullition 1 minute, puis incorporer le jus de citron vert hors du feu.",
+          "Laisser tiédir à 70 °C en remuant, couler dans le cercle en répartissant les dés, laisser refroidir 30 minutes, puis congeler au moins 4 heures."
+        ],
+        "conseils_etape": "Mélanger la pectine au sucre et la verser sur une mangue tiède, jamais bouillante, sinon elle fait des grumeaux. L'ébullition franche est indispensable à la prise ; ne pas prolonger la cuisson des dés, qui doivent rester entiers. Choisir des mangues mûres mais fermes (environ 2 mangues fraîches, 650 à 700 g brut, pour 410 g de chair) ; couper les morceaux surgelés encore à demi pris pour obtenir des dés nets, et ajouter leur jus à la mangue mixée."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, insert Ø 14 cm sur 1,5 cm : ≈ 235 g de compotée, soit ×0,58 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, insert Ø 18 cm sur 1,5 cm : ≈ 385 g de compotée, soit ×0,95 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, insert Ø 22 cm sur 1,5 cm : ≈ 575 g de compotée, soit ×1,42 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 ou 8 cm, inserts Ø 5 cm sur 1,5 cm : ≈ 30 g de compotée par pièce, soit 13 inserts avec la recette entière (×0,07 par pièce).",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert en bande 18 x 4 cm sur 2,5 cm : ≈ 180 g de compotée, soit ×0,44 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert en bande 28 x 5 cm sur 2,5 cm : ≈ 355 g de compotée, soit ×0,88 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 325 g de compotée, soit ×0,80 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, garniture de 1 cm (Ø 7,5 cm intérieur) : ≈ 45 g de compotée par pièce, soit 9 tartelettes avec la recette entière (×0,11 par pièce).",
+      "Variante — Mangue-passion : remplacer 40 g de mangue à mixer par 40 g de jus de fruit de la passion et supprimer le jus de citron vert.",
+      "Variante — Exotique : ajouter 1 g de zeste de citron vert et 1 g de gingembre frais râpé hors du feu."
+    ],
+    "conseils_conservation": "Au congélateur : 1 mois, démoulé et bien filmé. Au réfrigérateur : 2 jours une fois décongelé. L'insérer encore congelé dans la mousse au moment du montage, puis laisser décongeler l'entremets 6 à 8 heures au réfrigérateur. Ne pas recongeler un insert décongelé."
+  }
+}
