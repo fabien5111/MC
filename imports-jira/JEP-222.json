@@ -1,0 +1,403 @@
+{
+  "ticket": "JEP-222",
+  "recette": {
+    "titre": "Entremets Coeur de la Saint-Valentin (Façon Cyril Lignac)",
+    "auteur_origine": "Chaîne Youtube de Charles et Ava",
+    "video_url": null,
+    "description": "Cet entremets frais et doux se compose d'une ganache montée au lait d'amande, d'un confit de framboises, d'un biscuit financier au citron vert et d'un croustillant praliné amande. Le tout est décoré d'un flocage velours rouge et de coulures de glaçage miroir.",
+    "rendement": "1 coeur Silikomart, pour 8 personnes (insert de 20 cm)",
+    "ustensiles": [
+      {
+        "nom": "Bols"
+      },
+      {
+        "nom": "Culs de poule"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec fouet et feuille"
+      },
+      {
+        "nom": "Cercle à pâtisserie",
+        "complement": "20 cm"
+      },
+      {
+        "nom": "Moule",
+        "complement": "en silicone, forme coeur (Silikomart)"
+      },
+      {
+        "nom": "Tamis"
+      },
+      {
+        "nom": "Papier sulfurisé"
+      },
+      {
+        "nom": "Fil à génoise"
+      },
+      {
+        "nom": "Poche à douille",
+        "complement": "sans douille"
+      },
+      {
+        "nom": "Petite spatule coudée (palette)"
+      },
+      {
+        "nom": "Pistolet à peinture",
+        "complement": "pour flocage, réservé à l'usage alimentaire"
+      },
+      {
+        "nom": "Thermomètre de cuisine"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Ganache montée amande",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 265,
+            "unite": "g",
+            "commentaire": "froide"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 400,
+            "unite": "g",
+            "commentaire": "à chauffer"
+          },
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 135,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait d'amande",
+            "quantite": 65,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine",
+            "quantite": 4,
+            "unite": "feuilles",
+            "commentaire": "feuilles de 2 g, 200 Bloom"
+          }
+        ],
+        "instructions": [
+          "Hydrater la gélatine dans un grand bol d'eau bien froide pendant 20 minutes.",
+          "Faire chauffer les 400 g de crème liquide dans une casserole jusqu'à ébullition.",
+          "Verser la crème chaude en trois fois sur le chocolat blanc préalablement fondu, en émulsionnant à la maryse au centre du cul de poule à chaque ajout pour lisser la préparation.",
+          "Essorer la gélatine et l'incorporer dans le mélange chaud pour la faire fondre.",
+          "Ajouter le lait d'amande bien froid et les 265 g de crème liquide très froide, puis mélanger pour homogénéiser (un coup de mixeur plongeant est possible).",
+          "Filmer au contact et réserver au réfrigérateur pendant au moins 4 heures."
+        ],
+        "conseils_etape": "Pour un goût d'amande plus prononcé, infuser 10 à 15 g d'amandes blanches dans la crème pendant 24 heures au réfrigérateur avant de réaliser la recette, puis filtrer."
+      },
+      {
+        "nom_etape": "Biscuit financier au citron vert",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": null,
+        "temps_cuisson_minutes": 15,
+        "temperature_cuisson_celsius": 180,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Beurre",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre d'amandes",
+            "quantite": 37.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 90,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 41,
+            "unite": "g"
+          },
+          {
+            "nom": "Levure chimique",
+            "quantite": 1.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 1,
+            "unite": "g"
+          },
+          {
+            "nom": "Blancs d'œufs",
+            "quantite": 112,
+            "unite": "g"
+          },
+          {
+            "nom": "Citron vert",
+            "quantite": 1,
+            "unite": "pièce",
+            "commentaire": "zestes"
+          }
+        ],
+        "instructions": [
+          "Réaliser un beurre noisette en chauffant le beurre sur feu doux pendant environ 10 minutes, puis le passer au tamis et le laisser tiédir.",
+          "Mélanger la poudre d'amandes, la farine, la levure chimique, le sucre glace et le sel fin dans le bol du robot muni de la feuille.",
+          "Ajouter petit à petit les blancs d'œufs non battus en mélangeant délicatement jusqu'à obtention d'une préparation homogène.",
+          "Incorporer le beurre noisette tiédi et mélanger jusqu'à ce que la pâte soit lisse, puis ajouter les zestes de citron vert.",
+          "Couler l'appareil dans un cercle de 20 cm préalablement graissé.",
+          "Enfourner 15 minutes à 180°C.",
+          "Après cuisson, retirer le cercle et couper le biscuit avec un fil à génoise pour obtenir une base parfaitement droite de 1,5 cm de hauteur."
+        ],
+        "conseils_etape": "Surveiller la couleur et l'odeur du beurre noisette pour ne pas le brûler."
+      },
+      {
+        "nom_etape": "Confit de framboises",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 120,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Framboises",
+            "quantite": 267,
+            "unite": "g",
+            "commentaire": "surgelées (ou fraîches)"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 53,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 5,
+            "unite": "g"
+          },
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 3,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 18,
+            "unite": "g",
+            "commentaire": "pour la gélatine"
+          }
+        ],
+        "instructions": [
+          "Verser la gélatine en poudre dans l'eau froide et laisser reposer 20 minutes.",
+          "Mélanger intimement la pectine NH et le sucre à sec.",
+          "Faire chauffer doucement les framboises et le jus de citron dans une casserole.",
+          "Lorsque le mélange commence à fumer, ajouter la première moitié du mélange sucre-pectine.",
+          "À la première ébullition, ajouter la seconde moitié et cuire pendant 1 minute à ébullition sur feu moyen.",
+          "Retirer du feu, ajouter la gélatine hydratée et mixer au mixeur plongeant pour obtenir une compotée bien lisse.",
+          "Replacer le biscuit complètement refroidi au fond du cercle propre.",
+          "Couler ce confit par-dessus le biscuit à l'intérieur du cercle sur environ 1 cm d'épaisseur.",
+          "Laisser prendre au minimum 2 heures au réfrigérateur, puis placer au congélateur jusqu'au montage."
+        ],
+        "conseils_etape": "Le mélange à sec de la pectine et du sucre est indispensable pour éviter la formation de grumeaux dans la compotée."
+      },
+      {
+        "nom_etape": "Pâte sucrée et croustillant amande",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 25,
+        "temperature_cuisson_celsius": 160,
+        "anticipation_jours": 2,
+        "ingredients": [
+          {
+            "nom": "Beurre",
+            "quantite": 37.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre glace",
+            "quantite": 23.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Poudre d'amandes",
+            "quantite": 7.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Fleur de sel",
+            "quantite": 0.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Farine",
+            "quantite": 62.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs",
+            "quantite": 15,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre de cacao",
+            "quantite": 17,
+            "unite": "g"
+          },
+          {
+            "nom": "Praliné amandes",
+            "quantite": 50,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Crémer le beurre avec la fleur de sel et le sucre glace jusqu'à obtenir une texture très crémeuse.",
+          "Ajouter la poudre d'amandes à faible vitesse, puis les œufs petit à petit, et enfin la farine sans trop travailler la pâte.",
+          "Étaler la pâte sur 3 mm d'épaisseur entre deux feuilles de papier sulfurisé.",
+          "Retirer la feuille du dessus et enfourner 23 à 25 minutes à 160°C.",
+          "Laisser refroidir complètement, puis mixer la pâte cuite pour obtenir une poudre fine.",
+          "Prélever 100 g de cette poudre (le reste peut être conservé) et y ajouter le praliné et le beurre de cacao fondu.",
+          "Mélanger, puis étaler ce croustillant sur 3 mm d'épaisseur.",
+          "Détailler une forme de coeur légèrement plus petite que la taille du moule final et réserver 1 heure au réfrigérateur."
+        ],
+        "conseils_etape": "Ne pas trop pétrir la pâte sucrée une fois la farine ajoutée pour éviter qu'elle ne devienne élastique. Surveiller attentivement la coloration lors de la cuisson."
+      },
+      {
+        "nom_etape": "Montage de l'entremets",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 720,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [],
+        "instructions": [
+          "Découper l'insert (biscuit + confit) gélifié pour qu'il s'adapte parfaitement à la forme du moule.",
+          "Monter 80% du poids total de la ganache au robot (vitesse moyenne) pendant 1 à 2 minutes pour obtenir une texture ruban.",
+          "Pocher de la ganache montée dans le fond du moule et remonter sur les bords à l'aide d'une palette pour chasser les bulles d'air.",
+          "Placer l'insert à l'envers (côté framboise vers le fond du moule).",
+          "Ajouter une fine couche de ganache montée pour lisser.",
+          "Terminer par l'insertion du croustillant amande.",
+          "Placer l'entremets au congélateur pour une nuit."
+        ],
+        "conseils_etape": "Travailler rapidement avec la ganache montée pour éviter qu'elle ne tranche ou ne se réchauffe."
+      },
+      {
+        "nom_etape": "Glaçage miroir et Flocage velours",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 60,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Chocolat blanc",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "flocage"
+          },
+          {
+            "nom": "Beurre de cacao",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "flocage"
+          },
+          {
+            "nom": "Colorant rouge liposoluble",
+            "quantite": 10,
+            "unite": "g",
+            "commentaire": "flocage"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 50,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Lait",
+            "quantite": 130,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Sucre",
+            "quantite": 70,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Gélatine en poudre",
+            "quantite": 4,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 24,
+            "unite": "g",
+            "commentaire": "pour la gélatine, glaçage"
+          },
+          {
+            "nom": "Nappage neutre",
+            "quantite": 30,
+            "unite": "g",
+            "commentaire": "glaçage"
+          },
+          {
+            "nom": "Colorant rouge hydrosoluble",
+            "quantite": 1,
+            "unite": "g",
+            "commentaire": "glaçage"
+          }
+        ],
+        "instructions": [
+          "Pour le flocage : Faire fondre le chocolat blanc et le beurre de cacao, ajouter le colorant liposoluble, passer au tamis et utiliser à 45°C.",
+          "Pour le glaçage : Hydrater la gélatine dans l'eau pendant 20 minutes.",
+          "Faire bouillir le lait, la crème, le sucre et le colorant hydrosoluble.",
+          "Verser ce liquide chaud sur le nappage fondu et la gélatine hydratée.",
+          "Mixer au mixeur plongeant sans incorporer d'air, filmer au contact et laisser redescendre à 20°C.",
+          "Démouler l'entremets congelé.",
+          "Monter les 20% de ganache restants, couper le bout d'une poche à douille et pocher 2 ou 3 bandeaux espacés sur le gâteau pour créer du relief.",
+          "Replacer l'entremets au congélateur au moins 1 heure, jusqu'à ce que les bandeaux de ganache soient bien durs.",
+          "Flocquer l'entremets au pistolet en restant à 20 cm de distance jusqu'à couverture complète.",
+          "Couler délicatement le glaçage rouge brillant (à 20°C) entre chaque bandeau de crème à l'aide d'une poche."
+        ],
+        "conseils_etape": "Utiliser un colorant liposoluble de très haute qualité pour le flocage afin d'obtenir un vrai rouge et non un rose délavé."
+      }
+    ],
+    "astuces_recette": [
+      "L'organisation est primordiale : les différentes strates (biscuit, confit, croustillant) doivent être préparées en avance pour respecter les temps de prise au froid avant le montage.",
+      "La précision des pesées est indispensable, notamment sur les gélifiants (pectine et gélatine)."
+    ],
+    "conseils_conservation": "Laisser décongeler l'entremets au réfrigérateur pendant 6 à 8 heures avant la dégustation. Une fois décongelé, le conserver au réfrigérateur, le consommer dans les 48 heures et ne pas le recongeler. L'excédent de glaçage miroir se conserve parfaitement au congélateur pendant environ 2 mois, dans une boîte hermétique."
+  }
+}
