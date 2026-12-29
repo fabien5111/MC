@@ -737,7 +737,12 @@ function BoutonPlan({
     // forfait », seul endroit qui connaît déjà l'abonnement en détail.
     if (plan.isDefault) {
       return (
-        <Link href="/reglages/forfait" className={`block whitespace-nowrap px-2 text-center ${clsSecondaire}`}>
+        // Comparateur étroit (téléphone) : le libellé peut passer sur deux lignes,
+        // sans quoi il déborde de sa colonne et passe sous le bouton voisin.
+        <Link
+          href="/reglages/forfait"
+          className={`block px-2 text-center ${compact ? 'whitespace-normal leading-tight' : 'whitespace-nowrap'} ${clsSecondaire}`}
+        >
           {compact ? 'Annuler l’essai' : 'Annuler mon essai'}
         </Link>
       );
