@@ -47,7 +47,7 @@ Il manque l'un des trois → le demander, ne rien deviner.
      l'import : c'est une information perdue, à signaler) ;
    - `titre` présent, au moins une étape, chaque étape avec ingrédients et
      instructions ;
-   - unités : pour une fiche de composant, `"g"` partout (sinon le signaler) ;
+   - unités : pour une fiche de composant, `"g"` partout, `null` sur une ligne sans quantité (sinon le signaler) ;
      une unité absente du référentiel `units` sortira en alerte à relire ;
    - noms d'ingrédients « nus » (ni état ni quantité dans `nom`) ;
    - « feuilletine » nulle part : le remplacer par « feuillantine » dans tous les

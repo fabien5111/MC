@@ -72,6 +72,8 @@ répertoire temporaire de la session (scratchpad s'il y en a un, sinon `/tmp`),
    - film alimentaire au four : le **laisser tel quel** dans cette version
      (fidélité) — c'est la revue MOF qui propose le papier aluminium, en
      CORRECTION numérotée, tracée dans Jira à l'étape 10.
+   - masse, nombre de pièces ou dimension de moule dans une instruction : la
+     **laisser telle quelle** ici aussi — la revue MOF propose de la retirer.
    Rien de ce que le ticket ne dit pas n'est ajouté à cette version. Ne pas
    l'afficher à l'utilisateur ; dire en une phrase que la transcription est
    faite.
@@ -192,6 +194,7 @@ C. Sécurité alimentaire
 D. Format de l'application (les règles fournies plus bas priment)
 - Clés exactes, JSON valide, aucune clé en plus, structure inchangée.
 - Noms d'ingrédients nus (état ou geste dans "commentaire"), ustensiles en objets sans dimension dans "nom", chaque ustensile cité dans les instructions présent dans "ustensiles".
+- Textes indépendants de la quantité : l'application ajuste la liste d'ingrédients, jamais les textes. Une masse, un volume, un nombre de pièces ou une dimension de moule, de cercle ou de pièce dans "instructions" ou "conseils_etape" devient faux après ajustement : propose une SUGGESTION qui le remplace par l'usage de l'ingrédient (« l'eau du sirop »), une proportion ou l'ustensile seul, sans rien changer d'autre à la phrase. Températures, durées, épaisseurs, espacements et pourcentages restent. Aucune information ne doit être perdue : si la dimension ne figure ni dans "ustensiles" ni dans "rendement", le même ajustement l'y ajoute ; si un ingrédient sert en plusieurs fois dans l'étape, le même ajustement le sépare en une ligne par usage (même "nom", usage dans "commentaire", somme inchangée).
 - Un temps sans objet vaut null, pas 0 ; une étape de montage peut n'avoir aucun ingrédient.
 
 Rends d'abord la revue, en trois parties :

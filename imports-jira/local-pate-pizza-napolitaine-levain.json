@@ -53,9 +53,15 @@
           },
           {
             "nom": "Eau",
-            "quantite": 350,
+            "quantite": 320,
             "unite": "g",
-            "commentaire": "froide, environ 18 °C"
+            "commentaire": "pour l'autolyse, environ 18 °C"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 30,
+            "unite": "g",
+            "commentaire": "pour dissoudre le sel"
           },
           {
             "nom": "Levain naturel liquide",
@@ -71,20 +77,20 @@
           {
             "nom": "Huile d'olive",
             "quantite": null,
-            "unite": "g",
+            "unite": null,
             "commentaire": "pour le bac"
           }
         ],
         "instructions": [
-          "Mélanger la farine et 320 g d'eau au crochet, 2 minutes à vitesse lente, jusqu'à ce qu'il n'y ait plus de farine sèche.",
+          "Mélanger la farine et l'eau de l'autolyse au crochet, 2 minutes à vitesse lente, jusqu'à ce qu'il n'y ait plus de farine sèche.",
           "Couvrir et laisser reposer 30 minutes (autolyse).",
           "Ajouter le levain et pétrir 4 minutes à vitesse lente.",
-          "Dissoudre le sel dans les 30 g d'eau restants, puis les incorporer en filet en pétrissant.",
+          "Dissoudre le sel dans l'eau réservée, puis l'incorporer en filet en pétrissant.",
           "Pétrir 6 à 8 minutes à vitesse moyenne, jusqu'à une pâte lisse qui se décolle de la cuve, à 24 °C à cœur.",
           "Débarrasser dans le bac huilé et laisser pointer 3 h 30 à 22-24 °C, en donnant un rabat à 30 minutes puis à 1 heure.",
           "Fermer le bac et placer 16 heures au réfrigérateur à 4 °C."
         ],
-        "conseils_etape": "Utiliser le levain à son pic : 35 g de levain chef, 35 g de farine et 35 g d'eau, 4 heures environ à 25 °C, jusqu'à ce qu'il ait doublé et qu'une cuillerée flotte dans l'eau. Ne pas dépasser 25 °C en fin de pétrissage : au-delà, la pâte devient collante et fermente trop vite. Avant la mise au froid, la pâte doit avoir gonflé d'environ un tiers ; sinon, prolonger le pointage."
+        "conseils_etape": "Utiliser le levain à son pic : le rafraîchir à parts égales de levain chef, de farine et d'eau, 4 heures environ à 25 °C, jusqu'à ce qu'il ait doublé et qu'une cuillerée flotte dans l'eau. Ne pas dépasser 25 °C en fin de pétrissage : au-delà, la pâte devient collante et fermente trop vite. Avant la mise au froid, la pâte doit avoir gonflé d'environ un tiers ; sinon, prolonger le pointage."
       },
       {
         "nom_etape": "Division et apprêt des pâtons",
@@ -98,13 +104,13 @@
           {
             "nom": "Farine T00",
             "quantite": null,
-            "unite": "g",
+            "unite": null,
             "commentaire": "pour le plan de travail et le bac"
           }
         ],
         "instructions": [
           "Renverser la pâte froide sur le plan de travail à peine fariné.",
-          "Diviser au coupe-pâte en 4 pâtons de 250 g.",
+          "Diviser au coupe-pâte en pâtons de même poids, selon la taille de pizza voulue.",
           "Rabattre les bords de chaque pâton vers le centre, puis le bouler en le tirant vers soi pour tendre la surface.",
           "Ranger les pâtons dans le bac fariné, espacés de 8 cm, puis fermer le couvercle.",
           "Laisser lever 5 à 6 heures à 22-24 °C, jusqu'à ce que les pâtons soient relâchés et aient presque doublé."
@@ -125,7 +131,7 @@
           {
             "nom": "Semoule fine de blé dur",
             "quantite": null,
-            "unite": "g",
+            "unite": null,
             "commentaire": "pour le plan de travail"
           }
         ],
@@ -133,7 +139,7 @@
           "Préchauffer le four à 250 °C (ou à son maximum) pendant 45 minutes, avec la pierre ou la plaque en acier dans le tiers supérieur.",
           "Déposer un pâton sur la semoule sans le dégazer.",
           "Pousser l'air du centre vers les bords du bout des doigts, en laissant une bordure intacte de 1,5 cm.",
-          "Étirer la pâte à la main jusqu'à 30 cm de diamètre, avec un centre de 3 mm.",
+          "Étirer la pâte à la main jusqu'à un centre de 3 mm d'épaisseur.",
           "Glisser le disque, garni légèrement, sur la pelle puis sur la pierre brûlante.",
           "Cuire 7 à 8 minutes, une pizza à la fois, jusqu'à ce que la bordure soit gonflée et tachetée de brun."
         ],
