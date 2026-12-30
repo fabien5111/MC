@@ -1,0 +1,156 @@
+{
+  "ticket": "local-pate-pizza-napolitaine-levain",
+  "recette": {
+    "titre": "Pâte à pizza napolitaine au levain naturel",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Pâte souple et alvéolée, au cœur fin et fondant et à la bordure gonflée (cornicione). Elle sert de base aux pizzas napolitaines, calzones et focaccias, sans levure de boulanger.",
+    "rendement": "4 pâtons pour 4 pizzas rondes Ø 30 cm, centre de 3 mm d'épaisseur — environ 1000 g de pâte utilisable (1042 g d'ingrédients, perte ≈ 4 %)",
+    "ustensiles": [
+      {
+        "nom": "Robot pâtissier",
+        "complement": "avec crochet"
+      },
+      {
+        "nom": "Balance de précision"
+      },
+      {
+        "nom": "Thermomètre à sonde"
+      },
+      {
+        "nom": "Bac hermétique",
+        "complement": "environ 3 litres, légèrement huilé"
+      },
+      {
+        "nom": "Coupe-pâte"
+      },
+      {
+        "nom": "Bac à pâtons",
+        "complement": "avec couvercle, environ 40 x 30 cm"
+      },
+      {
+        "nom": "Pierre ou plaque en acier à pizza"
+      },
+      {
+        "nom": "Pelle à pizza"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Pétrissage et pointage",
+        "page": null,
+        "temps_preparation_minutes": 30,
+        "temps_attente_minutes": 1200,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Farine T00",
+            "quantite": 575,
+            "unite": "g",
+            "commentaire": "à pizza, W 280 à 300 (environ 13 % de protéines)"
+          },
+          {
+            "nom": "Eau",
+            "quantite": 350,
+            "unite": "g",
+            "commentaire": "froide, environ 18 °C"
+          },
+          {
+            "nom": "Levain naturel liquide",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "hydraté à 100 %, rafraîchi, à son pic d'activité"
+          },
+          {
+            "nom": "Sel fin",
+            "quantite": 17,
+            "unite": "g"
+          },
+          {
+            "nom": "Huile d'olive",
+            "quantite": null,
+            "unite": "g",
+            "commentaire": "pour le bac"
+          }
+        ],
+        "instructions": [
+          "Mélanger la farine et 320 g d'eau au crochet, 2 minutes à vitesse lente, jusqu'à ce qu'il n'y ait plus de farine sèche.",
+          "Couvrir et laisser reposer 30 minutes (autolyse).",
+          "Ajouter le levain et pétrir 4 minutes à vitesse lente.",
+          "Dissoudre le sel dans les 30 g d'eau restants, puis les incorporer en filet en pétrissant.",
+          "Pétrir 6 à 8 minutes à vitesse moyenne, jusqu'à une pâte lisse qui se décolle de la cuve, à 24 °C à cœur.",
+          "Débarrasser dans le bac huilé et laisser pointer 3 h 30 à 22-24 °C, en donnant un rabat à 30 minutes puis à 1 heure.",
+          "Fermer le bac et placer 16 heures au réfrigérateur à 4 °C."
+        ],
+        "conseils_etape": "Utiliser le levain à son pic : 35 g de levain chef, 35 g de farine et 35 g d'eau, 4 heures environ à 25 °C, jusqu'à ce qu'il ait doublé et qu'une cuillerée flotte dans l'eau. Ne pas dépasser 25 °C en fin de pétrissage : au-delà, la pâte devient collante et fermente trop vite. Avant la mise au froid, la pâte doit avoir gonflé d'environ un tiers ; sinon, prolonger le pointage."
+      },
+      {
+        "nom_etape": "Division et apprêt des pâtons",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 360,
+        "temps_cuisson_minutes": null,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Farine T00",
+            "quantite": null,
+            "unite": "g",
+            "commentaire": "pour le plan de travail et le bac"
+          }
+        ],
+        "instructions": [
+          "Renverser la pâte froide sur le plan de travail à peine fariné.",
+          "Diviser au coupe-pâte en 4 pâtons de 250 g.",
+          "Rabattre les bords de chaque pâton vers le centre, puis le bouler en le tirant vers soi pour tendre la surface.",
+          "Ranger les pâtons dans le bac fariné, espacés de 8 cm, puis fermer le couvercle.",
+          "Laisser lever 5 à 6 heures à 22-24 °C, jusqu'à ce que les pâtons soient relâchés et aient presque doublé."
+        ],
+        "conseils_etape": "Le levain est plus lent que la levure : se fier à l'aspect, pas à l'horloge. Le pâton est prêt quand l'empreinte d'un doigt fariné remonte lentement et en partie ; si elle remonte aussitôt, attendre encore. Une boule bien serrée donne une pizza ronde et une bordure régulière.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Les pâtons boulés se gardent 24 h de plus à 4 °C en bac fermé ; les sortir 5 à 6 h avant de les étaler."
+      },
+      {
+        "nom_etape": "Façonnage et cuisson",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 45,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": 250,
+        "anticipation_jours": 0,
+        "ingredients": [
+          {
+            "nom": "Semoule fine de blé dur",
+            "quantite": null,
+            "unite": "g",
+            "commentaire": "pour le plan de travail"
+          }
+        ],
+        "instructions": [
+          "Préchauffer le four à 250 °C (ou à son maximum) pendant 45 minutes, avec la pierre ou la plaque en acier dans le tiers supérieur.",
+          "Déposer un pâton sur la semoule sans le dégazer.",
+          "Pousser l'air du centre vers les bords du bout des doigts, en laissant une bordure intacte de 1,5 cm.",
+          "Étirer la pâte à la main jusqu'à 30 cm de diamètre, avec un centre de 3 mm.",
+          "Glisser le disque, garni légèrement, sur la pelle puis sur la pierre brûlante.",
+          "Cuire 7 à 8 minutes, une pizza à la fois, jusqu'à ce que la bordure soit gonflée et tachetée de brun."
+        ],
+        "conseils_etape": "Jamais de rouleau : il chasse le gaz et la bordure ne gonfle plus. Dans un four à pizza, cuire 60 à 90 secondes à 430-450 °C en tournant la pizza à mi-cuisson. Laisser la pierre remonter en température 5 minutes entre deux pizzas."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Pizza napolitaine ronde Ø 30 cm, centre de 3 mm : ≈ 250 g de pâte, soit ×0,25 de la recette (4 pizzas avec la recette entière).",
+      "Utilisation — Grande pizza ronde Ø 33 cm, centre de 3 mm : ≈ 300 g de pâte, soit ×0,30 de la recette (3 pizzas avec la recette entière).",
+      "Utilisation — Pizza ronde Ø 26 cm, centre de 3 mm : ≈ 190 g de pâte, soit ×0,19 de la recette (5 pizzas avec la recette entière).",
+      "Utilisation — Pizza individuelle Ø 20 cm, centre de 3 mm : ≈ 110 g de pâte, soit ×0,11 de la recette (9 pizzas avec la recette entière).",
+      "Utilisation — Calzone, disque Ø 30 cm de 3 mm plié en deux : ≈ 250 g de pâte, soit ×0,25 de la recette (4 calzones avec la recette entière).",
+      "Utilisation — Focaccia en plaque 40 x 30 cm, pâte crue de 6 mm avant la levée en plaque : ≈ 720 g de pâte, soit ×0,72 de la recette.",
+      "Utilisation — Focaccia en cadre carré 24 x 24 cm, pâte crue de 6 mm avant la levée en cadre : ≈ 345 g de pâte, soit ×0,35 de la recette.",
+      "Variante — Semi-complète : remplacer 60 g de farine T00 par 60 g de farine T110 et ajouter 10 g d'eau, pour un goût de céréale plus marqué.",
+      "Variante — Levain dur (hydraté à 50 %) : mettre 75 g de levain dur, porter l'eau à 375 g."
+    ],
+    "conseils_conservation": "Pâtons : 24 heures de plus à 4 °C, en bac fermé. Congélation : 1 mois, juste après le boulage, chaque pâton huilé et emballé hermétiquement ; décongeler 12 heures au réfrigérateur puis laisser lever 5 à 6 heures à 22-24 °C. Étaler les pâtons dès qu'ils sont prêts et consommer la pizza à la sortie du four."
+  }
+}
