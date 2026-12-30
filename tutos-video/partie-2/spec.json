@@ -1,0 +1,16 @@
+{ "sortie": "../videos/partie2-taille.mp4", "jingle": "../assets/jingle.mp4",
+  "lead": 0.3, "pause": 0.5, "queue": 0.9, "audio": { "dossiers": ["seg"] },
+  "morceaux": [
+    { "nom": "garde2", "type": "carte", "image": "cards/garde2.png", "sequence": ["q01"] },
+    { "nom": "c1", "type": "carte", "image": "cards/chap1.png", "sequence": ["q02"], "queue": 0.6 },
+    { "nom": "CA", "type": "clip", "fichier": "clips/CA.mp4", "sequence": ["q03"], "queue": 1.0 },
+    { "nom": "CB", "type": "clip", "fichier": "clips/CB.mp4", "sequence": ["q04"], "queue": 1.0 },
+    { "nom": "CC", "type": "clip", "fichier": "clips/CC.mp4", "sequence": ["q05"], "queue": 1.2 },
+    { "nom": "CD", "type": "clip", "fichier": "clips/CD.mp4", "sequence": ["q06"], "queue": 1.5 },
+    { "nom": "CE", "type": "clip", "fichier": "clips/CE.mp4", "sequence": ["q07"], "queue": 1.5 },
+    { "nom": "CF", "type": "clip", "fichier": "clips/CF.mp4", "sequence": ["q08", "q09"], "queue": 2.0 },
+    { "nom": "c2", "type": "carte", "image": "cards/chap2.png", "sequence": ["q10"], "queue": 0.6 },
+    { "nom": "CG", "type": "clip", "fichier": "clips/CG.mp4", "sequence": ["q11"], "queue": 1.0 },
+    { "nom": "CH", "type": "clip", "fichier": "clips/CH.mp4", "sequence": ["q12"], "queue": 2.5 },
+    { "nom": "CI", "type": "clip", "fichier": "clips/CI.mp4", "sequence": ["q13"], "queue": 1.2 },
+    { "nom": "CJ", "type": "clip", "fichier": "clips/CJ.mp4", "sequence": ["q14"], "queue": 1.5 } ] }

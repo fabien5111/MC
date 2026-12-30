@@ -1,0 +1,6 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Création / modification d'une recette",
+  "cartes": [
+    { "nom": "garde8", "type": "garde", "kicker": "Partie 8 sur 8", "titre": "Création / modification d'une recette", "sous_titre": "Rédiger avec l'IA", "points": ["Proposer un texte", "Compléter plusieurs champs", "Suivre ses crédits"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Proposer un texte avec l'IA" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Compléter plusieurs champs" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Vos crédits IA" } ] }

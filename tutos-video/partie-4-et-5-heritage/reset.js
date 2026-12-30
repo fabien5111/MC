@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const c = await b.newContext({ viewport: { width: 1920, height: 1080 }, storageState: 'state.json' });
+  const p = await c.newPage();
+  await p.goto('https://dev.jepatisse.com/creer?id=f988e9f7-0db4-46ed-8de5-943912dab7ec', { waitUntil: 'networkidle' });
+  await p.getByRole('button', { name: 'Refuser' }).click({ timeout: 1500 }).catch(()=>{});
+  await p.getByText('Tout replier').click(); await p.waitForTimeout(500);
+  await p.locator('button[title="Replier / déplier l\'étape"]').first().click(); await p.waitForTimeout(600);
+  const jour = p.locator('label', { hasText: /À préparer le jour J/i }).locator('xpath=following::input[1]');
+  await jour.click(); await p.keyboard.press('Control+A'); await p.keyboard.press('Backspace');
+  const box = p.locator('label', { hasText: /peut être préparée à l'avance/i }).locator('xpath=preceding::input[@type="checkbox"][1] | self::*//input[@type="checkbox"]').first();
+  if (await box.isChecked()) await box.uncheck();
+  console.log('jour:', JSON.stringify(await jour.inputValue()), '| case cochée:', await box.isChecked());
+  await p.getByRole('button', { name: /Enregistrer en brouillon/ }).first().click();
+  await p.waitForTimeout(4000);
+  await p.goto('https://dev.jepatisse.com/recette/f988e9f7-0db4-46ed-8de5-943912dab7ec', { waitUntil: 'networkidle' });
+  const t = await p.innerText('body');
+  console.log('fiche : "À l\'avance" présent =', /À l'avance/.test(t), '| "JOUR J – 1" présent =', /JOUR J\s*[–-]\s*1/i.test(t));
+  await b.close();
+})();

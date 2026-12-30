@@ -1,0 +1,9 @@
+# Fichiers régénérés par produire.sh ou propres à une session
+partie-*/seg/*.wav
+partie-*/cards/
+partie-*/pieces/
+partie-*/principal_*.mp4
+partie-*/vid/
+partie-*/state.json
+partie-*/copie-id.txt
+partie-*/fournee-new.txt

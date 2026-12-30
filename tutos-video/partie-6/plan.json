@@ -1,0 +1,77 @@
+{
+ "garde6": {
+  "longueur": 8.54,
+  "decalages": {
+   "p01": 0.3
+  }
+ },
+ "c1": {
+  "longueur": 2.29,
+  "decalages": {
+   "p02": 0.3
+  }
+ },
+ "Cplan": {
+  "longueur": 11.13,
+  "decalages": {
+   "p03": 0.3
+  }
+ },
+ "c2": {
+  "longueur": 3.09,
+  "decalages": {
+   "p04": 0.3
+  }
+ },
+ "Cdiff": {
+  "longueur": 21.5,
+  "decalages": {
+   "p05": 0.3,
+   "p06": 3.476,
+   "p07": 12.505
+  }
+ },
+ "c3": {
+  "longueur": 3.35,
+  "decalages": {
+   "p08": 0.3
+  }
+ },
+ "Crecap": {
+  "longueur": 14.72,
+  "decalages": {
+   "p09": 0.3,
+   "p10": 5.431
+  }
+ },
+ "Crename": {
+  "longueur": 7.57,
+  "decalages": {
+   "p11": 0.3
+  }
+ },
+ "Ctotal": {
+  "longueur": 12.98,
+  "decalages": {
+   "p12": 0.3
+  }
+ },
+ "c4": {
+  "longueur": 2.25,
+  "decalages": {
+   "p13": 0.3
+  }
+ },
+ "Csave": {
+  "longueur": 9.42,
+  "decalages": {
+   "p14": 0.3
+  }
+ },
+ "Cend": {
+  "longueur": 7.34,
+  "decalages": {
+   "p15": 0.3
+  }
+ }
+}

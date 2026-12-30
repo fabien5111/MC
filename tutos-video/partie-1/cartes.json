@@ -1,0 +1,9 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Création / modification d'une recette",
+  "cartes": [
+    { "nom": "garde1", "type": "garde", "kicker": "Partie 1 sur 8", "titre": "Création / modification d'une recette", "sous_titre": "Créer une recette : l'essentiel", "points": ["Ouvrir l'éditeur", "Titre et visibilité", "Catégories, description et photo", "Enregistrer en brouillon"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "Ouvrir l'éditeur" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Le titre et la visibilité" },
+    { "nom": "chap3", "type": "chapitre", "numero": "3", "titre": "Les catégories" },
+    { "nom": "chap4", "type": "chapitre", "numero": "4", "titre": "La description" },
+    { "nom": "chap5", "type": "chapitre", "numero": "5", "titre": "La photo" },
+    { "nom": "chap6", "type": "chapitre", "numero": "6", "titre": "Enregistrer" } ] }

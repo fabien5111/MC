@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const c = await b.newContext({ viewport: { width: 1920, height: 1080 } });
+  const p = await c.newPage();
+  await p.goto('https://dev.jepatisse.com/connexion', { waitUntil: 'networkidle' });
+  console.log('titre:', await p.title(), '| url:', p.url());
+  const inputs = await p.$$eval('input', els => els.map(e => e.type + ':' + (e.name||e.placeholder||'')));
+  console.log('champs:', inputs.join(', '));
+  await p.fill('input[type=email]', process.env.DEMO_EMAIL);
+  await p.fill('input[type=password]', process.env.DEMO_PASSWORD);
+  await p.click('button[type=submit]');
+  await p.waitForTimeout(5000);
+  console.log('après connexion url:', p.url());
+  await p.goto('https://dev.jepatisse.com/reglages', { waitUntil: 'networkidle' });
+  console.log('reglages url:', p.url());
+  const t = await p.innerText('body');
+  console.log(/Julie/i.test(t) ? 'pseudo Julie trouvé' : 'pseudo Julie NON trouvé');
+  await c.storageState({ path: 'state.json' });
+  await p.screenshot({ path: 'reglages.png' });
+  await b.close();
+})();

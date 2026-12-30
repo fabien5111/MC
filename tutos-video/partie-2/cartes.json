@@ -1,0 +1,5 @@
+{ "fond": "../assets/fond-garde.webp", "kicker_chapitre": "Création / modification d'une recette",
+  "cartes": [
+    { "nom": "garde2", "type": "garde", "kicker": "Partie 2 sur 8", "titre": "Création / modification d'une recette", "sous_titre": "La taille de la recette et les ustensiles", "points": ["Indiquer la taille", "Le complément d'informations", "Ajuster une fournée", "Lister les ustensiles"] },
+    { "nom": "chap1", "type": "chapitre", "numero": "1", "titre": "La taille de la recette" },
+    { "nom": "chap2", "type": "chapitre", "numero": "2", "titre": "Les ustensiles" } ] }
