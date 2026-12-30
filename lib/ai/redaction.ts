@@ -14,7 +14,7 @@ import {
 } from '@/lib/redaction-ia';
 
 /** Version de l'invite, journalisée avec chaque appel (comparaisons futures). */
-export const VERSION_INVITE_REDACTION = 'v6';
+export const VERSION_INVITE_REDACTION = 'v7';
 
 // Répartition des rôles reprise de la compétence `fiche-composant` (19/11/2026) :
 // le conseil d'ÉTAPE porte tout ce qui aide à réussir cette étape (il s'affiche
@@ -74,6 +74,7 @@ export function buildRedaction(r: RecetteRedaction, cibles: CibleRedaction[]): s
 
 RÈGLES
 - Une recette éprouvée, aucune invention. Appuie-toi UNIQUEMENT sur la recette ci-dessous : ne change ni les ingrédients, ni les quantités, ni les températures, ni les temps, et ne contredis rien de ce qu'elle dit. N'invente pas d'ingrédient ou d'étape qui n'y figure pas.
+- Aucun chiffre qui dépend de la quantité, sauf dans le champ "complement" : ni masse ni volume d'ingrédient (« 50 g de sucre »), ni nombre de pièces, ni dimension de moule, de cercle ou de plaque. La recette est ajustée par coefficient et ces textes ne sont pas recalculés : ils deviendraient faux. Écris l'usage de l'ingrédient (« l'eau du sirop »), une proportion (« un dixième de la farine ») ou l'ustensile seul (« le cercle »). Températures, durées, épaisseurs et pourcentages restent permis.
 - Si la recette ne permet pas d'écrire quelque chose de juste, écris moins plutôt que d'inventer.
 - Chaque champ a son rôle et un contenu n'apparaît qu'à UN endroit : conseils d'étape (réalisation de l'étape), conseils de la recette (général), dégustation et conservation (conservation), description (envie de goûter). Ne répète pas d'un champ à l'autre, ni ce que la recette contient déjà.
 - Style d'une fiche recette : phrases simples, à l'infinitif ou au vouvoiement, sans emoji, sans titre, sans markdown.
@@ -97,7 +98,7 @@ Uniquement un objet JSON, sans texte autour :
 - "possible" seulement pour "avance_etape" et "complement" ("false" et texte vide quand il n'y a rien de juste à proposer). Pour "avance_etape", son "texte" est la note seule, sur une ligne, sans préambule (pas de « Possible… », pas de nom d'étape).
 
 VÉRIFICATION AVANT DE RÉPONDRE
-JSON valide ; une entrée par champ demandé ; aucun chiffre ni geste qui contredise la recette ; aucun conseil de recette qui répète un conseil d'étape ; aucune conservation hors du champ dégustation et conservation ; durées de conservation prudentes ; chaque texte dans sa limite de caractères.`;
+JSON valide ; une entrée par champ demandé ; aucun chiffre ni geste qui contredise la recette ; aucun conseil de recette qui répète un conseil d'étape ; aucune masse, aucun volume, aucun nombre de pièces ni dimension de moule hors du champ "complement" ; aucune conservation hors du champ dégustation et conservation ; durées de conservation prudentes ; chaque texte dans sa limite de caractères.`;
 }
 
 /**

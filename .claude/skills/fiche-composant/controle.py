@@ -2,7 +2,8 @@
 """Contrôle mécanique d'une fiche de composant (compétence fiche-composant).
 
 Usage : python3 .claude/skills/fiche-composant/controle.py <fiche.json>
-Affiche « OK » et sort en 0, ou la liste des erreurs et sort en 1.
+Affiche « OK » et sort en 0, ou la liste des erreurs et sort en 1. Les lignes
+« À RELIRE » sont des avertissements : elles ne font pas échouer le contrôle.
 """
 import json
 import re
@@ -16,6 +17,27 @@ CLES_ETAPE = {'nom_etape', 'page', 'temps_preparation_minutes', 'temps_attente_m
 # Clés facultatives d'une étape (JEP-19) : omises quand l'étape n'est pas concernée.
 CLES_ETAPE_FACULTATIVES = {'peut_preparer_avance', 'precisions_avance'}
 NOMBRE = r'(\d+(?:[.,]\d+)?)'
+
+# Chiffres qui dépendent de la quantité : l'application n'ajuste que la liste
+# d'ingrédients, jamais les textes d'étape — ils deviendraient faux.
+INTERDITS_TEXTE = [
+    ('masse ou volume', re.compile(NOMBRE + r'\s*(?:g|kg|mg|ml|cl|dl|l|grammes?|kilos?|litres?)\b', re.I)),
+    ('diamètre', re.compile(r'Ø|' + NOMBRE + r'\s*cm de diamètre', re.I)),
+    ('format de moule', re.compile(NOMBRE + r'\s*(?:cm)?\s*[x×]\s*' + NOMBRE + r'\s*cm\b', re.I)),
+    ('nombre de pièces', re.compile(r'\ben \d+ (?:pâtons?|boules?|pièces?|parts?|morceaux|disques?|portions?)\b', re.I)),
+]
+# Épaisseur ou espacement : permis. Dimension de moule : non. À relire à l'œil.
+MESURE_CM = re.compile(NOMBRE + r'\s*cm\b', re.I)
+
+
+def textes_etape(e):
+    return [*e.get('instructions', []), e.get('conseils_etape') or '']
+
+
+def avertissements(d):
+    return [f'À RELIRE, étape {n} : « {m.group(0)} » (épaisseur ou espacement : permis ; dimension de moule ou de pièce : à retirer) — « {t[:70]}… »'
+            for n, e in enumerate(d.get('etapes', []), 1) for t in textes_etape(e)
+            for m in MESURE_CM.finditer(t)]
 
 
 def nombre(s):
@@ -59,6 +81,11 @@ def controler(d):
         # Les conseils de réussite vivent dans l'étape : jamais vide.
         if not (isinstance(e.get('conseils_etape'), str) and e['conseils_etape'].strip()):
             err.append(f'Étape {n} : conseils_etape vide (points critiques de réussite attendus)')
+        for t in textes_etape(e):
+            for quoi, motif in INTERDITS_TEXTE:
+                m = motif.search(t)
+                if m:
+                    err.append(f'Étape {n} : {quoi} dans un texte (« {m.group(0)} »), faux après ajustement — « {t[:70]}… »')
         for i in e.get('ingredients', []):
             if not {'nom', 'quantite', 'unite'} <= set(i) or set(i) - {'nom', 'quantite', 'unite', 'commentaire'}:
                 err.append(f'Ingrédient mal formé : {i}')
@@ -67,9 +94,11 @@ def controler(d):
                 err.append(f"« {nom_ing} » : la crème liquide s'écrit « Crème liquide 30% » (jamais 35 %)")
             if re.search(r'\bà (chauffer|refroidir|fondre)\b|\bfroide?\b|\bfondu', nom_ing, re.I):
                 err.append(f"« {nom_ing} » : l'état ou le geste va dans \"commentaire\", pas dans le nom")
-            if i.get('unite') != 'g':
-                err.append(f"Unité non g : {i.get('nom')}")
             q = i.get('quantite')
+            if q is None and i.get('unite') is not None:
+                err.append(f"Sans quantité, \"unite\" vaut null : {i.get('nom')}")
+            if q is not None and i.get('unite') != 'g':
+                err.append(f"Unité non g : {i.get('nom')}")
             if q is not None and not isinstance(q, (int, float)):
                 err.append(f"Quantité non numérique : {i.get('nom')}")
             total += q or 0
@@ -114,6 +143,8 @@ def main():
         sys.exit(1)
     total, err = controler(d)
     print(f'Somme des ingrédients : {total:g} g')
+    for a in avertissements(d):
+        print(a)
     print('\n'.join(err) if err else 'OK')
     sys.exit(1 if err else 0)
 

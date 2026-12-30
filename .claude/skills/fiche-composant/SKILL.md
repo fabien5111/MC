@@ -113,16 +113,23 @@ La cuisson n'est PAS une étape à part quand elle suit directement la préparat
 3 à 8 instructions par étape : une action par instruction, à l'infinitif, avec des repères concrets (°C, durée, texture attendue : « ruban », « bec d'oiseau »…).
 Aucune étape de montage d'un dessert : seul le composant est décrit.
 
+Aucun chiffre qui dépend de la quantité dans les textes d'étape
+La recette est ajustée par coefficient dans l'application : seules les quantités de la liste d'ingrédients sont recalculées, jamais les textes. "instructions" et "conseils_etape" ne contiennent donc JAMAIS :
+• une masse ou un volume (« 320 g d'eau », « pâtons de 250 g ») → nommer l'ingrédient par son usage (« l'eau de l'autolyse », « le reste du sucre »), ou donner une proportion (« à parts égales », « le tiers de la meringue ») ;
+• un nombre de pièces (« diviser en 4 pâtons ») → « en pâtons de même poids » ;
+• une dimension ou une contenance de moule, cercle, cadre ou plaque, ni un diamètre de pièce (« cercle Ø 20 cm », « plaque 40 x 30 cm ») → « le cercle », « la plaque » ; la dimension est dans "complement" de l'ustensile et dans "rendement".
+Restent autorisés, parce qu'ils ne changent pas avec la quantité : températures, durées, épaisseurs (« 3 mm d'épaisseur »), espacements, pourcentages, numéros de douille. "rendement" et les « Utilisation — » gardent leurs masses et leurs formats.
+
 Conseils de réussite — dans l'étape, jamais dans la recette
 "conseils_etape" est OBLIGATOIRE sur chaque étape : il porte TOUS les conseils et astuces qui permettent de réussir cette étape (point critique, erreur à éviter, repère de texture, geste qui fait la différence), en une à trois phrases. Un conseil de réussite ne va jamais dans "astuces_recette".
 
 Quantités — tout en grammes
-"unite" vaut TOUJOURS "g". Jamais ml, cl, l, cuillère, pincée, feuille, pièce ou unité.
+"unite" vaut TOUJOURS "g", sauf pour une ligne sans quantité ("quantite": null), où "unite" vaut null (sinon l'application affiche un « g » seul). Jamais ml, cl, l, cuillère, pincée, feuille, pièce ou unité.
 Œufs pesés sans coquille, sous ces noms : "Œufs entiers", "Jaunes d'œufs", "Blancs d'œufs" (repères : 1 œuf ≈ 50 g, 1 jaune ≈ 20 g, 1 blanc ≈ 30 g).
 Liquides en grammes (lait, crème, eau : 100 ml ≈ 100 g). Gélatine en grammes, le type dans le nom ("Gélatine en feuilles" : 1 feuille ≈ 2 g, ou "Gélatine en poudre", avec son eau d'hydratation en ingrédient distinct "Eau d'hydratation").
 Petites quantités en décimales avec un point (0.5, 2.5). Jamais de fraction ni de texte dans "quantite".
 "quantite": null seulement pour un colorant ou un ingrédient « quantité suffisante » (beurre pour le moule…).
-"nom" = l'ingrédient seul, sous son nom courant : "Farine T55", "Sucre semoule", "Sucre glace", "Beurre doux", "Crème liquide 30%", "Poudre d'amande". Crème liquide : sélectionner TOUJOURS la "Crème liquide 30%", à la place de la crème liquide 35 % (ni "Crème liquide 35%", ni "Crème liquide entière"), même si la source indique autre chose. L'état ou le geste propre à l'ingrédient (à chauffer, froide, fondu, tamisé, tempéré, à température ambiante) va dans son "commentaire" (ex. { "nom": "Crème liquide 30%", "quantite": 300, "unite": "g", "commentaire": "à chauffer" }), et le geste reste décrit dans les instructions ; JAMAIS dans le nom. Un même ingrédient utilisé deux fois dans une étape se distingue par une parenthèse : "Sucre semoule (meringue)".
+"nom" = l'ingrédient seul, sous son nom courant : "Farine T55", "Sucre semoule", "Sucre glace", "Beurre doux", "Crème liquide 30%", "Poudre d'amande". Crème liquide : sélectionner TOUJOURS la "Crème liquide 30%", à la place de la crème liquide 35 % (ni "Crème liquide 35%", ni "Crème liquide entière"), même si la source indique autre chose. L'état ou le geste propre à l'ingrédient (à chauffer, froide, fondu, tamisé, tempéré, à température ambiante) va dans son "commentaire" (ex. { "nom": "Crème liquide 30%", "quantite": 300, "unite": "g", "commentaire": "à chauffer" }), et le geste reste décrit dans les instructions ; JAMAIS dans le nom. Un même ingrédient utilisé en plusieurs fois dans une étape fait une ligne par usage, avec EXACTEMENT le même "nom" et chacune sa quantité, distinguées par "commentaire" : { "nom": "Eau", "quantite": 320, "unite": "g", "commentaire": "pour l'autolyse" } et { "nom": "Eau", "quantite": 30, "unite": "g", "commentaire": "pour dissoudre le sel" }. Jamais une seule ligne partagée dans les instructions, jamais de parenthèse dans le nom. Les instructions reprennent les mots du commentaire (« l'eau de l'autolyse »).
 
 Perte de réalisation
 Tout ce qui est pesé n'arrive pas dans le moule : ce qui reste sur le fouet, la maryse, dans le cul-de-poule et la poche, et ce qui s'évapore pendant une cuisson à la casserole. Estime cette perte P (en %) pour CE composant, d'après sa préparation réelle :
@@ -156,7 +163,7 @@ Une recette éprouvée, aux proportions classiques ; aucune invention.
 Jamais de film alimentaire au four (cuisson, séchage, four éteint encore chaud, plaque ou moule qui y entre) : il fond et peut migrer dans l'aliment. Au four, couvrir avec du papier aluminium. Le film alimentaire reste réservé au froid (« filmé au contact » au réfrigérateur ou au congélateur).
 
 VÉRIFICATION AVANT DE RÉPONDRE
-JSON valide ; au plus 3 étapes ; toutes les unités en "g" ; "conseils_etape" rempli sur chaque étape ; somme des ingrédients = S ; N = S × (1 − P/100) ; utilisations calculées sur N et cohérentes entre elles (un Ø 24 cm demande plus qu'un Ø 20 cm, dans le rapport des surfaces ou des volumes) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — ».
+JSON valide ; au plus 3 étapes ; toutes les unités en "g" (null sans quantité) ; aucune masse, aucun volume, aucun nombre de pièces ni dimension de moule dans "instructions" et "conseils_etape" ; "conseils_etape" rempli sur chaque étape ; somme des ingrédients = S ; N = S × (1 − P/100) ; utilisations calculées sur N et cohérentes entre elles (un Ø 24 cm demande plus qu'un Ø 20 cm, dans le rapport des surfaces ou des volumes) ; "astuces_recette" ne contient que des « Utilisation — » et des « Variante — ».
 
 ## REVUE DU CHEF
 
@@ -176,7 +183,7 @@ A. Technique
 - Film alimentaire : jamais au four (cuisson, séchage, four éteint encore chaud) — le remplacer par du papier aluminium. Au froid (« filmé au contact » au réfrigérateur ou au congélateur), il reste juste : n'y touche pas.
 
 B. Quantités
-- Toutes les unités en "g" ; quantités réalisables en cuisine (œufs entiers proches de multiples de 50 g, jaunes de 20 g, blancs de 30 g).
+- Toutes les unités en "g" (null pour une ligne sans quantité) ; quantités réalisables en cuisine (œufs entiers proches de multiples de 50 g, jaunes de 20 g, blancs de 30 g).
 - Somme des ingrédients = S annoncée dans "rendement" : écris l'addition.
 - Perte P : plausible pour CE composant et CE procédé (résidus sur le matériel, évaporation d'une cuisson à la casserole) ? Justifie-la ou corrige-la. Puis recalcule N = S × (1 − P/100), arrondi à 5 g.
 
@@ -188,6 +195,8 @@ C. Utilisations
 D. Format
 - 3 étapes au plus, 3 à 8 instructions chacune, une action par instruction.
 - Étape unique : son "nom_etape" est identique au "titre" de la recette (corrige sinon).
+- Textes d'étape indépendants de la quantité : ni masse, ni volume, ni nombre de pièces, ni dimension de moule, de cercle ou de pièce dans "instructions" et "conseils_etape" (températures, durées, épaisseurs, espacements et pourcentages permis). Remplace-les par l'usage de l'ingrédient, une proportion ou l'ustensile seul.
+- Ingrédient utilisé en plusieurs fois dans une étape : une ligne par usage, même "nom", usage dans "commentaire", et la somme des lignes inchangée.
 - Noms d'ingrédients nus : ni état, ni quantité dans "nom" ; l'état ou le geste (« à chauffer », « froide ») est dans "commentaire".
 - Crème liquide : toujours "Crème liquide 30%", jamais 35 %.
 - « feuillantine », jamais « feuilletine », dans tous les champs.
