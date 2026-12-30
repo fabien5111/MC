@@ -7,6 +7,11 @@
 // format) et intégrée au même appel plutôt qu'en relecture séparée (coût et
 // délai de l'équilibreur, 60 s). Modèle : PROJET_COMPOSANT_MODEL.
 //
+// v3 (30/12/2026) : aucun chiffre qui dépend de la quantité dans les textes
+// d'étape (l'ajustement ne recalcule que les ingrédients), et un ingrédient
+// utilisé en plusieurs fois donne une ligne par usage, distinguée par son
+// commentaire.
+//
 // Cette proposition n'est qu'un point de départ : elle est copiée dans le
 // projet comme le serait n'importe quelle recette existante, et s'édite
 // ensuite exactement pareil. Elle n'entre jamais au carnet toute seule.
@@ -68,7 +73,7 @@ Réponds UNIQUEMENT par un objet JSON valide, sans texte ni balises autour :
       "cuisson_min": <minutes de cuisson, ou null>,
       "repos_min": <minutes de repos ou de prise au froid, ou null>,
       "temperature": <température du four en °C, ou null>,
-      "ingredients": [{"nom": "<ingrédient>", "quantite": "<nombre>", "unite": "<g | kg | ml | l | unite | cs | cc | pincée>"}]
+      "ingredients": [{"nom": "<ingrédient>", "quantite": "<nombre>", "unite": "<g | kg | ml | l | unite | cs | cc | pincée>", "commentaire": "<usage ou état, ou vide>"}]
     }
   ]
 }
@@ -84,6 +89,16 @@ Règles :
 - Chaque ingrédient est rattaché à l'ÉTAPE (la sous-préparation) OÙ IL EST
   UTILISÉ, jamais à une liste globale. Un ingrédient utilisé dans deux étapes
   est réparti entre elles, avec la quantité propre à chacune.
+- Un ingrédient utilisé en PLUSIEURS FOIS dans la même étape fait une ligne par
+  usage : même "nom", sa quantité, et l'usage dans "commentaire" (« pour le
+  sirop », « pour serrer les blancs »). Les sous-étapes reprennent ces mots.
+- "description" et "sous_etapes" ne contiennent AUCUN chiffre qui dépend de la
+  quantité : ni masse ni volume (« 320 g d'eau »), ni nombre de pièces, ni
+  dimension de moule, de cercle, de plaque ou de pièce. Le pâtissier ajuste
+  ensuite les quantités, et l'application ne recalcule que les ingrédients :
+  ces chiffres deviendraient faux. Désigne l'ingrédient par son usage (« l'eau
+  du sirop »), une proportion (« le tiers des blancs ») ou l'ustensile seul
+  (« le cercle »). Températures, durées, épaisseurs et pourcentages restent.
 - Quantités chiffrées et réalistes pour la quantité visée, unités du système
   métrique. Pas de fourchette (« 10 à 15 g »), une seule valeur.
 - Aucun commentaire, aucune note, aucun texte hors du JSON.
@@ -108,6 +123,8 @@ jamais « à vue d'œil », et corrige dans le JSON tout ce qui ne tient pas :
   refroidissement rapide. Jamais de film alimentaire au four (cuisson,
   séchage, four éteint encore chaud) : papier aluminium à la place. Le film
   alimentaire reste réservé au froid (« filmé au contact »).
+- Textes : aucune masse, aucun volume, aucun nombre de pièces ni dimension de
+  moule dans les descriptions et les sous-étapes.
 - Ingrédients : noms nus, sans état ni quantité dans le nom ; chaque
   ingrédient d'une sous-étape figure dans les ingrédients de son étape.
 Ne rends que la version corrigée : ni revue, ni liste de contrôle dans la réponse.`;
@@ -149,7 +166,7 @@ export function normaliseComponentRecipe(obj: unknown, maxSteps = 6): GeneratedC
           name,
           quantity: texte(it.quantite, 40),
           unit: texte(it.unite, 40),
-          comment: null,
+          comment: texte(it.commentaire, 120),
           allergen: null,
           ref_id: null,
         };
@@ -188,7 +205,7 @@ export function draftToText(steps: ComponentStepDraft[]): string {
       const sous = (st.sous_etapes || []).map((t) => `  - ${t}`).join('\n');
       const ings = st.ingredients
         .filter((it) => (it.name || '').trim())
-        .map((it) => `  - ${[it.quantity, it.unit, it.name].filter(Boolean).join(' ')}`)
+        .map((it) => `  - ${[it.quantity, it.unit, it.name].filter(Boolean).join(' ')}${it.comment ? ` (${it.comment})` : ''}`)
         .join('\n');
       return [`${i + 1}. ${st.title || 'Étape'}${st.description ? ` : ${st.description}` : ''}`, sous, ings]
         .filter(Boolean)
