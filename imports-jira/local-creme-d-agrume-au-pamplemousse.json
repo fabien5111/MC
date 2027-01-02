@@ -1,0 +1,117 @@
+{
+  "ticket": "local-creme-d-agrume-au-pamplemousse",
+  "recette": {
+    "titre": "Crème d'agrume au pamplemousse",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème onctueuse et fondante au pamplemousse, fraîche, légèrement amère et relevée d'une pointe de citron. Elle garnit une tarte ou apporte une touche acidulée dans un entremets.",
+    "rendement": "1 tarte Ø 22 cm, 1,2 cm de crème — environ 465 g de crème utilisable (526 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Râpe fine"
+      },
+      {
+        "nom": "Presse-agrumes"
+      },
+      {
+        "nom": "Casserole",
+        "complement": "à fond épais, 1,5 à 2 L"
+      },
+      {
+        "nom": "Cul-de-poule"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Chinois"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Crème d'agrume au pamplemousse",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 240,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": 83,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 jours au réfrigérateur, filmée au contact ; 1 mois au congélateur.",
+        "ingredients": [
+          {
+            "nom": "Zestes de pamplemousse",
+            "quantite": 6,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 80,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de pamplemousse",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "rose, fraîchement pressé et filtré"
+          },
+          {
+            "nom": "Jus de citron jaune",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Œufs entiers",
+            "quantite": 100,
+            "unite": "g"
+          },
+          {
+            "nom": "Jaunes d'œufs",
+            "quantite": 60,
+            "unite": "g"
+          },
+          {
+            "nom": "Beurre doux",
+            "quantite": 100,
+            "unite": "g",
+            "commentaire": "en dés, à température ambiante"
+          }
+        ],
+        "instructions": [
+          "Zester les pamplemousses à la râpe fine sans entamer la partie blanche, presser les fruits et filtrer les jus, puis frotter les zestes avec le sucre dans le cul-de-poule.",
+          "Ajouter les œufs entiers et les jaunes, puis fouetter aussitôt sans faire blanchir.",
+          "Verser les jus de pamplemousse et de citron, mélanger et transférer dans la casserole.",
+          "Cuire à feu moyen-doux en remuant sans arrêt au fouet et à la maryse jusqu'à 83-85 °C : la crème épaissit et nappe la cuillère.",
+          "Passer aussitôt la crème au chinois dans un cul-de-poule propre.",
+          "Laisser tiédir jusqu'à 40-45 °C en remuant de temps en temps.",
+          "Ajouter le beurre et mixer 2 à 3 minutes au mixeur plongeant, la tête immergée pour ne pas incorporer d'air.",
+          "Filmer au contact et réserver au moins 4 heures au réfrigérateur avant utilisation."
+        ],
+        "conseils_etape": "Ne jamais laisser bouillir ni quitter la casserole des yeux, surtout dans les angles du fond. Attendre 40-45 °C avant le beurre : plus chaud il se sépare en graisse, plus froid il s'émulsionne mal."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, insert Ø 14 cm de 1 cm : ≈ 155 g de crème, soit ×0,33 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, insert Ø 18 cm de 1 cm : ≈ 260 g de crème, soit ×0,56 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, insert Ø 22 cm de 1 cm : ≈ 390 g de crème, soit ×0,84 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, couche de 1 cm : ≈ 40 g par pièce, soit 11 pièces avec la recette entière.",
+      "Utilisation — Tartelettes Ø 8 cm, garnies sur 1,2 cm : ≈ 60 g par pièce, soit 7 pièces avec la recette entière.",
+      "Utilisation — Bûche, insert de 1,5 cm de haut : gouttière 20 x 7 cm, insert 20 cm x 3 cm ≈ 90 g (×0,19) ; gouttière 30 x 8 cm, insert 30 cm x 4 cm ≈ 185 g (×0,40).",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 330 g de crème, soit ×0,71 de la recette.",
+      "Utilisation — Tarte Ø 24 cm, garnie sur 1,2 cm : ≈ 555 g de crème, soit ×1,19 de la recette.",
+      "Variante — Insert gélifié, conseillé pour les entremets et les bûches : ajouter, pour la recette entière, 6 g de gélatine en feuilles (200 Bloom), ramollie à l'eau froide et essorée, dans la crème chaude avant de la passer au chinois ; couler en cercle et congeler.",
+      "Variante — Pamplemousse-orange : remplacer 50 g de jus de pamplemousse par 50 g de jus d'orange pour une crème moins amère.",
+      "Variante — Tarte à la coupe nette : ajouter 3 g de gélatine en feuilles (200 Bloom), ramollie à l'eau froide et essorée, dans la crème chaude avant de la passer au chinois."
+    ],
+    "conseils_conservation": "3 jours au réfrigérateur, filmée au contact. 1 mois au congélateur en boîte hermétique ; décongeler une nuit au réfrigérateur puis mixer pour lisser. L'insert gélifié se démoule et se monte encore congelé. Utiliser idéalement le lendemain de la préparation."
+  }
+}
