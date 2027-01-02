@@ -1,0 +1,100 @@
+{
+  "ticket": "local-panna-cotta-fleur-d-oranger",
+  "recette": {
+    "titre": "Panna cotta fleur d'oranger",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Crème prise, fondante et nette à la coupe, délicatement parfumée à la fleur d'oranger. Collée assez ferme, elle s'utilise en insert congelé au cœur d'un entremets ou d'une bûche.",
+    "rendement": "1 insert rond Ø 16 cm, 1 cm d'épaisseur — environ 200 g de panna cotta utilisable (218 g d'ingrédients, perte ≈ 8 %)",
+    "ustensiles": [
+      {
+        "nom": "Cercle à entremet",
+        "complement": "16 cm de diamètre"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Plaque",
+        "complement": "qui tient à plat au congélateur"
+      },
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Bol"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Panna cotta fleur d'oranger",
+        "page": null,
+        "temps_preparation_minutes": 15,
+        "temps_attente_minutes": 270,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 3 semaines au congélateur, bien filmé ; démouler et poser encore congelé au montage.",
+        "ingredients": [
+          {
+            "nom": "Gélatine en feuilles",
+            "quantite": 4,
+            "unite": "g",
+            "commentaire": "200 Bloom"
+          },
+          {
+            "nom": "Crème liquide 30%",
+            "quantite": 150,
+            "unite": "g"
+          },
+          {
+            "nom": "Lait entier",
+            "quantite": 36,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 22,
+            "unite": "g"
+          },
+          {
+            "nom": "Eau de fleur d'oranger",
+            "quantite": 6,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Tremper la gélatine 10 minutes dans un bol d'eau très froide.",
+          "Tendre un film alimentaire sous le cercle, sans pli, et le poser sur une plaque.",
+          "Chauffer la crème, le lait et le sucre à 70 °C en remuant, sans faire bouillir.",
+          "Hors du feu, ajouter la gélatine essorée et mélanger à la maryse jusqu'à dissolution complète.",
+          "Laisser tiédir à 40 °C, puis ajouter l'eau de fleur d'oranger.",
+          "Refroidir à 25 °C en remuant de temps en temps, sans laisser prendre.",
+          "Couler dans le cercle et éliminer les bulles en surface.",
+          "Congeler à plat au moins 4 heures, jusqu'à prise complète à cœur."
+        ],
+        "conseils_etape": "Ne jamais faire bouillir après l'ajout de la gélatine et ajouter la fleur d'oranger hors du feu pour garder son parfum. Couler vers 25 °C : plus chaud, la crème passe sous le film ; plus froid, elle fige avant de s'étaler à plat."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert Ø 16 cm, 1 cm, pour entremets Ø 18 cm : ≈ 200 g, soit ×1 de la recette.",
+      "Utilisation — Insert Ø 14 cm, 1 cm, pour entremets Ø 16 cm : ≈ 155 g, soit ×0,78 de la recette.",
+      "Utilisation — Insert Ø 18 cm, 1 cm, pour entremets Ø 20 cm : ≈ 255 g, soit ×1,28 de la recette.",
+      "Utilisation — Insert Ø 22 cm, 1 cm, pour entremets Ø 24 cm : ≈ 380 g, soit ×1,9 de la recette.",
+      "Utilisation — Inserts individuels Ø 5 cm, 1 cm, pour entremets Ø 7 ou 8 cm : ≈ 20 g pièce, soit 10 pièces avec la recette.",
+      "Utilisation — Insert de bûche 20 x 7 cm (bande de 18 x 3 cm, 1 cm) : ≈ 55 g, soit ×0,28 de la recette.",
+      "Utilisation — Insert de bûche 30 x 8 cm (bande de 28 x 4 cm, 1 cm) : ≈ 110 g, soit ×0,55 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, 1 cm : ≈ 325 g, soit ×1,63 de la recette.",
+      "Variante — Orange et fleur d'oranger : infuser le zeste d'une demi-orange dans la crème chaude 15 minutes, puis filtrer et réchauffer avant d'ajouter la gélatine.",
+      "Variante — En verrine, non congelée : réduire la gélatine à 2 g pour une texture plus souple."
+    ],
+    "conseils_conservation": "Jusqu'à 3 semaines au congélateur, filmé au contact. Démouler congelé et monter aussitôt. Une fois l'entremets monté, laisser décongeler 5 à 6 heures au réfrigérateur et consommer dans les 48 heures."
+  }
+}
