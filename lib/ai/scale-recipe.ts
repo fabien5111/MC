@@ -175,6 +175,8 @@ ${ROLES_GEOMETRIE}- Plusieurs exemplaires : chaque exemplaire a toutes ses couch
   bûche). N'ajoute AUCUNE perte : l'utilisateur la règle lui-même.
 - Une étape en mode « aucun » garde ses quantités : ne lui donne pas de
   coefficient.
+- UNE entrée par étape qui porte des ingrédients, remplissage compris, avec un
+  "coefficient" toujours chiffré (jamais null, même quand il sera recalculé).
 - Arrondis chaque coefficient à 2 décimales. "raison" : une phrase chiffrée
   (surfaces ou volumes de départ et cible), pour l'utilisateur.
 - Raisonne PAR ÉCRIT dans "calcul", avant tout coefficient : pour chaque couche,
@@ -441,8 +443,11 @@ export function normaliseCoefficientsEtapes(
     const o = e as Record<string, unknown>;
     const cle = chaine(o.cle, 40);
     if (!cle || !clesEnvoyees.has(cle) || vues.has(cle)) continue;
-    const c = parseFloat(String(o.coefficient ?? '').replace(',', '.'));
-    if (!isFinite(c) || c <= 0 || c > 50) continue;
+    const lu = parseFloat(String(o.coefficient ?? '').replace(',', '.'));
+    const c = isFinite(lu) && lu > 0 && lu <= 50 ? lu : 0;
+    // Le remplissage est recalculé à partir de ses volumes : un coefficient
+    // absent ne doit pas faire disparaître la ligne avant ce calcul.
+    if (!c && o.role !== 'remplissage') continue;
     vues.add(cle);
     const role = typeof o.role === 'string' && ROLES.includes(o.role) ? o.role : null;
     out.push({
@@ -457,7 +462,9 @@ export function normaliseCoefficientsEtapes(
       ...fourchetteMasseVolumique(o),
     });
   }
-  return recalculerCouches(out, nombrePositif(volumeMouleCible, 1e6));
+  // Coefficient toujours absent après le calcul : ligne écartée (`completerEtapes`
+  // la réaffiche au coefficient global).
+  return recalculerCouches(out, nombrePositif(volumeMouleCible, 1e6)).filter((x) => x.coefficient > 0);
 }
 
 function texteCourt(v: unknown): string | null {
@@ -477,7 +484,33 @@ function normaliseRendement(v: any): RendementAjuste | null {
   return propositions.length || complement ? { propositions, complement } : null;
 }
 
-export function normaliseResultat(obj: any, clesEtapes?: Set<string>, titres?: Map<string, string>): ResultatAjustement {
+/**
+ * Quand l'IA rend des coefficients par étape, toute étape à ajuster doit être à
+ * l'écran : celle qu'elle a oubliée apparaît au coefficient global, signalée,
+ * au lieu de le suivre en silence (la mousse avait disparu, 02/01/2027).
+ * `aCompleter` : clés des étapes à ingrédients, dans l'ordre de la recette.
+ */
+function completerEtapes(recus: CoefficientEtape[], global: number, aCompleter?: string[]): CoefficientEtape[] {
+  if (!aCompleter?.length) return recus;
+  const parCle = new Map(recus.map((c) => [c.cle, c]));
+  const ordonnes = aCompleter.map(
+    (cle) =>
+      parCle.get(cle) ?? {
+        cle,
+        role: null,
+        coefficient: global,
+        raison: "L'IA n'a pas calculé cette préparation : coefficient global repris, à vérifier.",
+      },
+  );
+  return [...ordonnes, ...recus.filter((c) => !aCompleter.includes(c.cle))];
+}
+
+export function normaliseResultat(
+  obj: any,
+  clesEtapes?: Set<string>,
+  titres?: Map<string, string>,
+  aCompleter?: string[],
+): ResultatAjustement {
   const explication = typeof obj?.explication === 'string' ? obj.explication.slice(0, 400) : '';
   let coefficient = obj?.coefficient;
   if (coefficient === null || coefficient === undefined) {
@@ -488,10 +521,11 @@ export function normaliseResultat(obj: any, clesEtapes?: Set<string>, titres?: M
     return { coefficient: null, explication: explication || 'Coefficient non calculable pour cette demande.', rendement_ajuste: null };
   }
   const coefficientsEtapes = clesEtapes?.size ? normaliseCoefficientsEtapes(obj?.coefficients_etapes, clesEtapes, obj?.volume_moule_cible_cm3, titres) : [];
+  const global = Math.round(coefficient * 100) / 100;
   return {
-    coefficient: Math.round(coefficient * 100) / 100,
+    coefficient: global,
     explication,
     rendement_ajuste: normaliseRendement(obj?.rendement_ajuste),
-    ...(coefficientsEtapes.length ? { coefficients_etapes: coefficientsEtapes } : {}),
+    ...(coefficientsEtapes.length ? { coefficients_etapes: completerEtapes(coefficientsEtapes, global, aCompleter) } : {}),
   };
 }

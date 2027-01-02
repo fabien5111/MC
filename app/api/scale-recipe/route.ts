@@ -81,7 +81,9 @@ export async function POST(req: Request) {
 
     const cles = couches ? new Set(etapes.filter((e) => e.ingredients.length > 0).map((e) => e.cle)) : undefined;
     const titres = new Map(etapes.map((e) => [e.cle, e.titre]));
-    return NextResponse.json(normaliseResultat(parseStrictJson(raw.text), cles, titres));
+    // Étapes « aucun » : quantités inchangées, jamais ajoutées d'office.
+    const aCompleter = etapes.filter((e) => e.ingredients.length > 0 && e.mode !== 'aucun').map((e) => e.cle);
+    return NextResponse.json(normaliseResultat(parseStrictJson(raw.text), cles, titres, aCompleter));
   } catch {
     await quota.rendre();
     return NextResponse.json(

@@ -166,6 +166,42 @@ describe('dessert à plusieurs couches', () => {
     expect(mousse.raison).toContain('valeur haute de 0,85 à 0,95');
   });
 
+  it('garde la mousse même sans coefficient de l’IA, et montre les étapes oubliées', () => {
+    const brut = {
+      coefficient: 0.64,
+      explication: 'x',
+      volume_moule_cible_cm3: 1200,
+      coefficients_etapes: [
+        { cle: '0', role: 'fond', coefficient: 0.86, volume_origine_cm3: 257, volume_cible_cm3: 221 },
+        { cle: '1', role: 'fond', coefficient: 0.86, volume_origine_cm3: 525, volume_cible_cm3: 451 },
+        { cle: '3', role: 'remplissage', coefficient: null, masse_g: 628.6, masse_volumique_min: 0.85, masse_volumique_max: 0.95 },
+      ],
+    };
+    const r = normaliseResultat(brut, new Set(['0', '1', '3', '4']), undefined, ['0', '1', '3', '4']);
+    expect(r.coefficients_etapes?.map((c) => [c.cle, c.coefficient])).toEqual([
+      ['0', 0.86],
+      ['1', 0.86],
+      ['3', 0.8],
+      ['4', 0.64],
+    ]);
+  });
+
+  it('un remplissage incalculable et sans coefficient revient au coefficient global', () => {
+    const r = normaliseResultat(
+      {
+        coefficient: 0.64,
+        coefficients_etapes: [
+          { cle: '0', role: 'fond', coefficient: 0.86 },
+          { cle: '3', role: 'remplissage', coefficient: null },
+        ],
+      },
+      new Set(['0', '3']),
+      undefined,
+      ['0', '3'],
+    );
+    expect(r.coefficients_etapes?.find((c) => c.cle === '3')?.coefficient).toBe(0.64);
+  });
+
   it('ignore les coefficients par étape quand aucune étape n’a été envoyée', () => {
     const r = normaliseResultat({ coefficient: 1.38, coefficients_etapes: [{ cle: '0', coefficient: 2 }] });
     expect(r.coefficients_etapes).toBeUndefined();
