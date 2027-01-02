@@ -70,6 +70,13 @@ export const LIBELLE_ACTION: Record<ActionCredits, string> = {
 // ── Grille ──────────────────────────────────────────────────
 
 export const COUT_AJUSTEMENT = 1;
+/**
+ * Ajustement d'un dessert à plusieurs couches (20/12/2026) : l'écran de fournée
+ * envoie les étapes, l'IA (Sonnet) rend un coefficient par préparation. Valeur
+ * PROVISOIRE (entrée ≈ 3 k jetons, sortie ≈ 1,5 k + réflexion, 2 $ / 10 $ par
+ * million) : à recaler sur le p90 de `ai_usage` (`feature = 'ajustement_quantites'`).
+ */
+export const COUT_AJUSTEMENT_COUCHES = 2;
 export const COUT_PROJET_STRUCTURE = 1;
 /**
  * Proposition d'une préparation du mode projet : 5 crédits depuis le passage à
@@ -207,7 +214,13 @@ export function lignesCoutIA(featureKey: string): LigneCout[] | null {
         },
       ];
     case 'ajustement_ia_mensuel':
-      return [{ label: null, texte: fourchette(COUT_AJUSTEMENT, COUT_AJUSTEMENT), precision: 'par ajustement' }];
+      return [
+        {
+          label: null,
+          texte: fourchette(COUT_AJUSTEMENT, COUT_AJUSTEMENT_COUCHES),
+          precision: `${COUT_AJUSTEMENT} par ajustement, ${COUT_AJUSTEMENT_COUCHES} pour un dessert à plusieurs préparations`,
+        },
+      ];
     case 'mode_projet_ia_mensuel':
       return [
         {

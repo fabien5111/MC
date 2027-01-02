@@ -31,6 +31,13 @@ export const REDACTION_CONSERVATION_MODEL = process.env.REDACTION_CONSERVATION_M
 // Ramener la variable à `claude-haiku-4-5` pour revenir au modèle rapide.
 export const PROJET_COMPOSANT_MODEL = process.env.PROJET_COMPOSANT_MODEL || 'claude-sonnet-5';
 
+// Modèle de l'AJUSTEMENT D'UN DESSERT À PLUSIEURS COUCHES (/api/scale-recipe
+// quand l'écran envoie les étapes, 20/12/2026) : coefficient par préparation
+// (fond, insert, remplissage) selon la géométrie des moules — Haiku y rendait
+// le seul rapport des volumes. L'ajustement simple reste sur `IMPORT_MODEL`.
+// Coût : `COUT_AJUSTEMENT_COUCHES` (lib/credits-ia.ts).
+export const AJUSTEMENT_COUCHES_MODEL = process.env.AJUSTEMENT_COUCHES_MODEL || 'claude-sonnet-5';
+
 // Modèle de la MODÉRATION de contenu (contrôle IA à la validation des
 // recettes, annexe A). Décision de modération : la reproductibilité prime
 // sur la créativité, d'où `claude-sonnet-5` par défaut (cf. annexe A.6).

@@ -39,13 +39,14 @@ import {
   scaledQuantityText,
   nombreExemplaires,
   phraseExemplairesIA,
+  ROLE_ASSEMBLAGE,
   type ComponentSourceKind,
   type ProjectFormat,
   type ScalableFormat,
   type ScaleProposal,
 } from '@/lib/projects';
 import type { ProjectComponent, ProjectFull } from '@/lib/projects-data';
-import { COUT_AJUSTEMENT, libelleCredits } from '@/lib/credits-ia';
+import { COUT_AJUSTEMENT, COUT_AJUSTEMENT_COUCHES, libelleCredits } from '@/lib/credits-ia';
 
 const btnGhost =
   'rounded-pill border border-outline-variant px-4 py-2 font-label-md text-[12.5px] font-semibold text-primary transition-colors hover:bg-surface-container disabled:opacity-40';
@@ -272,8 +273,6 @@ export function QuantitiesStep({
     iaLimite != null && quotaAjustementIA?.usage != null
       ? Math.max(0, iaLimite - quotaAjustementIA.usage - iaConsommes)
       : null;
-  const iaEpuise =
-    quotaAjustementIA != null && (!quotaAjustementIA.allowed || (iaRestants != null && iaRestants < COUT_AJUSTEMENT));
   const [propositions, setPropositions] = useState<Record<number, ScaleProposal>>({});
   const [saisie, setSaisie] = useState<Record<number, string>>({});
   // Précisions libres pour l'ajustement par IA, par composant (JEP-254,
@@ -322,6 +321,15 @@ export function QuantitiesStep({
   // Empreinte du format enregistré, posée à chaque ajustement appliqué.
   const cleFormat = projectFormatKey(project);
   const ordered = [...project.components].sort((a, b) => a.position - b.position);
+
+  // Autres préparations du dessert qui portent des ingrédients (lot 2,
+  // 20/12/2026) : avec elles, l'IA reçoit l'assemblage (masses, montage,
+  // intention) et raisonne par rôle — modèle plus fort, 2 crédits.
+  const autresPreparations = (c: ProjectComponent) =>
+    ordered.filter((o) => o.id !== c.id && o.role !== ROLE_ASSEMBLAGE && o.lines.length > 0);
+  const coutIA = (c: ProjectComponent) => (autresPreparations(c).length > 0 ? COUT_AJUSTEMENT_COUCHES : COUT_AJUSTEMENT);
+  const iaEpuise = (c: ProjectComponent) =>
+    quotaAjustementIA != null && (!quotaAjustementIA.allowed || (iaRestants != null && iaRestants < coutIA(c)));
 
   // Proposition géométrique : lue en direct sur la recette source, jamais
   // stockée. La copie du composant est autonome (elle survit à la suppression
@@ -375,6 +383,13 @@ export function QuantitiesStep({
           'Le format de la recette d’origine ne permet pas de déduire un coefficient : ajustez ce composant avec l’IA.',
         );
         return;
+      }
+      // Le rapport des moules suppose que la préparation remplit seule le
+      // dessert : faux pour un insert, une couche ou une mousse qui enveloppe
+      // d'autres préparations (lot 2). Le fonçage (surface) n'est pas concerné.
+      const mode = c.scalingMode ?? c.lines.find((l) => l.scalingMode)?.scalingMode ?? null;
+      if (mode !== 'foncage' && autresPreparations(c).length > 0) {
+        prop.reason = `${prop.reason} Attention : ce calcul suppose que « ${c.name} » remplit seule le moule ; avec les autres préparations du dessert, vérifiez-le ou utilisez « Ajuster avec l’IA », qui tient compte du montage.`;
       }
       const propAvecPerte = appliquerPerte(prop, perteDe(c.id));
       setBasesSansPerte((p) => ({ ...p, [c.id]: prop }));
@@ -440,10 +455,38 @@ export function QuantitiesStep({
       ]
         .filter(Boolean)
         .join(' ');
+      // Assemblage du dessert (lot 2) : masses actuelles des autres
+      // préparations, texte du montage (étapes d'assemblage), intention.
+      const autresPreps = autresPreparations(c);
+      let assemblage: Record<string, unknown> | null = null;
+      if (autresPreps.length > 0) {
+        const idsAssemblage = new Set(ordered.filter((o) => o.role === ROLE_ASSEMBLAGE).map((o) => o.id));
+        const { data: etapesMontage } = await createClient()
+          .from('recipe_steps')
+          .select('title, description, sous_etapes, component_id, order_index')
+          .eq('recipe_id', project.id)
+          .order('order_index');
+        const montage = ((etapesMontage ?? []) as { title: string | null; description: string | null; sous_etapes: unknown; component_id: number | null }[])
+          .filter((s) => s.component_id == null || idsAssemblage.has(s.component_id))
+          .map((s) =>
+            [s.title, s.description, ...(Array.isArray(s.sous_etapes) ? (s.sous_etapes as string[]) : [])]
+              .filter((x) => x && String(x).trim())
+              .join(' : '),
+          )
+          .filter(Boolean)
+          .join(' / ');
+        assemblage = {
+          preparation: { nom: c.name, role: c.role },
+          autres: autresPreps.map((o) => ({ nom: o.name, role: o.role, masse_g: masseGrammes(o.lines, false, estimerMasse)?.grammes ?? null })),
+          montage: montage || null,
+          intention: project.intent,
+        };
+      }
       const r = await fetch('/api/scale-recipe', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
+          ...(assemblage ? { assemblage } : {}),
           prompt,
           recette: {
             titre: c.source_title || c.name,
@@ -475,7 +518,7 @@ export function QuantitiesStep({
       setBasesSansPerte((p) => ({ ...p, [c.id]: baseIA }));
       setPropositions((p) => ({ ...p, [c.id]: propAvecPerte }));
       setSaisie((p) => ({ ...p, [c.id]: fr(propAvecPerte.factor) }));
-      setIaConsommes((n) => n + 1);
+      setIaConsommes((n) => n + coutIA(c));
     } catch {
       dialog.alert('L’ajustement n’a pas abouti.');
     } finally {
@@ -858,19 +901,19 @@ export function QuantitiesStep({
                   <button
                     type="button"
                     onClick={() => void proposerIA(c)}
-                    disabled={iaEpuise}
+                    disabled={iaEpuise(c)}
                     title={
-                      iaEpuise
+                      iaEpuise(c)
                         ? `Crédits IA épuisés ce mois-ci (${iaLimite ?? '?'}/${iaLimite ?? '?'}). Ils se renouvellent à la prochaine période.`
                         : undefined
                     }
                     className={`${btnGhost} disabled:cursor-not-allowed disabled:opacity-50`}
                   >
-                    Ajuster avec l’IA · {libelleCredits(COUT_AJUSTEMENT)} IA
+                    Ajuster avec l’IA · {libelleCredits(coutIA(c))} IA
                   </button>
                   {iaRestants != null && (
                     <span
-                      className={`text-[12px] ${iaEpuise ? 'text-error' : 'text-on-surface-variant'}`}
+                      className={`text-[12px] ${iaEpuise(c) ? 'text-error' : 'text-on-surface-variant'}`}
                       title="Crédits IA du mois, communs à l’import, à l’ajustement et au mode projet."
                     >
                       (il vous en reste {iaRestants} ce mois-ci)

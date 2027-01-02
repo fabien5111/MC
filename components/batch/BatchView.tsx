@@ -10,7 +10,7 @@
 // session séparée à garder synchronisée — voir CLAUDE.md « Fournées ».
 import { useSeuilsArrondi } from '@/components/SeuilsArrondiProvider';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { coefficientRetouche, libelleAjustement, lireAjustementIA } from '@/lib/batch-ai';
+import { LIBELLE_ROLE, coefficientRetouche, libelleAjustement, lireAjustementIA } from '@/lib/batch-ai';
 import { BatchWidget } from '@/components/recipe/BatchWidget';
 import { PlanProvider, usePlanCtx } from '@/components/recipe/PlanContext';
 import type { RecipeFull } from '@/lib/recipes';
@@ -1338,6 +1338,19 @@ function PreparerView({
                         </p>
                       )}
                       {ajustementIA.explication && <p>{ajustementIA.explication}</p>}
+                      {ajustementIA.etapes && ajustementIA.etapes.length > 0 && (
+                        <div>
+                          <span className="font-semibold">Coefficient par préparation :</span>
+                          <ul className="list-disc pl-5">
+                            {ajustementIA.etapes.map((e) => (
+                              <li key={e.cle}>
+                                {e.titre} : ×{fmtNum(e.coefficient)}
+                                {e.role ? ` (${LIBELLE_ROLE[e.role].toLowerCase()})` : ''}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                       {coefficientRetouche(ajustementIA, factor) && (
                         <p className="text-xs text-on-surface-variant">
                           Calculé pour le coefficient ×{fmtNum(ajustementIA.coefficient)} proposé par l&apos;IA ; la fournée applique ×{fmtNum(factor)}.

@@ -866,6 +866,25 @@ export function scalingCoef(mode: string | null | undefined, factor: number, mol
   return factor;
 }
 
+// Coefficients par préparation (ajustement IA d'un dessert à plusieurs couches) :
+// clé = `order_index` de l'étape, en texte (celui de la recette à la création,
+// celui de `batch_steps` ensuite — les deux coïncident pour les étapes issues
+// de la recette). Ils priment sur le coefficient global, sauf pour « aucun »,
+// qui fige toujours la quantité. Une étape absente garde `scalingCoef`.
+export type CoefsEtapes = Record<string, number>;
+export function coefEtape(
+  orderIndex: number | null | undefined,
+  mode: string | null | undefined,
+  factor: number,
+  moldCoefs?: { surface: number; volume: number } | null,
+  coefsEtapes?: CoefsEtapes | null,
+): number {
+  if (mode === 'aucun') return 1;
+  const propre = coefsEtapes?.[String(orderIndex ?? 0)];
+  if (typeof propre === 'number' && isFinite(propre) && propre > 0) return propre;
+  return scalingCoef(mode, factor, moldCoefs);
+}
+
 // À coefficient 1 rien n'est calculé : la quantité de l'auteur reste telle
 // quelle (JEP-389 ne vise que ce que le site recalcule).
 function quantiteCalculee(base: number, coef: number, unit?: string | null, seuils?: SeuilsArrondi | null): number {
@@ -931,7 +950,10 @@ export type MaterializedBatch = { steps: MatStep[]; utensils: MatUtensil[] };
 // `RecipeFull`).
 export type MaterializableRecipe = Pick<RecipeFull, 'ingredient_groups' | 'recipe_steps' | 'recipe_utensils'>;
 
-export function materializeBatch(recipe: MaterializableRecipe, opts: { factor: number; moldCoefs?: { surface: number; volume: number } | null; seuils?: SeuilsArrondi | null }): MaterializedBatch {
+export function materializeBatch(
+  recipe: MaterializableRecipe,
+  opts: { factor: number; moldCoefs?: { surface: number; volume: number } | null; seuils?: SeuilsArrondi | null; coefsEtapes?: CoefsEtapes | null },
+): MaterializedBatch {
   const groupsByOrder = new Map<number, RecipeFull['ingredient_groups'][number]>();
   (recipe.ingredient_groups || []).forEach((g) => groupsByOrder.set(g.order_index ?? 0, g));
 
@@ -940,7 +962,7 @@ export function materializeBatch(recipe: MaterializableRecipe, opts: { factor: n
     .map((s, i) => {
       const order = s.order_index ?? i;
       const group = groupsByOrder.get(order);
-      const coef = scalingCoef(group?.scaling_mode, opts.factor, opts.moldCoefs);
+      const coef = coefEtape(order, group?.scaling_mode, opts.factor, opts.moldCoefs, opts.coefsEtapes);
       const ingredients: MatIngredient[] = [...(group?.ingredients || [])]
         .sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0))
         .map((it, ii) => {

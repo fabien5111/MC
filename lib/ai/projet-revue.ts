@@ -9,13 +9,21 @@
 // - sortie en JSON, contrôles AVANT les ajustements et verdict en dernier :
 //   le chef raisonne avant de conclure.
 import { projetEnTexte, type ProjetRevue } from '@/lib/projet-revue';
+import { ROLES_GEOMETRIE } from '@/lib/ai/scale-recipe';
 
 /** Version de l'invite, journalisée avec la revue. */
 // v2 (19/12/2026) : fournées d'essai transmises et prioritaires sur le calcul,
 // moule en clair, interdiction de présenter une dimension supposée comme une
 // correction (une ganache pochée « sur 1 cm » avait été jugée 2,5 fois en
 // excès alors que l'essai en avait manqué), décors pochés en relief.
-export const VERSION_REVUE = 'v2';
+// v3 (20/12/2026) : la v2 inventait encore une hauteur de pochage (2 cm) et un
+// taux de vide (0,55) pour proposer de RÉDUIRE une ganache qui avait manqué —
+// sa consigne sur les décors parlait de « vides entre les motifs ». Désormais :
+// une épaisseur écrite est un minimum, aucun taux de vide pour réduire, et
+// aucune réduction d'une couche, d'un insert ou d'un décor sans constat
+// d'essai ou dimensions écrites ; géométrie des rôles partagée avec
+// l'ajustement des quantités (`ROLES_GEOMETRIE`).
+export const VERSION_REVUE = 'v3';
 
 export function buildRevueMof(projet: ProjetRevue): string {
   return `Voici un projet de dessert de pâtisserie (assemblé à partir de plusieurs préparations), en cours de mise au point par un pâtissier amateur dans une application de recettes. Il a un auteur, qui n'est pas toi : tu ne le réécris pas, tu proposes des ajustements, que l'auteur choisira un par un et vérifiera lui-même lors de ses fournées d'essai.
@@ -33,7 +41,9 @@ A. Chaque préparation
 B. Le dessert entier
 - Quantités cohérentes avec le format et le nombre de parts annoncés (contenance du moule, épaisseur de chaque couche, masse par part) : écris le calcul AVEC les dimensions que tu utilises. Signale une préparation en net excès ou en défaut.
 - Dimensions : n'utilise que celles écrites dans le projet (moule, rendement, étapes). Une dimension absente (épaisseur d'une couche, hauteur d'un décor, diamètre) n'est jamais à inventer pour conclure : si ton calcul en dépend, l'ajustement est "a_verifier" (jamais "correction"), tu écris l'hypothèse retenue (« si le pochage fait 2 cm de haut… ») et tu poses la question dans "humain".
-- Décor poché (douille St-Honoré, cannelée, quenelles, rosaces) : ce n'est pas une couche plate. Compte le relief réel du décor (souvent 2 à 3 cm de haut), les vides entre les motifs et la perte dans la poche (≈ 50 à 80 g).
+- Rôle de chaque préparation dans le montage, et la géométrie qu'elle suit pour tes calculs :
+${ROLES_GEOMETRIE}- Décor poché (douille St-Honoré, cannelée, quenelles, rosaces) : une épaisseur ou une hauteur écrite par l'auteur (dans l'intention, une étape, le rendement) est un MINIMUM — le relief réel ne fait qu'augmenter la quantité. N'applique JAMAIS de taux de vide ou de remplissage pour réduire une quantité. Compte la perte dans la poche et le cul-de-poule (≈ 15 % de la masse, 80 à 120 g pour une ganache montée).
+- Manquer ruine le dessert, un léger surplus se jette : ne propose JAMAIS de RÉDUIRE une couche, un insert ou un décor sur la foi d'une hypothèse (dimension absente ou supposée, taux de vide, épaisseur « usuelle »). Une réduction n'est proposée que si un essai a constaté un excès, ou si toutes les dimensions qui la fondent sont écrites dans le projet. Sinon, un excès apparent va dans "humain", sous forme de question.
 - Équilibre : sucre, textures, saveurs ; une préparation qui en écrase une autre ou qui fait double emploi.
 - Montage : chaque préparation est prête, à la bonne texture et à la bonne température quand elle sert ; temps de prise et de congélation suffisants ; ordre des couches logique.
 - Organisation : jours de réalisation cohérents entre eux et avec les temps de repos.
