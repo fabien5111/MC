@@ -1,0 +1,99 @@
+{
+  "ticket": "local-coulis-gelifie-myrtille",
+  "recette": {
+    "titre": "Coulis gélifié myrtille",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Une purée de myrtille juste prise à la pectine, souple et fondante, plus tendre qu'une gelée, avec l'acidité du fruit relevée de citron. En insert ou en couche fine, elle apporte fraîcheur et contraste à un entremets, une tarte ou une verrine.",
+    "rendement": "1 insert Ø 16 cm, 1 cm d'épaisseur — environ 215 g de coulis utilisable (242,5 g d'ingrédients, perte ≈ 12 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Bol"
+      },
+      {
+        "nom": "Balance de précision",
+        "complement": "au 0,1 g"
+      },
+      {
+        "nom": "Thermomètre sonde"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "16 cm de diamètre"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Plaque"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Coulis gélifié myrtille",
+        "page": null,
+        "temps_preparation_minutes": 10,
+        "temps_attente_minutes": 180,
+        "temps_cuisson_minutes": 5,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 0,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 mois au congélateur, filmé au contact, ou 3 jours au réfrigérateur.",
+        "ingredients": [
+          {
+            "nom": "Purée de myrtille",
+            "quantite": 200,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 30,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 2.5,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron jaune",
+            "quantite": 10,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Filmer le dessous du cercle en tendant bien le film, puis le poser sur une plaque.",
+          "Mélanger soigneusement à sec le sucre et la pectine NH dans un bol.",
+          "Chauffer la purée de myrtille dans la casserole jusqu'à 40 °C.",
+          "Verser le mélange sucre-pectine en pluie en fouettant sans arrêt.",
+          "Porter à ébullition en remuant et maintenir 1 minute à gros bouillons.",
+          "Retirer du feu, ajouter le jus de citron et mélanger à la maryse.",
+          "Laisser redescendre à 60 °C en remuant, puis couler aussitôt dans le cercle sur 1 cm d'épaisseur.",
+          "Laisser tiédir, puis placer 3 h au congélateur avant de démouler l'insert."
+        ],
+        "conseils_etape": "La pectine doit être bien dispersée dans le sucre et versée dans une purée tiède, jamais bouillante, sinon elle fait des grumeaux. Elle ne prend qu'après une vraie ébullition ; le citron s'ajoute hors du feu pour garder la vivacité du fruit."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, insert Ø 14 cm de 1 cm : ≈ 155 g de coulis, soit ×0,72 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, insert Ø 18 cm de 1 cm : ≈ 255 g de coulis, soit ×1,19 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, insert Ø 22 cm de 1 cm : ≈ 380 g de coulis, soit ×1,77 de la recette.",
+      "Utilisation — Individuels en cercles Ø 7 cm, inserts Ø 5 cm de 1 cm (≈ 20 g pièce) : 10 inserts avec la recette entière.",
+      "Utilisation — Bûche, insert central de 1 cm : gouttière 20 x 7 cm, bande de 19 x 3 cm, ≈ 55 g (×0,26) ; gouttière 30 x 8 cm, bande de 29 x 4 cm, ≈ 115 g (×0,53).",
+      "Utilisation — Couche d'entremets en cadre 18 x 18 cm sur 5 mm : ≈ 160 g de coulis, soit ×0,74 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm, fine couche de 5 mm (≈ 20 g pièce) : 10 tartelettes avec la recette entière.",
+      "Variante — Cassis-myrtille : remplacer 50 g de purée de myrtille par 50 g de purée de cassis pour plus de caractère.",
+      "Variante — À la gélatine : remplacer la pectine par 3 g de gélatine en feuilles ramollie, ajoutée dans la purée chauffée sans la faire bouillir."
+    ],
+    "conseils_conservation": "3 jours au réfrigérateur, filmé au contact. Jusqu'à 1 mois au congélateur, bien emballé ; placer l'insert encore congelé dans l'entremets, qui décongèle ensuite au réfrigérateur."
+  }
+}
