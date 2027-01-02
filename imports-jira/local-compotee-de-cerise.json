@@ -1,0 +1,104 @@
+{
+  "ticket": "local-compotee-de-cerise",
+  "recette": {
+    "titre": "Compotée de cerise",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Compotée de cerise liée à la pectine NH, fondante avec de vrais morceaux et une pointe d'acidité. Coulée et congelée, elle forme un insert net au cœur d'un entremets, d'une bûche ou de petits gâteaux.",
+    "rendement": "1 insert Ø 16 cm, 1,5 cm de haut — environ 300 g de compotée utilisable (350 g d'ingrédients, perte ≈ 15 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "18 cm de diamètre"
+      },
+      {
+        "nom": "Mixeur plongeant"
+      },
+      {
+        "nom": "Fouet"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Thermomètre de cuisson"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "16 cm de diamètre"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Plaque"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Compotée de cerise",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 270,
+        "temps_cuisson_minutes": 8,
+        "temperature_cuisson_celsius": null,
+        "anticipation_jours": 1,
+        "ingredients": [
+          {
+            "nom": "Cerises (purée)",
+            "quantite": 150,
+            "unite": "g",
+            "commentaire": "pesées dénoyautées, fraîches ou décongelées avec leur jus"
+          },
+          {
+            "nom": "Cerises (morceaux)",
+            "quantite": 125,
+            "unite": "g",
+            "commentaire": "pesées dénoyautées, coupées en quatre"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 14,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 55,
+            "unite": "g"
+          },
+          {
+            "nom": "Pectine NH",
+            "quantite": 6,
+            "unite": "g"
+          }
+        ],
+        "instructions": [
+          "Filmer le fond du cercle en tendant bien le film et le poser sur une plaque.",
+          "Mixer les 150 g de cerises avec le jus de citron jusqu'à obtenir une purée lisse.",
+          "Mélanger à sec le sucre semoule et la pectine NH.",
+          "Chauffer la purée dans la casserole à environ 40 °C, puis verser le mélange sucre-pectine en pluie en fouettant.",
+          "Porter à ébullition en remuant et maintenir 1 minute à gros bouillons.",
+          "Ajouter les cerises en quartiers, ramener à frémissement et cuire 2 à 3 minutes en remuant à la maryse, sans les écraser.",
+          "Laisser tiédir jusqu'à environ 60 °C, couler dans le cercle et répartir les morceaux.",
+          "Laisser refroidir puis congeler au moins 4 heures à plat avant de démouler."
+        ],
+        "conseils_etape": "Mélanger la pectine au sucre avant de l'incorporer dans la purée tiède (environ 40 °C) pour éviter les grumeaux, et faire réellement bouillir 1 minute, sans quoi la prise reste molle. Des quartiers réguliers, ajoutés après l'ébullition, gardent de la mâche.",
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se garde 1 mois au congélateur, démoulée et filmée au contact."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Insert d'entremets rond Ø 16 cm (insert Ø 14 cm, 1 cm) : ≈ 155 g, soit ×0,52 de la recette.",
+      "Utilisation — Insert d'entremets rond Ø 20 cm (insert Ø 18 cm, 1 cm) : ≈ 255 g, soit ×0,85 de la recette.",
+      "Utilisation — Insert d'entremets rond Ø 24 cm (insert Ø 22 cm, 1 cm) : ≈ 380 g, soit ×1,27 de la recette.",
+      "Utilisation — Inserts d'individuels en cercles Ø 7 cm (disques Ø 5 cm, 1 cm) : ≈ 20 g par pièce, soit 15 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, insert de 3,5 x 1,5 cm : ≈ 105 g, soit ×0,35 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, insert de 4 x 1,5 cm : ≈ 180 g, soit ×0,6 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 325 g, soit ×1,08 de la recette.",
+      "Utilisation — Fond de tartelettes Ø 8 cm, couche de 0,5 cm : ≈ 25 g par pièce, soit 12 pièces avec la recette entière.",
+      "Variante — Ajouter les graines d'une demi-gousse de vanille dans la purée.",
+      "Variante — Utiliser des griottes surgelées pour un goût plus vif, en gardant la même masse."
+    ],
+    "conseils_conservation": "3 jours au réfrigérateur, filmée au contact. Jusqu'à 1 mois au congélateur, démoulée et bien emballée. L'intégrer encore congelée dans le montage, puis laisser décongeler l'entremets au réfrigérateur."
+  }
+}
