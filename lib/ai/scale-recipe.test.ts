@@ -145,6 +145,27 @@ describe('dessert à plusieurs couches', () => {
     expect(r.coefficients_etapes?.find((c) => c.cle === '0')?.coefficient).toBe(1.56);
   });
 
+  it('retient la valeur haute de la fourchette de masse volumique', () => {
+    // Bûche de 1 200 ml (02/01/2027) : 0,9 choisi par l'IA donnait 477 g de
+    // mousse pour 500 g réellement utilisés ; la valeur haute (0,95) en donne 502.
+    const r = normaliseResultat(
+      {
+        coefficient: 0.64,
+        explication: 'x',
+        volume_moule_cible_cm3: 1200,
+        coefficients_etapes: [
+          { cle: '0', role: 'fond', coefficient: 0.86, volume_origine_cm3: 257, volume_cible_cm3: 221 },
+          { cle: '1', role: 'fond', coefficient: 0.86, volume_origine_cm3: 525, volume_cible_cm3: 451 },
+          { cle: '3', role: 'remplissage', coefficient: 0.76, masse_g: 628.6, masse_volumique_min: 0.85, masse_volumique_max: 0.95 },
+        ],
+      },
+      new Set(['0', '1', '3']),
+    );
+    const mousse = r.coefficients_etapes!.find((c) => c.cle === '3')!;
+    expect(mousse.coefficient).toBe(0.8);
+    expect(mousse.raison).toContain('valeur haute de 0,85 à 0,95');
+  });
+
   it('ignore les coefficients par étape quand aucune étape n’a été envoyée', () => {
     const r = normaliseResultat({ coefficient: 1.38, coefficients_etapes: [{ cle: '0', coefficient: 2 }] });
     expect(r.coefficients_etapes).toBeUndefined();
@@ -201,6 +222,6 @@ describe('préparation d’un projet monté (lot 2)', () => {
     // la mousse au mascarpone (≈ 0,9) et la perte redonnaient le manque constaté (≈ ×2,3).
     expect(ROLES_GEOMETRIE).toContain('masse volumique la\n  PLUS HAUTE de la fourchette');
     expect(ROLES_GEOMETRIE).toContain('mascarpone');
-    expect(ROLES_GEOMETRIE).toContain('type de mousse incertain : 0,9');
+    expect(ROLES_GEOMETRIE).toContain('type de mousse incertain : 0,85 à 0,95');
   });
 });

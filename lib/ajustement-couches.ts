@@ -137,7 +137,10 @@ export type CoucheIA = {
   volumeOrigine: number | null;
   volumeCible: number | null;
   masseG: number | null;
+  /** Valeur HAUTE de la fourchette donnée par l'IA : c'est elle qui sert au calcul. */
   masseVolumique: number | null;
+  /** Bas de la fourchette, pour l'explication seulement. */
+  masseVolumiqueMin?: number | null;
 };
 
 /** Rôles qui occupent du volume dans le moule (ce que le remplissage ne peut pas prendre). */
@@ -192,7 +195,11 @@ export function recalculerCouches(
         r.coefficient = coef;
         const detailOrigine =
           r.masseG && r.masseVolumique
-            ? `${nb(r.masseG)} g ÷ ${nb(r.masseVolumique)} = ${cm3(origine)}`
+            ? `${nb(r.masseG)} g ÷ ${nb(r.masseVolumique)}` +
+              (r.masseVolumiqueMin && r.masseVolumiqueMin < r.masseVolumique
+                ? ` (valeur haute de ${nb(r.masseVolumiqueMin)} à ${nb(r.masseVolumique)})`
+                : '') +
+              ` = ${cm3(origine)}`
             : cm3(origine);
         r.raison =
           `Volume à remplir : ${soustraction} = ${cm3(reste)}` +

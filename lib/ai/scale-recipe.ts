@@ -132,7 +132,7 @@ export const ROLES_GEOMETRIE = `Rôles possibles, avec la géométrie que suit c
   Masses volumiques indicatives (lis les ingrédients pour choisir) : mousse
   légère (crème montée, meringue, blancs montés dominants) 0,6 à 0,7 g/cm³ ;
   mousse riche ou dense (mascarpone, fromage frais, bavaroise, mousse au
-  chocolat à base de ganache) 0,85 à 0,95 ; type de mousse incertain : 0,9 ;
+  chocolat à base de ganache) 0,85 à 0,95 ; type de mousse incertain : 0,85 à 0,95 ;
   ganache, crémeux, compotée, insert gélifié ≈ 1,1 ; biscuit cuit 0,35 à 0,45 ;
   pâte crue ≈ 1,2. SENS DU CALCUL : volume d'origine = masse ÷ masse volumique,
   donc une masse volumique PLUS HAUTE donne un volume d'origine PLUS PETIT et un
@@ -184,13 +184,15 @@ ${ROLES_GEOMETRIE}- Plusieurs exemplaires : chaque exemplaire a toutes ses couch
   = volume TOTAL des moules visés (tous les exemplaires ; s'il est donné dans la
   demande, reprends-le tel quel). Pour CHAQUE étape fond, insert ou fonçage :
   "volume_origine_cm3" et "volume_cible_cm3" (tous les exemplaires). Pour le
-  remplissage : "masse_g" (somme de ses ingrédients) et "masse_volumique" ; son
+  remplissage : "masse_g" (somme de ses ingrédients), "masse_volumique_min" et
+  "masse_volumique_max", la FOURCHETTE de son type de mousse (jamais une valeur
+  unique choisie au milieu : l'application retient elle-même la haute) ; son
   coefficient est RECALCULÉ par l'application (volume du moule cible moins le
   volume cible de chaque autre couche, divisé par masse ÷ masse volumique) : ne
   l'oublie dans aucune couche, c'est ce qui fixe la quantité de remplissage.
 Ajoute au JSON les clés :
 "volume_moule_cible_cm3": <nombre ou null>,
-"coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "volume_origine_cm3": <nombre ou null>, "volume_cible_cm3": <nombre ou null>, "masse_g": <nombre ou null>, "masse_volumique": <nombre ou null>, "raison": "<une phrase>"}]`;
+"coefficients_etapes": [{"cle": "<clé de l'étape>", "role": "fond|insert|remplissage|foncage|accompagnement", "coefficient": <nombre>, "volume_origine_cm3": <nombre ou null>, "volume_cible_cm3": <nombre ou null>, "masse_g": <nombre ou null>, "masse_volumique_min": <nombre ou null>, "masse_volumique_max": <nombre ou null>, "raison": "<une phrase>"}]`;
 
 /**
  * Mode projet (lot 2, 20/12/2026) : « Ajuster avec l'IA » d'UNE préparation.
@@ -408,6 +410,19 @@ function nombrePositif(v: unknown, max: number): number | null {
 }
 
 /**
+ * Fourchette de masse volumique rendue par l'IA : le calcul retient toujours la
+ * valeur HAUTE (quantité la plus grande), l'IA ne choisit pas. Valeurs bornées
+ * à ce qui est plausible pour une préparation de pâtisserie.
+ */
+function fourchetteMasseVolumique(o: Record<string, unknown>) {
+  const valeurs = [o.masse_volumique_min, o.masse_volumique_max, o.masse_volumique]
+    .map((v) => nombrePositif(v, 2))
+    .filter((m): m is number => m !== null && m >= 0.2);
+  if (!valeurs.length) return { masseVolumique: null, masseVolumiqueMin: null };
+  return { masseVolumique: Math.max(...valeurs), masseVolumiqueMin: Math.min(...valeurs) };
+}
+
+/**
  * Couches rendues par l'IA avec leurs volumes, puis coefficients finaux : celui
  * du remplissage est recalculé par `recalculerCouches` (jamais pris tel quel).
  * `titres` : titre de chaque clé envoyée, pour écrire la soustraction en clair.
@@ -439,11 +454,7 @@ export function normaliseCoefficientsEtapes(
       volumeOrigine: nombrePositif(o.volume_origine_cm3, 1e6),
       volumeCible: nombrePositif(o.volume_cible_cm3, 1e6),
       masseG: nombrePositif(o.masse_g, 1e6),
-      // Bornée aux valeurs plausibles d'une préparation de pâtisserie.
-      masseVolumique: (() => {
-        const m = nombrePositif(o.masse_volumique, 2);
-        return m !== null && m >= 0.2 ? m : null;
-      })(),
+      ...fourchetteMasseVolumique(o),
     });
   }
   return recalculerCouches(out, nombrePositif(volumeMouleCible, 1e6));
