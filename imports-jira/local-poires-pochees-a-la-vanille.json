@@ -1,0 +1,112 @@
+{
+  "ticket": "local-poires-pochees-a-la-vanille",
+  "recette": {
+    "titre": "Poires pochées à la vanille",
+    "auteur_origine": null,
+    "video_url": null,
+    "description": "Des poires fondantes mais encore tenues, parfumées à la vanille et relevées d'une pointe de citron. Égouttées, elles forment une couche fruitée et juteuse au cœur d'un entremets, d'une bûche ou sur une tarte.",
+    "rendement": "1 couche en disque Ø 20 cm, 1 cm d'épaisseur — environ 270 g de poires pochées égouttées utilisable (442 g d'ingrédients, perte ≈ 39 %)",
+    "ustensiles": [
+      {
+        "nom": "Casserole",
+        "complement": "16 cm de diamètre"
+      },
+      {
+        "nom": "Économe"
+      },
+      {
+        "nom": "Couteau d'office"
+      },
+      {
+        "nom": "Cuillère parisienne"
+      },
+      {
+        "nom": "Maryse"
+      },
+      {
+        "nom": "Papier sulfurisé",
+        "complement": "un disque troué au diamètre de la casserole"
+      },
+      {
+        "nom": "Film alimentaire"
+      },
+      {
+        "nom": "Passoire",
+        "complement": "pour l'égouttage"
+      },
+      {
+        "nom": "Papier absorbant"
+      },
+      {
+        "nom": "Cercle à entremet",
+        "complement": "20 cm de diamètre"
+      }
+    ],
+    "etapes": [
+      {
+        "nom_etape": "Poires pochées à la vanille",
+        "page": null,
+        "temps_preparation_minutes": 20,
+        "temps_attente_minutes": 270,
+        "temps_cuisson_minutes": 10,
+        "temperature_cuisson_celsius": 85,
+        "anticipation_jours": 1,
+        "peut_preparer_avance": true,
+        "precisions_avance": "Se gardent 3 jours au réfrigérateur dans leur sirop, filmées au contact.",
+        "ingredients": [
+          {
+            "nom": "Eau",
+            "quantite": 85,
+            "unite": "g"
+          },
+          {
+            "nom": "Sucre semoule",
+            "quantite": 45,
+            "unite": "g"
+          },
+          {
+            "nom": "Jus de citron",
+            "quantite": 10,
+            "unite": "g"
+          },
+          {
+            "nom": "Gousse de vanille",
+            "quantite": 2,
+            "unite": "g",
+            "commentaire": "fendue et grattée"
+          },
+          {
+            "nom": "Poires",
+            "quantite": 300,
+            "unite": "g",
+            "commentaire": "pesées pelées et épépinées (environ 420 g brutes, 2 à 3 poires), mûres mais fermes"
+          }
+        ],
+        "instructions": [
+          "Peler les poires, retirer le cœur à la cuillère parisienne, tailler la chair en dés réguliers d'1 cm et les enrober du jus de citron.",
+          "Porter à ébullition l'eau, le sucre et la vanille fendue et grattée.",
+          "Ajouter les poires et baisser le feu jusqu'au simple frémissement (environ 85 °C).",
+          "Couvrir d'un disque de papier sulfurisé troué, posé directement sur les fruits.",
+          "Pocher 8 à 12 min en retournant délicatement à mi-cuisson, en testant dès 6 min, jusqu'à ce qu'un couteau traverse les dés avec une légère résistance.",
+          "Laisser refroidir dans le sirop, puis filmer au contact et réserver au moins 4 h au réfrigérateur.",
+          "Retirer la gousse de vanille, égoutter 30 min dans une passoire, puis éponger délicatement sur du papier absorbant.",
+          "Ranger les dés bien serrés dans le cercle, en une couche régulière d'1 cm, en tassant légèrement."
+        ],
+        "conseils_etape": "Des poires mûres mais fermes (Williams ou Conférence) tiennent à la cuisson. Le sirop étant court, le papier au contact et le retournement évitent les dés crus ou colorés ; ne jamais faire bouillir. Bien éponger, le jus détrempe biscuits et mousses."
+      }
+    ],
+    "astuces_recette": [
+      "Utilisation — Entremets rond Ø 16 cm, couche de 1 cm : ≈ 175 g de poires égouttées, soit ×0,65 de la recette.",
+      "Utilisation — Entremets rond Ø 20 cm, couche de 1 cm : ≈ 270 g de poires égouttées, soit ×1 de la recette.",
+      "Utilisation — Entremets rond Ø 24 cm, couche de 1 cm : ≈ 390 g de poires égouttées, soit ×1,44 de la recette.",
+      "Utilisation — Cercles individuels Ø 7 cm, couche de 1 cm : ≈ 35 g par pièce, soit 7 pièces avec la recette entière.",
+      "Utilisation — Bûche en gouttière 20 x 7 cm, en insert de 4 cm de large et 1 cm de haut : ≈ 70 g, soit ×0,26 de la recette.",
+      "Utilisation — Bûche en gouttière 30 x 8 cm, en insert de 5 cm de large et 1 cm de haut : ≈ 130 g, soit ×0,48 de la recette.",
+      "Utilisation — Cadre carré 18 x 18 cm, couche de 1 cm : ≈ 280 g de poires égouttées, soit ×1,04 de la recette.",
+      "Utilisation — Tartelettes Ø 8 cm garnies de dés : ≈ 45 g par pièce, soit 6 tartelettes avec la recette entière.",
+      "Variante — Poires rôties : 300 g de poires en quartiers, 20 g de beurre doux et 30 g de sucre semoule, 25 à 30 min à 180 °C en arrosant à mi-cuisson (environ 220 g utilisables).",
+      "Variante — Poires en gelée : faire tiédir 100 g de sirop de pochage (compléter à l'eau si besoin), y dissoudre 3 g de gélatine en poudre hydratée dans 15 g d'eau, ajouter les 270 g de poires, couler en cercle Ø 20 cm (≈ 1,2 cm) et faire prendre 3 h au froid."
+    ],
+    "conseils_conservation": "Dans leur sirop, filmées au contact : 3 jours au réfrigérateur. La congélation ramollit le fruit seul ; congeler plutôt en insert (1 mois), posé gelé dans le montage. Égoutter et éponger juste avant de monter."
+  }
+}
